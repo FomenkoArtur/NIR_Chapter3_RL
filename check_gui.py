@@ -1,0 +1,98 @@
+﻿import sys
+import os
+os.environ["QT_QPA_PLATFORM"] = "offscreen"  # запускаем без реального окна
+
+from PySide6.QtWidgets import QApplication
+from gui.main_window import MainWindow
+from gui.tuning import add_tuning_tabs
+
+def main():
+    print("=== ЗАПУСК ПРОВЕРКИ GUI ===")
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    add_tuning_tabs(window)  # добавляем подбор ПИД
+    
+    # 1. Проверка вкладок
+    tabs = [window.tabs.tabText(i) for i in range(window.tabs.count())]
+    print(f"Найдено вкладок: {len(tabs)}")
+    for t in tabs:
+        print(f"  - {t}")
+        
+    print("\n=== ПРОВЕРКА ПРАВИЛ ===")
+    
+    # 2. Проверка наличия нужных вкладок
+    required_tabs = ["Моделирование", "Контрольные карты Шухарта", "Обучение регулятора", 
+                     "Таблица 1 (эксперимент)", "Параметры модели", "АФХ", "Боде", "det(I+L)", "Подбор ПИД"]
+    for req in required_tabs:
+        found = any(req in t for t in tabs)
+        print(f"Вкладка '{req}': {'OK' if found else 'ОШИБКА (не найдена)'}")
+        
+    # 3. Проверка отсутствия лишних вкладок
+    banned_tabs = ["Подбор архитектуры"]
+    for ban in banned_tabs:
+        found = any(ban in t for t in tabs)
+        print(f"Вкладка '{ban}' (должна отсутствовать): {'ОШИБКА (присутствует)' if found else 'OK (удалена)'}")
+        
+    # 4. Проверка ComboBox номенклатуры
+    from PySide6.QtWidgets import QComboBox
+    expected_nomenclature = ["Вал", "Фланец", "Корпус", "Ось", "Новая номенклатура"]
+    combos = window.findChildren(QComboBox)
+    nomenclature_found = False
+    scenario_found = False
+    for c in combos:
+        items = [c.itemText(i) for i in range(c.count())]
+        if items == expected_nomenclature:
+            nomenclature_found = True
+            print(f"ComboBox номенклатуры найден! Элементы: {items}")
+        keys = [c.itemData(i) for i in range(c.count())]
+        if "S1" in keys:
+            required_scenarios = {"S1", "S2", "S3", "S4", "T6", "T11", "T12"}
+            scenario_found = required_scenarios.issubset(keys)
+            print(f"ComboBox сценариев: {'OK' if scenario_found else 'ОШИБКА'}; ключи: {keys}")
+    if not nomenclature_found:
+        raise AssertionError(f"Ожидалась полная номенклатура: {expected_nomenclature}")
+    if not scenario_found:
+        raise AssertionError("В GUI должны быть доступны S1-S4 и печные сценарии T6/T11/T12")
+    if not all(any(req in tab for tab in tabs) for req in required_tabs):
+        raise AssertionError(f"Отсутствуют обязательные вкладки: {required_tabs}")
+
+    from freq_analysis import DEFAULT_FREQUENCY_TICKS, DEFAULT_LINEARIZATION_T
+    from gui.afc_bode import NYQUIST_ZOOM_X, NYQUIST_ZOOM_Y
+    if tuple(window.afc_plot.ax_zoom.get_xlim()) != NYQUIST_ZOOM_X:
+        raise AssertionError("Некорректный диапазон Nyquist zoom по Re")
+    if tuple(window.afc_plot.ax_zoom.get_ylim()) != NYQUIST_ZOOM_Y:
+        raise AssertionError("Некорректный диапазон Nyquist zoom по Im")
+    for plot in (window.afc_plot, window.bode_plot, window.mihailov_plot):
+        status = plot.status_label.text()
+        frequency_ticks = [plot.tick_combo.itemData(i) for i in range(plot.tick_combo.count())]
+        if frequency_ticks != list(DEFAULT_FREQUENCY_TICKS):
+            raise AssertionError(f"Неожиданные такты частотного анализа: {frequency_ticks}")
+        if plot.tick_combo.currentData() != DEFAULT_LINEARIZATION_T:
+            raise AssertionError("Частотный экран не выбрал штатный такт по умолчанию")
+        default_index = plot.tick_combo.currentIndex()
+        alternate_index = 0 if default_index != 0 else plot.tick_combo.count() - 1
+        plot.tick_combo.setCurrentIndex(alternate_index)
+        if plot._analysis is None or plot._analysis['tick'] != plot.tick_combo.currentData():
+            raise AssertionError("Смена такта не пересчитала frozen-time линеаризацию")
+        plot.tick_combo.setCurrentIndex(default_index)
+        if ('ОУ:' not in status or 'такт линеаризации:' not in status or
+                not any(marker in status for marker in ('Замороженная локальная',
+                                                         'локальная устойчивость не рассчитана'))):
+            raise AssertionError("Частотная вкладка не вывела обоснованный локальный статус")
+        if plot._analysis is not None and not all(
+                marker in status for marker in ('Точная точка deadzone:', 'Внутренние моды:',
+                                                 'Частотный gate:')):
+            raise AssertionError("Частотная вкладка не показывает point/internal modes и итоговый gate")
+        print(f"Статус {type(plot).__name__}: OK")
+
+    # 5. Проверка наличия PID/MPC (косвенно по импортам)
+    import gui.main_window as m
+    print(f"Импорт PIDController: {'OK' if hasattr(m, 'PIDController') else 'ОШИБКА'}")
+    print(f"Импорт MPCController: {'OK' if hasattr(m, 'MPCController') else 'ОШИБКА'}")
+
+    print("\n=== ПРОВЕРКА ЗАВЕРШЕНА ===")
+    window.close()
+    sys.exit(0)
+
+if __name__ == "__main__":
+    main()

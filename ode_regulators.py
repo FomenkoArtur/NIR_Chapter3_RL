@@ -1,0 +1,143 @@
+"""
+ode_regulators.py - эталонные регуляторы для сравнения с RL: ПИД (автоподбор по модели изделия) и MPC (предиктивный, с моделью
+из линеаризации ОДУ). Оба видят то же, что RL: только N_i(t) (через обращение сигмоиды, plant_batch.y_from_n), и имеют те же
+пределы привода |u| <= 1. Оба настраиваются под конкретное изделие (знают его модель) - сравнение для них не занижено.
+"""
+
+import numpy as np
+
+import plant_equations as O
+from config import IDLE_THRESHOLD, N_PARAMS, T_START, T_TOTAL
+from plant_batch import PlantBatch, y_from_n
+
+DB = 0.12                                   # зона нечувствительности по |y|, доли допуска (против реакции на шум)
+
+
+class PID:
+    """ПИД по каждому каналу: u = sat(kp e + kd de + I), I += ki e (антивиндап, интеграл копится при |e| > DB)."""
+
+    def __init__(self, kp, ki, kd, imax=1.0):
+        self.kp, self.ki, self.kd, self.imax = (np.asarray(v, dtype=float) for v in (kp, ki, kd, imax))
+
+    def reset(self, B):
+        self.I = np.zeros((B, N_PARAMS))
+        self.e_prev = np.zeros((B, N_PARAMS))
+        self.u = np.zeros((B, N_PARAMS))
+
+    def act(self, N, t=0):
+        e = y_from_n(N)
+        act = np.abs(e) > DB
+        p = np.where(act, self.kp * e + self.kd * (e - self.e_prev), 0.0)       # пропорциональная и дифференциальная части
+        raw = p + self.I
+        u = np.clip(raw, -1.0, 1.0)                                              # насыщение привода
+        sat = ((raw > 1) & (e > 0)) | ((raw < -1) & (e < 0))
+        grow = act & ~sat
+        self.I = np.clip(self.I + np.where(grow, self.ki * e, 0.0), -self.imax, self.imax)   # интеграл с антивиндапом
+        self.e_prev = e
+        self.u = u
+        return u
+
+
+# амплитуды настроечного возмущения по каналам (физические единицы): одновременный скачок во всех каналах
+_TUNE_D = np.array([3.0, 0.15, 0.8, 12.0, 0.06, 0.8, 0.8, 0.20])
+
+
+def _tune_run(P, kp, ki, kd, D, seed):
+    C = kp.shape[0]
+    Pc = {k: np.broadcast_to(v, (C,) + v.shape[1:]).copy() for k, v in P.items()}
+    noise = np.random.default_rng(seed).standard_normal((C, T_TOTAL, N_PARAMS))
+    env = PlantBatch(Pc, np.broadcast_to(D, (C,) + D.shape[1:]), noise)
+    pid = PID(kp, ki, kd)
+    pid.reset(C)
+    for t in range(T_TOTAL):
+        env.step(pid.act(env.N[:, t], t))
+    return env
+
+
+def tune_pid(product, n_cand=384, seed=0):
+    """Случайный поиск в логарифмическом масштабе: свои (kp, ki, kd) у каждого канала. Цена канала: IAE при скачке + хвост
+    (статическая ошибка) + штраф за ложные срабатывания в спокойном эпизоде. Возвращает PID."""
+    rng = np.random.default_rng(seed)
+    P = O.product_params(product, 1)
+    lg = lambda lo, hi: np.exp(rng.uniform(np.log(lo), np.log(hi), (n_cand, N_PARAMS)))
+    kp, ki = lg(0.05, 6.0), lg(0.002, 0.6)
+    kd = lg(0.02, 3.0) * (rng.random((n_cand, N_PARAMS)) < 0.7)
+    kp[0], ki[0], kd[0] = 0.6, 0.05, 0.0
+    D = np.zeros((1, T_TOTAL, N_PARAMS))
+    for i in range(N_PARAMS):
+        D[0, :, i] = _TUNE_D[i] * (np.arange(T_TOTAL) >= T_START)
+    a = _tune_run(P, kp, ki, kd, D, seed + 1)
+    q = _tune_run(P, kp, ki, kd, np.zeros_like(D), seed + 2)
+    y = np.abs(a.Y[:, T_START:])
+    iae = y.sum(1) / 100.0
+    tail = y[:, -20:].mean(1)
+    pk = np.maximum(y.max(1) - 4.0, 0.0)
+    fa = (np.abs(q.U[:, 31:]) > IDLE_THRESHOLD).mean(1)
+    cost = iae + 4.0 * tail + 0.3 * pk + 60.0 * fa
+    best = cost.argmin(0)
+    ar = np.arange(N_PARAMS)
+    return PID(kp[best, ar], ki[best, ar], kd[best, ar])
+
+
+class MPC:
+    """
+    Предиктивный регулятор (offset-free MPC) по каждому каналу. Модель: линеаризация ОДУ около программы в такт t
+    (A_t, B_t, C_t), ось - отклонение в долях допуска. Модель-наблюдатель dS(t+1) = A dS + B u параллельно объекту;
+    разность y_изм - C dS фильтруется (оценка выходного возмущения) и считается постоянной на горизонте прогноза. Минимизируется
+    sum (y + d)^2 + r sum (du)^2 при |u| <= 1: решение методом проекций градиента (одна и та же матрица для всех реализаций).
+    """
+
+    def __init__(self, product, Np=30, M=8, r=0.4, alpha=0.6):
+        self.Np, self.M, self.r, self.alpha = Np, M, r, alpha
+        P = O.product_params(product, 1)
+        x, S = O.nominal_program(P, T_TOTAL, states=True)
+        h = O.band(x)[0]
+        self.A, self.Bm, self.C = [], [], []
+        self.Gam, self.F, self.Hinv, self.H, self.step = [], [], [], [], []
+        Dm = np.eye(M) - np.eye(M, k=-1)
+        for t in range(T_TOTAL):
+            A, Bm, C = O.linearize(P, t, S[0, t], h[t])
+            self.A.append(A), self.Bm.append(Bm), self.C.append(C)
+            Apow = [np.eye(A.shape[0])]
+            for k in range(Np):
+                Apow.append(Apow[-1] @ A)
+            Apow = np.stack(Apow)                                              # (Np + 1, n, n)
+            CA = np.einsum('in,knm->ikm', C, Apow)                             # C_i A^k: (8, Np + 1, n)
+            m = np.einsum('ikn,ni->ik', CA[:, :Np], Bm)                        # марковские параметры канала i: (8, Np)
+            Gam = np.zeros((N_PARAMS, Np, M))
+            for k in range(1, Np + 1):
+                for j in range(min(k, M)):
+                    # u_j действует с такта j; для j = M-1 удерживается до конца горизонта
+                    Gam[:, k - 1, j] = m[:, k - j - 1] if j < M - 1 else m[:, :k - j].sum(1)
+            F = CA[:, 1:]                                                      # свободная реакция: (8, Np, n)
+            H = np.stack([Gam[i].T @ Gam[i] + r * Dm.T @ Dm for i in range(N_PARAMS)])
+            self.Gam.append(Gam), self.F.append(F), self.H.append(H), self.Hinv.append(np.linalg.inv(H))
+            self.step.append(1.0 / np.linalg.eigvalsh(H)[:, -1])
+
+    def reset(self, B):
+        n = self.A[0].shape[0]
+        self.dS = np.zeros((B, n))
+        self.d = np.zeros((B, N_PARAMS))
+        self.u = np.zeros((B, N_PARAMS))
+        self.B = B
+
+    def act(self, N, t=0):
+        t = min(t, T_TOTAL - 1)
+        y = y_from_n(N)
+        y_model = self.dS @ self.C[t].T
+        self.d += self.alpha * ((y - y_model) - self.d)                         # оценка выходного возмущения (ошибка модели)
+        d_eff = np.where(np.abs(self.d) > DB, self.d, 0.0)
+        Gam, F, Hinv, H = self.Gam[t], self.F[t], self.Hinv[t], self.H[t]
+        f = np.einsum('bn,ikn->bik', self.dS, F) + d_eff[:, :, None]            # прогноз: свободная реакция + возмущение
+        g = np.einsum('ikm,bik->bim', Gam, f)
+        g[:, :, 0] -= self.r * self.u                                          # штраф на du в первом шаге: du_0 = u_0 - u_prev
+        u = -np.einsum('imn,bin->bim', Hinv, g)
+        u = np.clip(u, -1.0, 1.0)
+        st = self.step[t][None, :, None]
+        for _ in range(12):                                                    # проекция градиента (ограничения |u| <= 1)
+            grad = np.einsum('imn,bin->bim', H, u) + g
+            u = np.clip(u - st * grad, -1.0, 1.0)
+        u0 = u[:, :, 0]
+        self.dS = self.dS @ self.A[t].T + u0 @ self.Bm[t].T
+        self.u = u0
+        return u0

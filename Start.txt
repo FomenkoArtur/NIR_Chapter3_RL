@@ -1,0 +1,11 @@
+Запуск из корня проекта в PowerShell:
+
+1. Установите зависимости в активное окружение: `python -m pip install -r requirements.txt`.
+2. Устройство выбирается автоматически с fallback: `$env:NIR_DEVICE = 'auto'`. Для принудительного CPU задайте `'cpu'`; для CUDA — `'cuda'` и убедитесь, что установлен CUDA-вариант PyTorch.
+3. Проверьте среду: `python -c "import torch; print(torch.__version__, torch.cuda.is_available())"`.
+4. Обучите CNN/PPO-регулятор: `python rl_trainer.py`. Итоговый совместимый checkpoint — `controller_rl.pt`; если приемка не проходит, тренер сохраняет кандидат отдельно и не заменяет production-веса.
+5. Запустите интерфейс: `python run_gui.py`.
+
+Проверки: `python -m pytest -q`, затем `$env:QT_QPA_PLATFORM = 'offscreen'; python check_gui.py`; отдельно приемка RL: `python tools/validate_graphs.py --no-png --weights controller_rl.pt`. Проверка приемки возвращает ненулевой код при `FAIL`; это ожидаемо для checkpoint, который не прошёл gates.
+
+`requirements.txt` не устанавливает `optuna`: архитектура сети задана в `config_rl_ode.py`, отдельного поиска архитектуры нет. На машине без CUDA используйте CPU — GPU не обязателен для GUI, тестов или обучения, но обучение будет медленнее.
