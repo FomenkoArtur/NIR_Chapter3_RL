@@ -92,23 +92,26 @@ SCEN = ('S1', 'S2', 'S3', 'S4')
 # ----------------------------------------------------------------------------
 # Числовые метрики
 # ----------------------------------------------------------------------------
-def respond_mask(disturbance, key):
+def respond_mask(disturbance, key, P=None):
     """Найти каналы, на которые воздействует сценарий, прогоном нового ОДУ при u=0."""
     D = np.asarray(disturbance, dtype=float)
     product = PRODUCT_OF.get(key, PRODUCT_OF['shaft'])
-    env = CL.simulate_batch(product, D, np.zeros_like(D))
+    if P is None:
+        env = CL.simulate_batch(product, D, np.zeros_like(D))
+    else:
+        env = CL.simulate_batch(product, D, np.zeros_like(D), P=P)
     active_ticks = np.flatnonzero(np.max(np.abs(D[0]), axis=1) > 0.0)
     t0 = int(active_ticks[0]) if active_ticks.size else T_START
     dev = np.max(np.abs(env.Y_TRUE[0, t0:]), axis=0)
     return dev > RESP_EPS, dev
 
 
-def metrics(res, disturbance, key):
+def metrics(res, disturbance, key, P=None):
     """Метрики одного прогона регулятора по установившемуся хвосту."""
     Nt, Ut = res.N, res.u
     y_true = getattr(res, 'Y_TRUE', None)
     error = Nt - G if y_true is None else 0.5 * np.tanh(np.asarray(y_true) / (2.0 * S_MIN))
-    resp, _ = respond_mask(disturbance, key)
+    resp, _ = respond_mask(disturbance, key) if P is None else respond_mask(disturbance, key, P=P)
     tail = slice(T_TOTAL - TAIL_STATIC, T_TOTAL)
     e_k = weighted_k(error)
     static_k = float(abs(e_k[tail].mean()))

@@ -21,8 +21,9 @@ def main():
     print("\n=== ПРОВЕРКА ПРАВИЛ ===")
     
     # 2. Проверка наличия нужных вкладок
-    required_tabs = ["Моделирование", "Контрольные карты Шухарта", "Обучение регулятора", 
-                     "Таблица 1 (эксперимент)", "Параметры модели", "АФХ", "Боде", "det(I+L)", "Подбор ПИД"]
+    required_tabs = ["Моделирование", "Контрольные карты Шухарта", "Обучение регулятора",
+                     "Таблица 1 (эксперимент)", "Параметры модели", "АФХ", "Боде",
+                     "Обобщённый Найквист det(I+L)", "Подбор ПИД"]
     for req in required_tabs:
         found = any(req in t for t in tabs)
         print(f"Вкладка '{req}': {'OK' if found else 'ОШИБКА (не найдена)'}")
@@ -43,7 +44,6 @@ def main():
         items = [c.itemText(i) for i in range(c.count())]
         if items == expected_nomenclature:
             nomenclature_found = True
-            print(f"ComboBox номенклатуры найден! Элементы: {items}")
         keys = [c.itemData(i) for i in range(c.count())]
         if "S1" in keys:
             required_scenarios = {"S1", "S2", "S3", "S4", "T6", "T11", "T12"}
@@ -51,6 +51,17 @@ def main():
             print(f"ComboBox сценариев: {'OK' if scenario_found else 'ОШИБКА'}; ключи: {keys}")
     if not nomenclature_found:
         raise AssertionError(f"Ожидалась полная номенклатура: {expected_nomenclature}")
+    for selector in (window.nomenclature_box, window.product_switch_box):
+        selector_items = [selector.itemText(i) for i in range(selector.count())]
+        if selector_items != expected_nomenclature:
+            raise AssertionError(f"Неполный список изделий в контроле симуляции: {selector_items}")
+    print(f"Списки номенклатуры симуляции и смены изделия: OK; элементы: {expected_nomenclature}")
+    if (window.product_switch_box.count() != len(expected_nomenclature)
+            or window.product_switch_check.isChecked()
+            or window.product_switch_box.isEnabled()
+            or window.product_switch_tick.isEnabled()):
+        raise AssertionError("Контролы смены изделия должны содержать полную номенклатуру и быть выключены по умолчанию")
+    print("Смена изделия внутри эпизода: контролы и начальное состояние OK")
     if not scenario_found:
         raise AssertionError("В GUI должны быть доступны S1-S4 и печные сценарии T6/T11/T12")
     if not all(any(req in tab for tab in tabs) for req in required_tabs):

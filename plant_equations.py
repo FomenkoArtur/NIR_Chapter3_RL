@@ -106,11 +106,15 @@ TIMES = ('Tth', 'Tf', 'TR', 'Tv', 'Tpl', 'Tag')
 RANDOMIZED = ('kc', 'kpw', 'j', 'kw', 'kr', 'gth', 'Rth', 'Cf', 'h0', 'h2', 'Cp', 'hA', 'Co', 'cw', 'cv', 'cvz', 'a0', 'ka', 'cb') + AUTH + TIMES
 
 
-def randomize(P, rng, strength=1.0):
-    """Domain randomization: каждый параметр домножается на случайный множитель (равномерно в log-масштабе), у станков - свой."""
+def randomize(P, rng, strength=1.0, ranges=None):
+    """Domain randomization with optional per-parameter multiplier ranges."""
     out = {k: v.copy() for k, v in P.items()}
+    ranges = ranges or {}
     for k in RANDOMIZED:
-        lo, hi = DR_RANGE['j'] if k == 'j' else DR_RANGE['authority'] if k in AUTH else DR_RANGE['default']
+        default = DR_RANGE['j'] if k == 'j' else DR_RANGE['authority'] if k in AUTH else DR_RANGE['default']
+        lo, hi = ranges.get(k, default)
+        if not np.isfinite((lo, hi)).all() or lo <= 0.0 or hi < lo:
+            raise ValueError(f'Некорректный диапазон domain randomization для {k}: {(lo, hi)}')
         lo, hi = lo ** strength, hi ** strength
         out[k] = out[k] * np.exp(rng.uniform(np.log(lo), np.log(hi), out[k].shape))
     out['Ta'] = out['Ta'] * rng.uniform(0.98, 1.04, out['Ta'].shape)

@@ -176,6 +176,8 @@ class EpisodeResult:
     ch: int = 0
     Y_TRUE: np.ndarray = None
     t0: int = T_START
+    switch_tick: int = None
+    product_schedule: tuple = ()
 
 
 def scenario_profile(scenario, scale):
@@ -203,8 +205,19 @@ def scenario_description(scenario):
     return Sc.TESTS[scenario][0]
 
 
-def simulate_all(scenario, seed, scale, nom_key, rl_controller=None):
+def simulate_all(scenario, seed, scale, nom_key, rl_controller=None,
+                 next_nom_key=None, switch_tick=None):
     product = product_name(nom_key)
+    product_switch = None
+    product_schedule = (product,)
+    if next_nom_key is not None:
+        next_product = product_name(next_nom_key)
+        if next_product == product:
+            raise ValueError("Для демонстрации смены выберите другое изделие")
+        if switch_tick is None:
+            raise ValueError("Для смены номенклатуры нужно задать такт переключения")
+        product_switch = (int(switch_tick), next_product)
+        product_schedule = (product, next_product)
     D = scenario_profile(scenario, scale)
     t0 = scenario_start(scenario)
     noise = np.random.RandomState(seed).standard_normal((1, T_TOTAL, N_PARAMS))
@@ -212,7 +225,13 @@ def simulate_all(scenario, seed, scale, nom_key, rl_controller=None):
     runs = {'none': None, 'pid': regs['pid'], 'mpc': regs['mpc']}
     if rl_controller is not None:
         runs['rl'] = rl_controller.regulator()
-    envs = {key: CL.simulate_batch(product, D, noise, regulator) for key, regulator in runs.items()}
+    envs = {}
+    for key, regulator in runs.items():
+        factory = (lambda next_product, mode=key: CL.regulators(next_product)[mode]
+                   if mode in ('pid', 'mpc') else None)
+        envs[key] = CL.simulate_batch(
+            product, D, noise, regulator, product_switch=product_switch,
+            regulator_factory=factory if key in ('pid', 'mpc') else None)
     ch = int(np.argmax(np.abs(envs['none'].Y_TRUE[0, t0:]).max(axis=0)))
     results = {}
     for key, env in envs.items():
@@ -222,5 +241,6 @@ def simulate_all(scenario, seed, scale, nom_key, rl_controller=None):
         ts, iae, idle = compute_metrics(eps, u, t0)
         results[key] = EpisodeResult(
             env.X[0], N, K, eps, u, ts, iae, idle, out_of_control_rate(N, t0),
-            env.x_star[0], env.h[0], env.Y[0], ch, env.Y_TRUE[0], t0)
+            env.x_star[0], env.h[0], env.Y[0], ch, env.Y_TRUE[0], t0,
+            product_switch[0] if product_switch else None, product_schedule)
     return results

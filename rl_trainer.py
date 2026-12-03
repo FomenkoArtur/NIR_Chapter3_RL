@@ -37,7 +37,7 @@ def get_device():
 
 
 def _acceptance_report(ac, seed=11):
-    """Run exact S1-S4 gates and both local frequency branches for one actor."""
+    """Run S1-S4 gates on nominal and in-envelope transfer-validation profiles."""
     from types import SimpleNamespace
 
     import closed_loop as CL
@@ -45,6 +45,8 @@ def _acceptance_report(ac, seed=11):
     import ode_scenarios as Sc
     import plant_equations as O
     from config import N_PARAMS, T_TOTAL
+    from tools.scalability_profiles import (VALIDATION_PROFILE_NAME,
+                                            transfer_validation_profile)
     from tools.validate_graphs import frequency_report, gate, linearize_controller, metrics
 
     cpu_actor = R.ActorCritic(ac.hp)
@@ -56,18 +58,23 @@ def _acceptance_report(ac, seed=11):
     failures = 0
     ratios = []
     excess = 0.0
-    for name in ('S1', 'S2', 'S3', 'S4'):
-        disturbance = Sc.scenario(name, 1.0)
-        env = CL.simulate_batch(O.BASE_PRODUCT, disturbance, noise.copy(), regulator)
-        result = SimpleNamespace(N=env.N[0], u=env.U[0], Y_TRUE=env.Y_TRUE[0])
-        report = metrics(result, disturbance, 'shaft')
-        checks = gate(name, report)
-        scenarios[name] = {key: value for key, value in report.items() if key != 'respond'}
-        for _, value, limit, passed in checks:
-            ratio = value / limit if limit > 0 else (0.0 if value == 0 else float('inf'))
-            ratios.append(ratio)
-            failures += not passed
-            excess += max(ratio - 1.0, 0.0)
+    profiles = {'nominal': O.product_params(O.BASE_PRODUCT, 1),
+                VALIDATION_PROFILE_NAME: transfer_validation_profile()}
+    for profile_name, params in profiles.items():
+        scenarios[profile_name] = {}
+        for name in ('S1', 'S2', 'S3', 'S4'):
+            disturbance = Sc.scenario(name, 1.0)
+            env = CL.simulate_batch(O.BASE_PRODUCT, disturbance, noise.copy(), regulator, P=params)
+            result = SimpleNamespace(N=env.N[0], u=env.U[0], Y_TRUE=env.Y_TRUE[0])
+            report = metrics(result, disturbance, 'shaft', P=params)
+            checks = gate(name, report)
+            scenarios[profile_name][name] = {
+                key: value for key, value in report.items() if key != 'respond'}
+            for _, value, limit, passed in checks:
+                ratio = value / limit if limit > 0 else (0.0 if value == 0 else float('inf'))
+                ratios.append(ratio)
+                failures += not passed
+                excess += max(ratio - 1.0, 0.0)
 
     fir_active, fir_point, _, _, u_prev_active, u_prev_point = linearize_controller(cpu_actor)
     frequency = {}
@@ -91,7 +98,8 @@ def _acceptance_report(ac, seed=11):
         'failures': int(failures),
         'worst_ratio': max(ratios, default=0.0),
         'excess': excess,
-        'scenarios': scenarios,
+        'scenarios': scenarios['nominal'],
+        'profile_scenarios': scenarios,
         'frequency': frequency,
     }
 

@@ -54,11 +54,18 @@ def _tune_run(P, kp, ki, kd, D, seed):
     return env
 
 
-def tune_pid(product, n_cand=384, seed=0):
-    """Случайный поиск в логарифмическом масштабе: свои (kp, ki, kd) у каждого канала. Цена канала: IAE при скачке + хвост
-    (статическая ошибка) + штраф за ложные срабатывания в спокойном эпизоде. Возвращает PID."""
+def tune_pid_for_params(P, n_cand=384, seed=0):
+    """Tune channel-wise PID gains for one explicit NumPy plant parameter set."""
+    if int(n_cand) < 1:
+        raise ValueError('n_cand должен быть положительным')
+    if not isinstance(P, dict) or 'kc' not in P or np.asarray(P['kc']).shape != (1, 2):
+        raise ValueError("P должен содержать параметры одного изделия с kc формы (1, 2)")
+    P = {key: np.asarray(value, dtype=float) for key, value in P.items()}
+    if any(value.ndim == 0 or value.shape[0] != 1 or not np.isfinite(value).all()
+           for value in P.values()):
+        raise ValueError('Все параметры P должны быть конечными NumPy-массивами с одной средой')
+
     rng = np.random.default_rng(seed)
-    P = O.product_params(product, 1)
     lg = lambda lo, hi: np.exp(rng.uniform(np.log(lo), np.log(hi), (n_cand, N_PARAMS)))
     kp, ki = lg(0.05, 6.0), lg(0.002, 0.6)
     kd = lg(0.02, 3.0) * (rng.random((n_cand, N_PARAMS)) < 0.7)
@@ -77,6 +84,11 @@ def tune_pid(product, n_cand=384, seed=0):
     best = cost.argmin(0)
     ar = np.arange(N_PARAMS)
     return PID(kp[best, ar], ki[best, ar], kd[best, ar])
+
+
+def tune_pid(product, n_cand=384, seed=0):
+    """Tune a product-specific PID using the registered digital-twin profile."""
+    return tune_pid_for_params(O.product_params(product, 1), n_cand=n_cand, seed=seed)
 
 
 class MPC:

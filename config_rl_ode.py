@@ -3,6 +3,17 @@
 import json
 import os
 
+from teacher import (DEFAULT_ERROR_DEADBAND, DEFAULT_ERROR_RELEASE_SCALE,
+                    DEFAULT_ERROR_WINDOW, DEFAULT_PERSISTENCE_WINDOW,
+                    DEFAULT_DERIVATIVE_SCALE,
+                    DEFAULT_FAST_ERROR_THRESHOLD, DEFAULT_FAST_PERSISTENCE_WINDOW,
+                    DEFAULT_FAST_GATE_CHANNELS, DEFAULT_FAST_TREND_THRESHOLD,
+                    DEFAULT_FAST_TREND_WINDOW,
+                    DEFAULT_RELEASE_DEADBAND, DEFAULT_RELEASE_PERSISTENCE_WINDOW,
+                    DEFAULT_RECOVERY_SCALE,
+                    DEFAULT_UNWIND_ERROR_MIN, DEFAULT_UNWIND_GAIN,
+                    MAX_KI_KP0_RATIO, validate_gains)
+
 _TUNED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tuned')
 
 RL = {
@@ -15,9 +26,29 @@ RL = {
         'DR': True, 'LOG_STD_AFTER': -3.0, 'VF_WARMUP_ITERS': 3,
     },
     'TEACHER': {
-        'kp0': [0.877, 0.609, 0.437, 1.135, 0.676, 0.414, 0.067, 0.211],
-        'kp1': [2.070, 1.270, 1.145, 1.138, 0.676, 3.708, 2.627, 1.673],
-        'ki': [0.188, 0.104, 0.194, 0.014, 0.173, 0.249, 0.076, 0.102],
+        'kp0': [0.2209269763, 0.7428475463, 0.4348103163, 0.0938304681,
+                0.1961041579, 0.6242249260, 0.2018884692, 0.1247123485],
+        'kp1': [6.0093764859, 0.7428475463, 1.3797322017, 6.8353024132,
+                0.5635147358, 1.3547486297, 2.5809258314, 2.3184362152],
+        'ki': [0.0662780928, 0.1133424937, 0.1304430948, 0.0281491404,
+               0.0588312473, 0.1872674778, 0.0605665407, 0.0374137045],
+        'POLARITY': [1.0] * 8,
+        'ERROR_DIRECTION': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.0],
+        'E_DEADBAND': DEFAULT_ERROR_DEADBAND,
+        'E_DEADBAND_WINDOW': DEFAULT_ERROR_WINDOW,
+        'PERSISTENCE_WINDOW': DEFAULT_PERSISTENCE_WINDOW,
+        'FAST_ERROR_THRESHOLD': DEFAULT_FAST_ERROR_THRESHOLD,
+        'FAST_PERSISTENCE_WINDOW': DEFAULT_FAST_PERSISTENCE_WINDOW,
+        'FAST_TREND_WINDOW': DEFAULT_FAST_TREND_WINDOW,
+        'FAST_TREND_THRESHOLD': DEFAULT_FAST_TREND_THRESHOLD,
+        'FAST_GATE_CHANNELS': list(DEFAULT_FAST_GATE_CHANNELS),
+        'RELEASE_PERSISTENCE_WINDOW': DEFAULT_RELEASE_PERSISTENCE_WINDOW,
+        'RELEASE_DEADBAND': DEFAULT_RELEASE_DEADBAND,
+        'ERROR_RELEASE_SCALE': [DEFAULT_RECOVERY_SCALE] + [1.0] * 6 + [DEFAULT_ERROR_RELEASE_SCALE],
+        'DERIVATIVE_SCALE': [1.0] * 7 + [DEFAULT_DERIVATIVE_SCALE],
+        'KI_KP0_MAX_RATIO': MAX_KI_KP0_RATIO,
+        'UNWIND_GAIN': [DEFAULT_UNWIND_GAIN] + [0.0] * 7,
+        'UNWIND_ERROR_MIN': DEFAULT_UNWIND_ERROR_MIN,
     },
     'REWARD_CH': {
         'A': 1.0, 'B': 1.0, 'OUT': 1.0, 'BONUS': 0.2,
@@ -25,7 +56,16 @@ RL = {
         'STATIC': 50.0, 'STATIC_TAIL': 20,
         'SCALE': 50.0,
     },
-    'DR': {'STRENGTH': 1.0, 'NOISE': (0.5, 3.0)},
+    'DR': {
+        'STRENGTH': 1.0,
+        'NOISE': (0.5, 3.0),
+        # Broader training marginals for zero-shot transfer; the 2.5x
+        # strong_slow benchmark remains strictly outside these ranges.
+        'RANGES': {
+            **{key: (0.4, 1.8) for key in ('kx', 'kf', 'kv', 'kh', 'kag')},
+            **{key: (0.5, 1.7) for key in ('Tth', 'Tf', 'TR', 'Tv', 'Tpl', 'Tag')},
+        },
+    },
     'OOD': [
         {'name': 'износ x3', 'mult': {'kw': 3.0}},
         {'name': 'привод x0.5', 'mult': {'kx': 0.5, 'kf': 0.5, 'kv': 0.5, 'kh': 0.5, 'kag': 0.5}},
@@ -45,7 +85,10 @@ RL = {
         'LOG_STD_INIT': -0.7, 'LOG_STD_MIN': -5.0, 'PRIV_CRITIC': True,
         'CUDA_GRAPH': True, 'ITERS': 200, 'BC_COEF': 0.0,
     },
-    'HEAD': {'DU_MAX': 1.0, 'DEADZONE_DU': 0.015},
+    'HEAD': {
+        'DU_MAX': 1.0,
+        'DEADZONE_DU': 0.003,
+    },
     'METRIC': {
         'W_IAE': 1.0, 'W_TS': 3.0, 'W_OS': 5.0, 'W_EN': 0.5, 'W_FA': 2.0,
         'W_ZE': 10.0, 'OS_FROM': 10, 'W_ST': 60.0, 'W_FAC': 40.0, 'ST_TAIL': 20,
@@ -67,7 +110,17 @@ if not os.path.isabs(_teacher_path):
 if os.path.exists(_teacher_path):
     with open(_teacher_path, encoding='utf-8') as f:
         _teacher = json.load(f)
-    RL['TEACHER'] = {key: _teacher[key] for key in ('kp0', 'kp1', 'ki')}
+    RL['TEACHER'].update({key: _teacher[key] for key in ('kp0', 'kp1', 'ki')})
+    for key in ('POLARITY', 'ERROR_DIRECTION', 'ERROR_RELEASE_SCALE', 'DERIVATIVE_SCALE',
+                'PERSISTENCE_WINDOW', 'RELEASE_PERSISTENCE_WINDOW', 'RELEASE_DEADBAND',
+                'FAST_ERROR_THRESHOLD', 'FAST_PERSISTENCE_WINDOW',
+                'FAST_TREND_WINDOW', 'FAST_TREND_THRESHOLD',
+                'FAST_GATE_CHANNELS',
+                'UNWIND_GAIN', 'UNWIND_ERROR_MIN'):
+        if key in _teacher:
+            RL['TEACHER'][key] = _teacher[key]
+
+validate_gains(RL['TEACHER'], RL['TEACHER']['KI_KP0_MAX_RATIO'])
 
 if RL['ALGO'] != 'ppo':
     raise AssertionError("NIR_RL_ALGO: реализован только 'ppo'")

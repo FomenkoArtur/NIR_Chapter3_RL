@@ -165,9 +165,8 @@ class FrequencyResponseBase:
         if method == 'Найквист':
             criterion = (f'Критерий Найквиста: winding det(I+L) вокруг 0 = {winding}; '
                          'его трактуют с числом неустойчивых полюсов разомкнутой модели.')
-        elif method == 'Михайлов':
-            criterion = (f'Дискретная характеристическая кривая det(I+L): winding вокруг 0 = {winding}; '
-                         'это обобщённая MIMO-кривая, не классический скалярный критерий Михайлова; '
+        elif method == 'Обобщённый Найквист det(I+L)':
+            criterion = (f'Обобщённый критерий Найквиста: winding det(I+L) вокруг 0 = {winding}; '
                          'класс сверяется с выходными полюсами замкнутого контура.')
         else:
             criterion = 'Боде показывает разомкнутый контур; итоговый класс определён по выходным полюсам.'
@@ -322,14 +321,14 @@ class BodePlot(FrequencyResponseBase, FigureWidget):
 
 
 class MihailovPlot(FrequencyResponseBase, FigureWidget):
-    """MIMO-кривая det(I + L(z)) для замороженного разомкнутого контура."""
+    """Обобщённый MIMO-критерий Найквиста по det(I + L(z))."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.ax = self.figure.subplots()
-        self.ax.set_title("Обобщённая MIMO-характеристика det(I + L(z))", fontsize=14, pad=10)
-        self.ax.set_xlabel("Re D", fontsize=12)
-        self.ax.set_ylabel("Im D", fontsize=12)
+        self.ax.set_title("Обобщённый Найквист: det(I + L(z))", fontsize=14, pad=10)
+        self.ax.set_xlabel("Re det(I + L)", fontsize=12)
+        self.ax.set_ylabel("Im det(I + L)", fontsize=12)
         self.refresh()
 
     def refresh(self):
@@ -338,9 +337,9 @@ class MihailovPlot(FrequencyResponseBase, FigureWidget):
         D = np.concatenate([characteristic, np.conj(characteristic[::-1])])
 
         self.ax.clear()
-        self.ax.set_title("Обобщённая MIMO-характеристика det(I + L(z))", fontsize=14, pad=10)
-        self.ax.set_xlabel("Re D", fontsize=12)
-        self.ax.set_ylabel("Im D", fontsize=12)
+        self.ax.set_title("Обобщённый Найквист: det(I + L(z))", fontsize=14, pad=10)
+        self.ax.set_xlabel("Re det(I + L)", fontsize=12)
+        self.ax.set_ylabel("Im det(I + L)", fontsize=12)
         self.ax.plot(
             D.real, D.imag, color='tab:purple', lw=2.2,
             label=f"det(I + L), {self.combo.currentText()}",
@@ -353,5 +352,6 @@ class MihailovPlot(FrequencyResponseBase, FigureWidget):
         self.ax.legend(loc='lower left', fontsize=10, framealpha=0.9)
 
         winding = winding_number(D)
-        self.status_label.setText(self._status_text(key, 'Михайлов', winding=winding))
+        self.status_label.setText(self._status_text(
+            key, 'Обобщённый Найквист det(I+L)', winding=winding))
         self.canvas.draw_idle()

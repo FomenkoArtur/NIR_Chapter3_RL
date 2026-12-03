@@ -1,0 +1,1685 @@
+{
+ "kp0": [
+  0.6700627224211032,
+  0.4200140777917698,
+  0.6341264676561249,
+  0.2750048980254421,
+  0.28096122433912063,
+  0.24393309815097083,
+  0.6897031994648181,
+  0.6292828716974024
+ ],
+ "kp1": [
+  1.6581174017367606,
+  1.6161467068442674,
+  1.0379229036438142,
+  1.3128045481236152,
+  0.7011781382074046,
+  3.9775817592970477,
+  6.60453907641996,
+  2.4935109331195218
+ ],
+ "ki": [
+  0.02932184717551299,
+  0.10290365656445508,
+  0.19023794029683747,
+  0.08250146940763263,
+  0.04853485494091357,
+  0.07317992944529125,
+  0.026703340962002692,
+  0.18878486150922072
+ ],
+ "POLARITY": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "ERROR_DIRECTION": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  -1.0
+ ],
+ "ERROR_RELEASE_SCALE": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.2
+ ],
+ "DERIVATIVE_SCALE": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.05
+ ],
+ "PERSISTENCE_WINDOW": 8,
+ "RELEASE_PERSISTENCE_WINDOW": 3,
+ "RELEASE_DEADBAND": 0.05,
+ "FAST_PERSISTENCE_WINDOW": 2,
+ "FAST_ERROR_THRESHOLD": 0.15,
+ "UNWIND_GAIN": 0.0,
+ "UNWIND_ERROR_MIN": 0.015,
+ "cost_best": 21806.793438795557,
+ "cost_by_channel": [
+  21805.80378326538,
+  21805.13896054727,
+  21805.40853435715,
+  21807.465797780966,
+  21807.554287474657,
+  21806.24933036205,
+  21810.225965341262,
+  21806.500851235734
+ ],
+ "teacher_config": {
+  "error_deadband": 0.01,
+  "integral_window": 3,
+  "error_deadband_window": 32,
+  "ki_kp0_max_ratio": 0.3,
+  "polarity": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "error_direction": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "error_release_scale": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.2
+  ],
+  "derivative_scale": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.05
+  ],
+  "persistence_window": 8,
+  "release_persistence_window": 3,
+  "release_deadband": 0.05,
+  "fast_persistence_window": 2,
+  "fast_error_threshold": 0.15,
+  "du_deadzone": 0.003,
+  "unwind_gain": 0.0,
+  "unwind_error_min": 0.015
+ },
+ "stability_screen": {
+  "method": "per-channel SISO approximation; diagnostic only, not the acceptance gate",
+  "ticks": [
+   40,
+   70.0,
+   85.0,
+   100
+  ],
+  "max_rho_out": 1.051105220845051,
+  "gate_limit": 0.999,
+  "passed": false
+ },
+ "active_mimo_stability": {
+  "passed": false,
+  "max_rho_out": 0.9997210977988579,
+  "ticks": [
+   40,
+   70.0,
+   85.0,
+   100
+  ],
+  "scope": "normal active branch"
+ },
+ "unwind_mimo_stability": {
+  "passed": false,
+  "max_rho_out": 0.9997210977988579,
+  "ticks": [
+   40,
+   70.0,
+   85.0,
+   100
+  ],
+  "u_prev_jacobian": -0.0,
+  "scope": "active sign-aware unwind branch"
+ },
+ "opposite_error_mimo_stability": {
+  "passed": false,
+  "max_rho_out": 0.9999116082508288,
+  "ticks": [
+   40,
+   70.0,
+   85.0,
+   100
+  ],
+  "scope": "x8 opposite-sign low-gain branch"
+ },
+ "hold_branch": {
+  "asymptotically_stable": false,
+  "max_rho_out": 1.0000763882246793,
+  "status": "unstable",
+  "scope": "exact deadzone branch; reported separately, outside the active-branch gate"
+ },
+ "scenario_acceptance": {
+  "passed": false,
+  "seeds": [
+   11,
+   22,
+   33
+  ],
+  "products": [
+   "shaft",
+   "flange",
+   "housing",
+   "axis",
+   "new"
+  ],
+  "results": {
+   "S1": {
+    "passed": false,
+    "runs": [
+     {
+      "product": "shaft",
+      "seed": 11,
+      "metrics": {
+       "static": 0.02315925803689673,
+       "static_K": 0.0005329156582622732,
+       "static_ch": 0.02315925803689673,
+       "Ts": 79.0,
+       "OS": 0.24932413799851239,
+       "FA": 0.0,
+       "max_u": 0.42345923438277766,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 11,
+      "metrics": {
+       "static": 0.026605714565794462,
+       "static_K": 0.002739957173714091,
+       "static_ch": 0.026605714565794462,
+       "Ts": 80.0,
+       "OS": 0.05682117869904771,
+       "FA": 0.0,
+       "max_u": 0.3843714329272776,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 11,
+      "metrics": {
+       "static": 0.021808006189148917,
+       "static_K": 0.000568414176576236,
+       "static_ch": 0.021808006189148917,
+       "Ts": 82.0,
+       "OS": 0.11281974270502759,
+       "FA": 0.0,
+       "max_u": 0.38612033731056006,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 11,
+      "metrics": {
+       "static": 0.05755891062480345,
+       "static_K": 0.010063301496445335,
+       "static_ch": 0.05755891062480345,
+       "Ts": 100.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.37230253629398247,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 11,
+      "metrics": {
+       "static": 0.02974997015641921,
+       "static_K": 0.002532974904965151,
+       "static_ch": 0.02974997015641921,
+       "Ts": 86.0,
+       "OS": 0.1217001977697966,
+       "FA": 0.0,
+       "max_u": 0.3942071540321955,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "shaft",
+      "seed": 22,
+      "metrics": {
+       "static": 0.05437320317294188,
+       "static_K": 0.005273505724694797,
+       "static_ch": 0.05437320317294188,
+       "Ts": 90.0,
+       "OS": 0.019246184707173996,
+       "FA": 0.0,
+       "max_u": 0.3843995175450734,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 22,
+      "metrics": {
+       "static": 0.008634993107347614,
+       "static_K": 0.0009922619254333482,
+       "static_ch": 0.008634993107347614,
+       "Ts": 100.0,
+       "OS": 0.26146901845157866,
+       "FA": 0.0,
+       "max_u": 0.3764729038925973,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 22,
+      "metrics": {
+       "static": 0.053023139336824794,
+       "static_K": 0.005991380187881526,
+       "static_ch": 0.053023139336824794,
+       "Ts": 100.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.38097125919291097,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 22,
+      "metrics": {
+       "static": 0.02276486134082861,
+       "static_K": 0.0014398247344127103,
+       "static_ch": 0.02276486134082861,
+       "Ts": 79.0,
+       "OS": 0.3428025732512867,
+       "FA": 0.0,
+       "max_u": 0.3581678968528604,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 22,
+      "metrics": {
+       "static": 0.032161836241906584,
+       "static_K": 0.005470408915004393,
+       "static_ch": 0.032161836241906584,
+       "Ts": 85.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.36340556273881824,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "shaft",
+      "seed": 33,
+      "metrics": {
+       "static": 0.05835872361801087,
+       "static_K": 0.0077684100757213935,
+       "static_ch": 0.05835872361801087,
+       "Ts": 100.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.3580488985569571,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 33,
+      "metrics": {
+       "static": 0.05397146068182382,
+       "static_K": 0.005003497877457061,
+       "static_ch": 0.05397146068182382,
+       "Ts": 100.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.3704409414424958,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 33,
+      "metrics": {
+       "static": 0.05326981929558727,
+       "static_K": 0.006476235434721094,
+       "static_ch": 0.05326981929558727,
+       "Ts": 100.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.37690541094955127,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 33,
+      "metrics": {
+       "static": 0.04781110421868407,
+       "static_K": 0.0034577686839002094,
+       "static_ch": 0.04781110421868407,
+       "Ts": 89.0,
+       "OS": 0.08907604311064657,
+       "FA": 0.0,
+       "max_u": 0.36886968847410295,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 33,
+      "metrics": {
+       "static": 0.03518753178722452,
+       "static_K": 0.007970426101731612,
+       "static_ch": 0.03518753178722452,
+       "Ts": 100.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.37279754919657315,
+       "respond": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     }
+    ]
+   },
+   "S2": {
+    "passed": false,
+    "runs": [
+     {
+      "product": "shaft",
+      "seed": 11,
+      "metrics": {
+       "static": 0.00399451004596907,
+       "static_K": 0.0006122021541613284,
+       "static_ch": 0.00399451004596907,
+       "Ts": 45.0,
+       "OS": 0.8103655871312603,
+       "FA": 0.0,
+       "max_u": 0.020050895317173186,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 11,
+      "metrics": {
+       "static": 0.013543977012327029,
+       "static_K": 0.0022508666158027823,
+       "static_ch": 0.013543977012327029,
+       "Ts": 49.0,
+       "OS": 0.7635686025913387,
+       "FA": 0.0,
+       "max_u": 0.02113073908408487,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 11,
+      "metrics": {
+       "static": 0.049859342864403945,
+       "static_K": 0.008665870089193924,
+       "static_ch": 0.049859342864403945,
+       "Ts": 90.0,
+       "OS": 0.866207334102723,
+       "FA": 0.0,
+       "max_u": 0.34107223895070704,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 11,
+      "metrics": {
+       "static": 0.0012868098470020476,
+       "static_K": 4.5503123321811375e-05,
+       "static_ch": 0.0012868098470020476,
+       "Ts": 53.0,
+       "OS": 0.826255631547694,
+       "FA": 0.0,
+       "max_u": 0.05399524076606134,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 11,
+      "metrics": {
+       "static": 0.0033820586634323783,
+       "static_K": 0.00042947193470291534,
+       "static_ch": 0.0033820586634323783,
+       "Ts": 9.0,
+       "OS": 0.7774713728330722,
+       "FA": 0.0,
+       "max_u": 0.003316152970969488,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "shaft",
+      "seed": 22,
+      "metrics": {
+       "static": 0.031193677943586663,
+       "static_K": 0.00486131564859871,
+       "static_ch": 0.031193677943586663,
+       "Ts": 90.0,
+       "OS": 0.8257111255205115,
+       "FA": 0.0,
+       "max_u": 0.058598691416815826,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 22,
+      "metrics": {
+       "static": 0.06379331131023751,
+       "static_K": 0.008501993862621586,
+       "static_ch": 0.06379331131023751,
+       "Ts": 87.0,
+       "OS": 0.8094587793720204,
+       "FA": 0.0,
+       "max_u": 0.45783038748171007,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 22,
+      "metrics": {
+       "static": 0.014174896081416309,
+       "static_K": 0.0016588056865346802,
+       "static_ch": 0.014174896081416309,
+       "Ts": 32.0,
+       "OS": 0.7737363473297327,
+       "FA": 0.0,
+       "max_u": 0.014312199565473745,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 22,
+      "metrics": {
+       "static": 0.010300286618531152,
+       "static_K": 0.001691040620392182,
+       "static_ch": 0.010300286618531152,
+       "Ts": 50.0,
+       "OS": 0.8328430461664407,
+       "FA": 0.0,
+       "max_u": 0.03357407810449928,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 22,
+      "metrics": {
+       "static": 0.006475747401808838,
+       "static_K": 0.0009156369731885088,
+       "static_ch": 0.006475747401808838,
+       "Ts": 49.0,
+       "OS": 0.8462633868961354,
+       "FA": 0.0,
+       "max_u": 0.027792960988857047,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "shaft",
+      "seed": 33,
+      "metrics": {
+       "static": 0.009916552440822244,
+       "static_K": 0.0015735806464939055,
+       "static_ch": 0.009916552440822244,
+       "Ts": 25.0,
+       "OS": 0.7960687408429675,
+       "FA": 0.0,
+       "max_u": 0.009837852325871504,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 33,
+      "metrics": {
+       "static": 0.08478339057396019,
+       "static_K": 0.012655783309920577,
+       "static_ch": 0.08478339057396019,
+       "Ts": 100.0,
+       "OS": 0.8892329805657158,
+       "FA": 0.0,
+       "max_u": 0.4071133521126491,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 33,
+      "metrics": {
+       "static": 0.012816379525261866,
+       "static_K": 0.0018018246944486688,
+       "static_ch": 0.012816379525261866,
+       "Ts": 47.0,
+       "OS": 0.8243148983834808,
+       "FA": 0.0,
+       "max_u": 0.019130025631295317,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 33,
+      "metrics": {
+       "static": 0.039949196884576,
+       "static_K": 0.005710802549247971,
+       "static_ch": 0.039949196884576,
+       "Ts": 100.0,
+       "OS": 0.8362076732847629,
+       "FA": 0.0,
+       "max_u": 0.29216862315066333,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 33,
+      "metrics": {
+       "static": 0.00493395677632492,
+       "static_K": 0.000952596229567082,
+       "static_ch": 0.00493395677632492,
+       "Ts": 9.0,
+       "OS": 0.774203920073577,
+       "FA": 0.0,
+       "max_u": 0.004739774978522682,
+       "respond": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false
+       ]
+      },
+      "passed": false
+     }
+    ]
+   },
+   "S3": {
+    "passed": false,
+    "runs": [
+     {
+      "product": "shaft",
+      "seed": 11,
+      "metrics": {
+       "static": 0.029804706516316372,
+       "static_K": 0.005022348280945466,
+       "static_ch": 0.029804706516316372,
+       "Ts": 84.0,
+       "OS": 0.6720463397634275,
+       "FA": 0.0,
+       "max_u": 0.4813809634958342,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 11,
+      "metrics": {
+       "static": 0.01784616192082633,
+       "static_K": 0.0031235141648399854,
+       "static_ch": 0.01784616192082633,
+       "Ts": 73.0,
+       "OS": 0.6914338053901058,
+       "FA": 0.0,
+       "max_u": 0.38173004541766803,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 11,
+      "metrics": {
+       "static": 0.05519046325990504,
+       "static_K": 0.0070901848930874775,
+       "static_ch": 0.05519046325990504,
+       "Ts": 100.0,
+       "OS": 0.6866440055492118,
+       "FA": 0.0,
+       "max_u": 0.40919387858511863,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 11,
+      "metrics": {
+       "static": 0.049040032918134226,
+       "static_K": 0.007987990498459862,
+       "static_ch": 0.049040032918134226,
+       "Ts": 100.0,
+       "OS": 0.632374051544656,
+       "FA": 0.0,
+       "max_u": 0.456525549451109,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 11,
+      "metrics": {
+       "static": 0.038887332260191344,
+       "static_K": 0.0064281551814631965,
+       "static_ch": 0.038887332260191344,
+       "Ts": 100.0,
+       "OS": 0.6431247793794544,
+       "FA": 0.0,
+       "max_u": 0.48548337337000386,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "shaft",
+      "seed": 22,
+      "metrics": {
+       "static": 0.032751646794215425,
+       "static_K": 0.005505488136606982,
+       "static_ch": 0.032751646794215425,
+       "Ts": 86.0,
+       "OS": 0.6032717237874364,
+       "FA": 0.0,
+       "max_u": 0.4582347524258829,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 22,
+      "metrics": {
+       "static": 0.01839500664525542,
+       "static_K": 0.002902990513165301,
+       "static_ch": 0.01839500664525542,
+       "Ts": 74.0,
+       "OS": 0.6786666939331881,
+       "FA": 0.0,
+       "max_u": 0.3724942522603104,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 22,
+      "metrics": {
+       "static": 0.05475636700745593,
+       "static_K": 0.012663559644003132,
+       "static_ch": 0.05475636700745593,
+       "Ts": 100.0,
+       "OS": 0.6959764365745974,
+       "FA": 0.0,
+       "max_u": 0.40534812869080283,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 22,
+      "metrics": {
+       "static": 0.05009802776999492,
+       "static_K": 0.008036426130247371,
+       "static_ch": 0.05009802776999492,
+       "Ts": 100.0,
+       "OS": 0.6259715283107418,
+       "FA": 0.0,
+       "max_u": 0.4559737358462602,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 22,
+      "metrics": {
+       "static": 0.04061782383997695,
+       "static_K": 0.0067053907789077155,
+       "static_ch": 0.04061782383997695,
+       "Ts": 100.0,
+       "OS": 0.6214910993036218,
+       "FA": 0.0,
+       "max_u": 0.4739380188368498,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "shaft",
+      "seed": 33,
+      "metrics": {
+       "static": 0.03604287367516317,
+       "static_K": 0.007829290406814831,
+       "static_ch": 0.03604287367516317,
+       "Ts": 89.0,
+       "OS": 0.6483467744253077,
+       "FA": 0.0,
+       "max_u": 0.43356121140233567,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "flange",
+      "seed": 33,
+      "metrics": {
+       "static": 0.015656704477307895,
+       "static_K": 0.0025944761086091313,
+       "static_ch": 0.015656704477307895,
+       "Ts": 71.0,
+       "OS": 0.7001809805574504,
+       "FA": 0.0,
+       "max_u": 0.4118980802001731,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "housing",
+      "seed": 33,
+      "metrics": {
+       "static": 0.048464685574899226,
+       "static_K": 0.007862072437065973,
+       "static_ch": 0.048464685574899226,
+       "Ts": 100.0,
+       "OS": 0.7215340097202787,
+       "FA": 0.0,
+       "max_u": 0.44234376733461345,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "axis",
+      "seed": 33,
+      "metrics": {
+       "static": 0.04429627061636307,
+       "static_K": 0.006526922000026427,
+       "static_ch": 0.04429627061636307,
+       "Ts": 100.0,
+       "OS": 0.6296140809660384,
+       "FA": 0.0,
+       "max_u": 0.4806293612023684,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     },
+     {
+      "product": "new",
+      "seed": 33,
+      "metrics": {
+       "static": 0.04077803761984229,
+       "static_K": 0.00673494427783949,
+       "static_ch": 0.04077803761984229,
+       "Ts": 100.0,
+       "OS": 0.6112619091646181,
+       "FA": 0.0,
+       "max_u": 0.4732230931501019,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      },
+      "passed": false
+     }
+    ]
+   },
+   "S4": {
+    "passed": true,
+    "runs": [
+     {
+      "product": "shaft",
+      "seed": 11,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "flange",
+      "seed": 11,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "housing",
+      "seed": 11,
+      "metrics": {
+       "static": 0.001858766568508207,
+       "static_K": 0.001858766568508207,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0029186495955692447,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "axis",
+      "seed": 11,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "new",
+      "seed": 11,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "shaft",
+      "seed": 22,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "flange",
+      "seed": 22,
+      "metrics": {
+       "static": 0.00031234077416611233,
+       "static_K": 0.00031234077416611233,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.004163078519250786,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "housing",
+      "seed": 22,
+      "metrics": {
+       "static": 0.0038050074179461837,
+       "static_K": 0.0038050074179461837,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.011291374266570727,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "axis",
+      "seed": 22,
+      "metrics": {
+       "static": 0.0001278502706212406,
+       "static_K": 0.0001278502706212406,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0023846614872977097,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "new",
+      "seed": 22,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "shaft",
+      "seed": 33,
+      "metrics": {
+       "static": 0.0017819293597991696,
+       "static_K": 0.0017819293597991696,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.004038762432664349,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "flange",
+      "seed": 33,
+      "metrics": {
+       "static": 0.00014800423364616817,
+       "static_K": 0.00014800423364616817,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 55.45138764185107,
+       "FA": 0.0,
+       "max_u": 0.019445339507027076,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "housing",
+      "seed": 33,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "axis",
+      "seed": 33,
+      "metrics": {
+       "static": 0.0007113242391972655,
+       "static_K": 0.0007113242391972655,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.004915688969409229,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     },
+     {
+      "product": "new",
+      "seed": 33,
+      "metrics": {
+       "static": 0.0,
+       "static_K": 0.0,
+       "static_ch": 0.0,
+       "Ts": 0.0,
+       "OS": 0.0,
+       "FA": 0.0,
+       "max_u": 0.0,
+       "respond": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "passed": true
+     }
+    ]
+   }
+  }
+ },
+ "frequency_acceptance": {
+  "passed": false,
+  "active_branch_passed": false,
+  "unwind_branch_passed": false,
+  "opposite_error_branch_passed": false,
+  "hold_branch_reported_separately": true
+ },
+ "overall_acceptance": {
+  "passed": false,
+  "requires": "all S1-S4 runs and normal, unwind, opposite-sign MIMO branches; exact hold branch is diagnostic"
+ },
+ "candidate_status": "diagnostic_only_not_promoted"
+}

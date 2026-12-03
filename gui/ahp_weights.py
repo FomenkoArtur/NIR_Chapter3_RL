@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from config import T_START, T_TOTAL
+from plant_equations import T_RAMP, T_SWITCH, T_QUENCH
 
 # Таблица средних случайных индексов RI (Шкала Саати), n = 1..15.
 _RI = {
@@ -81,39 +81,23 @@ def is_consistent(matrix):
 
 
 def _stage_matrix(stage):
-    """Парная матрица сравнений критериев для одного этапа профиля обработки.
-
-    На каждом этапе приоритеты разные: на подготовке важнее геометрические
-    показатели (x1 диаметр, x4 размер), на основной обработке — температурный
-    режим (x7) и охлаждение (x8), на завершении — вибрация (x3, x6).
-    """
+    """Парная матрица критериев для фактической фазы технологического расписания."""
     n = 8
     m = np.ones((n, n))
-    if stage == "prep":
-        important = {0, 3}  # диаметр и размер
-        for i in important:
-            for j in range(n):
-                if j not in important:
-                    m[i, j] = 3.0
-                    m[j, i] = 1.0 / 3.0
-    elif stage == "proc":
-        thermal = {6, 7}   # температура и охлаждение
-        surface = {0, 1, 2, 3, 4, 5}
-        for i in thermal:
-            for j in surface:
-                m[i, j] = 3.0
-        for i in surface:
-            for j in thermal:
-                m[i, j] = 1.0 / 3.0
-    elif stage == "finish":
-        important = {2, 5}  # вибрация в зоне резания
-        for i in important:
-            for j in range(n):
-                if j not in important:
-                    m[i, j] = 2.0
-                    m[j, i] = 1.0 / 2.0
-    else:
+    priorities = {
+        "rough": ({0, 3, 6}, 3.0),
+        "quench": ({6, 7}, 3.0),
+        "turn_finish": ({1, 2, 6, 7}, 2.0),
+        "mill_finish": ({4, 5, 6, 7}, 2.0),
+    }
+    if stage not in priorities:
         raise ValueError(f"неизвестный этап профиля обработки: {stage!r}")
+    important, ratio = priorities[stage]
+    for i in important:
+        for j in range(n):
+            if j not in important:
+                m[i, j] = ratio
+                m[j, i] = 1.0 / ratio
     return m
 
 
@@ -129,37 +113,48 @@ def _stage_weights(stage, n_params):
     return w
 
 
+_AHP_PHASES = (
+    (0, "Черновое точение/фрезерование и нагрев", "rough"),
+    (int(T_QUENCH), "Начало закалки в масле", "quench"),
+    (int(max(T_RAMP, T_SWITCH[0])), "Конец нагрева и чистовое точение", "turn_finish"),
+    (int(max(T_SWITCH)), "Чистовое фрезерование", "mill_finish"),
+)
+
+
+def ahp_stage_reports(n_params=8):
+    """CR/CI и priority vector исходных матриц Саати по фазам процесса."""
+    reports = []
+    for tick, label, stage in _AHP_PHASES:
+        matrix = _stage_matrix(stage)
+        report = ahp_report(matrix)
+        if n_params != matrix.shape[0]:
+            report["weights"] = _stage_weights(stage, n_params)
+        reports.append({"tick": tick, "label": label, "stage": stage, **report})
+    return reports
+
+
 def weights_at(t, n_params=8):
-    """Вектор весов МАИ, зависящий от времени t (профиль обработки).
+    """Вектор приоритетов МАИ, плавно следующий за реальными переходами расписания.
 
-    Профиль обработки делится на этапы, рассчитанные по длине текущего эпизода:
-        t < T_START - 10              : подготовка (подбор режима),
-        T_START - 10 .. T_TOTAL - 10  : основная обработка,
-        t > T_TOTAL - 10              : завершение (отживление/закалка).
-
-    На границах этапов веса интерполируются линейно (окно 20 тактов), чтобы
-    не было скачков при переключении этапа. Возвращает вектор длины n_params
-    (сумма равна 1).
+    Начало закалки берётся из ``T_QUENCH``; окончание нагрева и переходы
+    черновой/чистовой обработки — из ``T_RAMP`` и ``T_SWITCH``. Переходы станков
+    используют то же шеститактовое окно, что и ``plant_equations.schedule``;
+    закалочная фаза начинается в момент включения физического gate и плавно
+    достигает полного веса за шесть тактов. Веса всегда нормированы.
     """
-    t = float(t)
-    n = int(n_params)
-    t_prep_end = T_START - 10.0
-    t_proc_end = T_TOTAL - 10.0
-    blend = 20.0
-
-    if t <= t_prep_end:
-        return _stage_weights("prep", n)
-    if t >= t_proc_end:
-        return _stage_weights("finish", n)
-
-    w = _stage_weights("proc", n)
-    s_in = min(max((t - t_prep_end) / blend, 0.0), 1.0)
-    if s_in < 1.0:
-        w = (1.0 - s_in) * _stage_weights("prep", n) + s_in * w
-    s_out = min(max((t - (t_proc_end - blend)) / blend, 0.0), 1.0)
-    if s_out > 0.0:
-        w = (1.0 - s_out) * w + s_out * _stage_weights("finish", n)
-
+    t, n = float(t), int(n_params)
+    w = _stage_weights("rough", n)
+    transitions = (
+        (float(T_QUENCH), float(T_QUENCH) + 6.0, "quench"),
+        (float(max(T_RAMP, T_SWITCH[0])) - 3.0,
+         float(max(T_RAMP, T_SWITCH[0])) + 3.0, "turn_finish"),
+        (float(T_SWITCH[1]) - 3.0, float(T_SWITCH[1]) + 3.0, "mill_finish"),
+    )
+    for start, end, stage in transitions:
+        progress = min(max((t - start) / (end - start), 0.0), 1.0)
+        blend = progress * progress * (3.0 - 2.0 * progress)
+        target = _stage_weights(stage, n)
+        w = (1.0 - blend) * w + blend * target
     w = np.asarray(w, dtype=float)
     return w / w.sum()
 

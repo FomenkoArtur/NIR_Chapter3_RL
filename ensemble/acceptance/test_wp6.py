@@ -108,19 +108,26 @@ def test_plot_sources_are_explicit_and_missing_rl_is_not_substituted():
     assert "self._series.append((line, t, rl_result.N[:, i]))" in src
 
 
-def test_ahp_profile_reaches_finish_stage_inside_episode():
+def test_ahp_profile_tracks_real_process_transitions_and_reports_consistency():
     import numpy as np
 
     from config import N_PARAMS, T_TOTAL
-    from gui.ahp_weights import _stage_weights, weights_at, weights_trajectory
+    from gui.ahp_weights import _stage_weights, ahp_stage_reports, weights_trajectory
+    import plant_equations as O
 
     weights = weights_trajectory(T_TOTAL, N_PARAMS)
+    reports = ahp_stage_reports(N_PARAMS)
 
-    assert np.allclose(weights[-1], _stage_weights("finish", N_PARAMS))
-    assert np.allclose(weights[20], _stage_weights("prep", N_PARAMS))
-    assert np.allclose(weights[70], weights[90])
+    assert [row["tick"] for row in reports] == [0, O.T_QUENCH, O.T_RAMP, max(O.T_SWITCH)]
+    assert [row["stage"] for row in reports] == ["rough", "quench", "turn_finish", "mill_finish"]
+    assert np.allclose(weights[0], _stage_weights("rough", N_PARAMS))
+    assert np.allclose(weights[int(O.T_QUENCH) + 6], _stage_weights("quench", N_PARAMS))
+    assert np.allclose(weights[int(O.T_RAMP) + 3], _stage_weights("turn_finish", N_PARAMS))
+    assert np.allclose(weights[int(max(O.T_SWITCH)) + 3], _stage_weights("mill_finish", N_PARAMS))
+    assert len({tuple(np.round(weights[tick], 8)) for tick in (0, 31, 73, 88)}) == 4
     assert np.allclose(weights.sum(axis=1), 1.0)
     assert np.isfinite(weights).all()
+    assert all(row["consistent"] and row["CR"] < 0.1 for row in reports)
 
 
 def test_noiseless_s4_k_stays_in_band_for_every_product_and_tick():
@@ -210,15 +217,15 @@ def test_experiment_compares_rl_to_pid_on_identical_noise(monkeypatch):
     import rl_core
     from config import N_PARAMS, T_TOTAL
 
-    pid, rl = object(), object()
-    monkeypatch.setattr(CL, 'regulators', lambda product: {'pid': pid, 'mpc': object()})
+    pid, mpc, rl = object(), object(), object()
+    monkeypatch.setattr(CL, 'regulators', lambda product: {'pid': pid, 'mpc': mpc})
     monkeypatch.setattr(rl_core, 'RLRegulator', lambda ac: rl)
     monkeypatch.setattr(EX, 'N_REAL', 2)
     calls = []
 
     def fake_batch(product, disturbance, noise, regulator):
         calls.append((regulator, noise.copy()))
-        error = {None: 0.3, pid: 0.2, rl: 0.1}[regulator]
+        error = {None: 0.3, pid: 0.2, mpc: 0.15, rl: 0.1}[regulator]
         return (np.full((len(noise), T_TOTAL), error),
                 np.zeros((len(noise), T_TOTAL, N_PARAMS)),
                 np.full((len(noise), T_TOTAL, N_PARAMS), 0.5))
@@ -226,14 +233,33 @@ def test_experiment_compares_rl_to_pid_on_identical_noise(monkeypatch):
     monkeypatch.setattr(EX, '_batch', fake_batch)
     frame, _ = EX.run_full_experiment(SimpleNamespace(ac=object()))
 
-    assert {'IAE_PID', 'IAE_RL', 'Снижение IAE относительно PID, %',
+    assert {'Ts_PID, тактов', 'Ts_MPC, тактов', 'Ts_RL, тактов', 'IAE_PID', 'IAE_MPC', 'IAE_RL',
+            'Снижение IAE относительно PID, %', 'Снижение IAE относительно MPC, %',
             'IAE без регулятора (справочно)'} <= set(frame.columns)
     assert frame.iloc[0]['IAE_PID'] > frame.iloc[0]['IAE_RL']
     assert frame.iloc[0]['Снижение IAE относительно PID, %'] == 50.0
-    for offset in range(0, 9, 3):
-        assert [calls[offset + i][0] for i in range(3)] == [None, pid, rl]
-        assert np.array_equal(calls[offset][1], calls[offset + 1][1])
-        assert np.array_equal(calls[offset][1], calls[offset + 2][1])
+    assert frame.iloc[0]['IAE_MPC'] > frame.iloc[0]['IAE_RL']
+    assert frame.iloc[0]['Снижение IAE относительно MPC, %'] == 33.3
+    for offset in range(0, 12, 4):
+        assert [calls[offset + i][0] for i in range(4)] == [None, pid, mpc, rl]
+        assert all(np.array_equal(calls[offset][1], calls[offset + i][1]) for i in range(1, 4))
+
+
+def test_gui_metric_tables_include_mpc_and_both_iae_references():
+    source = Path("gui/main_window.py").read_text(encoding="utf-8")
+
+    assert '"Показатель", "PID", "MPC", "CNN/RL"' in source
+    assert '"IAE_PID", "IAE_MPC", "IAE_RL"' in source
+    assert "Снижение IAE RL относительно MPC" in source
+
+
+def test_det_i_plus_l_tab_is_labeled_as_generalized_nyquist():
+    main_source = Path("gui/main_window.py").read_text(encoding="utf-8")
+    plot_source = Path("gui/afc_bode.py").read_text(encoding="utf-8")
+
+    assert "Обобщённый Найквист det(I+L)" in main_source
+    assert "Обобщённый критерий Найквиста" in plot_source
+    assert "не классический скалярный критерий Михайлова" not in plot_source
 
 
 def test_gui_pid_and_rl_simulations_share_identical_noise(monkeypatch):
@@ -254,24 +280,66 @@ def test_gui_pid_and_rl_simulations_share_identical_noise(monkeypatch):
     simulate_batch = CL.simulate_batch
     noise_runs = []
 
-    def capture_noise(product, disturbance, noise, regulator=None, P=None):
-        noise_runs.append(noise.copy())
-        return simulate_batch(product, disturbance, noise, regulator, P)
+    def capture_noise(product, disturbance, noise, regulator=None, P=None, **kwargs):
+        noise_runs.append((noise.copy(), kwargs.get('product_switch'), kwargs.get('regulator_factory')))
+        return simulate_batch(product, disturbance, noise, regulator, P, **kwargs)
 
     monkeypatch.setattr(CL, 'simulate_batch', capture_noise)
     controller = type('Controller', (), {'regulator': lambda self: zero})()
-    results = simulate_all('S4', 37, 1.0, 'shaft', controller)
+    results = simulate_all('S4', 37, 1.0, 'shaft', controller, 'flange', 70)
 
     assert set(results) == {'none', 'pid', 'mpc', 'rl'}
     assert len(noise_runs) == 4
-    assert all(np.array_equal(noise_runs[0], noise) for noise in noise_runs[1:])
+    assert all(np.array_equal(noise_runs[0][0], row[0]) for row in noise_runs[1:])
+    assert all(row[1] == (70, 'Фланец Ø80, сталь 40Х') for row in noise_runs)
+    assert noise_runs[0][2] is None and noise_runs[3][2] is None
+    assert all(results[key].switch_tick == 70 for key in results)
+    assert all(results[key].product_schedule == ('Вал Ø32, сталь 45', 'Фланец Ø80, сталь 40Х')
+               for key in results)
+
+
+def test_plant_product_switch_preserves_state_and_rebases_nominal_profile():
+    import numpy as np
+
+    import plant_equations as O
+    from config import N_PARAMS, T_TOTAL
+    from plant_batch import PlantBatch
+
+    disturbance = np.zeros((1, T_TOTAL, N_PARAMS))
+    env = PlantBatch(O.product_params(O.BASE_PRODUCT, 1), disturbance, np.zeros_like(disturbance))
+    zero = np.zeros((1, N_PARAMS))
+    for _ in range(70):
+        env.step(zero)
+    state_before = env.S.copy()
+    old_reference = env.x_star[:, 70:].copy()
+
+    env.switch_product(O.product_params('Фланец Ø80, сталь 40Х', 1))
+
+    assert env.t == 70
+    assert np.array_equal(env.S, state_before)
+    assert np.array_equal(env.S_star[:, 70], state_before)
+    assert np.allclose(env.Y_TRUE[:, 70], 0.0, atol=1e-12)
+    assert np.allclose(env.N[:, 70], 0.5, atol=1e-12)
+    assert not np.allclose(env.x_star[:, 70:], old_reference)
+    env.step(zero)
+    assert np.isfinite(env.S).all()
+
+
+def test_gui_exposes_switch_controls_and_marks_switch_on_plot():
+    main_source = Path('gui/main_window.py').read_text(encoding='utf-8')
+    plot_source = Path('gui/plots.py').read_text(encoding='utf-8')
+
+    assert 'Смена изделия в этом прогоне' in main_source
+    assert 'Следующее изделие' in main_source and 'Такт смены' in main_source
+    assert 'Смена изделия' in plot_source
+    assert 'product_schedule' in plot_source
 
 
 def test_simulation_and_experiment_tables_name_pid_rl_and_reference_columns():
     main_window = Path('gui/main_window.py').read_text(encoding='utf-8')
     experiment = Path('experiment.py').read_text(encoding='utf-8')
 
-    assert '"Показатель", "PID", "CNN/RL", "ОУ (справ.)"' in main_window
+    assert '"Показатель", "PID", "MPC", "CNN/RL", "ОУ (справ.)"' in main_window
     assert 'reduction_percent(pid.iae, rl.iae)' in main_window
     assert "'IAE_PID'" in experiment and "'IAE_RL'" in experiment
     assert 'Снижение IAE относительно PID, %' in experiment
@@ -324,7 +392,7 @@ def test_ahp_stage_matrices_are_reciprocal_and_consistent():
 
     import gui.ahp_weights as ahp
 
-    for stage in ("prep", "proc", "finish"):
+    for stage in ("rough", "quench", "turn_finish", "mill_finish"):
         matrix = ahp._stage_matrix(stage)
         weights, _, cr, _ = ahp.ahp_weights(matrix)
         assert np.allclose(np.diag(matrix), 1.0)

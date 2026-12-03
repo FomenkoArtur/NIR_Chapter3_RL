@@ -71,6 +71,31 @@ class PlantBatch:
         if self.t < self.T:
             self._observe()
 
+    def switch_product(self, P):
+        """Сменить параметры изделия без скачка физического состояния.
+
+        Новый номинальный профиль начинается от текущего состояния процесса
+        и далее рассчитывается с новым изделием. Это моделирует переналадку/
+        смену материала на работающей линии, а не холодный рестарт эпизода.
+        """
+        if self.xp is not np:
+            raise RuntimeError("Смена номенклатуры поддерживается только в NumPy GUI-контуре")
+        if self.t >= self.T:
+            raise RuntimeError("Нельзя менять изделие после окончания эпизода")
+        if P.get('kc', np.empty(0)).shape != (self.B, 2):
+            raise ValueError(f"Ожидались параметры нового изделия для B={self.B} сред")
+
+        self.P = P
+        reference = self.S.copy()
+        zero = np.zeros((self.B, N_PARAMS))
+        for tick in range(self.t, self.T):
+            self.S_star[:, tick] = reference
+            self.x_star[:, tick] = O.outputs(reference, zero, zero, float(tick), self.P, np)
+            if tick < self.T - 1:
+                reference = O.advance(reference, zero, zero, float(tick), self.P, np)
+        self.h[:, self.t:] = O.band(self.x_star[:, self.t:], np)
+        self._observe()
+
     def window(self, L):
         """Последние L значений N: (B, 8, L); слева окно дополняется тактом 0."""
         t = self.t

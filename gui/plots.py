@@ -88,6 +88,16 @@ class SimulationPlot(FigureWidget):
             for ax in (self.ax_k, self.ax_u, self.ax_n, self.ax_x):
                 ax.axvline(reference.t0, color='gray', ls=':')
 
+        reference = results.get('rl', results.get('none', next(iter(results.values()))))
+        if reference.switch_tick is not None:
+            for ax in (self.ax_k, self.ax_u, self.ax_n, self.ax_x):
+                ax.axvline(reference.switch_tick, color='tab:purple', ls='-.', lw=1.5,
+                           label='Смена изделия' if ax is self.ax_k else '_nolegend_')
+            old_product, new_product = reference.product_schedule
+            self.ax_x.text(reference.switch_tick, 0.98, f'{old_product} → {new_product}',
+                           transform=self.ax_x.get_xaxis_transform(), ha='right', va='top',
+                           fontsize=9, color='tab:purple')
+
         k_values = [G - DELTA, G + DELTA]
 
         # Отрисовка K(t) для всех трех регуляторов

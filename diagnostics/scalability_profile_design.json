@@ -1,0 +1,4061 @@
+{
+  "study": "PID-only stress profile design; CNN outcomes are not used for profile selection",
+  "seeds": [
+    20261203,
+    20261204,
+    20261205
+  ],
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "pid_tuning_candidates": 3000,
+  "tuning_seed": 72000,
+  "base_pid_source": "tuned/pid_ode.json",
+  "selection_criteria": {
+    "minimum_base_to_retuned_iae_ratio": 1.25,
+    "minimum_median_relative_gain_shift": 0.5,
+    "cnn_results_used_for_selection": false,
+    "gate_thresholds_unchanged": {
+      "S1": {
+        "static": 0.01,
+        "Ts": 20.0,
+        "OS": 0.1,
+        "FA": 0.02
+      },
+      "S2": {
+        "static": 0.01,
+        "Ts": 20.0,
+        "OS": 0.15,
+        "FA": 0.02
+      },
+      "S3": {
+        "static": 0.01,
+        "Ts": 20.0,
+        "OS": 0.15,
+        "FA": 0.02
+      },
+      "S4": {
+        "max_u": 0.02
+      }
+    }
+  },
+  "selected_challenge_profile": "strong_slow_actuators",
+  "selected_challenge_profile_retuned_pid_passes_all_official_gates": false,
+  "best_profile_with_retuned_pid_passing_all_official_gates": null,
+  "profiles": [
+    {
+      "profile": "base",
+      "synthetic_what_if": false,
+      "parameter_factors": {},
+      "pid_base_iae_mean": 8.05467116709797,
+      "pid_retuned_iae_mean": 5.808915201527755,
+      "base_to_retuned_iae_ratio": 1.3866050523477391,
+      "median_relative_gain_shift": 0.6294977625001068,
+      "pid_base_gate_pass_rate": 0.0,
+      "pid_retuned_gate_pass_rate": 0.0,
+      "significant_retuning_demonstrated": true,
+      "retuned_pid_meets_all_official_gates": false,
+      "pid_tuning_seconds": 11.421019000001252,
+      "results": [
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 8.751276546896415,
+          "metrics": {
+            "static": 0.012240148948012775,
+            "static_K": 0.0014610960685738606,
+            "static_ch": 0.012240148948012775,
+            "Ts": 100.0,
+            "OS": 0.7844926704093234,
+            "FA": 0.0,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.012240148948012775,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.7844926704093234,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 7.470304454242907,
+          "metrics": {
+            "static": 0.02036809129663319,
+            "static_K": 0.0015980575351791163,
+            "static_ch": 0.02036809129663319,
+            "Ts": 61.0,
+            "OS": 0.30832815870726943,
+            "FA": 0.0,
+            "max_u": 0.7432398643858382
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.02036809129663319,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 61.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.30832815870726943,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 8.89045713546994,
+          "metrics": {
+            "static": 0.034102646374685616,
+            "static_K": 0.002455663921256759,
+            "static_ch": 0.034102646374685616,
+            "Ts": 100.0,
+            "OS": 0.8233213779811486,
+            "FA": 0.13333333333333333,
+            "max_u": 0.9176540812448364
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.034102646374685616,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.8233213779811486,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.13333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 8.776872683795647,
+          "metrics": {
+            "static": 0.039100834805276735,
+            "static_K": 0.0013202880944672632,
+            "static_ch": 0.039100834805276735,
+            "Ts": 100.0,
+            "OS": 0.7917329893963536,
+            "FA": 0.13333333333333333,
+            "max_u": 0.7868151466649727
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.039100834805276735,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.7917329893963536,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.13333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 7.2975212314917846,
+          "metrics": {
+            "static": 0.009632152661194122,
+            "static_K": 0.0031404614856376033,
+            "static_ch": 0.009632152661194122,
+            "Ts": 29.0,
+            "OS": 0.8775404460312564,
+            "FA": 0.18333333333333332,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.009632152661194122,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 29.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.8775404460312564,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.18333333333333332,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 7.698844352166262,
+          "metrics": {
+            "static": 0.019370782852523076,
+            "static_K": 0.00512127286354441,
+            "static_ch": 0.019370782852523076,
+            "Ts": 91.0,
+            "OS": 0.9034378609213803,
+            "FA": 0.3,
+            "max_u": 0.8617697607978343
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.019370782852523076,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 91.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.9034378609213803,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 9.554655925353101,
+          "metrics": {
+            "static": 0.009965709751505143,
+            "static_K": 0.0026942382368114453,
+            "static_ch": 0.009965709751505143,
+            "Ts": 83.0,
+            "OS": 0.8453383757088977,
+            "FA": 0.05,
+            "max_u": 0.24607400111455718
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.009965709751505143,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 83.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.8453383757088977,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.05,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 5.493943094602267,
+          "metrics": {
+            "static": 0.01572517030050788,
+            "static_K": 0.004555626171759155,
+            "static_ch": 0.01572517030050788,
+            "Ts": 32.0,
+            "OS": 0.44459903384235866,
+            "FA": 0.2,
+            "max_u": 0.16756823738125434
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.01572517030050788,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 32.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.44459903384235866,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 9.142946229221034,
+          "metrics": {
+            "static": 0.01267013298496321,
+            "static_K": 0.0020224098896429936,
+            "static_ch": 0.01267013298496321,
+            "Ts": 41.0,
+            "OS": 0.8449826576489216,
+            "FA": 0.65,
+            "max_u": 0.7750825262666701
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.01267013298496321,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 41.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.8449826576489216,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.65,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 5.828791903069794,
+          "metrics": {
+            "static": 0.008342286021056461,
+            "static_K": 0.0019114970630896763,
+            "static_ch": 0.008342286021056461,
+            "Ts": 49.0,
+            "OS": 0.39809020766991104,
+            "FA": 0.5,
+            "max_u": 0.6106647296371274
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.008342286021056461,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 49.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.39809020766991104,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.5,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 13.223217270335264,
+          "metrics": {
+            "static": 0.014677862060225262,
+            "static_K": 0.0021945283153418727,
+            "static_ch": 0.014677862060225262,
+            "Ts": 61.0,
+            "OS": 0.8734133789562808,
+            "FA": 0.06666666666666667,
+            "max_u": 0.7711832547428472
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.014677862060225262,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 61.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.8734133789562808,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.06666666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 4.476710678229996,
+          "metrics": {
+            "static": 0.02050513065992915,
+            "static_K": 0.00566202452022081,
+            "static_ch": 0.02050513065992915,
+            "Ts": 15.0,
+            "OS": 0.5253574318414602,
+            "FA": 0.11666666666666667,
+            "max_u": 0.4362590998907816
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.02050513065992915,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 15.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.5253574318414602,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.11666666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 5.2331491809753174,
+          "metrics": {
+            "static": 0.02499307921338821,
+            "static_K": 0.0041867811741464304,
+            "static_ch": 0.02499307921338821,
+            "Ts": 78.0,
+            "OS": 0.12732735417504498,
+            "FA": 0.05,
+            "max_u": 0.4713701513209191
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.02499307921338821,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 78.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.12732735417504498,
+              "limit": 0.15,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.05,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 4.208414021438491,
+          "metrics": {
+            "static": 0.012714183245043505,
+            "static_K": 0.00379069740660866,
+            "static_ch": 0.012714183245043505,
+            "Ts": 59.0,
+            "OS": 0.19367302875094108,
+            "FA": 0.2,
+            "max_u": 0.5759259785030608
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.012714183245043505,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 59.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.19367302875094108,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 5.409886617842553,
+          "metrics": {
+            "static": 0.025616925672980777,
+            "static_K": 0.004294018274632819,
+            "static_ch": 0.025616925672980777,
+            "Ts": 79.0,
+            "OS": 0.12705185040619377,
+            "FA": 0.65,
+            "max_u": 0.7750825262666701
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.025616925672980777,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 79.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.12705185040619377,
+              "limit": 0.15,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.65,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 4.324681045572072,
+          "metrics": {
+            "static": 0.02284385418111741,
+            "static_K": 0.00017784109852323217,
+            "static_ch": 0.02284385418111741,
+            "Ts": 15.0,
+            "OS": 0.14057604995387996,
+            "FA": 0.6333333333333333,
+            "max_u": 0.6106647296371274
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.02284385418111741,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 15.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.14057604995387996,
+              "limit": 0.15,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.6333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 4.988930366296314,
+          "metrics": {
+            "static": 0.024217545861639968,
+            "static_K": 0.0004959209052463008,
+            "static_ch": 0.024217545861639968,
+            "Ts": 76.0,
+            "OS": 0.12438423287519168,
+            "FA": 0.18333333333333332,
+            "max_u": 0.5590873239127774
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.024217545861639968,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 76.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.12438423287519168,
+              "limit": 0.15,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.18333333333333332,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 4.001674580632365,
+          "metrics": {
+            "static": 0.021747634370149756,
+            "static_K": 0.0016446860657707933,
+            "static_ch": 0.021747634370149756,
+            "Ts": 14.0,
+            "OS": 0.23424900667952783,
+            "FA": 0.3,
+            "max_u": 0.49231784455322203
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.021747634370149756,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 14.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.23424900667952783,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "base",
+          "policy": "pid_retuned"
+        }
+      ]
+    },
+    {
+      "profile": "weak_fast_actuators",
+      "synthetic_what_if": true,
+      "parameter_factors": {
+        "kx": 0.35,
+        "kf": 0.35,
+        "kv": 0.35,
+        "kh": 0.35,
+        "kag": 0.35,
+        "Tth": 0.65,
+        "Tf": 0.65,
+        "TR": 0.65,
+        "Tv": 0.65,
+        "Tpl": 0.65,
+        "Tag": 0.65
+      },
+      "pid_base_iae_mean": 11.090705399490108,
+      "pid_retuned_iae_mean": 10.077199436988597,
+      "base_to_retuned_iae_ratio": 1.1005741693253994,
+      "median_relative_gain_shift": 0.8567296590294043,
+      "pid_base_gate_pass_rate": 0.0,
+      "pid_retuned_gate_pass_rate": 0.0,
+      "significant_retuning_demonstrated": false,
+      "retuned_pid_meets_all_official_gates": false,
+      "pid_tuning_seconds": 14.00130640000134,
+      "results": [
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 14.165379468008542,
+          "metrics": {
+            "static": 0.10753904874335772,
+            "static_K": 0.010469986414573421,
+            "static_ch": 0.10753904874335772,
+            "Ts": 100.0,
+            "OS": 0.0,
+            "FA": 0.0,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.10753904874335772,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.0,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 12.95725127159989,
+          "metrics": {
+            "static": 0.029433841452514004,
+            "static_K": 0.0021069719190230886,
+            "static_ch": 0.029433841452514004,
+            "Ts": 100.0,
+            "OS": 0.2853216743977806,
+            "FA": 0.0,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.029433841452514004,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.2853216743977806,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 14.89020719039965,
+          "metrics": {
+            "static": 0.10434175386018514,
+            "static_K": 0.009459907948259051,
+            "static_ch": 0.10434175386018514,
+            "Ts": 100.0,
+            "OS": 0.0,
+            "FA": 0.31666666666666665,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.10434175386018514,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.0,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.31666666666666665,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 12.669241781633502,
+          "metrics": {
+            "static": 0.04385763945698048,
+            "static_K": 9.003376805941905e-05,
+            "static_ch": 0.04385763945698048,
+            "Ts": 100.0,
+            "OS": 0.21062690561852473,
+            "FA": 0.31666666666666665,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.04385763945698048,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.21062690561852473,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.31666666666666665,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 14.951487076603364,
+          "metrics": {
+            "static": 0.10206543851997614,
+            "static_K": 0.005922738660500069,
+            "static_ch": 0.10206543851997614,
+            "Ts": 100.0,
+            "OS": 0.0,
+            "FA": 0.3,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.10206543851997614,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.0,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 12.294459732332088,
+          "metrics": {
+            "static": 0.04258954880047784,
+            "static_K": 0.002964454430200485,
+            "static_ch": 0.04258954880047784,
+            "Ts": 100.0,
+            "OS": 0.6490518739657718,
+            "FA": 0.3,
+            "max_u": 0.9301911463729967
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.04258954880047784,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6490518739657718,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 5.497068227519754,
+          "metrics": {
+            "static": 0.0017257307410496769,
+            "static_K": 0.001627793709377664,
+            "static_ch": 0.0017257307410496769,
+            "Ts": 33.0,
+            "OS": 0.5860249495311473,
+            "FA": 0.2,
+            "max_u": 0.24607400111455718
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0017257307410496769,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 33.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.5860249495311473,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 6.0003899725428615,
+          "metrics": {
+            "static": 0.0028645103564427926,
+            "static_K": 0.00036980948526244326,
+            "static_ch": 0.0028645103564427926,
+            "Ts": 29.0,
+            "OS": 0.6151227762692917,
+            "FA": 0.03333333333333333,
+            "max_u": 0.509249493522539
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0028645103564427926,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 29.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6151227762692917,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.03333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 6.917581287552542,
+          "metrics": {
+            "static": 0.01231886850069625,
+            "static_K": 0.0009156164051356819,
+            "static_ch": 0.01231886850069625,
+            "Ts": 42.0,
+            "OS": 0.5821591360433259,
+            "FA": 0.9333333333333333,
+            "max_u": 0.7357462105542657
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.01231886850069625,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 42.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.5821591360433259,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.9333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 7.088713848439617,
+          "metrics": {
+            "static": 0.007425063551862023,
+            "static_K": 0.0017084651174796236,
+            "static_ch": 0.007425063551862023,
+            "Ts": 47.0,
+            "OS": 0.6160458464080405,
+            "FA": 0.8666666666666667,
+            "max_u": 0.42220903343670674
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.007425063551862023,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 47.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6160458464080405,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.8666666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 8.783169060922736,
+          "metrics": {
+            "static": 0.012624399210675536,
+            "static_K": 0.002856691634689421,
+            "static_ch": 0.012624399210675536,
+            "Ts": 43.0,
+            "OS": 0.7587167183690411,
+            "FA": 0.2833333333333333,
+            "max_u": 0.5686344804349918
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.012624399210675536,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 43.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.7587167183690411,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2833333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 6.959574721721369,
+          "metrics": {
+            "static": 0.004138906545844829,
+            "static_K": 0.0023543215944468194,
+            "static_ch": 0.004138906545844829,
+            "Ts": 26.0,
+            "OS": 0.7222072829713766,
+            "FA": 0.016666666666666666,
+            "max_u": 0.7177132637683626
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.004138906545844829,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 26.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.7222072829713766,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.016666666666666666,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 11.553952292964262,
+          "metrics": {
+            "static": 0.06192463164680215,
+            "static_K": 0.011353310348719196,
+            "static_ch": 0.06192463164680215,
+            "Ts": 100.0,
+            "OS": 0.22848638429464302,
+            "FA": 0.2,
+            "max_u": 0.4937387344781236
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.06192463164680215,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.22848638429464302,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 10.87851713766066,
+          "metrics": {
+            "static": 0.05904708906827713,
+            "static_K": 0.009528116578324511,
+            "static_ch": 0.05904708906827713,
+            "Ts": 100.0,
+            "OS": 0.2189422178490819,
+            "FA": 0.03333333333333333,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.05904708906827713,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.2189422178490819,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.03333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 11.543016332258818,
+          "metrics": {
+            "static": 0.06688109297967491,
+            "static_K": 0.009715342710548256,
+            "static_ch": 0.06688109297967491,
+            "Ts": 100.0,
+            "OS": 0.18623289517349667,
+            "FA": 0.9333333333333333,
+            "max_u": 0.7357462105542657
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.06688109297967491,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.18623289517349667,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.9333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 10.877261238645163,
+          "metrics": {
+            "static": 0.06741317083861348,
+            "static_K": 0.01165257307073181,
+            "static_ch": 0.06741317083861348,
+            "Ts": 100.0,
+            "OS": 0.18926060054278926,
+            "FA": 0.8833333333333333,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.06741317083861348,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.18926060054278926,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.8833333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 11.514487659181318,
+          "metrics": {
+            "static": 0.0652384899149742,
+            "static_K": 0.0063975742073806826,
+            "static_ch": 0.0652384899149742,
+            "Ts": 100.0,
+            "OS": 0.1985797095212396,
+            "FA": 0.3,
+            "max_u": 0.558084584715631
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0652384899149742,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.1985797095212396,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 10.96938522832222,
+          "metrics": {
+            "static": 0.07100369059427804,
+            "static_K": 0.008691100938720803,
+            "static_ch": 0.07100369059427804,
+            "Ts": 100.0,
+            "OS": 0.1595328741670399,
+            "FA": 0.3,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.07100369059427804,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.1595328741670399,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "weak_fast_actuators",
+          "policy": "pid_retuned"
+        }
+      ]
+    },
+    {
+      "profile": "strong_slow_actuators",
+      "synthetic_what_if": true,
+      "parameter_factors": {
+        "kx": 2.5,
+        "kf": 2.5,
+        "kv": 2.5,
+        "kh": 2.5,
+        "kag": 2.5,
+        "Tth": 2.5,
+        "Tf": 2.5,
+        "TR": 2.5,
+        "Tv": 2.5,
+        "Tpl": 2.5,
+        "Tag": 2.5
+      },
+      "pid_base_iae_mean": 16.630644446038477,
+      "pid_retuned_iae_mean": 8.131321864409879,
+      "base_to_retuned_iae_ratio": 2.0452571824550976,
+      "median_relative_gain_shift": 0.7455351006162966,
+      "pid_base_gate_pass_rate": 0.0,
+      "pid_retuned_gate_pass_rate": 0.0,
+      "significant_retuning_demonstrated": true,
+      "retuned_pid_meets_all_official_gates": false,
+      "pid_tuning_seconds": 13.748839400002907,
+      "results": [
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 15.485595448092626,
+          "metrics": {
+            "static": 0.01885840333923626,
+            "static_K": 0.0021842690502433732,
+            "static_ch": 0.01885840333923626,
+            "Ts": 100.0,
+            "OS": 0.737174689265101,
+            "FA": 0.0,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.01885840333923626,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.737174689265101,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 8.085032326581175,
+          "metrics": {
+            "static": 0.02801911446999209,
+            "static_K": 0.005124481595887549,
+            "static_ch": 0.02801911446999209,
+            "Ts": 62.0,
+            "OS": 1.2564008982830668,
+            "FA": 0.0,
+            "max_u": 0.4551631935777486
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.02801911446999209,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 62.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 1.2564008982830668,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 12.362907910177833,
+          "metrics": {
+            "static": 0.049904530556802947,
+            "static_K": 0.006240786571300631,
+            "static_ch": 0.049904530556802947,
+            "Ts": 100.0,
+            "OS": 1.0056542948062899,
+            "FA": 0.4166666666666667,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.049904530556802947,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 1.0056542948062899,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.4166666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 11.449128361851109,
+          "metrics": {
+            "static": 0.05049125444700604,
+            "static_K": 0.004347161984623552,
+            "static_ch": 0.05049125444700604,
+            "Ts": 100.0,
+            "OS": 0.5503787170582575,
+            "FA": 0.21666666666666667,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.05049125444700604,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.5503787170582575,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.21666666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 13.731760490134352,
+          "metrics": {
+            "static": 0.02388476963610418,
+            "static_K": 0.003023143902827645,
+            "static_ch": 0.02388476963610418,
+            "Ts": 100.0,
+            "OS": 1.3567358192502323,
+            "FA": 0.25,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.02388476963610418,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 1.3567358192502323,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.25,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 9.314418101530494,
+          "metrics": {
+            "static": 0.05132133785581028,
+            "static_K": 0.008165652098347399,
+            "static_ch": 0.05132133785581028,
+            "Ts": 100.0,
+            "OS": 2.0966791741448225,
+            "FA": 0.05,
+            "max_u": 0.5340941962398407
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.05132133785581028,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 2.0966791741448225,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.05,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 27.534882344773035,
+          "metrics": {
+            "static": 0.01401597388582492,
+            "static_K": 0.0038680107108071443,
+            "static_ch": 0.01401597388582492,
+            "Ts": 100.0,
+            "OS": 1.6101443596250975,
+            "FA": 0.2,
+            "max_u": 0.7508022228013987
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.01401597388582492,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 1.6101443596250975,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 5.2459710187735515,
+          "metrics": {
+            "static": 0.0286480027312381,
+            "static_K": 0.004020942063334847,
+            "static_ch": 0.0286480027312381,
+            "Ts": 100.0,
+            "OS": 0.21302885461467533,
+            "FA": 0.016666666666666666,
+            "max_u": 0.15958398077164201
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0286480027312381,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.21302885461467533,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.016666666666666666,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 27.156840390129567,
+          "metrics": {
+            "static": 0.022441363968667586,
+            "static_K": 0.0026807271510951845,
+            "static_ch": 0.022441363968667586,
+            "Ts": 100.0,
+            "OS": 1.7209768754543813,
+            "FA": 0.9,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.022441363968667586,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 1.7209768754543813,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.9,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 4.460392067593614,
+          "metrics": {
+            "static": 0.0127794601738859,
+            "static_K": 0.0017315579621260554,
+            "static_ch": 0.0127794601738859,
+            "Ts": 12.0,
+            "OS": 0.3995199745074932,
+            "FA": 1.0,
+            "max_u": 0.41556409960091534
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0127794601738859,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 12.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.3995199745074932,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 1.0,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 41.6439876388328,
+          "metrics": {
+            "static": 0.010887420531869588,
+            "static_K": 0.0026919050268258446,
+            "static_ch": 0.010887420531869588,
+            "Ts": 100.0,
+            "OS": 1.849170502039099,
+            "FA": 0.6,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.010887420531869588,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 1.849170502039099,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.6,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 5.213868930914247,
+          "metrics": {
+            "static": 0.03061558404195352,
+            "static_K": 0.010746450658559375,
+            "static_ch": 0.03061558404195352,
+            "Ts": 8.0,
+            "OS": 0.5271088044719783,
+            "FA": 0.05,
+            "max_u": 0.42362806728686286
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.03061558404195352,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 8.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.5271088044719783,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.05,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 3.799748355348387,
+          "metrics": {
+            "static": 0.01429243776276102,
+            "static_K": 0.0034424709860998697,
+            "static_ch": 0.01429243776276102,
+            "Ts": 18.0,
+            "OS": 0.24466244067266674,
+            "FA": 0.2,
+            "max_u": 0.24607400111455718
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.01429243776276102,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 18.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.24466244067266674,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 9.60910636464833,
+          "metrics": {
+            "static": 0.025867810850792428,
+            "static_K": 0.007506396649014093,
+            "static_ch": 0.025867810850792428,
+            "Ts": 72.0,
+            "OS": 0.6298284637450772,
+            "FA": 0.016666666666666666,
+            "max_u": 0.3331254900054518
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.025867810850792428,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 72.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6298284637450772,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.016666666666666666,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 3.933783601405196,
+          "metrics": {
+            "static": 0.021105828901182986,
+            "static_K": 0.0010293280253332081,
+            "static_ch": 0.021105828901182986,
+            "Ts": 5.0,
+            "OS": 0.15333786879391778,
+            "FA": 0.9666666666666667,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.021105828901182986,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 5.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.15333786879391778,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.9666666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 10.08011528530014,
+          "metrics": {
+            "static": 0.03938289368958701,
+            "static_K": 0.005018992243125771,
+            "static_ch": 0.03938289368958701,
+            "Ts": 81.0,
+            "OS": 0.6732599721014946,
+            "FA": 1.0,
+            "max_u": 0.41556409960091534
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.03938289368958701,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 81.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6732599721014946,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 1.0,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 4.026293835452497,
+          "metrics": {
+            "static": 0.021410035681614432,
+            "static_K": 0.00022020365712965216,
+            "static_ch": 0.021410035681614432,
+            "Ts": 15.0,
+            "OS": 0.3209251930045098,
+            "FA": 0.3,
+            "max_u": 0.8682418712295554
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.021410035681614432,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 15.0,
+              "limit": 20.0,
+              "passed": true
+            },
+            {
+              "name": "OS",
+              "value": 0.3209251930045098,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 9.723864322496246,
+          "metrics": {
+            "static": 0.052382760152067304,
+            "static_K": 0.002917273065200389,
+            "static_ch": 0.052382760152067304,
+            "Ts": 25.0,
+            "OS": 0.6643758740775113,
+            "FA": 0.06666666666666667,
+            "max_u": 0.4256152980530694
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.052382760152067304,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 25.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6643758740775113,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.06666666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "strong_slow_actuators",
+          "policy": "pid_retuned"
+        }
+      ]
+    },
+    {
+      "profile": "coupled_slow_process",
+      "synthetic_what_if": true,
+      "parameter_factors": {
+        "Tth": 2.0,
+        "Tf": 2.0,
+        "TR": 2.0,
+        "Tv": 2.0,
+        "Tpl": 2.0,
+        "Tag": 2.0,
+        "cw": 4.0,
+        "cv": 4.0,
+        "cvz": 4.0,
+        "cb": 4.0,
+        "kpw": 4.0,
+        "j": 0.65
+      },
+      "pid_base_iae_mean": 10.572247241256534,
+      "pid_retuned_iae_mean": 7.933706405106252,
+      "base_to_retuned_iae_ratio": 1.332573541472631,
+      "median_relative_gain_shift": 0.610429272989391,
+      "pid_base_gate_pass_rate": 0.0,
+      "pid_retuned_gate_pass_rate": 0.0,
+      "significant_retuning_demonstrated": true,
+      "retuned_pid_meets_all_official_gates": false,
+      "pid_tuning_seconds": 14.618272200001229,
+      "results": [
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 10.603914151853708,
+          "metrics": {
+            "static": 0.028997032284217943,
+            "static_K": 0.004785186583507531,
+            "static_ch": 0.028997032284217943,
+            "Ts": 100.0,
+            "OS": 0.5948269026200217,
+            "FA": 0.0,
+            "max_u": 0.9623661712223264
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.028997032284217943,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.5948269026200217,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 10.383019403842617,
+          "metrics": {
+            "static": 0.03149145988829617,
+            "static_K": 0.005108639116211411,
+            "static_ch": 0.03149145988829617,
+            "Ts": 70.0,
+            "OS": 0.5575420323728689,
+            "FA": 0.0,
+            "max_u": 0.7596056916119507
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.03149145988829617,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 70.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.5575420323728689,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 11.91836308679337,
+          "metrics": {
+            "static": 0.04452939899037683,
+            "static_K": 0.001791486202699401,
+            "static_ch": 0.04452939899037683,
+            "Ts": 100.0,
+            "OS": 0.753923479049373,
+            "FA": 0.9666666666666667,
+            "max_u": 0.9427956159345474
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.04452939899037683,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.753923479049373,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.9666666666666667,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 11.021432948040317,
+          "metrics": {
+            "static": 0.04703825495060874,
+            "static_K": 0.0001295262924183679,
+            "static_ch": 0.04703825495060874,
+            "Ts": 100.0,
+            "OS": 0.29284504231715297,
+            "FA": 0.36666666666666664,
+            "max_u": 0.7872013027489426
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.04703825495060874,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.29284504231715297,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.36666666666666664,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 7.418043837087518,
+          "metrics": {
+            "static": 0.032893682907950965,
+            "static_K": 0.003760568105198187,
+            "static_ch": 0.032893682907950965,
+            "Ts": 49.0,
+            "OS": 1.2604041332648446,
+            "FA": 0.3,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.032893682907950965,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 49.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 1.2604041332648446,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 8.19893079813843,
+          "metrics": {
+            "static": 0.025112472394146358,
+            "static_K": 0.0033299259378830096,
+            "static_ch": 0.025112472394146358,
+            "Ts": 100.0,
+            "OS": 0.993371285640741,
+            "FA": 0.3,
+            "max_u": 0.8590041261217436
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.025112472394146358,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.993371285640741,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 11.999830404015734,
+          "metrics": {
+            "static": 0.017977420835751767,
+            "static_K": 0.005473985994727587,
+            "static_ch": 0.017977420835751767,
+            "Ts": 84.0,
+            "OS": 0.7473599553330849,
+            "FA": 0.2,
+            "max_u": 0.24607400111455718
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.017977420835751767,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 84.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.7473599553330849,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 5.736214824196926,
+          "metrics": {
+            "static": 0.005100612871762014,
+            "static_K": 0.0006090327811337906,
+            "static_ch": 0.005100612871762014,
+            "Ts": 28.0,
+            "OS": 0.4724587760715412,
+            "FA": 0.2,
+            "max_u": 0.26376477501522966
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.005100612871762014,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 28.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.4724587760715412,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 11.643393238063743,
+          "metrics": {
+            "static": 0.019900441473047994,
+            "static_K": 0.0019614703718000832,
+            "static_ch": 0.019900441473047994,
+            "Ts": 56.0,
+            "OS": 0.7500428273073402,
+            "FA": 0.65,
+            "max_u": 0.7753838066238308
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.019900441473047994,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 56.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.7500428273073402,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.65,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 6.9160090361676785,
+          "metrics": {
+            "static": 0.0121914258806871,
+            "static_K": 0.0003430312473963045,
+            "static_ch": 0.0121914258806871,
+            "Ts": 37.0,
+            "OS": 0.4915243124072119,
+            "FA": 0.31666666666666665,
+            "max_u": 0.4544799920549925
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0121914258806871,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 37.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.4915243124072119,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.31666666666666665,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 23.49104858715511,
+          "metrics": {
+            "static": 0.024671975725677878,
+            "static_K": 0.0024032291339663014,
+            "static_ch": 0.024671975725677878,
+            "Ts": 100.0,
+            "OS": 0.8472142383138201,
+            "FA": 0.2833333333333333,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.024671975725677878,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.8472142383138201,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2833333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 9.156201663696695,
+          "metrics": {
+            "static": 0.016700425887354948,
+            "static_K": 0.00445366468156067,
+            "static_ch": 0.016700425887354948,
+            "Ts": 49.0,
+            "OS": 0.6707417898634911,
+            "FA": 0.2,
+            "max_u": 0.2646766170459117
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.016700425887354948,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 49.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6707417898634911,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 5.97080754508465,
+          "metrics": {
+            "static": 0.0263839074680049,
+            "static_K": 0.005456133699910491,
+            "static_ch": 0.0263839074680049,
+            "Ts": 79.0,
+            "OS": 0.37038607741192314,
+            "FA": 0.2,
+            "max_u": 0.45436722854144707
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0263839074680049,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 79.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.37038607741192314,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 6.765819688295626,
+          "metrics": {
+            "static": 0.03096085277806478,
+            "static_K": 0.006176631920780191,
+            "static_ch": 0.03096085277806478,
+            "Ts": 85.0,
+            "OS": 0.24969799266720594,
+            "FA": 0.2,
+            "max_u": 0.4312040410485598
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.03096085277806478,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 85.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.24969799266720594,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 6.171420141166901,
+          "metrics": {
+            "static": 0.025934488914653917,
+            "static_K": 0.004268925523557591,
+            "static_ch": 0.025934488914653917,
+            "Ts": 79.0,
+            "OS": 0.381604106603475,
+            "FA": 1.0,
+            "max_u": 0.7753838066238308
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.025934488914653917,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 79.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.381604106603475,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 1.0,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 6.7252796061523075,
+          "metrics": {
+            "static": 0.0340176940663959,
+            "static_K": 0.0038263893047378794,
+            "static_ch": 0.0340176940663959,
+            "Ts": 89.0,
+            "OS": 0.1820513411924688,
+            "FA": 0.5833333333333334,
+            "max_u": 0.4544799920549925
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0340176940663959,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 89.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.1820513411924688,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.5833333333333334,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 5.933404180088077,
+          "metrics": {
+            "static": 0.02687537250364959,
+            "static_K": 0.001171827294663298,
+            "static_ch": 0.02687537250364959,
+            "Ts": 81.0,
+            "OS": 0.40943819534871273,
+            "FA": 0.3,
+            "max_u": 0.5539488179633723
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.02687537250364959,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 81.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.40943819534871273,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 6.500449677425664,
+          "metrics": {
+            "static": 0.03048403012631454,
+            "static_K": 0.0009322217979154835,
+            "static_ch": 0.03048403012631454,
+            "Ts": 85.0,
+            "OS": 0.22231611440203494,
+            "FA": 0.3,
+            "max_u": 0.4049122276795055
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.03048403012631454,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 85.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.22231611440203494,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "coupled_slow_process",
+          "policy": "pid_retuned"
+        }
+      ]
+    },
+    {
+      "profile": "joint_high_variation",
+      "synthetic_what_if": true,
+      "parameter_factors": {
+        "kx": 0.45,
+        "kf": 0.45,
+        "kv": 0.45,
+        "kh": 0.45,
+        "kag": 0.45,
+        "Tth": 2.25,
+        "Tf": 2.25,
+        "TR": 2.25,
+        "Tv": 2.25,
+        "Tpl": 2.25,
+        "Tag": 2.25,
+        "cw": 3.0,
+        "cv": 3.0,
+        "cvz": 3.0,
+        "cb": 3.0,
+        "kpw": 3.0,
+        "j": 0.65,
+        "kc": 1.8
+      },
+      "pid_base_iae_mean": 12.101894803349946,
+      "pid_retuned_iae_mean": 10.757830180924653,
+      "base_to_retuned_iae_ratio": 1.1249382635550926,
+      "median_relative_gain_shift": 1.0138102872177612,
+      "pid_base_gate_pass_rate": 0.0,
+      "pid_retuned_gate_pass_rate": 0.0,
+      "significant_retuning_demonstrated": false,
+      "retuned_pid_meets_all_official_gates": false,
+      "pid_tuning_seconds": 13.211046100001113,
+      "results": [
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 14.180552220129018,
+          "metrics": {
+            "static": 0.07490499377388136,
+            "static_K": 0.007650439256321071,
+            "static_ch": 0.07490499377388136,
+            "Ts": 100.0,
+            "OS": 0.0,
+            "FA": 0.0,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.07490499377388136,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.0,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261203,
+          "iae_true_normalized": 16.009255113543226,
+          "metrics": {
+            "static": 0.057425744440022845,
+            "static_K": 0.011560454482033376,
+            "static_ch": 0.057425744440022845,
+            "Ts": 100.0,
+            "OS": 0.005681922212495545,
+            "FA": 0.0,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.057425744440022845,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.005681922212495545,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.0,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 15.24064294364278,
+          "metrics": {
+            "static": 0.07676352929477961,
+            "static_K": 0.007656065731454302,
+            "static_ch": 0.07676352929477961,
+            "Ts": 100.0,
+            "OS": 0.044933582903781945,
+            "FA": 0.31666666666666665,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.07676352929477961,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.044933582903781945,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.31666666666666665,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261204,
+          "iae_true_normalized": 15.84477679854411,
+          "metrics": {
+            "static": 0.06308388364448196,
+            "static_K": 0.007710443973162065,
+            "static_ch": 0.06308388364448196,
+            "Ts": 100.0,
+            "OS": 0.07179355683531896,
+            "FA": 0.31666666666666665,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.06308388364448196,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.07179355683531896,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.31666666666666665,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 14.788740377464231,
+          "metrics": {
+            "static": 0.07256174570436844,
+            "static_K": 0.006447811011532737,
+            "static_ch": 0.07256174570436844,
+            "Ts": 100.0,
+            "OS": 0.10043383202461302,
+            "FA": 0.3,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.07256174570436844,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.10043383202461302,
+              "limit": 0.1,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S1",
+          "seed": 20261205,
+          "iae_true_normalized": 14.333272643853672,
+          "metrics": {
+            "static": 0.05778463235249689,
+            "static_K": 0.008041474013845135,
+            "static_ch": 0.05778463235249689,
+            "Ts": 100.0,
+            "OS": 0.0,
+            "FA": 0.3,
+            "max_u": 1.0
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.05778463235249689,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.0,
+              "limit": 0.1,
+              "passed": true
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 10.45473005318086,
+          "metrics": {
+            "static": 0.022894016106710765,
+            "static_K": 0.005101033114798077,
+            "static_ch": 0.022894016106710765,
+            "Ts": 63.0,
+            "OS": 0.6386213289832214,
+            "FA": 0.2,
+            "max_u": 0.24607400111455718
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.022894016106710765,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 63.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6386213289832214,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261203,
+          "iae_true_normalized": 5.180773569539654,
+          "metrics": {
+            "static": 0.004432731580671172,
+            "static_K": 0.0019882580453914043,
+            "static_ch": 0.004432731580671172,
+            "Ts": 21.0,
+            "OS": 0.2927086848914303,
+            "FA": 0.016666666666666666,
+            "max_u": 0.6783398637815244
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.004432731580671172,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 21.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.2927086848914303,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.016666666666666666,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 10.162272855980692,
+          "metrics": {
+            "static": 0.008070319753517581,
+            "static_K": 0.001903543105007225,
+            "static_ch": 0.008070319753517581,
+            "Ts": 58.0,
+            "OS": 0.6659722924368062,
+            "FA": 0.7333333333333333,
+            "max_u": 0.6512925349368525
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.008070319753517581,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 58.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.6659722924368062,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.7333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261204,
+          "iae_true_normalized": 6.415074852841279,
+          "metrics": {
+            "static": 0.010181052329765036,
+            "static_K": 0.0013721282860811109,
+            "static_ch": 0.010181052329765036,
+            "Ts": 42.0,
+            "OS": 0.29039000604025444,
+            "FA": 0.03333333333333333,
+            "max_u": 0.6743455264673868
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.010181052329765036,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 42.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.29039000604025444,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.03333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 11.840643010128275,
+          "metrics": {
+            "static": 0.006386503257772597,
+            "static_K": 0.0003134046522872751,
+            "static_ch": 0.006386503257772597,
+            "Ts": 65.0,
+            "OS": 0.7020131708461412,
+            "FA": 0.2833333333333333,
+            "max_u": 0.5625997471804027
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.006386503257772597,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 65.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.7020131708461412,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2833333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S2",
+          "seed": 20261205,
+          "iae_true_normalized": 8.09516558430899,
+          "metrics": {
+            "static": 0.005275913863593082,
+            "static_K": 0.0018633585248572053,
+            "static_ch": 0.005275913863593082,
+            "Ts": 41.0,
+            "OS": 0.39069323515143045,
+            "FA": 0.016666666666666666,
+            "max_u": 0.7333812791168767
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.005275913863593082,
+              "limit": 0.01,
+              "passed": true
+            },
+            {
+              "name": "Ts",
+              "value": 41.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.39069323515143045,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.016666666666666666,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 10.857697783245612,
+          "metrics": {
+            "static": 0.056807678158643446,
+            "static_K": 0.010205735127585491,
+            "static_ch": 0.056807678158643446,
+            "Ts": 100.0,
+            "OS": 0.25118327330980283,
+            "FA": 0.2,
+            "max_u": 0.38986952601325464
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.056807678158643446,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.25118327330980283,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.2,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261203,
+          "iae_true_normalized": 10.54155807295887,
+          "metrics": {
+            "static": 0.0548230127935478,
+            "static_K": 0.010232612559190456,
+            "static_ch": 0.0548230127935478,
+            "Ts": 100.0,
+            "OS": 0.2993695955231642,
+            "FA": 0.016666666666666666,
+            "max_u": 0.6783398637815244
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.0548230127935478,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.2993695955231642,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.016666666666666666,
+              "limit": 0.02,
+              "passed": true
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 10.762762020934971,
+          "metrics": {
+            "static": 0.06057825750005149,
+            "static_K": 0.00827817207046767,
+            "static_ch": 0.06057825750005149,
+            "Ts": 100.0,
+            "OS": 0.22767379496174894,
+            "FA": 0.7333333333333333,
+            "max_u": 0.6512925349368525
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.06057825750005149,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.22767379496174894,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.7333333333333333,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261204,
+          "iae_true_normalized": 10.332228221420142,
+          "metrics": {
+            "static": 0.058496614075760046,
+            "static_K": 0.005169357391123513,
+            "static_ch": 0.058496614075760046,
+            "Ts": 100.0,
+            "OS": 0.22609220190693877,
+            "FA": 0.35,
+            "max_u": 0.6612696141224519
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.058496614075760046,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.22609220190693877,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.35,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 10.62901196544309,
+          "metrics": {
+            "static": 0.058800123663811626,
+            "static_K": 0.006733617064058953,
+            "static_ch": 0.058800123663811626,
+            "Ts": 100.0,
+            "OS": 0.22385749530855045,
+            "FA": 0.3,
+            "max_u": 0.5555106465373152
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.058800123663811626,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.22385749530855045,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_base"
+        },
+        {
+          "scenario": "S3",
+          "seed": 20261205,
+          "iae_true_normalized": 10.068366771311942,
+          "metrics": {
+            "static": 0.05695109991220645,
+            "static_K": 0.0057164340957641955,
+            "static_ch": 0.05695109991220645,
+            "Ts": 100.0,
+            "OS": 0.2054630910967427,
+            "FA": 0.3,
+            "max_u": 0.7392075186238175
+          },
+          "gate_passed": false,
+          "gate_checks": [
+            {
+              "name": "static",
+              "value": 0.05695109991220645,
+              "limit": 0.01,
+              "passed": false
+            },
+            {
+              "name": "Ts",
+              "value": 100.0,
+              "limit": 20.0,
+              "passed": false
+            },
+            {
+              "name": "OS",
+              "value": 0.2054630910967427,
+              "limit": 0.15,
+              "passed": false
+            },
+            {
+              "name": "FA",
+              "value": 0.3,
+              "limit": 0.02,
+              "passed": false
+            }
+          ],
+          "profile": "joint_high_variation",
+          "policy": "pid_retuned"
+        }
+      ]
+    }
+  ],
+  "interpretation": "A selected challenge profile demonstrates a meaningful baseline-PID penalty and changed tuned gains. The tuned PID gate result is reported separately: if it fails, do not claim that the stress case is already known to be controllable or that CNN scalability has been demonstrated.",
+  "limits": {
+    "profiles_are_calibrated_real_products": false,
+    "digital_twin_parameters_are_experimentally_calibrated": false,
+    "cnn_was_used_for_profile_selection": false
+  }
+}

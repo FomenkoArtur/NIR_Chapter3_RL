@@ -103,13 +103,30 @@ def command(head, raw, u_prev, u_pid=None, deadzone=True):
 _TH = {}
 
 
-def teacher_du(w):
+def teacher_du(w, u_prev=None):
     th = _TH.get(w.device)
     if th is None:
         th = {k: torch.as_tensor(RL['TEACHER'][k], dtype=torch.float32, device=w.device)
               for k in ('kp0', 'kp1', 'ki')}
         _TH[w.device] = th
-    return TCH.teacher_du(w, th, 0.9 * RL['HEAD']['DU_MAX'], xp=torch)
+    return TCH.teacher_du(w, th, 0.9 * RL['HEAD']['DU_MAX'], xp=torch,
+                          error_deadband=RL['TEACHER']['E_DEADBAND'],
+                          error_window=RL['TEACHER']['E_DEADBAND_WINDOW'],
+                          u_prev=u_prev,
+                          unwind_gain=RL['TEACHER']['UNWIND_GAIN'],
+                          unwind_error_min=RL['TEACHER']['UNWIND_ERROR_MIN'],
+                          polarity=RL['TEACHER']['POLARITY'],
+                          error_direction=RL['TEACHER']['ERROR_DIRECTION'],
+                          error_release_scale=RL['TEACHER']['ERROR_RELEASE_SCALE'],
+                          persistence_window=RL['TEACHER']['PERSISTENCE_WINDOW'],
+                          derivative_scale=RL['TEACHER']['DERIVATIVE_SCALE'],
+                          release_persistence_window=RL['TEACHER']['RELEASE_PERSISTENCE_WINDOW'],
+                          release_deadband=RL['TEACHER']['RELEASE_DEADBAND'],
+                          fast_persistence_window=RL['TEACHER']['FAST_PERSISTENCE_WINDOW'],
+                          fast_error_threshold=RL['TEACHER']['FAST_ERROR_THRESHOLD'],
+                          fast_trend_window=RL['TEACHER']['FAST_TREND_WINDOW'],
+                          fast_trend_threshold=RL['TEACHER']['FAST_TREND_THRESHOLD'],
+                          fast_gate_channels=RL['TEACHER']['FAST_GATE_CHANNELS'])
 
 
 def gauss_logp(raw, mu, log_std):
@@ -276,7 +293,7 @@ class PPO:
                 for _ in range(N_STEPS):
                     w = env.window(self.feat)
                     u_prev = env.u_last.float()
-                    du = teacher_du(w)
+                    du = teacher_du(w, u_prev if self.ac.use_u_prev else None)
                     xs.append(w)
                     us.append(u_prev)
                     ys.append(du)
@@ -350,7 +367,8 @@ class PPO:
         vf = ((self.ac.value(x, e, p, ul) - ret) ** 2).mean()
         ent = (self.ac.log_std + 0.5 * (LOG2PI + 1.0)).sum()
         loss = self.pg_coef * pg + c['VF_COEF'] * vf - c['ENT_COEF'] * ent
-        bc = (((RL['HEAD']['DU_MAX'] * torch.tanh(mu) - teacher_du(x)) / 0.02) ** 2).mean()
+        teacher_prev = ul if self.ac.use_u_prev else None
+        bc = (((RL['HEAD']['DU_MAX'] * torch.tanh(mu) - teacher_du(x, teacher_prev)) / 0.02) ** 2).mean()
         loss = loss + self.bc_coef * bc
         self.opt.zero_grad(set_to_none=True)
         loss.backward()

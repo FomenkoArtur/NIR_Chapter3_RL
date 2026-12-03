@@ -61,7 +61,7 @@ $ .venv/bin/python -c "import optuna; print(optuna.__version__)"
 installed 5.0.0
 ```
 
-Упоминания слова «Optuna» остались только в тексте: `hw_tune.py:2` (докстринг) и `Start.txt:5` («pip install ... ставит psutil, optuna, cma» — ⚠️ устарело).
+В историческом снимке 18.11.2026 слово «Optuna» отмечено в старых текстах и тогдашнем `Start.txt`; это не описывает текущие инструкции. Сейчас `Start.txt` ссылается только на `README.md`, а список активных зависимостей задаёт `requirements.txt`.
 
 ### §4. Физическая рандомизация `config_rl.py`
 

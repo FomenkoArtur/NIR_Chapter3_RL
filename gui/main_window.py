@@ -17,7 +17,7 @@ import rl_control
 import rl_trainer
 from config import G, N_PARAMS
 from config_rl import RL
-from gui.ahp_weights import weights_at
+from gui.ahp_weights import ahp_stage_reports, weights_at
 from gui.afc_bode import BodePlot, MihailovPlot, NyquistPlot
 from gui.labels import PARAMETERS, config_rows
 from gui.nomenclature import items
@@ -85,7 +85,7 @@ class MainWindow(QMainWindow):
         self.mihailov_plot = MihailovPlot()
         self.tabs.addTab(self._build_afc_tab(), "АФХ")
         self.tabs.addTab(self._build_bode_tab(), "Боде")
-        self.tabs.addTab(self._build_mihailov_tab(), "Характеристика det(I+L)")
+        self.tabs.addTab(self._build_mihailov_tab(), "Обобщённый Найквист det(I+L)")
 
         self.model_label = QLabel()
         self.statusBar().addPermanentWidget(self.model_label)
@@ -117,6 +117,18 @@ class MainWindow(QMainWindow):
         for item in items():
             self.nomenclature_box.addItem(item["name"], item["key"])
 
+        self.product_switch_check = QCheckBox("Смена изделия в этом прогоне")
+        self.product_switch_box = QComboBox()
+        for item in items():
+            self.product_switch_box.addItem(item["name"], item["key"])
+        if self.product_switch_box.count() > 1:
+            self.product_switch_box.setCurrentIndex(1)
+        self.product_switch_tick = QSpinBox()
+        self.product_switch_tick.setRange(1, config.T_TOTAL - 1)
+        self.product_switch_tick.setValue(int(O.T_RAMP))
+        self.product_switch_check.toggled.connect(self._set_product_switch_controls)
+        self._set_product_switch_controls(False)
+
         self.animate_check = QCheckBox("Анимировать построение графика")
         self.animate_check.setChecked(True)
         self.run_button = QPushButton("Запустить моделирование")
@@ -126,6 +138,9 @@ class MainWindow(QMainWindow):
         form.addRow("Масштаб возмущения", self.scale_spin)
         form.addRow("Зерно ГСЧ (seed)", self.seed_spin)
         form.addRow("Номенклатура", self.nomenclature_box)
+        form.addRow(self.product_switch_check)
+        form.addRow("Следующее изделие", self.product_switch_box)
+        form.addRow("Такт смены", self.product_switch_tick)
         form.addRow(self.animate_check)
         form.addRow(self.run_button)
 
@@ -148,14 +163,16 @@ class MainWindow(QMainWindow):
         playback.addWidget(QLabel("Скорость"))
         playback.addWidget(self.speed_slider)
 
-        metrics_box = QGroupBox("Сравнение качества: PID и CNN/RL (разомкнутый ОУ — справочно)")
+        metrics_box = QGroupBox("Сравнение качества: PID, MPC и CNN/RL (разомкнутый ОУ — справочно)")
         metrics_layout = QVBoxLayout(metrics_box)
-        self.metrics_table = make_table(["Показатель", "PID", "CNN/RL", "ОУ (справ.)"], 5)
+        self.metrics_table = make_table(["Показатель", "PID", "MPC", "CNN/RL", "ОУ (справ.)"], 5)
         self.metrics_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        self.metrics_table.setMaximumHeight(210)
+        self.metrics_table.setMaximumHeight(230)
         self.reduction_label = QLabel("Снижение IAE RL относительно PID: —")
+        self.mpc_reduction_label = QLabel("Снижение IAE RL относительно MPC: —")
         metrics_layout.addWidget(self.metrics_table)
         metrics_layout.addWidget(self.reduction_label)
+        metrics_layout.addWidget(self.mpc_reduction_label)
 
         self.save_plot_button = QPushButton("Сохранить график в PNG")
         self.save_plot_button.clicked.connect(self.save_simulation_plot)
@@ -180,6 +197,10 @@ class MainWindow(QMainWindow):
         root.addWidget(left_widget)
         root.addWidget(self.sim_plot, 1)
         return tab
+
+    def _set_product_switch_controls(self, enabled):
+        self.product_switch_box.setEnabled(enabled)
+        self.product_switch_tick.setEnabled(enabled)
 
     def _build_chart_tab(self):
         tab = QWidget()
@@ -260,9 +281,10 @@ class MainWindow(QMainWindow):
         controls.addWidget(self.export_button)
         controls.addWidget(self.experiment_progress, 1)
         self.experiment_table = make_table(
-            ["Сценарий", "Особая причина изменчивости", "Ts_PID, тактов", "Ts_RL, тактов",
-             "IAE_PID", "IAE_RL", "Снижение IAE относительно PID, %",
-             "IAE без регулятора (справочно)", "Вне [0,05; 0,95] PID, %",
+            ["Сценарий", "Особая причина изменчивости", "Ts_PID, тактов", "Ts_MPC, тактов", "Ts_RL, тактов",
+             "IAE_PID", "IAE_MPC", "IAE_RL", "Снижение IAE относительно PID, %",
+             "Снижение IAE относительно MPC, %", "IAE без регулятора (справочно)",
+             "Вне [0,05; 0,95] PID, %", "Вне [0,05; 0,95] MPC, %",
              "Вне [0,05; 0,95] RL, %", "Вне [0,05; 0,95] без регулятора, %"]
         )
         self.false_alarm_label = QLabel("S4: доля тактов с ложным срабатыванием CNN/RL: —")
@@ -277,11 +299,13 @@ class MainWindow(QMainWindow):
 
         charts_box = QGroupBox("Контрольные границы и веса частных критериев (калибровка цифрового двойника)")
         charts_layout = QVBoxLayout(charts_box)
+        weight_ticks = (0, O.T_QUENCH, O.T_RAMP, max(O.T_SWITCH))
+        weight_headers = [f"Вес w(t={tick})" for tick in weight_ticks]
         charts_table = make_table(["№", "Показатель", "Операция", "CL(t=0)", "LCL(t=0)",
-                                   "UCL(t=0)", "Вес w(t=0)"], len(PARAMETERS))
+                                   "UCL(t=0)", *weight_headers], len(PARAMETERS))
         program = O.nominal_program(O.product_params(O.BASE_PRODUCT, 1), config.T_TOTAL)[0]
         half_width = O.band(program[None, :, :])[0]
-        weights = weights_at(0, N_PARAMS)
+        weights = [weights_at(tick, N_PARAMS) for tick in weight_ticks]
         for i, (symbol, name, operation) in enumerate(PARAMETERS):
             set_cell(charts_table, i, 0, symbol)
             set_cell(charts_table, i, 1, name, Qt.AlignLeft)
@@ -289,8 +313,24 @@ class MainWindow(QMainWindow):
             set_cell(charts_table, i, 3, f"{program[0, i]:.4f}")
             set_cell(charts_table, i, 4, f"{program[0, i] - half_width[0, i]:.4f}")
             set_cell(charts_table, i, 5, f"{program[0, i] + half_width[0, i]:.4f}")
-            set_cell(charts_table, i, 6, f"{weights[i]:.4f}")
+            for column, stage_weights in enumerate(weights, start=6):
+                set_cell(charts_table, i, column, f"{stage_weights[i]:.4f}")
         charts_layout.addWidget(charts_table)
+
+        stage_reports = ahp_stage_reports(N_PARAMS)
+        stage_table = make_table(["Такт/переход", "Матрица парных сравнений", "λmax", "CI", "CR", "Проверка"],
+                                 len(stage_reports))
+        for row, report in enumerate(stage_reports):
+            set_cell(stage_table, row, 0, str(report["tick"]))
+            set_cell(stage_table, row, 1, report["label"], Qt.AlignLeft)
+            set_cell(stage_table, row, 2, f"{report['lambda_max']:.4f}")
+            set_cell(stage_table, row, 3, f"{report['CI']:.4f}")
+            set_cell(stage_table, row, 4, f"{report['CR']:.4f}")
+            set_cell(stage_table, row, 5, "согласована" if report["consistent"] else "CR ≥ 0,10")
+        charts_layout.addWidget(stage_table)
+        charts_layout.addWidget(QLabel(
+            "CR рассчитан для исходной матрицы Саати каждой фазы; между переходами приоритетные векторы плавно смешиваются."
+        ))
 
         config_box = QGroupBox("Параметры эксперимента (config.py и config_rl.py, только чтение)")
         config_layout = QVBoxLayout(config_box)
@@ -392,14 +432,24 @@ class MainWindow(QMainWindow):
             seed = self.seed_spin.value()
             scale = self.scale_spin.value()
             nom_key = self.nomenclature_box.currentData()
+            next_nom_key = self.product_switch_box.currentData() if self.product_switch_check.isChecked() else None
+            if next_nom_key == nom_key:
+                QMessageBox.warning(self, "Смена изделия", "Выберите номенклатуру, отличную от исходной.")
+                return
 
             self.timer.stop()
             self.play_button.setText("Воспроизвести")
 
-            self.results = simulate_all(scenario, seed, scale, nom_key, self.model)
+            self.results = simulate_all(
+                scenario, seed, scale, nom_key, self.model, next_nom_key,
+                self.product_switch_tick.value() if next_nom_key is not None else None)
             self.scenario = scenario
 
             description = scenario_description(scenario)
+            if next_nom_key is not None:
+                next_name = self.product_switch_box.currentText()
+                description += (f"; смена изделия на {next_name} в такте "
+                                f"{self.product_switch_tick.value()} (физическое состояние сохранено)")
             self.sim_plot.show_results(self.results, scenario, description, scale, seed)
 
             self._fill_metrics()
@@ -424,13 +474,15 @@ class MainWindow(QMainWindow):
                 "Доля тактов с Nᵢ вне [0,05; 0,95], %"]
         none = self.results.get('none')  # Если нет регулятора, считаем пустым
         pid = self.results.get('pid')
+        mpc = self.results.get('mpc')
         rl = self.results.get('rl')
 
         for row, name in enumerate(rows):
             set_cell(self.metrics_table, row, 0, name, Qt.AlignLeft)
             set_cell(self.metrics_table, row, 1, self._metric_text(pid, row))
-            set_cell(self.metrics_table, row, 2, self._metric_text(rl, row))
-            set_cell(self.metrics_table, row, 3, self._metric_text(none, row))
+            set_cell(self.metrics_table, row, 2, self._metric_text(mpc, row))
+            set_cell(self.metrics_table, row, 3, self._metric_text(rl, row))
+            set_cell(self.metrics_table, row, 4, self._metric_text(none, row))
 
         reduction = reduction_percent(pid.iae, rl.iae) if pid is not None and rl is not None else None
         if reduction is not None:
@@ -439,6 +491,14 @@ class MainWindow(QMainWindow):
             self.reduction_label.setText("Снижение IAE RL относительно PID: не определено (IAE_PID ≈ 0)")
         else:
             self.reduction_label.setText("Снижение IAE RL относительно PID: —")
+
+        mpc_reduction = reduction_percent(mpc.iae, rl.iae) if mpc is not None and rl is not None else None
+        if mpc_reduction is not None:
+            self.mpc_reduction_label.setText(f"Снижение IAE RL относительно MPC: {mpc_reduction:.1f} %")
+        elif mpc is not None and rl is not None:
+            self.mpc_reduction_label.setText("Снижение IAE RL относительно MPC: не определено (IAE_MPC ≈ 0)")
+        else:
+            self.mpc_reduction_label.setText("Снижение IAE RL относительно MPC: —")
 
     @staticmethod
     def _metric_text(result, row):

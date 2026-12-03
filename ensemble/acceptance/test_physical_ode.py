@@ -138,6 +138,318 @@ def test_teacher_tuner_uses_active_actor_limits():
     assert tune_teacher.DEAD == config_rl.RL['HEAD']['DEADZONE_DU']
 
 
+def test_teacher_freezes_integral_inside_error_deadband():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.full(O.N_X, 2.0),
+             'ki': np.full(O.N_X, 0.2)}
+    below = np.full((1, O.N_X, config.WINDOW), 2.0 * 0.005)
+    below[:, :, -4:-1] = 2.0 * 0.004
+    above = np.full((1, O.N_X, config.WINDOW), 2.0 * 0.02)
+
+    assert np.allclose(T.teacher_du(below, gains, 1.0), 0.0)
+    assert np.allclose(T.teacher_du(above, gains, 1.0), 0.004)
+
+
+def test_teacher_error_deadband_matches_numpy_and_torch():
+    torch = pytest.importorskip('torch')
+    import config
+    import teacher as T
+
+    gains_np = {'kp0': np.ones(O.N_X), 'kp1': np.full(O.N_X, 2.0),
+                'ki': np.full(O.N_X, 0.2)}
+    window = np.full((2, O.N_X, config.WINDOW), 2.0 * 0.005)
+    gains_torch = {key: torch.as_tensor(value, dtype=torch.float64)
+                   for key, value in gains_np.items()}
+    result_np = T.teacher_du(window, gains_np, 1.0)
+    result_torch = T.teacher_du(torch.as_tensor(window), gains_torch, 1.0, xp=torch)
+
+    assert np.allclose(result_np, result_torch.numpy())
+    assert np.allclose(result_torch.numpy(), 0.0)
+
+
+def test_teacher_configuration_respects_error_deadband_and_integral_ratio():
+    import config_rl
+    import teacher as T
+
+    gains = config_rl.RL['TEACHER']
+    assert T.M_AVG == 3
+    assert gains['E_DEADBAND'] == T.DEFAULT_ERROR_DEADBAND == 0.01
+    assert gains['E_DEADBAND_WINDOW'] == T.DEFAULT_ERROR_WINDOW == 32
+    assert gains['PERSISTENCE_WINDOW'] == T.DEFAULT_PERSISTENCE_WINDOW == 8
+    assert gains['FAST_PERSISTENCE_WINDOW'] == T.DEFAULT_FAST_PERSISTENCE_WINDOW == 2
+    assert gains['FAST_ERROR_THRESHOLD'] == T.DEFAULT_FAST_ERROR_THRESHOLD == 0.03
+    assert gains['FAST_TREND_WINDOW'] == T.DEFAULT_FAST_TREND_WINDOW == 4
+    assert gains['FAST_TREND_THRESHOLD'] == T.DEFAULT_FAST_TREND_THRESHOLD == 0.05
+    assert gains['FAST_GATE_CHANNELS'] == list(T.DEFAULT_FAST_GATE_CHANNELS)
+    assert gains['RELEASE_PERSISTENCE_WINDOW'] == T.DEFAULT_RELEASE_PERSISTENCE_WINDOW == 3
+    assert gains['RELEASE_DEADBAND'] == T.DEFAULT_RELEASE_DEADBAND == 0.01
+    assert gains['KI_KP0_MAX_RATIO'] == T.MAX_KI_KP0_RATIO == 0.3
+    assert gains['POLARITY'] == [1.0] * O.N_X
+    assert gains['ERROR_DIRECTION'] == [0.0] * (O.N_X - 1) + [-1.0]
+    assert gains['ERROR_RELEASE_SCALE'] == ([T.DEFAULT_RECOVERY_SCALE] + [1.0] * (O.N_X - 2)
+                                            + [T.DEFAULT_ERROR_RELEASE_SCALE])
+    assert gains['DERIVATIVE_SCALE'] == [1.0] * (O.N_X - 1) + [T.DEFAULT_DERIVATIVE_SCALE]
+    assert gains['UNWIND_GAIN'] == [T.DEFAULT_UNWIND_GAIN] + [0.0] * (O.N_X - 1)
+    assert gains['UNWIND_ERROR_MIN'] == T.DEFAULT_UNWIND_ERROR_MIN
+    assert config_rl.RL['HEAD']['DEADZONE_DU'] <= 0.005
+    assert np.all(np.asarray(gains['ki']) <= T.MAX_KI_KP0_RATIO * np.asarray(gains['kp0']) + 1e-12)
+
+
+def test_teacher_fir_separates_active_integral_from_frozen_point_branch():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+             'ki': np.full(O.N_X, 0.2)}
+    active = T.teacher_fir(gains, config.WINDOW, integral_active=True)
+    frozen_integral = T.teacher_fir(gains, config.WINDOW, integral_active=False)
+    deadband_point = T.teacher_fir(gains, config.WINDOW, error_active=False)
+
+    difference = active - frozen_integral
+    assert np.allclose(difference[:, :-T.M_AVG], 0.0)
+    assert np.allclose(difference[:, -T.M_AVG:], 0.2 / (2 * T.M_AVG))
+    assert np.allclose(deadband_point, 0.0)
+
+
+def test_teacher_error_gate_rejects_an_isolated_noise_spike():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.full(O.N_X, 2.0),
+             'ki': np.full(O.N_X, 0.2)}
+    window = np.zeros((1, O.N_X, config.WINDOW))
+    window[:, :, -1] = 0.4
+
+    u_prev = np.full((1, O.N_X), -0.5)
+    assert np.allclose(T.teacher_du(window, gains, 1.0, u_prev=u_prev), 0.0)
+
+
+def test_teacher_persistence_gate_rejects_a_sign_reversal_inside_the_recent_window():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.full(O.N_X, 2.0),
+             'ki': np.full(O.N_X, 0.2)}
+    window = np.full((1, O.N_X, config.WINDOW), 0.16)
+    window[:, :, -1] = -0.16
+
+    assert np.allclose(T.teacher_du(window, gains, 1.0), 0.0)
+
+
+def test_teacher_derivative_scale_reduces_kick_without_weakening_integral():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+             'ki': np.full(O.N_X, 0.2)}
+    window = np.zeros((1, O.N_X, config.WINDOW))
+    window[:, :, -3:] = 0.16
+    derivative_off = np.zeros(O.N_X)
+    derivative_on = np.ones(O.N_X)
+
+    du_integral = T.teacher_du(window, gains, 1.0, error_window=3,
+                               persistence_window=3, derivative_scale=derivative_off)
+    du_pi = T.teacher_du(window, gains, 1.0, error_window=3,
+                         persistence_window=3, derivative_scale=derivative_on)
+
+    assert np.allclose(du_integral, 0.016)
+    assert np.all(du_pi > du_integral)
+
+
+def test_teacher_fast_gate_responds_to_large_error_before_slow_window_is_confident():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.full(O.N_X, 2.0),
+             'ki': np.full(O.N_X, 0.2)}
+    window = np.zeros((1, O.N_X, config.WINDOW))
+    window[:, :, -4:] = [-0.035, -0.105, -0.175, -0.245]
+
+    du = T.teacher_du(window, gains, 1.0, fast_error_threshold=0.03)
+
+    assert abs(np.mean(window[0, 0, -config.WINDOW:]) * 0.5) < T.DEFAULT_ERROR_DEADBAND
+    assert np.all(du < 0.0)
+
+
+def test_teacher_release_gate_reacts_before_the_long_error_mean_changes_sign():
+    import config
+    import config_rl
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+             'ki': np.full(O.N_X, 0.2)}
+    window = np.full((1, O.N_X, config.WINDOW), -0.16)
+    window[:, :, -8:] = 0.16
+    previous = np.full((1, O.N_X), -0.4)
+    teacher_cfg = config_rl.RL['TEACHER']
+
+    du = T.teacher_du(
+        window, gains, 1.0, u_prev=previous,
+        error_window=teacher_cfg['E_DEADBAND_WINDOW'],
+        persistence_window=teacher_cfg['PERSISTENCE_WINDOW'],
+        release_persistence_window=teacher_cfg['RELEASE_PERSISTENCE_WINDOW'],
+        release_deadband=teacher_cfg['RELEASE_DEADBAND'],
+        error_direction=teacher_cfg['ERROR_DIRECTION'],
+        error_release_scale=teacher_cfg['ERROR_RELEASE_SCALE'],
+        derivative_scale=teacher_cfg['DERIVATIVE_SCALE'],
+    )
+
+    assert np.mean(window[0, -1, -32:]) < 0.0
+    assert du[0, -1] > 0.0
+
+
+def test_teacher_unwinds_a_persistently_wrong_sign_command():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+             'ki': np.full(O.N_X, 0.2)}
+    window = np.full((1, O.N_X, config.WINDOW), 0.16)
+    wrong_sign = np.full((1, O.N_X), -0.5)
+    right_sign = -wrong_sign
+
+    du_unwinding = T.teacher_du(window, gains, 1.0, u_prev=wrong_sign,
+                                unwind_gain=0.35)
+    du_normal = T.teacher_du(window, gains, 1.0, u_prev=right_sign,
+                             unwind_gain=0.35)
+
+    assert np.all(du_unwinding > du_normal)
+    assert np.all(du_unwinding > 0.35 * 0.5)
+
+
+def test_teacher_supports_channel_specific_unwind_gains():
+    import config
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+             'ki': np.full(O.N_X, 0.2)}
+    window = np.full((1, O.N_X, config.WINDOW), 0.16)
+    previous = np.full((1, O.N_X), -0.5)
+    unwind = np.zeros(O.N_X)
+    unwind[0] = 0.35
+
+    du = T.teacher_du(window, gains, 1.0, u_prev=previous, unwind_gain=unwind)
+
+    assert du[0, 0] > du[0, 1]
+
+
+def test_teacher_applies_quench_command_only_on_the_negative_error_branch():
+    import config
+    import config_rl
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+             'ki': np.full(O.N_X, 0.2)}
+    direction = config_rl.RL['TEACHER']['ERROR_DIRECTION']
+    positive = np.full((1, O.N_X, config.WINDOW), 0.16)
+    negative = -positive
+    du_positive = T.teacher_du(positive, gains, 1.0,
+                               polarity=config_rl.RL['TEACHER']['POLARITY'],
+                               error_direction=direction,
+                               error_release_scale=config_rl.RL['TEACHER']['ERROR_RELEASE_SCALE'])
+    du_negative = T.teacher_du(negative, gains, 1.0,
+                               polarity=config_rl.RL['TEACHER']['POLARITY'],
+                               error_direction=direction,
+                               error_release_scale=config_rl.RL['TEACHER']['ERROR_RELEASE_SCALE'])
+
+    assert np.all(du_positive[0, :-1] > 0.0)
+    assert 0.0 < du_positive[0, -1] < du_positive[0, 0]
+    assert du_negative[0, -1] < 0.0
+
+
+def test_teacher_unwind_matches_numpy_and_torch():
+    torch = pytest.importorskip('torch')
+    import config
+    import teacher as T
+
+    gains_np = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+                'ki': np.full(O.N_X, 0.2)}
+    window_np = np.full((2, O.N_X, config.WINDOW), 0.16)
+    previous_np = np.full((2, O.N_X), -0.5)
+    polarity = np.array([1.0] * (O.N_X - 1) + [-1.0])
+    unwind = np.array([0.08] + [0.0] * (O.N_X - 1))
+    gains_torch = {key: torch.as_tensor(value, dtype=torch.float64)
+                   for key, value in gains_np.items()}
+    result_np = T.teacher_du(window_np, gains_np, 1.0, u_prev=previous_np,
+                             polarity=polarity,
+                             error_direction=[0.0] * (O.N_X - 1) + [-1.0],
+                             unwind_gain=unwind)
+    result_torch = T.teacher_du(torch.as_tensor(window_np), gains_torch, 1.0,
+                                xp=torch, u_prev=torch.as_tensor(previous_np),
+                                polarity=polarity,
+                                error_direction=[0.0] * (O.N_X - 1) + [-1.0],
+                                unwind_gain=unwind)
+
+    assert np.allclose(result_np, result_torch.numpy())
+
+
+def test_teacher_fir_distinguishes_active_and_inactive_quench_error_branches():
+    import config
+    import config_rl
+    import teacher as T
+
+    gains = {'kp0': np.ones(O.N_X), 'kp1': np.ones(O.N_X),
+             'ki': np.full(O.N_X, 0.2)}
+    teacher_cfg = config_rl.RL['TEACHER']
+    active = T.teacher_fir(gains, config.WINDOW,
+                           polarity=teacher_cfg['POLARITY'],
+                           error_direction=teacher_cfg['ERROR_DIRECTION'],
+                           error_release_scale=teacher_cfg['ERROR_RELEASE_SCALE'],
+                           active_error_direction=-1)
+    inactive = T.teacher_fir(gains, config.WINDOW,
+                             polarity=teacher_cfg['POLARITY'],
+                             error_direction=teacher_cfg['ERROR_DIRECTION'],
+                             error_release_scale=teacher_cfg['ERROR_RELEASE_SCALE'],
+                             active_error_direction=1)
+    recovery = T.teacher_fir(
+        gains, config.WINDOW, polarity=teacher_cfg['POLARITY'],
+        error_direction=teacher_cfg['ERROR_DIRECTION'],
+        error_release_scale=teacher_cfg['ERROR_RELEASE_SCALE'],
+        recovery_channels=[True] + [False] * (O.N_X - 1),
+        active_error_direction=-1,
+    )
+
+    assert np.all(active[:-1, -1] > 0.0)
+    assert active[-1, -1] > 0.0
+    assert np.all(inactive[-1, -3:] > 0.0)
+    assert np.max(np.abs(inactive[-1])) < np.max(np.abs(active[-1]))
+    assert np.max(np.abs(recovery[0])) < np.max(np.abs(active[0]))
+
+
+def test_teacher_tuner_projects_gains_and_penalizes_unstable_radius():
+    import tune_teacher as T
+
+    raw = {'kp0': np.ones((2, O.N_X)), 'kp1': np.full((2, O.N_X), 2.0),
+           'ki': np.full((2, O.N_X), 1.0)}
+    projected = T.constrain_gains(raw)
+    assert np.all(projected['ki'] <= 0.3 * projected['kp0'] + 1e-12)
+    assert np.all(projected['kp1'] >= projected['kp0'])
+    radii = np.array([[0.998, 1.02]])
+    assert np.allclose(T.stability_penalty(radii), [[0.0, T.STABILITY_WEIGHT * 0.021]])
+
+
+def test_teacher_tuner_selects_one_joint_candidate_instead_of_mixing_channels():
+    import tune_teacher as T
+
+    costs = np.zeros((2, O.N_X))
+    costs[:, :2] = [[1.0, 100.0], [50.0, 3.0]]
+    assert T.best_joint_candidate(costs) == 1
+    assert T.best_joint_candidate(np.array([4.0, 2.0, 3.0])) == 1
+
+
+def test_teacher_stability_screen_returns_physical_output_radii():
+    import config_rl
+    import tune_teacher as T
+
+    gains = {key: np.asarray(config_rl.RL['TEACHER'][key]) for key in ('kp0', 'kp1', 'ki')}
+    radii = T.teacher_stability_radii(gains, products=[T.PRODUCTS[0]], ticks=[40])
+
+    assert radii.shape == (1, O.N_X)
+    assert np.isfinite(radii).all()
+
+
 def test_closed_loop_uses_saved_nominal_ode_pid_gains():
     import json
     import closed_loop as CL

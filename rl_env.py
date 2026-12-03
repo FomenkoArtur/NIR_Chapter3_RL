@@ -69,7 +69,7 @@ def make_params(rng, B, strength, products=None, mult=None):
     base = [O.product_params(n, 1) for n in names]
     params = {k: np.stack([base[i][k][0] for i in idx]) for k in base[0]}
     if strength > 0:
-        params = O.randomize(params, rng, strength)
+        params = O.randomize(params, rng, strength, ranges=RL['DR'].get('RANGES'))
     for key, factor in (mult or {}).items():
         params[key] = params[key] * factor
     return params
@@ -148,10 +148,11 @@ def sample_training_episodes(rng, n, strength=None):
     disturbances = np.stack([Sc.scenario(name)[0] for name in scenario_names])
     responses = _acceptance_response_masks()
     active = np.stack([responses[name] for name in scenario_names])
+    P = make_params(rng, n_accept, RL['DR']['STRENGTH'] if strength is None else strength)
     acceptance = _episode(
-        O.product_params(O.BASE_PRODUCT, n_accept), disturbances, active,
+        P, disturbances, active,
         rng.standard_normal((n_accept, T_TOTAL, N_PARAMS)), np.ones(n_accept),
-        scenario_names.tolist(), responses_verified=True,
+        scenario_names.tolist(),
     )
     n_random = int(n) - n_accept
     if not n_random:

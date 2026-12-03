@@ -124,12 +124,28 @@ def onset(D):
     return int(nz[0]) if len(nz) else 40
 
 
-def simulate_batch(product, D, noise, regulator=None, P=None):
+def simulate_batch(product, D, noise, regulator=None, P=None, product_switch=None,
+                   regulator_factory=None):
     B = D.shape[0]
     env = PlantBatch(P if P is not None else O.product_params(product, B), D, noise)
     if regulator is not None:
         regulator.reset(B)
-    for t in range(T_TOTAL):
+    if product_switch is not None:
+        switch_tick, next_product = product_switch
+        switch_tick = int(switch_tick)
+        if not 0 < switch_tick < env.T:
+            raise ValueError(f"Такт смены изделия должен быть в диапазоне (0, {env.T}), получено {switch_tick}")
+        if next_product == product:
+            raise ValueError("Новое изделие должно отличаться от исходного")
+    else:
+        switch_tick, next_product = None, None
+
+    for t in range(env.T):
+        if t == switch_tick:
+            env.switch_product(O.product_params(next_product, B))
+            if regulator_factory is not None:
+                regulator = regulator_factory(next_product)
+                regulator.reset(B)
         env.step(regulator.act(env.N[:, t], t) if regulator is not None
                  else np.zeros((B, N_PARAMS)))
     return env
