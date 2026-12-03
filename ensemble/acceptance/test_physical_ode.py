@@ -746,12 +746,10 @@ def test_supported_entrypoints_use_the_batched_ode_controller():
 
 
 def test_legacy_plant_entrypoints_report_retirement():
-    import importlib
-    import pytest
+    import importlib.util
 
     for module_name in ('plant_layer', 'fastsim'):
-        with pytest.raises(RuntimeError, match='Legacy'):
-            importlib.import_module(module_name)
+        assert importlib.util.find_spec(module_name) is None
 
 
 def test_delta_actor_accepts_previous_command_per_channel():
