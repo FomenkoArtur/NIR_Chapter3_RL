@@ -27,21 +27,33 @@ python run_gui.py
 
 ## Как читать графики
 
-- `K(t)` — динамический суперкритерий МАИ; зелёная полоса `[0,47; 0,53]` — неизменный допуск. Без регулятора в S4 проверяйте, что штатный `K` остаётся в полосе; для шумных прогонов смотрите долю/квантили выходов, а не требуйте невозможного абсолютного нуля при гауссовом шуме.
+- `K(t)` — динамический суперкритерий МАИ; зелёная полоса `[0,47; 0,53]` — неизменный допуск. Приёмка `tools/validate_k.py` разделяет истинный `K` процесса и измеренный `K`; noisy S4 считает эпизод нарушением при хотя бы одном raw-выходе за полосу и требует верхнюю одностороннюю 95%-ю Wilson-границу не выше 5%. Текущие raw измерения этот gate не проходят из-за гауссового шума датчика; см. фактические доли и CI в `docs/DEFENSE_READINESS.md`.
 - `uᵢ(t)` и `Nᵢ(t)` показывают только CNN/RL. `K(t)` и физический `x(t)` сравнивают PID, MPC и CNN/RL; разомкнутый ОУ показывается отдельно как справочный результат.
 - На физическом графике сравнивайте измеренный `x(t)` с заданием `x*(t)` и коридором `x*(t) ± h(t)`. Выход за коридор — нарушение допуска; смотрите, возвращается ли показатель в полосу без большого перерегулирования и постоянного остатка.
 - Вертикальная фиолетовая линия отмечает смену изделия; надпись показывает старое и новое изделие. Это модель непрерывной переналадки, а не холодный рестарт или эксперимент на реальном оборудовании.
 - В таблице проверяйте `Ts`, `IAE`, долю активности/выходов и отдельно проценты снижения IAE CNN/RL относительно PID и MPC. Для формальной оценки используйте `tools.validate_graphs`, а не только визуальное впечатление.
-- Веса МАИ в таблице параметров приведены для `t=0`, начала закалки, конца нагрева/чистового точения и чистового фрезерования; рядом показаны `CR` исходных матриц Саати. Частотная вкладка `Обобщённый Найквист det(I+L)` строит MIMO-обход, а не классическую характеристику Михайлова; все частотные статусы относятся к локальной frozen-time линеаризации.
+- Веса МАИ в таблице параметров приведены для `t=0`, начала закалки, конца нагрева/чистового точения и чистового фрезерования; рядом показаны `CR` исходных матриц Саати. Вкладка `Обобщённый Найквист det(I+L)` строит MIMO-обход; отдельная вкладка `Михайлов` строит характеристический годограф полной локальной замкнутой дискретной модели после билинейного преобразования. Все частотные статусы относятся к локальной frozen-time линеаризации и не гарантируют глобальную устойчивость нелинейного объекта.
 
 Чтобы продемонстрировать перенос одного и того же RL-регулятора при смене изделия, загрузите checkpoint, включите «Смена изделия в этом прогоне», выберите другое изделие и установите такт перехода. Текущий production checkpoint не проходит formal acceptance; это будет видно по метрикам и остаётся ограничением результата.
 
 ## Проверки и приёмка S1–S4
 
 ```powershell
+$env:NIR_DEVICE = 'cpu' # замените на 'auto' на машине с GPU
+python -m pip check
 python -m pytest -q
-python check_rl.py --weights controller_rl.pt
-python -m tools.validate_graphs --no-png --keys shaft --scen S1,S2,S3,S4 --weights controller_rl.pt
+python check_gui.py
+python tools\validate_k.py --noise-seeds 1000 --switch-seeds 100 --seed 62000 --noise-scale 1.0 --weights controller_rl.pt --output diagnostics\k_acceptance.json
+python tools\validate_graphs.py --no-png --keys shaft,flange,housing,axis,new --scen S1,S2,S3,S4 --weights controller_rl.pt
+# Команда ниже требует локально созданный candidate-файл; он не хранится в Git.
+python tools\validate_graphs.py --no-png --keys shaft,flange,housing,axis,new --scen S1,S2,S3,S4 --weights controller_rl_step4_cv_candidate.pt
+python tools\evaluate_scalability.py --weights controller_rl.pt --seeds 20261206,20261207,20261208 --candidates 384 --no-frequency --output diagnostics\scalability_production_final.json
+python tools\evaluate_scalability.py --weights controller_rl_step4_cv_candidate.pt --seeds 20261206,20261207,20261208 --candidates 384 --no-frequency --output diagnostics\scalability_step4_cv_candidate_verified.json
 ```
 
-`check_rl.py` печатает поканальные результаты; `tools.validate_graphs` выполняет формальные сценарные и локальные частотные gates. Код завершения `1`/строка `FAIL` означает, что загруженный регулятор не прошёл критерии. Не интерпретируйте прохождение unit-тестов как прохождение приёмки RL.
+`tools.validate_k.py` и `tools.validate_graphs.py` возвращают exit code `1` при gate FAIL; текущие production и validation-selected candidate ожидаемо FAIL, и их результаты не следует заменять непрошедшими весами. Тесты кода проверяют реализацию, но не доказывают качество регулятора, калибровку цифровой модели или выполнение CUDA на GPU.
+Повторная проверка `controller_rl_step4_cv_candidate.pt` от 04.12.2026 подтвердила FAIL S1–S4 и локальной устойчивости; подробные числа и raw-K шумовой reference приведены в [`docs/SCALABILITY_EXPERIMENT.md`](docs/SCALABILITY_EXPERIMENT.md). Обучение приостановлено: raw-K event gate даёт 751/1000 выходов даже у безрегуляторного reference, поэтому перед новым обучением нужно согласовать измерительную постановку.
+Результаты разрешённых SPC/modal этапов 1–2: [`docs/STAGE1_2_SPC_MODAL_REPORT.md`](docs/STAGE1_2_SPC_MODAL_REPORT.md). Feasibility-first LQI проверка и свежая SPC-калибровка: [`docs/STAGE3_FEASIBILITY_REPORT.md`](docs/STAGE3_FEASIBILITY_REPORT.md); LQI feasibility завершилась FAIL, EWMA остаётся report-only. Stage 4 подготовлен как benchmark/план гибрида без обучения; residual CNN ещё не обучалась.
+Команду `validate_graphs.py` для `controller_rl_step4_cv_candidate.pt` выполняйте, только если отдельный candidate-файл создан локально; этот файл игнорируется Git и не является production checkpoint.
+
+Подготовка residual-CNN без запуска обучения: [`docs/STAGE4_HYBRID_BENCHMARK.md`](docs/STAGE4_HYBRID_BENCHMARK.md), draft-план и решения, требующие утверждения до обучения: [`docs/STAGE4_TRAINING_PLAN.md`](docs/STAGE4_TRAINING_PLAN.md). Provenance существующих весов (54 `.pt`, SHA-256; конфигурации/seed неизвестны): [`diagnostics/checkpoint_provenance.json`](diagnostics/checkpoint_provenance.json). Пятизерновой hybrid JSON — историческая диагностика, не статистический вывод; будущий benchmark по умолчанию использует 40 парных повторов и требует заранее согласованных non-inferiority margins и доли закрытия разрыва.

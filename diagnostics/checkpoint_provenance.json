@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "inventory_scope": "all project .pt files outside VCS/virtual-environment/cache directories",
+  "deserialization_performed": false,
+  "checkpoint_count": 54,
+  "current_code_context_hashes": {
+    "config_rl.py": {
+      "sha256": "e5814c65ccfc3371b1e865218c3ad0e4ce374b633f5c6377fe0e9355b7810d8d",
+      "role": "current repository snapshot only; not evidence of training configuration"
+    },
+    "config_rl_ode.py": {
+      "sha256": "f070a33e6f863981113841f7fad117e7487d11f67b2141c5808b30b5664be6ca",
+      "role": "current repository snapshot only; not evidence of training configuration"
+    },
+    "rl_core_ode.py": {
+      "sha256": "4ee99fb0a799d979a175b69ea9eb881fb48d8859c636ac6ebd51bfaa3100d245",
+      "role": "current repository snapshot only; not evidence of training configuration"
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "controller_rl.pt",
+      "size_bytes": 1265566,
+      "sha256": "dc5992a20417295576046e8b46daeb4a3261279c508b8403a2ba00628560dfc2",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_candidate.pt",
+      "size_bytes": 1265980,
+      "sha256": "527eda7b1d382922ff98698b609c3418b25a5f5ac8bdb9b2c6bbffa1158c3bff",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_candidate_ckpt.pt",
+      "size_bytes": 1265067,
+      "sha256": "115f19a03ea835c89c87141222211a2efc3ac7b923fd1b19f14b698868e6bae3",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_chanadv_20.pt",
+      "size_bytes": 1266015,
+      "sha256": "d045fd31496976a0612f2a62515cadfcac3f0017a92e7c5a20eed669bffb8800",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_chanadv_ckpt.pt",
+      "size_bytes": 1264997,
+      "sha256": "c53115d669beb4d5d32d837a081e887a6c7262a9b24cd0a6f505df497041f85c",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_ckpt.pt",
+      "size_bytes": 1264653,
+      "sha256": "16b502be0bd6ae22b33028096f09058071aabf5c9ac4246cf45b338f17c96870",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_defense_candidate.pt",
+      "size_bytes": 1266260,
+      "sha256": "63768b461d36d72be868cc6da1d4d2d50d7b9e80a55f1691b151a78b813f48c0",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_defense_ckpt.pt",
+      "size_bytes": 1264997,
+      "sha256": "225b04101a7f9749bdbeadfc32f4fe4449b53a4a64e8f48feed27eaa0a0d3c64",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_exact_distill.pt",
+      "size_bytes": 1266120,
+      "sha256": "0246b766f6279845059d8a900bef1715f2c134a297d258792af43e44b8a7721d",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_experiment.pt",
+      "size_bytes": 1266015,
+      "sha256": "a4d1129c231ce2bc213d1b6ca4e5c58a7dba029abaac081be8a85214adf24a50",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_experiment_ckpt.pt",
+      "size_bytes": 1265102,
+      "sha256": "6d7ddfd24c8d97ecceda2bc245dcb62d9c3adc8bc98895d2ab6b228864537643",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_finetune2.pt",
+      "size_bytes": 1265980,
+      "sha256": "7d798731cc7427a9470119a59669810c4df169316a37348ccbcf83f35755c234",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_finetune2_ckpt.pt",
+      "size_bytes": 1265067,
+      "sha256": "22bf32925eb6b761262920efea02fb4ace5a7944c41e0128b10e3dc376c866f2",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_fixed_norm_50.pt",
+      "size_bytes": 1266120,
+      "sha256": "e41ab30d7699168840ff1841cd543447167f70f6f1c8010aa5ec4aae9eb31ce3",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_fixed_norm_ckpt.pt",
+      "size_bytes": 1265102,
+      "sha256": "ab42ac79c33720d4db5ca972245d622eae029ba25080c1d5334fe9daddd33041",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_pid_distill_candidate.pt",
+      "size_bytes": 1269408,
+      "sha256": "7ebe9d7c70ef67f55b86de5163b7eb6742711654e839739064d341e306af83fb",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_pid_distill_ppo_candidate.pt",
+      "size_bytes": 1267116,
+      "sha256": "ec5281ad6b5d3e20fdfeaa38e8803dc8567e65fc3c2a8ab566d3fb22aadadb2e",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_pid_distill_ppo_ckpt.pt",
+      "size_bytes": 1265853,
+      "sha256": "8c35cd0809ff04ab0739b2c5fc7088dfcd25909cee699a23164a47f430d670de",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_plan_imitation.pt",
+      "size_bytes": 1266155,
+      "sha256": "65434b18d758c5628cba9a85d5b74067514c6e9a4a77b0c42a1ff96cd686f8be",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_plan_ppo.pt",
+      "size_bytes": 1265945,
+      "sha256": "3f33ea9f3ff72b242d21a0f5dcad7b7dc6f4b672da8a305e0c034b9e4ddd7a43",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_plan_ppo_ckpt.pt",
+      "size_bytes": 1265032,
+      "sha256": "2f5ad76116ff847e2e708aaa22d1cf4e489b623aeef6c3b1004d57b4d3bd7181",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_plan_threads1.pt",
+      "size_bytes": 1266120,
+      "sha256": "61f5621e81abc7b9c6cfa94530ff56dc9de93cad4bd5a5fbe7269197fc54d4b4",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_plan_threads1_ckpt.pt",
+      "size_bytes": 1265207,
+      "sha256": "9656b999301d2e02931bd4fcb2fa618c706b8531ed8240673d1484914fb70bd1",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_prev.pt",
+      "size_bytes": 713105,
+      "sha256": "aa5a2d02a3a53178397db7a15bd84a4b6b28a3a656569e72f07da07725c003e1",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_reward_candidate.pt",
+      "size_bytes": 1266225,
+      "sha256": "0eb996a659cb90abf57086fe35fc88f5e36f9bc6427152d2cf88c5c0108def25",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_reward_ckpt.pt",
+      "size_bytes": 1264962,
+      "sha256": "5d300360000bdbbaf204a09a4d86974cbc922d9cbe4e26b59093af18a413e91f",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_reward_finetune_candidate.pt",
+      "size_bytes": 1266540,
+      "sha256": "7d2345bda829d9b892320c3dc8d8b7fba3072cac4560e1872c4c4dddbe5594dc",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_reward_finetune_ckpt.pt",
+      "size_bytes": 1265277,
+      "sha256": "e03cfdd531f93cd7038549a6608c2967ba7a719ac4e86a4eecabbb603b5b0f17",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_reward_lr1e4_candidate.pt",
+      "size_bytes": 1266435,
+      "sha256": "af769cdc7a7e13a8910646f6265e5ee32488ed8936a39af7cbbd98386de91232",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_reward_lr1e4_ckpt.pt",
+      "size_bytes": 1265172,
+      "sha256": "2ca013cc2a0a31f51482bc257a674301ba25cf6a2f10e51a9decb8e3d90ac90e",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_s4fix.pt",
+      "size_bytes": 1265776,
+      "sha256": "af2af71bf13c63b9394d9fc21db4753029a6c5bdfcf889cea0601287410bf5fc",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_s4fix_ckpt.pt",
+      "size_bytes": 1264927,
+      "sha256": "ef0947af2269d99c79e234354c003ef300c468808fcc0799a09da0750c75fe93",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_step4_candidate.pt",
+      "size_bytes": 1269198,
+      "sha256": "3c6ef3d6fab42c1354959d5d2efe22ed371fddd1e4676414580596d50477d08e",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_step4_cv_candidate.pt",
+      "size_bytes": 1270583,
+      "sha256": "0e0e0abc68d346edfc8cf21918cf1733e713a805c0ae743af32a7bd521c5cc40",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_step4_cv_ppo_candidate.pt",
+      "size_bytes": 1267011,
+      "sha256": "3f4e8ebd63ab3518d58eba8609453b64788753ced92129b9755759193e33680e",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_step4_cv_ppo_ckpt.pt",
+      "size_bytes": 1265748,
+      "sha256": "75491b730729d513fcd189282f4ca78d7c7a5b5c3ca02c4848e51db9ab406965",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_step4_smoke.pt",
+      "size_bytes": 1268994,
+      "sha256": "c4cffc25e60f52d300d70c09a0cd97a846f8ae59a38eef6d87b7468f21119752",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_teacher_distill.pt",
+      "size_bytes": 1266190,
+      "sha256": "913ad6c2da8b0deb594197f3d6fcbb0f28d6028d8e5f5a7f62b95b35d8e1e2ec",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_teacher_distill_ckpt.pt",
+      "size_bytes": 1265277,
+      "sha256": "baa637fbea6fbbf66064fa973d0eb96e64d20ffe80ec70c6a8efeb2478a401e7",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_teacher_finetune_20.pt",
+      "size_bytes": 1266330,
+      "sha256": "5aacec80330d60f299796e33b9f20601eade3fb9e2bfa5b0d56d414ffa0a1042",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_teacher_finetune_ckpt.pt",
+      "size_bytes": 1265312,
+      "sha256": "1034194f9270270a9608275fbf645bcdd3ca7cbb6dd3cce0359bef82d6c47402",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_transfer_candidate.pt",
+      "size_bytes": 1266295,
+      "sha256": "67e83144c406383ddf091cf282ab5cf26a4405b3604f4d5330040d6406dd81eb",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_transfer_ckpt.pt",
+      "size_bytes": 1265032,
+      "sha256": "652a7f9ad412a2239b2296fc20c20696b73234386fd17c93f855ddaf1de74eef",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_transfer_imitation.pt",
+      "size_bytes": 1266807,
+      "sha256": "26aaa41bfaf08eac299a92224aeae8561bad8a19548399ff3aa1b70d1c94f2e5",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_transfer_ppo_candidate.pt",
+      "size_bytes": 1267011,
+      "sha256": "e12e005314a86fa31c046d365ade628813c3580e3081c0f50c07d4d150e302ff",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_transfer_ppo_ckpt.pt",
+      "size_bytes": 1265748,
+      "sha256": "5e49e79d6d06cc890ebd98e6b84a4011bd6d7bd82497f1422b01d5b7dba12682",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_u_prev_100.pt",
+      "size_bytes": 1266527,
+      "sha256": "7e28eab6a90fddcf7e7bfbe99db7d938d49f907551e57d8eb6daec09fe544359",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_u_prev_100_ckpt.pt",
+      "size_bytes": 1265678,
+      "sha256": "b80b38551de6775344e370309feb129d533a14e3447a650976c749afc1ea7877",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_u_prev_candidate.pt",
+      "size_bytes": 1266737,
+      "sha256": "5467e53d198dea4694f35755bee6c1a1d23ef11195b4be6468dd19a31f539f37",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_u_prev_finetune.pt",
+      "size_bytes": 1266702,
+      "sha256": "42834a27010e116f3f284ba207c0c9152105dac8f7ee4e09e0ef8de3b6ea4c14",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_u_prev_finetune_ckpt.pt",
+      "size_bytes": 1265853,
+      "sha256": "0580e68496f8afb17a3df047dbad883079ff758d8252a46638d93f86a0d3e5cf",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_u_prev_lr3e4.pt",
+      "size_bytes": 1266597,
+      "sha256": "8fccf3d3178b3148a8bde69dc549bf684039abeab3d210dd40c77de9fff8b847",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "controller_rl_u_prev_lr3e4_ckpt.pt",
+      "size_bytes": 1265748,
+      "sha256": "91d4252154d4f50fc81b9f38e42a3ff2a5de899ee98b39b81f8d13e50aabf170",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    },
+    {
+      "path": "tuned/controller_rl.pt",
+      "size_bytes": 249453,
+      "sha256": "2643cc674875398c68327d7a0e2069fdba8b0cf72657a3c3c03d65ea67424d07",
+      "training_configuration": null,
+      "random_seeds": null,
+      "training_run_id": null,
+      "provenance_status": "UNVERIFIED_LEGACY_ARTIFACT",
+      "allowed_use": "diagnostic comparison only; not accepted as residual-network initialization"
+    }
+  ],
+  "policy": "Existing checkpoint contents are not loaded by this inventory. Unknown training configurations and seeds remain null; files with unverified provenance must not initialize a CNN residual."
+}
