@@ -1,0 +1,1942 @@
+{
+  "study": "statistical dynamic-K and continuous product-switch recovery acceptance",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false
+  },
+  "checkpoint": {
+    "path": "E:\\PycharmProjects\\NIR_RL_Open\\controller_rl.pt",
+    "sha256": "dc5992a20417295576046e8b46daeb4a3261279c508b8403a2ba00628560dfc2"
+  },
+  "acceptance": {
+    "band": [
+      0.47,
+      0.53
+    ],
+    "max_episode_exit_fraction": 0.05,
+    "confidence_level": 0.95,
+    "interval": "one-sided Wilson score upper confidence bound",
+    "event": "at least one measured or true weighted K(t) sample outside the unchanged band per episode",
+    "recovery": "all 8 true outputs within +/-0.03 for 9 consecutive ticks and remain in band through episode end",
+    "switch_gate": "one-sided 95% Wilson UCB <= 5% for output-recovery failures and post-switch K exits"
+  },
+  "s4_results": [
+    {
+      "product_key": "shaft",
+      "product": "Вал Ø32, сталь 45",
+      "controller": "none",
+      "noise_seed_start": 61000,
+      "noise_seeds": 12,
+      "noise_scale": 1.0,
+      "noise_sha256": "828908291b91701330a8d14ca7de92ac6677cf97f762fc3834dbfca77ef7eac4",
+      "noise_free_true_K": {
+        "episodes": 1,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.7301340512159458
+        },
+        "ticks": 140,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 5.551115123125783e-17,
+        "p99_abs_error_from_G": 8.937295348232428e-17,
+        "minimum": 0.49999999999999994,
+        "maximum": 0.5000000000000001,
+        "passes_5_percent_gate": false
+      },
+      "noisy_measured_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 11,
+        "episode_exit_fraction": 0.9166666666666666,
+        "wilson_95_one_sided": {
+          "lower": 0.6988317205601311,
+          "upper": 0.9811839504836382
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.013095238095238096,
+        "p95_abs_error_from_G": 0.0229688343497971,
+        "p99_abs_error_from_G": 0.03202884028071783,
+        "minimum": 0.4588547188922887,
+        "maximum": 0.5458498914253735,
+        "passes_5_percent_gate": false
+      },
+      "noisy_true_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.18398119474747693
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 5.551115123125783e-17,
+        "p99_abs_error_from_G": 1.1102230246251565e-16,
+        "minimum": 0.49999999999999994,
+        "maximum": 0.5000000000000001,
+        "passes_5_percent_gate": false
+      },
+      "passes_product_gate": false
+    },
+    {
+      "product_key": "shaft",
+      "product": "Вал Ø32, сталь 45",
+      "controller": "PID",
+      "noise_seed_start": 61000,
+      "noise_seeds": 12,
+      "noise_scale": 1.0,
+      "noise_sha256": "828908291b91701330a8d14ca7de92ac6677cf97f762fc3834dbfca77ef7eac4",
+      "noise_free_true_K": {
+        "episodes": 1,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.7301340512159458
+        },
+        "ticks": 140,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 5.551115123125783e-17,
+        "p99_abs_error_from_G": 8.937295348232428e-17,
+        "minimum": 0.49999999999999994,
+        "maximum": 0.5000000000000001,
+        "passes_5_percent_gate": false
+      },
+      "noisy_measured_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 12,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.816018805252523,
+          "upper": 1.0
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.022023809523809525,
+        "p95_abs_error_from_G": 0.025200553263150963,
+        "p99_abs_error_from_G": 0.033150652870868776,
+        "minimum": 0.45789257396458277,
+        "maximum": 0.5458498914253735,
+        "passes_5_percent_gate": false
+      },
+      "noisy_true_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.18398119474747693
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.008830634703581884,
+        "p99_abs_error_from_G": 0.01670266487048876,
+        "minimum": 0.4760671587252683,
+        "maximum": 0.5263290834788402,
+        "passes_5_percent_gate": false
+      },
+      "passes_product_gate": false
+    },
+    {
+      "product_key": "shaft",
+      "product": "Вал Ø32, сталь 45",
+      "controller": "MPC",
+      "noise_seed_start": 61000,
+      "noise_seeds": 12,
+      "noise_scale": 1.0,
+      "noise_sha256": "828908291b91701330a8d14ca7de92ac6677cf97f762fc3834dbfca77ef7eac4",
+      "noise_free_true_K": {
+        "episodes": 1,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.7301340512159458
+        },
+        "ticks": 140,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 5.551115123125783e-17,
+        "p99_abs_error_from_G": 8.937295348232428e-17,
+        "minimum": 0.49999999999999994,
+        "maximum": 0.5000000000000001,
+        "passes_5_percent_gate": false
+      },
+      "noisy_measured_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 11,
+        "episode_exit_fraction": 0.9166666666666666,
+        "wilson_95_one_sided": {
+          "lower": 0.6988317205601311,
+          "upper": 0.9811839504836382
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.013095238095238096,
+        "p95_abs_error_from_G": 0.0229688343497971,
+        "p99_abs_error_from_G": 0.03202884028071783,
+        "minimum": 0.4588547188922887,
+        "maximum": 0.5458498914253735,
+        "passes_5_percent_gate": false
+      },
+      "noisy_true_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.18398119474747693
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 5.551115123125783e-17,
+        "p99_abs_error_from_G": 1.1102230246251565e-16,
+        "minimum": 0.49999999999999994,
+        "maximum": 0.5000000000000001,
+        "passes_5_percent_gate": false
+      },
+      "passes_product_gate": false
+    },
+    {
+      "product_key": "shaft",
+      "product": "Вал Ø32, сталь 45",
+      "controller": "CNN/RL",
+      "noise_seed_start": 61000,
+      "noise_seeds": 12,
+      "noise_scale": 1.0,
+      "noise_sha256": "828908291b91701330a8d14ca7de92ac6677cf97f762fc3834dbfca77ef7eac4",
+      "noise_free_true_K": {
+        "episodes": 1,
+        "episodes_with_any_excursion": 1,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.2698659487840541,
+          "upper": 0.9999999999999999
+        },
+        "ticks": 140,
+        "tick_exit_fraction": 0.03571428571428571,
+        "p95_abs_error_from_G": 0.02798069954429793,
+        "p99_abs_error_from_G": 0.03978290344709219,
+        "minimum": 0.4577110606488252,
+        "maximum": 0.5361655955084428,
+        "passes_5_percent_gate": false
+      },
+      "noisy_measured_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 12,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.816018805252523,
+          "upper": 1.0
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.12321428571428572,
+        "p95_abs_error_from_G": 0.041601415526900776,
+        "p99_abs_error_from_G": 0.057414813709631314,
+        "minimum": 0.43057319877506356,
+        "maximum": 0.5879018579194668,
+        "passes_5_percent_gate": false
+      },
+      "noisy_true_K": {
+        "episodes": 12,
+        "episodes_with_any_excursion": 11,
+        "episode_exit_fraction": 0.9166666666666666,
+        "wilson_95_one_sided": {
+          "lower": 0.6988317205601311,
+          "upper": 0.9811839504836382
+        },
+        "ticks": 1680,
+        "tick_exit_fraction": 0.07797619047619048,
+        "p95_abs_error_from_G": 0.03590197485077492,
+        "p99_abs_error_from_G": 0.05364354137889225,
+        "minimum": 0.4381926115185202,
+        "maximum": 0.5693007036014603,
+        "passes_5_percent_gate": false
+      },
+      "passes_product_gate": false
+    }
+  ],
+  "product_switch_results": [
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 9,
+        "episode_exit_fraction": 0.9,
+        "wilson_95_one_sided": {
+          "lower": 0.6522813326641417,
+          "upper": 0.977365091269133
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.02142857142857143,
+        "p95_abs_error_from_G": 0.026325193264570432,
+        "p99_abs_error_from_G": 0.03346109923375621,
+        "minimum": 0.4573313355602208,
+        "maximum": 0.537425529811891,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.010287650957682585,
+        "p99_abs_error_from_G": 0.012126138377163835,
+        "minimum": 0.4889394273388679,
+        "maximum": 0.519561897950291,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "flange",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Фланец Ø80, сталь 40Х",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 571000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "2753e5dc15c1880a4ca1a7485838aefe914e6f53fcbad75efa6f01435c8734f0",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.10142857142857142,
+        "p95_abs_error_from_G": 0.03433397004677716,
+        "p99_abs_error_from_G": 0.03993645376376768,
+        "minimum": 0.4781827834458715,
+        "maximum": 0.5488521339623289,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.016608110475034587,
+        "p99_abs_error_from_G": 0.01720531787739943,
+        "minimum": 0.5,
+        "maximum": 0.518450592071056,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "flange",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Фланец Ø80, сталь 40Х",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 571000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "2753e5dc15c1880a4ca1a7485838aefe914e6f53fcbad75efa6f01435c8734f0",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.06,
+        "p95_abs_error_from_G": 0.03063994649743668,
+        "p99_abs_error_from_G": 0.04299090558793303,
+        "minimum": 0.4471060885537834,
+        "maximum": 0.5325644386637104,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 1,
+        "episode_exit_fraction": 0.1,
+        "wilson_95_one_sided": {
+          "lower": 0.02263490873086721,
+          "upper": 0.34771866733585843
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.01,
+        "p95_abs_error_from_G": 0.020764879619583024,
+        "p99_abs_error_from_G": 0.02837593208237996,
+        "minimum": 0.4654598499334751,
+        "maximum": 0.5210996120432195,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "flange",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Фланец Ø80, сталь 40Х",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 571000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "2753e5dc15c1880a4ca1a7485838aefe914e6f53fcbad75efa6f01435c8734f0",
+      "controller": "CNN/RL"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 8,
+        "recovery_failure_fraction": 0.2,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.06855798773753208,
+          "upper": 0.4592071943125122
+        },
+        "recovery_tick_from_episode_start": [
+          106,
+          111,
+          null,
+          124,
+          99,
+          107,
+          110,
+          107,
+          null,
+          109
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.05857142857142857,
+        "p95_abs_error_from_G": 0.03277126062543829,
+        "p99_abs_error_from_G": 0.09425146029525922,
+        "minimum": 0.38815469017978943,
+        "maximum": 0.5408588901691113,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.024605014216253517,
+        "p99_abs_error_from_G": 0.10001853642438387,
+        "minimum": 0.39973920878877267,
+        "maximum": 0.5168752813985007,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "flange",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Фланец Ø80, сталь 40Х",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 571010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "6ec22c1ed34407bbc9bf9fb48bd539ff0204eaacb77da6ebb6a9c943ecf98f68",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 10,
+        "recovery_failure_fraction": 0.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "recovery_tick_from_episode_start": [
+          108,
+          116,
+          116,
+          106,
+          102,
+          120,
+          122,
+          122,
+          107,
+          118
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.05714285714285714,
+        "p95_abs_error_from_G": 0.03278953329864277,
+        "p99_abs_error_from_G": 0.09378165984290658,
+        "minimum": 0.3885672416896748,
+        "maximum": 0.5383909019654165,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.013000961554372834,
+        "p99_abs_error_from_G": 0.0996418381133691,
+        "minimum": 0.4000966835412319,
+        "maximum": 0.5146068902147982,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.031964285714285716,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "flange",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Фланец Ø80, сталь 40Х",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 571010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "6ec22c1ed34407bbc9bf9fb48bd539ff0204eaacb77da6ebb6a9c943ecf98f68",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.10571428571428572,
+        "p95_abs_error_from_G": 0.04643656391608438,
+        "p99_abs_error_from_G": 0.09597113877624726,
+        "minimum": 0.38809928387875003,
+        "maximum": 0.5436997694444559,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.055714285714285716,
+        "p95_abs_error_from_G": 0.032641315867166766,
+        "p99_abs_error_from_G": 0.10022622200978135,
+        "minimum": 0.3995975431318956,
+        "maximum": 0.5323676391420626,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "flange",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Фланец Ø80, сталь 40Х",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 571010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "6ec22c1ed34407bbc9bf9fb48bd539ff0204eaacb77da6ebb6a9c943ecf98f68",
+      "controller": "CNN/RL"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 8,
+        "episode_exit_fraction": 0.8,
+        "wilson_95_one_sided": {
+          "lower": 0.540792805687488,
+          "upper": 0.931442012262468
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.024285714285714285,
+        "p95_abs_error_from_G": 0.025605028169055143,
+        "p99_abs_error_from_G": 0.03296504023890293,
+        "minimum": 0.4662208128551722,
+        "maximum": 0.539319719780676,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.011723355863589125,
+        "p99_abs_error_from_G": 0.015104372065468176,
+        "minimum": 0.48822423050878866,
+        "maximum": 0.5195115860016962,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0005357142857142857,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "housing",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Корпус, сталь 20",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 581000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "4540e84a47cda78c28b74741d3a686ef596e63396838d3556c3c90a196b5be57",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.07142857142857142,
+        "p95_abs_error_from_G": 0.03187239837283479,
+        "p99_abs_error_from_G": 0.03812069065018369,
+        "minimum": 0.47715226566531865,
+        "maximum": 0.5499257931427746,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.01670882346534624,
+        "p99_abs_error_from_G": 0.017433555135832064,
+        "minimum": 0.5,
+        "maximum": 0.5178723797320404,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "housing",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Корпус, сталь 20",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 581000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "4540e84a47cda78c28b74741d3a686ef596e63396838d3556c3c90a196b5be57",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 8,
+        "episode_exit_fraction": 0.8,
+        "wilson_95_one_sided": {
+          "lower": 0.540792805687488,
+          "upper": 0.931442012262468
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.10714285714285714,
+        "p95_abs_error_from_G": 0.03811392348759808,
+        "p99_abs_error_from_G": 0.05837724161506252,
+        "minimum": 0.4161617458594871,
+        "maximum": 0.5583503550271783,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 5,
+        "episode_exit_fraction": 0.5,
+        "wilson_95_one_sided": {
+          "lower": 0.2692718211382672,
+          "upper": 0.7307281788617328
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04857142857142857,
+        "p95_abs_error_from_G": 0.02962694326582497,
+        "p99_abs_error_from_G": 0.05985485061421621,
+        "minimum": 0.422627656433621,
+        "maximum": 0.5467876516453081,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "housing",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Корпус, сталь 20",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 581000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "4540e84a47cda78c28b74741d3a686ef596e63396838d3556c3c90a196b5be57",
+      "controller": "CNN/RL"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 7,
+        "recovery_failure_fraction": 0.3,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.1268765839031979,
+          "upper": 0.5583002041301649
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          119,
+          95,
+          89,
+          86,
+          null,
+          null,
+          128,
+          94,
+          89
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.02803530447975993,
+        "p99_abs_error_from_G": 0.06731520550234496,
+        "minimum": 0.4149971168317732,
+        "maximum": 0.537531731185334,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.041428571428571426,
+        "p95_abs_error_from_G": 0.018206401151571915,
+        "p99_abs_error_from_G": 0.07417802843804139,
+        "minimum": 0.425011995962687,
+        "maximum": 0.5213905675152207,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "housing",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Корпус, сталь 20",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 581010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "baf4bd4f96bc1707c1c7cb9d7d39edf286df2f923413acc1abf4539effd84aec",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 5,
+        "recovery_failure_fraction": 0.5,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.2692718211382672,
+          "upper": 0.7307281788617328
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          128,
+          130,
+          null,
+          131,
+          null,
+          130,
+          null,
+          null,
+          131
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04857142857142857,
+        "p95_abs_error_from_G": 0.02980452812058751,
+        "p99_abs_error_from_G": 0.06573326417735342,
+        "minimum": 0.41618317802750404,
+        "maximum": 0.5385897061786281,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.02071517503255118,
+        "p99_abs_error_from_G": 0.0729374562900783,
+        "minimum": 0.42644090084832453,
+        "maximum": 0.5077517229552136,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.020714285714285713,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "housing",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Корпус, сталь 20",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 581010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "baf4bd4f96bc1707c1c7cb9d7d39edf286df2f923413acc1abf4539effd84aec",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.1357142857142857,
+        "p95_abs_error_from_G": 0.0430801957659151,
+        "p99_abs_error_from_G": 0.0702022397395075,
+        "minimum": 0.4146164189748033,
+        "maximum": 0.5582873631269922,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.09285714285714286,
+        "p95_abs_error_from_G": 0.041396580988843336,
+        "p99_abs_error_from_G": 0.07471973163418083,
+        "minimum": 0.4248152619868978,
+        "maximum": 0.5416849857287636,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "housing",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Корпус, сталь 20",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 581010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "baf4bd4f96bc1707c1c7cb9d7d39edf286df2f923413acc1abf4539effd84aec",
+      "controller": "CNN/RL"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 6,
+        "episode_exit_fraction": 0.6,
+        "wilson_95_one_sided": {
+          "lower": 0.3516385978601219,
+          "upper": 0.8057730081231969
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.011428571428571429,
+        "p95_abs_error_from_G": 0.0250884533658759,
+        "p99_abs_error_from_G": 0.03039599178670572,
+        "minimum": 0.47236922255613273,
+        "maximum": 0.5417478054096265,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.012940734421534998,
+        "p99_abs_error_from_G": 0.019608545726616543,
+        "minimum": 0.4866200194652487,
+        "maximum": 0.5295041753216335,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0010714285714285715,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "axis",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Ось Ø60, сталь 45",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 591000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "9957e31710f7273a26f93f6a91306c27297c0ef5c9ce734682b5d0b5892b1266",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.05285714285714286,
+        "p95_abs_error_from_G": 0.030151617367009585,
+        "p99_abs_error_from_G": 0.037169631743253585,
+        "minimum": 0.47578787772221154,
+        "maximum": 0.5419412638626028,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.016683813966811106,
+        "p99_abs_error_from_G": 0.017426559062848346,
+        "minimum": 0.5,
+        "maximum": 0.5179484695675077,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "axis",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Ось Ø60, сталь 45",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 591000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "9957e31710f7273a26f93f6a91306c27297c0ef5c9ce734682b5d0b5892b1266",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 9,
+        "episode_exit_fraction": 0.9,
+        "wilson_95_one_sided": {
+          "lower": 0.6522813326641417,
+          "upper": 0.977365091269133
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04857142857142857,
+        "p95_abs_error_from_G": 0.029587037997582652,
+        "p99_abs_error_from_G": 0.039087390538060526,
+        "minimum": 0.45342941597642583,
+        "maximum": 0.5305356770726922,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.01852076987400674,
+        "p99_abs_error_from_G": 0.023001583590887293,
+        "minimum": 0.47438425567618414,
+        "maximum": 0.5116337891985976,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "axis",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Ось Ø60, сталь 45",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 591000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "9957e31710f7273a26f93f6a91306c27297c0ef5c9ce734682b5d0b5892b1266",
+      "controller": "CNN/RL"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 2,
+        "recovery_failure_fraction": 0.8,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.540792805687488,
+          "upper": 0.931442012262468
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          90,
+          null,
+          null,
+          null,
+          null,
+          95,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04857142857142857,
+        "p95_abs_error_from_G": 0.029656937304768358,
+        "p99_abs_error_from_G": 0.07065679263297243,
+        "minimum": 0.40920086095007496,
+        "maximum": 0.5421685882177882,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.015954668068255937,
+        "p99_abs_error_from_G": 0.07969682257281598,
+        "minimum": 0.41968608174051697,
+        "maximum": 0.5158659506913841,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "axis",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Ось Ø60, сталь 45",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 591010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "00aaa2f3a6b8e4ac4bb61a71704b8d2657bdb0d715299332551f7ccb9005cbbc",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 10,
+        "recovery_failure_fraction": 0.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "recovery_tick_from_episode_start": [
+          129,
+          130,
+          127,
+          129,
+          126,
+          124,
+          119,
+          129,
+          130,
+          127
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04857142857142857,
+        "p95_abs_error_from_G": 0.0290694534253574,
+        "p99_abs_error_from_G": 0.0688576016161278,
+        "minimum": 0.4103791774730835,
+        "maximum": 0.5364609867159049,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.019501656314452633,
+        "p99_abs_error_from_G": 0.07843320691889055,
+        "minimum": 0.42111355359028635,
+        "maximum": 0.508641461231066,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.03464285714285714,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "axis",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Ось Ø60, сталь 45",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 591010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "00aaa2f3a6b8e4ac4bb61a71704b8d2657bdb0d715299332551f7ccb9005cbbc",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.13,
+        "p95_abs_error_from_G": 0.044465813556661495,
+        "p99_abs_error_from_G": 0.07561899177368095,
+        "minimum": 0.4089841445844492,
+        "maximum": 0.5303887356052741,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.07285714285714286,
+        "p95_abs_error_from_G": 0.041432412683400616,
+        "p99_abs_error_from_G": 0.08025750505202961,
+        "minimum": 0.4190253368446625,
+        "maximum": 0.5225611318148695,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "axis",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Ось Ø60, сталь 45",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 591010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "00aaa2f3a6b8e4ac4bb61a71704b8d2657bdb0d715299332551f7ccb9005cbbc",
+      "controller": "CNN/RL"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.037142857142857144,
+        "p95_abs_error_from_G": 0.027367677179677644,
+        "p99_abs_error_from_G": 0.0365106144370211,
+        "minimum": 0.4634968892543456,
+        "maximum": 0.5436707636509424,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 1,
+        "episode_exit_fraction": 0.1,
+        "wilson_95_one_sided": {
+          "lower": 0.02263490873086721,
+          "upper": 0.34771866733585843
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.004285714285714286,
+        "p95_abs_error_from_G": 0.016540303162755236,
+        "p99_abs_error_from_G": 0.025747417200114003,
+        "minimum": 0.47901655718553315,
+        "maximum": 0.5369006788188606,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "new",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Вал Ø40, сталь 40Х (новая)",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 601000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "d72c423e2f01b3f1398283508b18ddf37d8c6c588dc7efb214cf74fc8f34409a",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.07428571428571429,
+        "p95_abs_error_from_G": 0.03244424748430482,
+        "p99_abs_error_from_G": 0.03830808099387324,
+        "minimum": 0.4805320386149208,
+        "maximum": 0.5485278812648888,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 0,
+        "episode_exit_fraction": 0.0,
+        "wilson_95_one_sided": {
+          "lower": 0.0,
+          "upper": 0.21294197008340698
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.0,
+        "p95_abs_error_from_G": 0.016713835584130726,
+        "p99_abs_error_from_G": 0.017341161599833007,
+        "minimum": 0.5,
+        "maximum": 0.5180315060698919,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "new",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Вал Ø40, сталь 40Х (новая)",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 601000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "d72c423e2f01b3f1398283508b18ddf37d8c6c588dc7efb214cf74fc8f34409a",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 9,
+        "episode_exit_fraction": 0.9,
+        "wilson_95_one_sided": {
+          "lower": 0.6522813326641417,
+          "upper": 0.977365091269133
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.09,
+        "p95_abs_error_from_G": 0.035291755407401613,
+        "p99_abs_error_from_G": 0.046818176053086816,
+        "minimum": 0.44734686525703216,
+        "maximum": 0.5659699214799407,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 3,
+        "episode_exit_fraction": 0.3,
+        "wilson_95_one_sided": {
+          "lower": 0.1268765839031979,
+          "upper": 0.5583002041301649
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.03142857142857143,
+        "p95_abs_error_from_G": 0.02593712358651597,
+        "p99_abs_error_from_G": 0.03310475928109915,
+        "minimum": 0.4664483770592251,
+        "maximum": 0.5445230909962809,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "new",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Вал Ø40, сталь 40Х (новая)",
+      "scenario": "S1",
+      "switch_tick": 70,
+      "seed_start": 601000,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "d72c423e2f01b3f1398283508b18ddf37d8c6c588dc7efb214cf74fc8f34409a",
+      "controller": "CNN/RL"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 5,
+        "recovery_failure_fraction": 0.5,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.2692718211382672,
+          "upper": 0.7307281788617328
+        },
+        "recovery_tick_from_episode_start": [
+          81,
+          89,
+          86,
+          null,
+          null,
+          null,
+          91,
+          null,
+          83,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.05857142857142857,
+        "p95_abs_error_from_G": 0.0321576309620716,
+        "p99_abs_error_from_G": 0.08313753993772423,
+        "minimum": 0.38577310400005904,
+        "maximum": 0.548500860476396,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.014702248577993234,
+        "p99_abs_error_from_G": 0.08615788798403771,
+        "minimum": 0.41357705055680294,
+        "maximum": 0.519897459749785,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "new",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Вал Ø40, сталь 40Х (новая)",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 601010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "25a9ca3d450252ab7f84e8e265947b8c7b8a8311c963d4edee88c6b44f2e5895",
+      "controller": "PID"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 9,
+        "recovery_failure_fraction": 0.1,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.02263490873086721,
+          "upper": 0.34771866733585843
+        },
+        "recovery_tick_from_episode_start": [
+          125,
+          125,
+          119,
+          118,
+          123,
+          null,
+          121,
+          126,
+          122,
+          122
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.054285714285714284,
+        "p95_abs_error_from_G": 0.030310462777389684,
+        "p99_abs_error_from_G": 0.0811226640121003,
+        "minimum": 0.38672067748326544,
+        "maximum": 0.5454127171431584,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.04285714285714286,
+        "p95_abs_error_from_G": 0.015426542830364195,
+        "p99_abs_error_from_G": 0.08492483719456861,
+        "minimum": 0.4143953661828424,
+        "maximum": 0.5089177919192668,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.03785714285714286,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "new",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Вал Ø40, сталь 40Х (новая)",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 601010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "25a9ca3d450252ab7f84e8e265947b8c7b8a8311c963d4edee88c6b44f2e5895",
+      "controller": "MPC"
+    },
+    {
+      "output_recovery": {
+        "episodes": 10,
+        "episodes_recovered_and_stayed_in_band": 0,
+        "recovery_failure_fraction": 1.0,
+        "recovery_failure_wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "recovery_tick_from_episode_start": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "target": "all 8 true outputs within +/-0.03 tolerance for at least 9 ticks, then remaining in band through episode end",
+        "passes_5_percent_gate": false
+      },
+      "measured_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.09142857142857143,
+        "p95_abs_error_from_G": 0.039350503534813536,
+        "p99_abs_error_from_G": 0.0863941190597138,
+        "minimum": 0.3854378374428238,
+        "maximum": 0.5449946396144321,
+        "passes_5_percent_gate": false
+      },
+      "true_K_after_switch": {
+        "episodes": 10,
+        "episodes_with_any_excursion": 10,
+        "episode_exit_fraction": 1.0,
+        "wilson_95_one_sided": {
+          "lower": 0.787058029916593,
+          "upper": 1.0
+        },
+        "ticks": 700,
+        "tick_exit_fraction": 0.047142857142857146,
+        "p95_abs_error_from_G": 0.02816571611708389,
+        "p99_abs_error_from_G": 0.0866929503553102,
+        "minimum": 0.4128560979996263,
+        "maximum": 0.5127168853046566,
+        "passes_5_percent_gate": false
+      },
+      "saturation_fraction_after_switch": 0.0,
+      "passes_switch_gate": false,
+      "source_key": "shaft",
+      "target_key": "new",
+      "source_product": "Вал Ø32, сталь 45",
+      "target_product": "Вал Ø40, сталь 40Х (новая)",
+      "scenario": "S3",
+      "switch_tick": 70,
+      "seed_start": 601010,
+      "episodes": 10,
+      "noise_scale": 1.0,
+      "noise_sha256": "25a9ca3d450252ab7f84e8e265947b8c7b8a8311c963d4edee88c6b44f2e5895",
+      "controller": "CNN/RL"
+    }
+  ],
+  "overall_pass": false
+}
