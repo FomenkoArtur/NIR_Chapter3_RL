@@ -26,6 +26,12 @@
 
 Все сравнения парные: одному profile/scenario/replicate соответствуют одинаковые возмущение, измерительный шум и evaluation seed для fixed PID, RLS-adaptive PID, гибрида, matched/retuned PID и MPC. Matched PID/MPC заранее настраиваются только на отдельном baseline-design seed block. Независимая единица вывода — profile cluster, а не шумовой seed. Для стрессовой цели гибрид сравнивается с fixed shaft PID; matched PID/MPC остаются performance references, не обязательными победителями гибрида.
 
+## Заморозка RLS-PID comparator
+
+RLS параметры выбираются только на четырёх ранее просмотренных development-профилях: `authority_x2p5_delay_3`, `coupling_x4_slow_delay_2`, `combined_authority_coupling_delay_3`, `deadtime_only_final_2`. Grid: `forgetting_factor={0.98,0.99,0.995}`, `adaptation_deadband={0.08,0.12,0.16}`, `excitation_min={0.01,0.02,0.05}`; fixed `scale_bounds=[0.5,2.0]`, covariance `100`, PRBS reference seed `8_250_000`. Каждый из 27 вариантов проходит 9 paired seeds по S1–S4 на тех же входах, что fixed PID.
+
+Development selection score: среднее `log(IAE_RLS / IAE_fixed_PID)` на S1–S3 плюс средняя `FA_RLS − FA_fixed_PID` на S4; tie-break — меньшее FA-различие, затем стабильный порядок grid. Это не acceptance gate. Объём составляет `540,432` RLS transitions, сопоставимо с `533,760` transitions трёх CNN запусков одного варианта. Выбранные параметры сохраняются до любого CNN training и не перенастраиваются по validation/final/control.
+
 ## Предлагаемая оценка и решения руководителя
 
 План — 40 paired seed на сочетание профиля и сценария и не менее 8 независимых profile clusters на механизм после PID-only gap screen. Cluster bootstrap ресэмплирует сначала профили, затем seed внутри профиля. Авторские margins (`IAE ratio ≤1.05`, `FA difference ≤+0.01`, хвостовая static difference `≤+0.005`) и `q_min=0.30` зафиксированы в [`PREREGISTRATION.md`](PREREGISTRATION.md); подтверждение руководителя ожидается.

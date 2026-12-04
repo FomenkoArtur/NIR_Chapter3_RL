@@ -33,10 +33,17 @@
 
 1. Фиксированный PID с коэффициентами вала — основной нижний baseline.
 2. Перенастроенный PID и matched MPC — performance references. Gain tuning разрешён на development, а также на каждой synthetic final plant только как baseline-only oracle с отдельным frozen design seed; это не открывает CNN outcomes и не использует evaluation seeds. На final ни один baseline tuning job не может видеть CNN score.
-3. Адаптивный небесный comparator: PID с онлайн RLS-оценкой локальных ARX-коэффициентов `e[t] = a·e[t−1] + b·u[t−1]` и ограниченным масштабированием `kp/ki/kd`. Черновые начальные параметры: forgetting factor `0.99`, множитель коэффициентов в `[0.5, 2.0]`, зона неадаптации `|e| < 0.12`, минимальное возбуждение `|u| ≥ 0.02`; reference-модель оценивается на frozen tick-40 модели вала отдельным детерминированным PRBS. RLS использует фактически приложенную после delay/slew команду. Окончательный выбор, если потребуется, только на development и до просмотра CNN-результатов. Comparator не использует нейросеть; параметры и reference-модель замораживаются до final.
+3. Адаптивный небесный comparator: PID с онлайн RLS-оценкой локальных ARX-коэффициентов `e[t] = a·e[t−1] + b·u[t−1]` и ограниченным масштабированием `kp/ki/kd`. Reference-модель — frozen tick-40 модель вала с детерминированным PRBS; RLS использует фактически приложенную после delay/slew команду. Параметры выбираются только по зафиксированному development grid ниже, comparator не использует нейросеть и окончательно замораживается до training/final.
 4. CNN residual hybrid: новая политика с нулевой выходной головой, никогда не инициализируемая legacy standalone `.pt`; действие `u = sat/slew(u_PID_shaft + alpha * r_CNN)`. Действуют одинаковые actuator amplitude/slew limits, PID anti-windup и фиксированные residual safety bounds.
 
 Одинаковые profile, сценарий, возмущение, измерительный шум и seed используются для каждого контроллера в паре. Legacy checkpoint provenance неизвестен; такие веса не являются инициализацией residual-CNN.
+
+### RLS-PID: development-only freeze
+
+- Grid: `forgetting_factor ∈ {0.98, 0.99, 0.995}`, `adaptation_deadband ∈ {0.08, 0.12, 0.16}`, `excitation_min ∈ {0.01, 0.02, 0.05}`; всего 27 конфигураций. `scale_bounds=[0.5,2.0]`, `initial_covariance=100`, PRBS reference seed `8_250_000` фиксированы.
+- Только четыре ранее просмотренных development-профиля: `authority_x2p5_delay_3`, `coupling_x4_slow_delay_2`, `combined_authority_coupling_delay_3`, `deadtime_only_final_2`; на каждом S1–S4 используются 9 парных seed из блока `9_700_000` с одним fixed PID и одинаковым измерительным шумом.
+- Выбор: минимизировать `mean(log(IAE_RLS / IAE_fixed_PID))` на S1–S3 плюс `mean(FA_RLS − FA_fixed_PID)` на S4; tie-break — меньшее FA-различие, затем порядок grid. Это development-only способ заморозить comparator, не acceptance criterion.
+- Бюджет: `27 × 4 профиля × 4 сценария × 9 seed × 139 решений = 540,432` RLS environment transitions; fixed PID парные прогоны — только comparator data. Это сопоставимо с тремя CNN-run budget `533,760` transitions. Никакие final/control profile или CNN result не участвуют.
 
 ## Критерии и статистика — авторская фиксация, подтверждение руководителя ожидается
 
