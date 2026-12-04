@@ -24,9 +24,11 @@ STAGE4_TRAIN_MULTIPLIER_RANGE = (0.4, 1.8)
 STAGE4_VALIDATION_EXTRAPOLATION_RANGE = (1.8, 2.2)
 STAGE4_TRAIN_PROFILE_COUNT = 8
 STAGE4_VALIDATION_PROFILE_COUNT = 8
+STAGE4_VALIDATION_CONTROL_PROFILE_COUNT = 8
 STAGE4_TRAIN_PROFILE_SEED = 8_000_000
 STAGE4_VALIDATION_PROFILE_SEED = 8_050_000
-STAGE4_CONTROL_PROFILE_COUNT = 10
+STAGE4_VALIDATION_CONTROL_PROFILE_SEED = 8_060_000
+STAGE4_CONTROL_PROFILE_COUNT = 128
 STAGE4_CONTROL_PROFILE_SEED = 8_150_000
 FINAL_PROFILE_COUNT_PER_MECHANISM = 8
 FINAL_PROFILE_SEED = 8_400_000
@@ -152,6 +154,16 @@ def stage4_profile_registry():
         registry['validation'][name] = randomized_profile(
             validation_rng, name, 'validation', STAGE4_VALIDATION_EXTRAPOLATION_RANGE,
             'fresh_validation_only; mild extrapolation of seen mechanisms')
+
+    validation_control_rng = np.random.default_rng(STAGE4_VALIDATION_CONTROL_PROFILE_SEED)
+    for index in range(STAGE4_VALIDATION_CONTROL_PROFILE_COUNT):
+        name = f'validation_control_{index:02d}'
+        item = randomized_profile(
+            validation_control_rng, name, 'validation', (0.9, 1.1),
+            'fresh_validation_control_candidate; PID-only screening required')
+        item['validation_role'] = 'control_candidate'
+        item['control_screening_required'] = True
+        registry['validation'][name] = item
 
     # These pre-existing recipes have already appeared in development reports;
     # do not recycle their fingerprints as fresh train/validation evidence.

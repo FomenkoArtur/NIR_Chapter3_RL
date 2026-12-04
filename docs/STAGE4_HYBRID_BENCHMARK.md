@@ -26,7 +26,7 @@
 | `validation` | Свежие профили с мягкой экстраполяцией `1,8–2,2` по тем же механизмам и validation-control subset | Только выбор checkpoint/early stopping по авторскому протоколу; не независимый control outcome |
 | `development` | Все ранее просмотренные stress/hard-product профили и прежние фиксированные train/validation recipes | Разработка и настройка comparator; не использовать как независимые final результаты |
 | `final` | 24 новых детерминированных кластера: 8 на каждый механизм — мёртвое время, сильная связь, высокая actuator authority (`×2–3`) | Locked; финальная оценка один раз после заморозки модели/config и явного разрешения |
-| `control` | 5 известных продуктов и 48 свежих nominal-neighbour профилей — кандидаты | Включать `profile × scenario` только после PID-only IAE/static screen на S1/S3; FA и абсолютные gates — отчётные |
+| `control` | 5 известных продуктов и 128 свежих nominal-neighbour профилей — кандидаты | Включать `profile × scenario` только после PID-only IAE/static screen на S1/S3; FA и абсолютные gates — отчётные |
 
 Все ранее опубликованные recipes, включая `deadtime_only_final_2`, перенесены в `development`; они не считаются независимым final holdout. Новые профили имеют отдельные deterministic seed и fingerprints. Все stress-профили — синтетические what-if, не калиброванные по паспорту или данным реального станка. Список профилей, параметры, множители, задержка и rationale входят в отчёт.
 
