@@ -28,7 +28,8 @@ import ode_scenarios as Sc
 import plant_equations as O
 from config import DELTA, G, IDLE_THRESHOLD, N_PARAMS, T_START, T_TOTAL
 from gui.ahp_weights import weighted_k
-from hybrid_controller import PIDCNNResidual as HybridPID, zero_initialize_residual_head
+from hybrid_controller import (PIDCNNResidual as HybridPID, RLSAdaptivePID,
+                               zero_initialize_residual_head)
 from plant_batch import PlantBatch
 from tools.scalability_profiles import stage4_profile_registry
 from tools.spc_shadow import (CONFIDENCE_LEVEL, LAMBDA_GRID, TARGET_FALSE_EPISODE_RATE,
@@ -39,9 +40,10 @@ from tools.validate_k import wilson_interval
 
 SCENARIOS = ('S1', 'S2', 'S3', 'S4')
 SCENARIO_INDEX = {name: index for index, name in enumerate(SCENARIOS)}
-SPLITS = ('train', 'validation', 'final', 'control')
+SPLITS = ('train', 'validation', 'development', 'final', 'control')
 POLICY_NAMES = ('pid_shaft_fixed', 'pid_profile_retuned', 'mpc_shaft_fixed',
-                'mpc_profile_retuned', 'cnn_frozen_standalone', 'pid_shaft_cnn_residual')
+                'mpc_profile_retuned', 'pid_shaft_rls_adaptive',
+                'cnn_frozen_standalone', 'pid_shaft_cnn_residual')
 DEFAULT_JSON = os.path.join(ROOT, 'diagnostics', 'stage4_hybrid_benchmark.json')
 DEFAULT_CSV = os.path.join(ROOT, 'diagnostics', 'stage4_hybrid_benchmark.csv')
 SCHEDULE_LIMIT = 1.0
@@ -55,7 +57,14 @@ DESIGN_SEED = 8_200_000
 EVALUATION_SEED = 8_300_000
 DEFAULT_EVALUATION_REPLICATES = 40
 MIN_INFERENCE_REPLICATES = 30
+MIN_PROFILE_CLUSTERS = 8
 PAIRED_METRICS = ('IAE', 'static', 'Ts', 'OS', 'FA')
+PAIRED_CANDIDATES = ('pid_shaft_rls_adaptive', 'pid_shaft_cnn_residual')
+RLS_FORGETTING_FACTOR = 0.99
+RLS_GAIN_SCALE_BOUNDS = (0.5, 2.0)
+RLS_ADAPTATION_DEADBAND = 0.12
+RLS_EXCITATION_MIN = 0.02
+RLS_REFERENCE_SEED = 8_250_000
 
 
 def _jsonable(value):
@@ -117,6 +126,9 @@ class DelayedActuator:
             requested = self.queue.pop(0)
         self.applied = apply_amplitude_and_slew(
             requested, self.applied, self.amplitude_limit, self.du_limit)
+        observe_applied = getattr(self.controller, 'observe_applied', None)
+        if observe_applied is not None:
+            observe_applied(self.applied)
         return self.applied.copy()
 
 
@@ -291,6 +303,38 @@ def _gains_dict(pid):
     return {key: np.asarray(getattr(pid, key)).tolist() for key in ('kp', 'ki', 'kd')}
 
 
+def nominal_rls_reference(params, seed=RLS_REFERENCE_SEED, samples=512, tick=40):
+    """Fit baseline per-channel ARX coefficients on a frozen nominal linearization.
+
+    This deterministic identification is done on the shaft model only and is
+    never estimated from validation/final episodes or CNN outcomes.
+    """
+    if samples < 32:
+        raise ValueError('RLS reference identification requires at least 32 samples')
+    x_star, states = O.nominal_program(params, T_TOTAL, states=True)
+    h = O.band(x_star)[0]
+    A, Bm, C = O.linearize(params, tick, states[0, tick], h[tick])
+    rng = np.random.default_rng(seed)
+    state_delta = np.zeros((N_PARAMS, O.N_S), dtype=float)
+    previous_output = np.zeros(N_PARAMS, dtype=float)
+    design, target = [], []
+    for _ in range(samples):
+        excitation = rng.choice((-0.15, 0.15), size=N_PARAMS)
+        state_delta = state_delta @ A.T + excitation[:, None] * Bm.T
+        output = np.einsum('ij,ij->i', C, state_delta)
+        design.append(np.column_stack((previous_output, excitation)))
+        target.append(output)
+        previous_output = output
+    design, target = np.stack(design), np.stack(target)
+    reference = np.empty((N_PARAMS, 2), dtype=float)
+    for channel in range(N_PARAMS):
+        reference[channel] = np.linalg.lstsq(design[:, channel, :], target[:, channel], rcond=None)[0]
+    if (not np.isfinite(reference).all()
+            or np.any(np.abs(reference[:, 1]) <= 1e-12)):
+        raise RuntimeError('nominal linearization did not yield finite, identifiable per-channel RLS gains')
+    return reference
+
+
 def _load_base_pid():
     path = os.path.join(ROOT, 'tuned', 'pid_ode.json')
     with open(path, encoding='utf-8') as stream:
@@ -303,7 +347,8 @@ def _onset(disturbance):
     return int(active[0]) if active.size else T_START
 
 
-def _controller_set(profile, fixed_pid, retuned_pid, base_params, cnn_actor, residual_actor=None):
+def _controller_set(profile, fixed_pid, retuned_pid, base_params, cnn_actor,
+                    adaptive_reference, residual_actor=None):
     product = profile.get('product', O.BASE_PRODUCT)
     P = profile['P']
     shaft_pid = _pid(fixed_pid)
@@ -315,6 +360,12 @@ def _controller_set(profile, fixed_pid, retuned_pid, base_params, cnn_actor, res
         'pid_profile_retuned': retuned,
         'mpc_shaft_fixed': shaft_mpc,
         'mpc_profile_retuned': matched_mpc,
+        'pid_shaft_rls_adaptive': RLSAdaptivePID(
+            _pid(fixed_pid), adaptive_reference,
+            forgetting_factor=RLS_FORGETTING_FACTOR,
+            scale_bounds=RLS_GAIN_SCALE_BOUNDS,
+            adaptation_deadband=RLS_ADAPTATION_DEADBAND,
+            excitation_min=RLS_EXCITATION_MIN),
     }
     if cnn_actor is not None:
         import copy
@@ -362,17 +413,22 @@ def _seed(base, profile_index, scenario, replicate):
     return int(base + profile_index * 100_000 + SCENARIO_INDEX[scenario] * 1_000 + replicate)
 
 
-def run_benchmark(splits=('train', 'validation', 'final', 'control'),
+def run_benchmark(splits=('train', 'validation', 'development', 'control'),
                   eval_replicates=DEFAULT_EVALUATION_REPLICATES,
                   calibration_episodes=1000, pid_candidates=128,
                   weights_path=None, calibration_seed=CALIBRATION_SEED,
                   design_seed=DESIGN_SEED, evaluation_seed=EVALUATION_SEED,
-                  selected_scenarios=SCENARIOS, residual_actor=None):
+                  selected_scenarios=SCENARIOS, residual_actor=None,
+                  allow_final=False):
     """Run paired, report-only profile/scenario evaluations; never trains a CNN."""
     if not eval_replicates or eval_replicates < 1 or pid_candidates < 1:
         raise ValueError('replicates and PID candidates must be positive')
     if any(split not in SPLITS for split in splits) or not splits:
         raise ValueError(f'splits must be a non-empty subset of {SPLITS}')
+    if 'final' in splits and not allow_final:
+        raise ValueError('final holdout is locked; pass allow_final=True only after model/config freeze and explicit authorization')
+    if 'final' in splits and residual_actor is None:
+        raise ValueError('final holdout requires the frozen, provenance-tracked residual actor')
     if any(name not in SCENARIOS for name in selected_scenarios):
         raise ValueError(f'scenarios must be selected from {SCENARIOS}')
 
@@ -380,6 +436,7 @@ def run_benchmark(splits=('train', 'validation', 'final', 'control'),
     profiles = [(split, item) for split in splits for item in registry[split].values()]
     fixed_pid, fixed_pid_path = _load_base_pid()
     base_params = O.product_params(O.BASE_PRODUCT, 1)
+    adaptive_reference = nominal_rls_reference(base_params)
     if weights_path:
         import rl_trainer
         _, cnn_ac = rl_trainer.load(weights_path)
@@ -400,6 +457,14 @@ def run_benchmark(splits=('train', 'validation', 'final', 'control'),
             'retuned_pid_design_seed': design_pid_seed,
             'retuned_pid_candidates': int(pid_candidates),
             'retuned_pid_gains': _gains_dict(retuned_pid),
+            'rls_reference_arx': adaptive_reference.tolist(),
+            'rls_configuration': {
+                'forgetting_factor': RLS_FORGETTING_FACTOR,
+                'gain_scale_bounds': list(RLS_GAIN_SCALE_BOUNDS),
+                'adaptation_deadband': RLS_ADAPTATION_DEADBAND,
+                'excitation_min': RLS_EXCITATION_MIN,
+                'reference_model': 'frozen tick-40 linearization of base shaft; deterministic PRBS identification',
+            },
             'cnn_training_exposure': profile.get('cnn_training_exposure'),
             'rationale': profile.get('rationale'),
         }
@@ -413,8 +478,9 @@ def run_benchmark(splits=('train', 'validation', 'final', 'control'),
             'calibration_summary': reference.calibration,
             'lambda': reference.lam, 'lambda_selection': 'S1-S3 design split, provisional fixed design limit; not selected on evaluation records',
         }
-        controllers = _controller_set(profile, fixed_pid, retuned_pid, base_params, cnn_ac, residual_actor)
-        # The six requested systems are required for a comparison; without a
+        controllers = _controller_set(profile, fixed_pid, retuned_pid, base_params,
+                                      cnn_ac, adaptive_reference, residual_actor)
+        # All seven requested systems are required for a comparison; without a
         # compatible actor, leave CNN rows explicitly missing rather than faking them.
         for scenario in selected_scenarios:
             disturbance = Sc.scenario(scenario)
@@ -444,29 +510,42 @@ def run_benchmark(splits=('train', 'validation', 'final', 'control'),
                     records.append(record)
     aggregates = aggregate_records(records)
     return {
-        'study': 'Stage 4 report-only zero-shot transfer and bounded CNN residual benchmark',
-        'protocol_version': 1,
+        'study': 'Stage 4 report-only transfer benchmark with RLS-adaptive PID and bounded CNN residual',
+        'protocol_version': 2,
         'splits': list(splits), 'scenarios': list(selected_scenarios),
         'evaluation_replicates': int(eval_replicates),
         'paired_inference': {
             'target_replicates': DEFAULT_EVALUATION_REPLICATES,
             'minimum_for_planned_inference': MIN_INFERENCE_REPLICATES,
+            'minimum_independent_profile_clusters': MIN_PROFILE_CLUSTERS,
             'actual_sample_adequate': bool(eval_replicates >= MIN_INFERENCE_REPLICATES),
             'confidence_level': 0.95,
-            'interval': 'two-sided paired Student-t confidence interval over per-seed differences',
+            'descriptive_interval': 'two-sided paired Student-t interval per profile; not a cluster-level confirmatory interval',
+            'confirmatory_interval': 'two-level paired percentile bootstrap resampling profiles, then seeds within profile',
+            'bootstrap_resamples': 2000,
             'noninferiority_margin': None,
             'noninferiority_status': 'NOT_EVALUATED_MARGIN_REQUIRES_SUPERVISOR_APPROVAL',
         },
         'seed_blocks': {'spc_calibration': int(calibration_seed), 'pid_design': int(design_seed),
-                        'evaluation': int(evaluation_seed), 'blocks_are_disjoint': True},
+                        'evaluation': int(evaluation_seed), 'rls_reference': RLS_REFERENCE_SEED,
+                        'blocks_are_disjoint': True},
         'controllers': list(POLICY_NAMES),
         'controller_definitions': {
             'pid_shaft_fixed': 'base-product PID gains from tuned/pid_ode.json, no profile retuning',
             'pid_profile_retuned': 'profile-matched PID tuned on separate deterministic design seed; not CNN training data',
             'mpc_shaft_fixed': 'MPC model/nominal recipe from shaft applied to evaluation profile',
             'mpc_profile_retuned': 'MPC model from the exact profile parameters',
+            'pid_shaft_rls_adaptive': 'shaft PID with per-channel online RLS ARX input-gain estimation and bounded gain scaling; no neural network',
             'cnn_frozen_standalone': 'deterministic actor from supplied checkpoint; zero-shot, no fine-tuning',
             'pid_shaft_cnn_residual': 'shaft PID plus separately supplied, residual-trained CNN; standalone checkpoint is never reused as residual initialization',
+        },
+        'rls_adaptive_pid': {
+            'forgetting_factor': RLS_FORGETTING_FACTOR,
+            'gain_scale_bounds': list(RLS_GAIN_SCALE_BOUNDS),
+            'adaptation_deadband': RLS_ADAPTATION_DEADBAND,
+            'excitation_min': RLS_EXCITATION_MIN,
+            'reference_model': 'base-shaft tick-40 frozen linearization, identified with deterministic independent PRBS',
+            'status': 'provisional comparator; hyperparameters require development-only freeze before confirmatory evaluation',
         },
         'actuator_limits': {'abs_u': 1.0, 'abs_du': SCHEDULE_LIMIT,
                             'delay_applied_equally_to_all_six': True},
@@ -495,6 +574,12 @@ def run_benchmark(splits=('train', 'validation', 'final', 'control'),
             'comparators': 'fixed shaft PID as lower baseline; best profile-matched PID/MPC as performance references',
             'required_decision': 'supervisor must approve per-metric margins and aggregation before using final split for selection',
         },
+        'holdout_access': {
+            'final_requested': 'final' in splits,
+            'final_opening_authorized': bool(allow_final and residual_actor is not None),
+            'final_requires_frozen_actor': True,
+            'previously_viewed_stress_profiles_split': 'development',
+        },
         'checkpoint': None if not weights_path else {
             'path': os.path.relpath(os.path.abspath(weights_path), ROOT),
             'sha256': _file_sha256(weights_path), 'training_provenance_verified': False,
@@ -507,6 +592,7 @@ def run_benchmark(splits=('train', 'validation', 'final', 'control'),
         'records': records,
         'summary': aggregates,
         'paired_comparisons': paired_comparisons(records),
+        'clustered_paired_comparisons': clustered_paired_comparisons(records),
         'selection_and_training': {'cnn_training_started': False, 'checkpoint_selection_performed': False,
                                    'production_checkpoint_modified': False,
                                    'final_split_used_for_training_or_selection': False},
@@ -567,7 +653,7 @@ def _mean_t_interval(values, confidence=0.95):
 
 
 def paired_comparisons(records):
-    """Summarize seed-paired hybrid deltas and gap closure without selecting margins."""
+    """Summarize per-profile paired comparator deltas without selecting margins."""
     grouped = {}
     for row in records:
         if row.get('status') != 'evaluated':
@@ -577,50 +663,180 @@ def paired_comparisons(records):
         grouped.setdefault(group_key, {}).setdefault(pair_key, {})[row['controller']] = row
 
     result = []
-    for group_key, pairs in grouped.items():
-        deltas = {metric: [] for metric in PAIRED_METRICS}
-        gap_closure = []
-        paired_n = 0
-        gap_eligible = 0
-        for controllers in pairs.values():
-            fixed = controllers.get('pid_shaft_fixed')
-            hybrid = controllers.get('pid_shaft_cnn_residual')
-            retuned = controllers.get('pid_profile_retuned')
-            if fixed is None or hybrid is None:
+    for candidate in PAIRED_CANDIDATES:
+        for group_key, pairs in grouped.items():
+            if not any(candidate in controllers for controllers in pairs.values()):
                 continue
-            paired_n += 1
-            for metric in PAIRED_METRICS:
-                deltas[metric].append(float(hybrid[metric]) - float(fixed[metric]))
-            if retuned is not None:
-                denominator = float(fixed['IAE']) - float(retuned['IAE'])
-                if denominator > 1e-12:
-                    gap_eligible += 1
-                    gap_closure.append((float(fixed['IAE']) - float(hybrid['IAE'])) / denominator)
+            deltas = {metric: [] for metric in PAIRED_METRICS}
+            gap_closure = []
+            paired_n = 0
+            gap_eligible = 0
+            for controllers in pairs.values():
+                fixed = controllers.get('pid_shaft_fixed')
+                comparison = controllers.get(candidate)
+                retuned = controllers.get('pid_profile_retuned')
+                if fixed is None or comparison is None:
+                    continue
+                paired_n += 1
+                for metric in PAIRED_METRICS:
+                    deltas[metric].append(float(comparison[metric]) - float(fixed[metric]))
+                if retuned is not None:
+                    denominator = float(fixed['IAE']) - float(retuned['IAE'])
+                    if denominator > 1e-12:
+                        gap_eligible += 1
+                        gap_closure.append((float(fixed['IAE']) - float(comparison['IAE'])) / denominator)
 
-        difference_stats = {metric: _mean_t_interval(values) for metric, values in deltas.items() if values}
-        control = group_key[0] == 'control'
-        noninferiority = {
-            metric: {
-                'margin': None,
-                'rule': 'upper bound of paired 95% CI for (hybrid - fixed shaft PID) <= supervisor-approved margin',
-                'status': 'NOT_EVALUATED_MARGIN_REQUIRES_SUPERVISOR_APPROVAL',
-            }
-            for metric in PAIRED_METRICS
-        } if control else None
-        result.append({
-            'split': group_key[0], 'profile': group_key[1], 'profile_sha256': group_key[2],
-            'scenario': group_key[3], 'paired_replicates': paired_n,
-            'inference_sample_adequate': bool(paired_n >= MIN_INFERENCE_REPLICATES),
-            'paired_differences_hybrid_minus_fixed_pid': difference_stats,
-            'control_noninferiority': noninferiority,
-            'gap_closure_hybrid_vs_retuned_pid': {
+            difference_stats = {metric: _mean_t_interval(values) for metric, values in deltas.items() if values}
+            control = group_key[0] == 'control'
+            noninferiority = {
+                metric: {
+                    'margin': None,
+                    'rule': f'upper bound of paired 95% CI for ({candidate} - fixed shaft PID) <= supervisor-approved margin',
+                    'status': 'NOT_EVALUATED_MARGIN_REQUIRES_SUPERVISOR_APPROVAL',
+                }
+                for metric in PAIRED_METRICS
+            } if control else None
+            gap_summary = {
                 **_mean_t_interval(gap_closure),
-                'formula': '(IAE_fixed_shaft_PID - IAE_hybrid) / (IAE_fixed_shaft_PID - IAE_retuned_PID)',
+                'formula': f'(IAE_fixed_shaft_PID - IAE_{candidate}) / (IAE_fixed_shaft_PID - IAE_retuned_PID)',
                 'eligible_positive_baseline_gap_pairs': gap_eligible,
                 'status': 'ESTIMATED' if gap_closure else 'UNDEFINED_NO_POSITIVE_PID_RETUNING_GAP',
+            }
+            row = {
+                'split': group_key[0], 'profile': group_key[1], 'profile_sha256': group_key[2],
+                'scenario': group_key[3], 'candidate_controller': candidate,
+                'paired_replicates': paired_n,
+                'inference_sample_adequate': bool(paired_n >= MIN_INFERENCE_REPLICATES),
+                'paired_differences_candidate_minus_fixed_pid': difference_stats,
+                'control_noninferiority': noninferiority,
+                'gap_closure_candidate_vs_retuned_pid': gap_summary,
+            }
+            if candidate == 'pid_shaft_cnn_residual':
+                row['paired_differences_hybrid_minus_fixed_pid'] = difference_stats
+                row['gap_closure_hybrid_vs_retuned_pid'] = gap_summary
+            result.append(row)
+    return result
+
+
+def clustered_paired_comparisons(records, bootstrap_replicates=2000, seed=8_500_000):
+    """Two-level paired bootstrap: profile clusters, then replicates within each profile."""
+    if bootstrap_replicates < 200:
+        raise ValueError('cluster bootstrap requires at least 200 resamples')
+    grouped = {}
+    for row in records:
+        if row.get('status') != 'evaluated':
+            continue
+        profile_key = (row['split'], row['profile'], row['profile_sha256'], row['scenario'])
+        pair_key = (row['replicate'], row['seed'])
+        grouped.setdefault(profile_key, {}).setdefault(pair_key, {})[row['controller']] = row
+
+    by_comparison = {}
+    for profile_key, pairs in grouped.items():
+        for candidate in PAIRED_CANDIDATES:
+            matched = []
+            for controllers in pairs.values():
+                fixed, compared = controllers.get('pid_shaft_fixed'), controllers.get(candidate)
+                retuned = controllers.get('pid_profile_retuned')
+                if fixed is not None and compared is not None:
+                    matched.append((fixed, compared, retuned))
+            if matched:
+                key = (profile_key[0], profile_key[3], candidate)
+                by_comparison.setdefault(key, []).append((profile_key, matched))
+
+    rng = np.random.default_rng(seed)
+    summaries = []
+    for (split, scenario, candidate), clusters in sorted(by_comparison.items()):
+        profile_data = []
+        for profile_key, matched in clusters:
+            fixed = np.asarray([pair[0]['IAE'] for pair in matched], dtype=float)
+            compared = np.asarray([pair[1]['IAE'] for pair in matched], dtype=float)
+            retuned = np.asarray([pair[2]['IAE'] if pair[2] is not None else np.nan for pair in matched], dtype=float)
+            differences = {
+                metric: np.asarray([float(pair[1][metric]) - float(pair[0][metric]) for pair in matched])
+                for metric in PAIRED_METRICS
+            }
+            profile_data.append({'key': profile_key, 'fixed': fixed, 'compared': compared,
+                                 'retuned': retuned, 'differences': differences,
+                                 'paired_replicates': len(fixed)})
+
+        def summarize(values):
+            values = np.asarray(values, dtype=float)
+            return {'estimate': float(np.mean(values)),
+                    'ci95': [float(v) for v in np.quantile(values, (0.025, 0.975))]}
+
+        point_differences = {
+            metric: float(np.mean([cluster['differences'][metric].mean() for cluster in profile_data]))
+            for metric in PAIRED_METRICS
+        }
+        eligible = [cluster for cluster in profile_data if np.isfinite(cluster['retuned']).all()]
+        point_ratio = (float(np.mean([cluster['compared'].mean() for cluster in profile_data])
+                             / np.mean([cluster['fixed'].mean() for cluster in profile_data])))
+        if eligible:
+            gap_fixed = float(np.mean([cluster['fixed'].mean() for cluster in eligible]))
+            gap_compared = float(np.mean([cluster['compared'].mean() for cluster in eligible]))
+            gap_retuned = float(np.mean([cluster['retuned'].mean() for cluster in eligible]))
+            point_gap = ((gap_fixed - gap_compared) / (gap_fixed - gap_retuned)
+                         if gap_fixed - gap_retuned > 1e-12 else None)
+        else:
+            gap_fixed = gap_compared = gap_retuned = point_gap = None
+
+        boot_differences = {metric: [] for metric in PAIRED_METRICS}
+        boot_log_ratios, boot_gaps = [], []
+        for _ in range(bootstrap_replicates):
+            selected = rng.integers(0, len(profile_data), size=len(profile_data))
+            sampled_profile_means = {metric: [] for metric in PAIRED_METRICS}
+            sampled_fixed, sampled_compared = [], []
+            for profile_index in selected:
+                cluster = profile_data[int(profile_index)]
+                n = len(cluster['fixed'])
+                replicate_indices = rng.integers(0, n, size=n)
+                for metric in PAIRED_METRICS:
+                    sampled_profile_means[metric].append(
+                        float(cluster['differences'][metric][replicate_indices].mean()))
+                sampled_fixed.append(float(cluster['fixed'][replicate_indices].mean()))
+                sampled_compared.append(float(cluster['compared'][replicate_indices].mean()))
+            for metric in PAIRED_METRICS:
+                boot_differences[metric].append(float(np.mean(sampled_profile_means[metric])))
+            boot_log_ratios.append(float(np.log(np.mean(sampled_compared) / np.mean(sampled_fixed))))
+            if eligible:
+                selected_eligible = rng.integers(0, len(eligible), size=len(eligible))
+                gap_fixed_sample, gap_compared_sample, gap_retuned_sample = [], [], []
+                for profile_index in selected_eligible:
+                    cluster = eligible[int(profile_index)]
+                    n = len(cluster['fixed'])
+                    replicate_indices = rng.integers(0, n, size=n)
+                    gap_fixed_sample.append(float(cluster['fixed'][replicate_indices].mean()))
+                    gap_compared_sample.append(float(cluster['compared'][replicate_indices].mean()))
+                    gap_retuned_sample.append(float(cluster['retuned'][replicate_indices].mean()))
+                denominator = float(np.mean(gap_fixed_sample) - np.mean(gap_retuned_sample))
+                if denominator > 1e-12:
+                    boot_gaps.append(float((np.mean(gap_fixed_sample) - np.mean(gap_compared_sample)) / denominator))
+
+        difference_stats = {metric: {'estimate': point_differences[metric],
+                                     'ci95': summarize(boot_differences[metric])['ci95']}
+                            for metric in PAIRED_METRICS}
+        log_ratio_summary = summarize(boot_log_ratios)
+        ratio_ci = [float(np.exp(value)) for value in log_ratio_summary['ci95']]
+        gap_ci = summarize(boot_gaps)['ci95'] if boot_gaps else [None, None]
+        summaries.append({
+            'split': split, 'scenario': scenario, 'candidate_controller': candidate,
+            'profile_clusters': len(profile_data),
+            'paired_replicates_total': int(sum(len(cluster['fixed']) for cluster in profile_data)),
+            'cluster_inference_adequate': bool(len(profile_data) >= MIN_PROFILE_CLUSTERS),
+            'bootstrap_replicates': int(bootstrap_replicates),
+            'method': 'two-level paired percentile bootstrap: resample profile clusters, then seeds within profile',
+            'paired_differences_candidate_minus_fixed_pid': difference_stats,
+            'IAE_ratio_candidate_over_fixed_pid': {
+                'estimate': point_ratio, 'ci95': ratio_ci,
+                'point_estimate': 'ratio of equal-profile-weighted mean IAE; CI bootstraps its logarithm',
+            },
+            'gap_closure_candidate_vs_retuned_pid': {
+                'estimate': point_gap, 'ci95': gap_ci,
+                'formula': '(mean IAE_fixed - mean IAE_candidate) / (mean IAE_fixed - mean IAE_retuned)',
+                'status': 'ESTIMATED' if point_gap is not None and boot_gaps else 'UNDEFINED_NO_POSITIVE_BASELINE_GAP',
             },
         })
-    return result
+    return summaries
 
 
 def _file_sha256(path):
@@ -649,7 +865,7 @@ def write_report(report, json_path=DEFAULT_JSON, csv_path=DEFAULT_CSV):
             writer.writerow(flat)
     paired_path = os.path.splitext(csv_path)[0] + '_paired.csv'
     with open(paired_path, 'w', encoding='utf-8-sig', newline='') as stream:
-        columns = ('split', 'profile', 'profile_sha256', 'scenario', 'paired_replicates',
+        columns = ('split', 'profile', 'profile_sha256', 'scenario', 'candidate_controller', 'paired_replicates',
                    'inference_sample_adequate', 'metric', 'paired_difference_mean', 'paired_difference_sd',
                    'paired_difference_ci95_low', 'paired_difference_ci95_high', 'noninferiority_margin',
                    'noninferiority_status', 'gap_closure_mean', 'gap_closure_ci95_low', 'gap_closure_ci95_high',
@@ -657,12 +873,13 @@ def write_report(report, json_path=DEFAULT_JSON, csv_path=DEFAULT_CSV):
         writer = csv.DictWriter(stream, fieldnames=columns)
         writer.writeheader()
         for comparison in report.get('paired_comparisons', []):
-            gap = comparison['gap_closure_hybrid_vs_retuned_pid']
-            for metric, stats in comparison['paired_differences_hybrid_minus_fixed_pid'].items():
+            gap = comparison['gap_closure_candidate_vs_retuned_pid']
+            for metric, stats in comparison['paired_differences_candidate_minus_fixed_pid'].items():
                 ni = (comparison.get('control_noninferiority') or {}).get(metric, {})
                 writer.writerow({
                     'split': comparison['split'], 'profile': comparison['profile'],
                     'profile_sha256': comparison['profile_sha256'], 'scenario': comparison['scenario'],
+                    'candidate_controller': comparison['candidate_controller'],
                     'paired_replicates': comparison['paired_replicates'],
                     'inference_sample_adequate': comparison['inference_sample_adequate'], 'metric': metric,
                     'paired_difference_mean': stats['mean'], 'paired_difference_sd': stats['sd'],
@@ -672,11 +889,38 @@ def write_report(report, json_path=DEFAULT_JSON, csv_path=DEFAULT_CSV):
                     'gap_closure_ci95_high': gap['ci95'][1],
                     'gap_closure_eligible_pairs': gap['eligible_positive_baseline_gap_pairs'],
                 })
+    clustered_path = os.path.splitext(csv_path)[0] + '_clustered_paired.csv'
+    with open(clustered_path, 'w', encoding='utf-8-sig', newline='') as stream:
+        columns = ('split', 'scenario', 'candidate_controller', 'profile_clusters',
+                   'paired_replicates_total', 'cluster_inference_adequate', 'metric',
+                   'estimate', 'ci95_low', 'ci95_high', 'iae_ratio_estimate',
+                   'iae_ratio_ci95_low', 'iae_ratio_ci95_high', 'gap_closure_estimate',
+                   'gap_closure_ci95_low', 'gap_closure_ci95_high')
+        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer.writeheader()
+        for comparison in report.get('clustered_paired_comparisons', []):
+            ratio = comparison['IAE_ratio_candidate_over_fixed_pid']
+            gap = comparison['gap_closure_candidate_vs_retuned_pid']
+            for metric, stats in comparison['paired_differences_candidate_minus_fixed_pid'].items():
+                writer.writerow({
+                    'split': comparison['split'], 'scenario': comparison['scenario'],
+                    'candidate_controller': comparison['candidate_controller'],
+                    'profile_clusters': comparison['profile_clusters'],
+                    'paired_replicates_total': comparison['paired_replicates_total'],
+                    'cluster_inference_adequate': comparison['cluster_inference_adequate'],
+                    'metric': metric, 'estimate': stats['estimate'],
+                    'ci95_low': stats['ci95'][0], 'ci95_high': stats['ci95'][1],
+                    'iae_ratio_estimate': ratio['estimate'],
+                    'iae_ratio_ci95_low': ratio['ci95'][0], 'iae_ratio_ci95_high': ratio['ci95'][1],
+                    'gap_closure_estimate': gap['estimate'],
+                    'gap_closure_ci95_low': gap['ci95'][0], 'gap_closure_ci95_high': gap['ci95'][1],
+                })
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--splits', default=','.join(SPLITS))
+    safe_default_splits = ('train', 'validation', 'development', 'control')
+    parser.add_argument('--splits', default=','.join(safe_default_splits))
     parser.add_argument('--scenarios', default=','.join(SCENARIOS))
     parser.add_argument('--replicates', type=int, default=DEFAULT_EVALUATION_REPLICATES,
                         help='paired evaluation seeds per profile/scenario (default 40; smaller values are smoke tests only)')
@@ -684,6 +928,8 @@ def main(argv=None):
     parser.add_argument('--pid-candidates', type=int, default=128)
     parser.add_argument('--weights', default=None,
                         help='compatible frozen CNN checkpoint; omit to record CNN rows as skipped')
+    parser.add_argument('--allow-final', action='store_true',
+                        help='unlock final holdout only with a frozen residual actor supplied through the Python API')
     parser.add_argument('--output-json', default=DEFAULT_JSON)
     parser.add_argument('--output-csv', default=DEFAULT_CSV)
     parser.add_argument('--seed-calibration', type=int, default=CALIBRATION_SEED)
@@ -697,7 +943,7 @@ def main(argv=None):
             eval_replicates=args.replicates, calibration_episodes=args.calibration_episodes,
             pid_candidates=args.pid_candidates, weights_path=args.weights,
             calibration_seed=args.seed_calibration, design_seed=args.seed_design,
-            evaluation_seed=args.seed_evaluation)
+            evaluation_seed=args.seed_evaluation, allow_final=args.allow_final)
         write_report(report, args.output_json, args.output_csv)
     except (ValueError, RuntimeError, OSError, KeyError) as error:
         parser.error(str(error))
@@ -707,6 +953,7 @@ def main(argv=None):
     print(f"JSON: {os.path.abspath(args.output_json)}")
     print(f"CSV: {os.path.abspath(args.output_csv)}")
     print(f"Paired comparison CSV: {os.path.abspath(os.path.splitext(args.output_csv)[0] + '_paired.csv')}")
+    print(f"Clustered paired CSV: {os.path.abspath(os.path.splitext(args.output_csv)[0] + '_clustered_paired.csv')}")
     print('No CNN training, checkpoint selection, production checkpoint modification, or threshold changes were performed.')
     return 0
 

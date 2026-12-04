@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from config import N_PARAMS, T_TOTAL
-from hybrid_controller import PIDCNNResidual
+from hybrid_controller import PIDCNNResidual, RLSAdaptivePID
 from ode_regulators import PID
 from tools.checkpoint_provenance import build_manifest, write_manifest
 from tools.scalability_profiles import stage4_profile_registry
@@ -19,9 +19,12 @@ from tools.stage4_hybrid_benchmark import (
     aggregate_records,
     apply_amplitude_and_slew,
     calibrate_spc_reference,
+    clustered_paired_comparisons,
     make_fresh_residual_actor,
+    nominal_rls_reference,
     paired_comparisons,
     profile_fingerprint,
+    run_benchmark,
 )
 
 
@@ -63,6 +66,15 @@ class ConstantController:
 
     def act(self, N, t=0):
         return np.full((len(N), N_PARAMS), self.value, dtype=float)
+
+
+class AppliedRecorder(ConstantController):
+    def reset(self, batch_size):
+        super().reset(batch_size)
+        self.observed_applied = []
+
+    def observe_applied(self, command):
+        self.observed_applied.append(np.asarray(command).copy())
 
 
 def test_zero_residual_hybrid_is_bitwise_identical_to_pid():
@@ -206,17 +218,35 @@ def test_delayed_actuator_is_deterministic_and_respects_limits():
 
 def test_stage4_registry_keeps_train_validation_final_and_control_disjoint():
     registry = stage4_profile_registry()
-    assert set(registry) == {'train', 'validation', 'final', 'control'}
+    assert set(registry) == {'train', 'validation', 'development', 'final', 'control'}
     names = [{profile['name'] for profile in registry[split].values()} for split in registry]
     assert all(not names[left].intersection(names[right])
                for left in range(len(names)) for right in range(left + 1, len(names)))
-    assert 'deadtime_only_final_2' in registry['final']
-    assert registry['final']['deadtime_only_final_2']['actuator_delay_ticks'] == 2
+    assert 'deadtime_only_final_2' in registry['development']
+    assert registry['development']['deadtime_only_final_2']['actuator_delay_ticks'] == 2
     assert all(profile['synthetic'] for profile in registry['final'].values())
+    assert len(registry['train']) == 8
+    assert len(registry['validation']) == 8
+    assert len(registry['final']) == 24
+    assert len(registry['control']) >= 8
+    assert {profile['mechanism'] for profile in registry['final'].values()} == {
+        'actuator_deadtime', 'strong_cross_coupling', 'high_actuator_authority'}
+    fingerprints = [profile_fingerprint(profile) for profile in registry['final'].values()]
+    assert len(fingerprints) == len(set(fingerprints))
+    assert all(profile.get('control_screening_required') for profile in registry['control'].values())
+    development_fingerprints = {profile_fingerprint(profile)
+                                for profile in registry['development'].values()}
+    assert not set(fingerprints).intersection(development_fingerprints)
+    train_factors = [np.asarray(value) for item in registry['train'].values()
+                     for value in item['multipliers'].values()]
+    validation_factors = [np.asarray(value) for item in registry['validation'].values()
+                          for value in item['multipliers'].values()]
+    assert all(np.all((value >= 0.4) & (value <= 1.8)) for value in train_factors)
+    assert all(np.all((value >= 1.8) & (value <= 2.2)) for value in validation_factors)
 
 
 def test_profile_fingerprint_changes_with_delay_and_is_repeatable():
-    profile = stage4_profile_registry()['final']['deadtime_only_final_2']
+    profile = stage4_profile_registry()['development']['deadtime_only_final_2']
     fingerprint = profile_fingerprint(profile)
     assert fingerprint == profile_fingerprint(profile)
     changed = dict(profile, actuator_delay_ticks=profile['actuator_delay_ticks'] + 1)
@@ -304,6 +334,85 @@ def test_paired_statistics_require_matching_seed_and_mark_small_sample():
     assert comparison['paired_replicates'] == 0
     assert not comparison['inference_sample_adequate']
     assert comparison['gap_closure_hybrid_vs_retuned_pid']['mean'] is None
+
+
+def test_cluster_bootstrap_counts_profiles_as_independent_units_and_compares_rls_pid():
+    records = []
+    for profile_index in range(8):
+        profile_scale = 1.0 + profile_index * 0.05
+        for replicate in range(5):
+            fixed_iae = 10.0 * profile_scale + replicate * 0.01
+            for controller, iae in (
+                    ('pid_shaft_fixed', fixed_iae),
+                    ('pid_profile_retuned', fixed_iae * 0.5),
+                    ('pid_shaft_rls_adaptive', fixed_iae * 0.9),
+                    ('pid_shaft_cnn_residual', fixed_iae * 0.8)):
+                records.append({
+                    'split': 'control', 'profile': f'control_{profile_index}',
+                    'profile_sha256': f'fp_{profile_index}', 'scenario': 'S1',
+                    'replicate': replicate, 'seed': 900_000 + profile_index * 100 + replicate,
+                    'controller': controller, 'status': 'evaluated', 'IAE': iae,
+                    'static': iae / 100.0, 'Ts': iae, 'OS': iae / 10.0, 'FA': iae / 1000.0,
+                })
+
+    result = clustered_paired_comparisons(records, bootstrap_replicates=200, seed=17)
+    assert len(result) == 2
+    rls = next(row for row in result if row['candidate_controller'] == 'pid_shaft_rls_adaptive')
+    cnn = next(row for row in result if row['candidate_controller'] == 'pid_shaft_cnn_residual')
+    assert rls['profile_clusters'] == 8 and rls['cluster_inference_adequate']
+    assert rls['IAE_ratio_candidate_over_fixed_pid']['estimate'] == pytest.approx(0.9)
+    assert cnn['IAE_ratio_candidate_over_fixed_pid']['estimate'] == pytest.approx(0.8)
+    assert cnn['gap_closure_candidate_vs_retuned_pid']['estimate'] == pytest.approx(0.4, rel=1e-3)
+
+
+def test_rls_pid_starts_at_base_and_learns_bounded_effectiveness_scale():
+    reference = np.tile(np.array([[0.8, -0.1]]), (N_PARAMS, 1))
+    pid = PID(kp=np.full(N_PARAMS, 0.4), ki=np.full(N_PARAMS, 0.01), kd=np.zeros(N_PARAMS))
+    adaptive = RLSAdaptivePID(pid, reference, forgetting_factor=0.99,
+                              scale_bounds=(0.5, 2.0), adaptation_deadband=0.05,
+                              excitation_min=0.02)
+    adaptive.reset(1)
+    assert np.all(adaptive.gain_scale == 1.0)
+    error = np.full((1, N_PARAMS), 0.4)
+    rng = np.random.default_rng(42)
+    applied = np.zeros((1, N_PARAMS))
+    for _ in range(240):
+        applied = rng.choice((-0.3, 0.3), size=(1, N_PARAMS))
+        next_error = 0.8 * error - 0.2 * applied
+        adaptive.previous_error = error.copy()
+        adaptive.applied = applied.copy()
+        adaptive._update_model(next_error)
+        error = next_error
+    np.testing.assert_allclose(adaptive.theta[0, :, 1], -0.2, atol=0.015)
+    assert np.all(adaptive.gain_scale >= 0.5)
+    assert np.all(adaptive.gain_scale <= 2.0)
+    assert np.allclose(adaptive.gain_scale, 0.5, atol=0.05)
+
+
+def test_rls_reference_is_repeatable_and_final_split_is_locked():
+    import plant_equations as O
+
+    params = O.product_params(O.BASE_PRODUCT, 1)
+    first = nominal_rls_reference(params, seed=123, samples=64)
+    second = nominal_rls_reference(params, seed=123, samples=64)
+    np.testing.assert_array_equal(first, second)
+    assert first.shape == (N_PARAMS, 2)
+    assert np.isfinite(first).all()
+    assert np.all(np.abs(first[:, 1]) > 1e-12)
+    with pytest.raises(ValueError, match='final holdout is locked'):
+        run_benchmark(splits=('final',))
+    with pytest.raises(ValueError, match='frozen, provenance-tracked residual actor'):
+        run_benchmark(splits=('final',), allow_final=True)
+
+
+def test_delayed_actuator_reports_command_after_delay_and_slew_to_rls_controller():
+    controller = AppliedRecorder(5.0)
+    actuator = DelayedActuator(controller, delay_ticks=1, amplitude_limit=0.8, du_limit=0.2)
+    actuator.reset(1)
+    outputs = [actuator.act(np.full((1, N_PARAMS), 0.5), tick) for tick in range(4)]
+    assert len(controller.observed_applied) == 4
+    np.testing.assert_array_equal(controller.observed_applied[-1], outputs[-1])
+    assert np.max(np.abs(np.diff(np.stack(outputs), axis=0))) <= 0.2 + 1e-12
 
 
 def test_checkpoint_inventory_hashes_without_claiming_unknown_provenance(tmp_path):

@@ -20,6 +20,16 @@ STRESS_FACTORS = {
 }
 VALIDATION_PROFILE_NAME = 'transfer_validation'
 VALIDATION_PROFILE_FACTOR = 1.5
+STAGE4_TRAIN_MULTIPLIER_RANGE = (0.4, 1.8)
+STAGE4_VALIDATION_EXTRAPOLATION_RANGE = (1.8, 2.2)
+STAGE4_TRAIN_PROFILE_COUNT = 8
+STAGE4_VALIDATION_PROFILE_COUNT = 8
+STAGE4_TRAIN_PROFILE_SEED = 8_000_000
+STAGE4_VALIDATION_PROFILE_SEED = 8_050_000
+STAGE4_CONTROL_PROFILE_COUNT = 10
+STAGE4_CONTROL_PROFILE_SEED = 8_150_000
+FINAL_PROFILE_COUNT_PER_MECHANISM = 8
+FINAL_PROFILE_SEED = 8_400_000
 
 # Predeclared digital what-if products. These are engineering stress axes,
 # not measured machine specifications and not selected using CNN results.
@@ -51,6 +61,8 @@ STAGE4_TRAIN_FACTORS = {
 STAGE4_VALIDATION_FACTORS = {
     'in_envelope_holdout': {**{key: 1.20 for key in O.AUTH}, **{key: 1.30 for key in O.TIMES},
                             **{key: 1.20 for key in ('cw', 'cv', 'cvz', 'cb', 'kpw')}, 'j': 1.40},
+    'mild_extrapolation': {**{key: 2.0 for key in O.AUTH}, **{key: 2.0 for key in O.TIMES},
+                           **{key: 2.0 for key in ('cw', 'cv', 'cvz', 'cb', 'kpw')}, 'j': 2.0},
 }
 STAGE4_FINAL_ONLY = {
     'deadtime_only_final_2': {
@@ -103,49 +115,113 @@ def hard_product_profiles():
 def stage4_profile_registry():
     """Return the predeclared Stage-4 data split registry.
 
-    The registry separates in-domain training support examples, a fixed
-    in-envelope validation point, final stress profiles, and familiar
-    product controls. It does not claim that a historical checkpoint was
-    trained on exactly these examples; checkpoint data provenance must be
-    supplied separately.
+    Previously inspected stress cases are development data, never final
+    holdout. Final cases are fresh deterministic profile clusters for three
+    held-out mechanisms. This registry is a DRAFT until supervisor approval;
+    control entries are candidates pending PID-only screening.
     """
-    registry = {'train': {}, 'validation': {}, 'final': {}, 'control': {}}
+    registry = {'train': {}, 'validation': {}, 'development': {}, 'final': {}, 'control': {}}
 
-    def profile(name, split, params, delay, multipliers, rationale, exposure):
+    def profile(name, split, params, delay, multipliers, rationale, exposure, mechanism=None):
         return {'name': name, 'split': split, 'P': params, 'actuator_delay_ticks': int(delay),
                 'multipliers': dict(multipliers), 'rationale': rationale,
                 'synthetic': True, 'calibrated_to_equipment': False,
-                'cnn_training_exposure': exposure}
+                'cnn_training_exposure': exposure, 'mechanism': mechanism}
 
+    def randomized_profile(rng, name, split, multiplier_range, exposure):
+        params = O.product_params(O.BASE_PRODUCT, 1)
+        multipliers = {}
+        keys = tuple(dict.fromkeys(O.RANDOMIZED + ('j',)))
+        for key in keys:
+            factor = rng.uniform(*multiplier_range, size=params[key].shape)
+            params[key] *= factor
+            multipliers[key] = factor.tolist()
+        return profile(name, split, params, 0, multipliers,
+                       f'fresh deterministic profile sampled from the declared {split} multiplier range', exposure)
+
+    train_rng = np.random.default_rng(STAGE4_TRAIN_PROFILE_SEED)
+    for index in range(STAGE4_TRAIN_PROFILE_COUNT):
+        name = f'train_dr_{index:02d}'
+        registry['train'][name] = randomized_profile(
+            train_rng, name, 'train', STAGE4_TRAIN_MULTIPLIER_RANGE,
+            'fresh_train_support; actual rollouts must sample full domain-randomization distribution')
+
+    validation_rng = np.random.default_rng(STAGE4_VALIDATION_PROFILE_SEED)
+    for index in range(STAGE4_VALIDATION_PROFILE_COUNT):
+        name = f'validation_extrapolation_{index:02d}'
+        registry['validation'][name] = randomized_profile(
+            validation_rng, name, 'validation', STAGE4_VALIDATION_EXTRAPOLATION_RANGE,
+            'fresh_validation_only; mild extrapolation of seen mechanisms')
+
+    # These pre-existing recipes have already appeared in development reports;
+    # do not recycle their fingerprints as fresh train/validation evidence.
     for name, multipliers in STAGE4_TRAIN_FACTORS.items():
         params = O.product_params(O.BASE_PRODUCT, 1)
         for key, factor in multipliers.items():
             params[key] *= factor
-        registry['train'][name] = profile(
-            name, 'train', params, 0, multipliers,
-            'illustrative in-domain support point; actual training must sample the full declared DR distribution',
-            'intended_train_support_not_checkpoint_provenance')
+        registry['development'][name] = profile(
+            name, 'development', params, 0, multipliers,
+            'previously examined recipe; retained for development only', 'previously_viewed_development')
 
     for name, multipliers in STAGE4_VALIDATION_FACTORS.items():
         params = O.product_params(O.BASE_PRODUCT, 1)
         for key, factor in multipliers.items():
             params[key] *= factor
-        registry['validation'][name] = profile(
-            name, 'validation', params, 0, multipliers,
-            'fixed in-domain point evaluated only with validation seeds; held out by recipe, not outside the DR support',
-            'validation_only_for_new_training')
+        registry['development'][name] = profile(
+            name, 'development', params, 0, multipliers,
+            'previously examined recipe; retained for development only', 'previously_viewed_development')
+
+    for name, multipliers in STRESS_FACTORS.items():
+        params = O.product_params(O.BASE_PRODUCT, 1)
+        for key, factor in multipliers.items():
+            params[key] *= factor
+        registry['development'][name] = profile(
+            name, 'development', params, 0, multipliers,
+            'previously inspected synthetic stress profile; development only, excluded from final inference',
+            'previously_viewed_development')
 
     for name, item in hard_product_profiles().items():
-        registry['final'][name] = profile(
-            name, 'final', item['P'], item['actuator_delay_ticks'], item['multipliers'], item['rationale'],
-            'final_test_not_for_CNN_training_or_selection')
+        registry['development'][name] = profile(
+            name, 'development', item['P'], item['actuator_delay_ticks'], item['multipliers'], item['rationale'],
+            'previously_viewed_development')
     for name, spec in STAGE4_FINAL_ONLY.items():
         params = O.product_params(O.BASE_PRODUCT, 1)
         for key, factor in spec['multipliers'].items():
             params[key] *= factor
-        registry['final'][name] = profile(
-            name, 'final', params, spec['actuator_delay_ticks'], spec['multipliers'], spec['rationale'],
-            'final_test_not_for_CNN_training_or_selection')
+        registry['development'][name] = profile(
+            name, 'development', params, spec['actuator_delay_ticks'], spec['multipliers'], spec['rationale'],
+            'previously_viewed_development')
+
+    rng = np.random.default_rng(FINAL_PROFILE_SEED)
+    coupling = ('cw', 'cv', 'cvz', 'cb', 'kpw')
+    mechanisms = ('actuator_deadtime', 'strong_cross_coupling', 'high_actuator_authority')
+    for mechanism in mechanisms:
+        for index in range(FINAL_PROFILE_COUNT_PER_MECHANISM):
+            name = f'final_{mechanism}_{index:02d}'
+            params = O.product_params(O.BASE_PRODUCT, 1)
+            multipliers = {}
+            randomize_authority = mechanism != 'high_actuator_authority'
+            for key in O.TIMES + (O.AUTH if randomize_authority else ()):
+                factor = float(rng.uniform(0.85, 1.15))
+                params[key] *= factor
+                multipliers[key] = factor
+            delay = 0
+            if mechanism == 'actuator_deadtime':
+                delay = int(rng.choice((2, 3)))
+            elif mechanism == 'strong_cross_coupling':
+                for key in coupling:
+                    factor = float(rng.uniform(3.2, 4.2))
+                    params[key] *= factor
+                    multipliers[key] = factor
+            else:
+                for key in O.AUTH:
+                    factor = float(rng.uniform(2.05, 2.95))
+                    params[key] *= factor
+                    multipliers[key] = factor
+            registry['final'][name] = profile(
+                name, 'final', params, delay, multipliers,
+                f'fresh synthetic holdout profile for mechanism {mechanism}; never use for tuning or checkpoint selection',
+                'final_test_not_for_CNN_training_or_selection', mechanism)
 
     for key, product in O.PRODUCTS.items():
         name = f'control_{key}'
@@ -154,8 +230,23 @@ def stage4_profile_registry():
         registry['control'][name] = {
             'name': name, 'split': 'control', 'P': O.product_params(key, 1),
             'product': key, 'actuator_delay_ticks': 0, 'multipliers': dict(product),
-            'rationale': 'control case for checking that the hybrid does not degrade an easy/familiar operating profile',
+            'rationale': 'control candidate; must pass a predeclared PID-only fixed-versus-retuned screen before confirmatory use',
             'synthetic': False, 'calibrated_to_equipment': False,
-            'cnn_training_exposure': exposure,
+            'cnn_training_exposure': exposure, 'control_screening_required': True,
         }
+    control_rng = np.random.default_rng(STAGE4_CONTROL_PROFILE_SEED)
+    control_keys = tuple(dict.fromkeys(O.RANDOMIZED + ('j',)))
+    for index in range(STAGE4_CONTROL_PROFILE_COUNT):
+        name = f'control_candidate_{index:02d}'
+        params = O.product_params(O.BASE_PRODUCT, 1)
+        multipliers = {}
+        for key in control_keys:
+            factor = control_rng.uniform(0.9, 1.1, size=params[key].shape)
+            params[key] *= factor
+            multipliers[key] = factor.tolist()
+        registry['control'][name] = profile(
+            name, 'control', params, 0, multipliers,
+            'fresh nominal-neighbour candidate; eligibility is determined only by the preregistered PID-only screen',
+            'control_screen_only', 'nominal_neighbour')
+        registry['control'][name]['control_screening_required'] = True
     return registry
