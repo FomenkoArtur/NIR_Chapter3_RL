@@ -9,7 +9,10 @@ def test_scalability_profiles_are_strictly_outside_training_envelope():
     envelope = study.training_envelope()
 
     assert len(study.TRAIN_PRODUCTS) >= 2
-    assert set(profiles) == {'base', 'ood_stiffness', 'ood_joint', 'stress_strong_slow'}
+    assert set(profiles) == {
+        'base', 'product_flange', 'product_housing', 'product_axis', 'product_new',
+        'ood_stiffness', 'ood_joint', 'stress_strong_slow',
+    }
     for profile_name, keys in study.OOD_PROFILE_KEYS.items():
         profile = profiles[profile_name]
         for key in keys:
@@ -88,7 +91,114 @@ def test_scalability_iae_summary_excludes_quiet_s4():
 
     summary = study._summary(rows)
 
-    assert summary[0]['disturbed_iae_true_normalized_mean'] == 4.5
+    pid_base = next(row for row in summary if row['policy'] == 'pid_base')
+    assert pid_base['disturbed_iae_true_normalized_mean'] == 4.5
+
+
+def test_scalability_summary_includes_all_common_baselines():
+    import tools.evaluate_scalability as study
+
+    policies = ('teacher', 'pid_base', 'pid_retuned', 'mpc_known_model', 'cnn_rl_zero_shot')
+    metrics = {'static': 0.0, 'Ts': 0.0, 'OS': 0.0, 'FA': 0.0, 'max_u': 0.0}
+    rows = [
+        {'profile': 'base', 'policy': policy, 'scenario': 'S1',
+         'iae_true_normalized': 1.0, 'metrics': metrics, 'gate_passed': True,
+         'saturation_fraction': 0.0}
+        for policy in policies
+    ]
+
+    summary = study._summary(rows)
+
+    assert [row['policy'] for row in summary] == list(policies)
+
+
+def test_scalability_pairing_rejects_mismatched_noise_or_missing_controller():
+    import pytest
+
+    import tools.evaluate_scalability as study
+
+    rows = [
+        {'profile': 'base', 'scenario': 'S1', 'seed': 7, 'policy': policy,
+         'noise_sha256': 'shared'}
+        for policy in study.POLICY_ORDER
+    ]
+    pairing = study._validate_pairing(rows)
+
+    assert pairing == {'verified': True, 'paired_groups': 1,
+                       'policies_per_group': len(study.POLICY_ORDER)}
+    with pytest.raises(ValueError, match='Нарушена парность'):
+        study._validate_pairing(rows[:-1])
+    rows[-1]['noise_sha256'] = 'different'
+    with pytest.raises(ValueError, match='Нарушена парность'):
+        study._validate_pairing(rows)
+
+
+def test_t_scenarios_are_descriptive_and_do_not_get_invented_acceptance_gates():
+    import tools.evaluate_scalability as study
+    import ode_scenarios as Sc
+    import plant_equations as O
+    from config import N_PARAMS, T_TOTAL
+
+    disturbance = Sc.TESTS['T6'][1]
+    noise = np.zeros((1, T_TOTAL, N_PARAMS))
+    row = study._run_case(O.product_params(O.BASE_PRODUCT, 1), disturbance, noise,
+                          None, 'base', 'T6', seed=9)
+
+    assert set(study.TEST_SCENARIOS) == set(Sc.TESTS)
+    assert row['scenario'] == 'T6'
+    assert row['event_start_tick'] == 41
+    assert row['gate_type'] == 'descriptive_only_no_official_threshold'
+    assert row['gate_passed'] is None
+    assert row['gate_checks'] == []
+
+
+def test_scalability_teacher_uses_finite_sensor_only_commands():
+    from config import N_PARAMS
+    from tools.evaluate_scalability import TeacherRegulator
+
+    teacher = TeacherRegulator()
+    teacher.reset(1)
+    commands = [teacher.act(np.full((1, N_PARAMS), 0.6), tick) for tick in range(4)]
+
+    assert all(command.shape == (1, N_PARAMS) and np.isfinite(command).all() for command in commands)
+    assert all(np.max(np.abs(command)) <= 1.0 for command in commands)
+
+
+def test_scalability_report_extracts_validation_provenance_without_weights(monkeypatch):
+    import tools.evaluate_scalability as study
+
+    checkpoint = {
+        'training_provenance': {'partition': 'train', 'data_sha256': 'train-hash'},
+        'validation_provenance': {'partition': 'validation', 'data_sha256': 'val-hash'},
+        'validation_selection': {'selected_epoch': 4, 'best_validation_loss': 0.02},
+        'test_profiles_used_for_training_or_selection': False,
+        'state_dict': {'must_not_be_returned': True},
+    }
+    monkeypatch.setattr(study.os.path, 'isfile', lambda _: True)
+    monkeypatch.setattr(study.torch, 'load', lambda *args, **kwargs: checkpoint)
+
+    provenance = study._checkpoint_provenance('candidate.pt')
+
+    assert provenance['metadata_embedded']
+    assert provenance['training_provenance']['partition'] == 'train'
+    assert provenance['validation_provenance']['partition'] == 'validation'
+    assert provenance['test_profiles_used_for_training_or_selection'] is False
+    assert 'state_dict' not in provenance
+
+
+def test_mpc_can_be_built_from_explicit_held_out_parameters():
+    import plant_equations as O
+    from ode_regulators import MPC
+
+    params = O.product_params(O.BASE_PRODUCT, 1)
+    params['j'] *= 1.4
+    mpc = MPC(O.BASE_PRODUCT, Np=3, M=2, P=params)
+    mpc.reset(1)
+    command = mpc.act(np.full((1, O.N_X), 0.6), 0)
+
+    assert command.shape == (1, O.N_X)
+    assert np.isfinite(command).all()
+    assert np.max(np.abs(command)) <= 1.0
 
 
 def test_pid_stress_profiles_are_finite_positive_and_declared_without_cnn():
@@ -154,6 +264,8 @@ def test_pid_family_distillation_dataset_and_cnn_smoke():
 
     x, u_prev, target, provenance = distillation.build_dataset(
         profile_count=1, candidates=4, seed=20261212)
+    validation = distillation.build_dataset(
+        profile_count=1, candidates=4, seed=40261212, split='validation')
     actor = distillation.train_actor(x, u_prev, target, epochs=1, batch_size=256,
                                     seed=20261213, log=lambda _: None)
 
@@ -163,8 +275,34 @@ def test_pid_family_distillation_dataset_and_cnn_smoke():
     assert u_prev.shape == target.shape == (len(x), distillation.N_PARAMS)
     assert np.isfinite(x).all() and np.isfinite(u_prev).all() and np.isfinite(target).all()
     assert provenance['stress_test_profile_used_for_training'] is False
+    assert provenance['partition'] == 'train'
+    assert provenance['profile_seed'] != validation[3]['profile_seed']
+    assert provenance['parameter_sha256'] != validation[3]['parameter_sha256']
+    assert provenance['data_sha256'] != validation[3]['data_sha256']
+    assert validation[3]['partition'] == 'validation'
+    assert validation[3]['test_profiles_used'] is False
     assert actor.hp['use_u_prev'] is True
     assert np.allclose(target[-(distillation.T_TOTAL - 1):], 0.0)
+
+
+def test_pid_family_distillation_selects_epoch_by_validation_only():
+    import tools.distill_pid_family as distillation
+
+    rng = np.random.default_rng(20261213)
+    x = rng.normal(0.0, 0.1, (16, distillation.N_PARAMS, distillation.WINDOW)).astype(np.float32)
+    u_prev = np.zeros((16, distillation.N_PARAMS), dtype=np.float32)
+    target = np.full((16, distillation.N_PARAMS), 0.001, dtype=np.float32)
+
+    actor, selection = distillation.train_actor(
+        x, u_prev, target, epochs=2, batch_size=8, seed=20261214,
+        log=lambda _: None, validation_data=(x, u_prev, target), patience=2,
+        return_report=True)
+
+    assert actor.hp['use_u_prev'] is True
+    assert selection['selection_split'] == 'validation'
+    assert 1 <= selection['selected_epoch'] <= selection['epochs_run'] <= 2
+    assert np.isfinite(selection['best_validation_loss'])
+    assert selection['acceptance_or_test_metrics_used_for_selection'] is False
 
 
 def test_pid_family_distillation_keeps_gradient_for_small_du():

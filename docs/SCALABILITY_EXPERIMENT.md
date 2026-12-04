@@ -1,7 +1,9 @@
 # Эксперимент переносимости CNN/RL на новое изделие
 
+> Актуальное продолжение по заранее заданным жёстким цифровым профилям и общим `|u|`/`|du|` ограничениям: [`docs/HARD_PRODUCT_BENCHMARK.md`](HARD_PRODUCT_BENCHMARK.md); для численных результатов используй `diagnostics/hard_product_benchmark.json` и `.csv`, а не старые значения ниже.
+
 **Дата:** 03.12.2026
-**Актуальные машиночитаемые результаты:** `diagnostics/scalability_profile_design.json`, `diagnostics/scalability_results.json`, `diagnostics/scalability_pid_distill_results.json`
+**Актуальные машиночитаемые результаты:** `diagnostics/scalability_profile_design.json`, `diagnostics/scalability_results.json`, `diagnostics/scalability_pid_distill_results.json`, `diagnostics/scalability_baselines.json`
 
 ## Вопрос и протокол
 
@@ -61,3 +63,59 @@ $env:NIR_DEVICE = 'cpu'
 ```
 
 Скрипты завершают вычисление и записывают отчёты независимо от того, прошли ли контроллеры gates; статус приёмки нужно читать из JSON, а не трактовать exit code успешного вычисления как PASS. Все stress-множители синтетические и не калиброваны по реальному станку.
+
+## Расширенная парная проверка baseline (03.12.2026)
+
+Повторный запуск `tools/evaluate_scalability.py` добавил к сравнению фиксированного Teacher и MPC, линеаризованного по точным параметрам каждого проверяемого цифрового профиля. Проверены все пять изделий из активной номенклатуры, два профиля строго вне train envelope и stress `×2.5` (8 профилей), сценарии S1–S4, три общих evaluation-seed и пять стратегий: `teacher`, `pid_base`, `pid_retuned`, `mpc_known_model`, `cnn_rl_zero_shot`. Итого — 480 прогонов и 96 групп; отчёт подтверждает одинаковый SHA-256 шумовой реализации внутри каждой группы. PID retune использовал 384 кандидата на профиль; подготовка занимала около 0.9–1.0 секунд на CPU.
+
+Фактическая среда этого прогона: Python `3.13.5`, NumPy `2.5.4`, PyTorch `2.15.0+cpu`, устройство `cpu`, CUDA недоступна. SHA-256 проверенного production checkpoint: `dc5992a20417295576046e8b46daeb4a3261279c508b8403a2ba00628560dfc2`. В заголовке JSON также записаны seed, версия среды, checkpoint hash, настройка PID и status цифровой калибровки.
+
+Средняя истинная нормированная IAE по S1–S3; S4 исключён из IAE как тихий сценарий. Колонка «Gates» означает прохождение всех применимых S1–S4 gates для данного профиля всеми тремя seed.
+
+| Цифровой профиль | Teacher | PID базовый | PID retuned | MPC exact model | CNN/RL zero-shot | Gates всех стратегий |
+|---|---:|---:|---:|---:|---:|---|
+| Базовый вал | 12.0183 | 8.3920 | 6.9100 | 9.3752 | 12.0204 | FAIL |
+| Фланец | 11.4087 | 8.5379 | 5.8995 | 9.5980 | 12.1019 | FAIL |
+| Корпус | 11.1696 | 8.4277 | 6.0062 | 9.0826 | 11.8090 | FAIL |
+| Ось | 11.7661 | 8.3956 | 5.7051 | 9.1601 | 11.8602 | FAIL |
+| Новая номенклатура | 12.1767 | 8.8414 | 6.3088 | 9.3349 | 12.1774 | FAIL |
+| OOD: жёсткость | 11.8352 | 8.3504 | 8.9213 | 9.3671 | 12.0837 | FAIL |
+| OOD: совместный сдвиг | 13.4617 | 9.2632 | 5.9622 | 8.9762 | 14.7381 | FAIL |
+| Stress: полномочия и инерции ×2.5 | 11.5694 | 17.1001 | 6.6954 | 8.0794 | 27.3606 | FAIL |
+
+На выбранном PID-only стресс-профиле retune уменьшил IAE относительно базовых коэффициентов примерно на 60.8%, что подтверждает существенную необходимость перенастройки в цифровом эксперименте. Zero-shot CNN при этом хуже базового PID примерно на 59.9% по IAE и примерно в 4.1 раза хуже retuned PID; следовательно, целевой результат переносимости CNN не достигнут. На реальных изделиях строгого вывода о перенастройке или производительности делать нельзя: это расчётные профили, а параметры не сверялись с паспортами/измерениями.
+
+Ни одна стратегия не прошла полный сценарный gate на каждом профиле. Это показывает, что текущий набор controller/model комбинаций не принят, но не доказывает математическую недостижимость порогов: в этом запуске не было отдельного синтеза оптимального достижимого регулятора. Частотный расчёт был отключён (`--no-frequency`) для данного baseline-прогона; результаты Михайлова/полюсов в этой таблице не заявляются. Production checkpoint не изменён.
+
+Машиночитаемый результат: `diagnostics/scalability_baselines.json`; smoke с сокращённым PID search сохранён отдельно как `diagnostics/scalability_baseline_smoke.json` и не является приемочным результатом. Повторить полный baseline:
+
+```powershell
+$env:NIR_DEVICE = 'cpu'
+.\.venv-test\Scripts\python.exe tools\evaluate_scalability.py --weights controller_rl.pt --seeds 20261206,20261207,20261208 --candidates 384 --no-frequency --output diagnostics\scalability_baselines.json
+```
+
+## Validation-selected candidate и полный набор T1–T12
+
+Separate candidate: `controller_rl_step4_cv_candidate.pt` (production `controller_rl.pt` не затронут). Checkpoint metadata подтверждает: 24 train-профиля, seed `83000`; 8 validation-профилей, seed `283000`; независимые hashes параметров и transitions; выбор эпохи `25/33` по validation loss `0.56505`; test/OOD/stress-профили не использовались для обучения или выбора. PyTorch/NumPy запуск выполнен на CPU: PyTorch `2.15.0+cpu`, NumPy `2.5.4`.
+
+Повторная zero-shot оценка включает S1–S4 (официальные gates) и отдельные T1–T12 (только описательные метрики, без новых приёмочных порогов), по 3 evaluation seed и пяти стратегиям на каждом из 8 профилей. Всего 384 общих сценарий/профиль/seed групп, парность шумовых hash проверена. Стресс-результат CNN IAE `7.7763` лучше базового PID `17.1001`, но хуже retuned PID `6.6954`; улучшение IAE не означает возврат в управляемую область. Ни один CNN S1–S4 gate не прошёл на профилях. Средняя IAE CNN для пяти номенклатур: вал `6.3114`, фланец `6.3885`, корпус `6.2693`, ось `5.9777`, новая `6.2535`.
+
+Проверен и отдельный 20-итерационный PPO fine-tune от кандидата; его IAE стала `12.3743` на базовом профиле и `10.7334` на stress-профиле, все gates остались FAIL. Он не продвигается. Полный машиночитаемый отчёт с checkpoint hash, train/validation provenance, версиями, S1–S4 и T1–T12: `diagnostics/scalability_step4_cv_candidate_verified.json`; PPO отчёт: `diagnostics/scalability_step4_cv_ppo_candidate_full.json`.
+
+Повторить validation-selected distillation и оценку:
+
+```powershell
+$env:NIR_DEVICE = 'cpu'
+.\.venv-test\Scripts\python.exe tools\distill_pid_family.py --profiles 24 --validation-profiles 8 --candidates 384 --epochs 40 --patience 8 --seed 83000 --validation-seed 283000 --output controller_rl_step4_cv_candidate.pt
+.\.venv-test\Scripts\python.exe tools\evaluate_scalability.py --weights controller_rl_step4_cv_candidate.pt --seeds 20261206,20261207,20261208 --candidates 384 --no-frequency --output diagnostics\scalability_step4_cv_candidate_verified.json
+```
+
+## Повторная проверка кандидата и raw-K blocker (04.12.2026)
+
+Повторно запущен официальный `tools/validate_graphs.py` для `controller_rl_step4_cv_candidate.pt` на `shaft`, S1–S4, seed `11`, без PNG. Код завершился с exit code `1` (`OVERALL: FAIL`). Результаты: S1 `static=0.0548`, `Ts=100`, `OS=2.857`, `FA=0.050`; S2 `0.0293`, `75`, `0.466`, `0.350`; S3 `0.0160`, `57`, `0.062`, `0.400`; S4 `max|u|=0.154` при лимите `0.02`. Ни один сценарий не прошёл.
+
+На четырёх frozen-time тактах point-ветвь имеет выходной радиус `1.000006–1.000049`, а active-ветвь `1.0620–1.0676`; оба результата превышают локальный gate `<0.999`. Это независимые от raw-K провалы, поэтому новый кандидат не может быть принят по текущему набору критериев.
+
+Дополнительно `diagnostics/k_acceptance_step4_candidate.json` содержит 1000 шумовых S4-прогонов базового изделия: у reference без регулятора истинный `K` остаётся ровно в полосе без шума, однако raw измеренный `K` имеет хотя бы один выход в `751/1000` эпизодах (доля `75.1%`, односторонняя Wilson UCB95 `77.28%`; gate `≤5%`). Это указывает на доминирующий измерительный шум в выбранном событии. Текущий результат не разрешает заменить raw-`K` gate фильтрованным или истинным `K`: требуется отдельное согласование постановки; raw `K` должен оставаться видимым в отчёте.
+
+Поэтому повторное обучение не запускалось: предыдущий validation-selected checkpoint не проходит S1–S4 и локальную устойчивость, а шумовой reference уже превышает raw-K лимит на порядок. Acceptance thresholds и production checkpoint не менялись. Следующий оправданный шаг — до обучения согласовать/подтвердить модель шума измерений либо отдельно одобрить причинную фильтрацию для статистического gate; после этого отдельно исправлять сценарные и frequency-провалы CNN. Текущий результат остаётся FAIL, а не условным PASS.

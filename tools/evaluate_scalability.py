@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import sys
 import time
 from types import SimpleNamespace
@@ -15,11 +16,13 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 import numpy as np
+import torch
 
 import closed_loop as CL
 import ode_regulators as Regulators
 import ode_scenarios as Sc
 import plant_equations as O
+import teacher as Teacher
 from config import N_PARAMS, T_START, T_TOTAL, WINDOW
 from plant_batch import S_MIN
 from config_rl import RL as RL_CONFIG
@@ -32,8 +35,56 @@ OOD_PROFILE_KEYS = {
     'ood_joint': ('kc', 'j', 'kw', 'kx', 'Cp', 'Tth'),
 }
 EVAL_SCENARIOS = ('S1', 'S2', 'S3', 'S4')
+TEST_SCENARIOS = tuple(Sc.test_names())
 DEFAULT_SEEDS = (20261206, 20261207, 20261208)
 DEFAULT_OUTPUT = os.path.join(ROOT, 'diagnostics', 'scalability_results.json')
+POLICY_ORDER = ('teacher', 'pid_base', 'pid_retuned', 'mpc_known_model', 'cnn_rl_zero_shot')
+PRODUCT_PROFILE_NAMES = {
+    'Фланец Ø80, сталь 40Х': 'product_flange',
+    'Корпус, сталь 20': 'product_housing',
+    'Ось Ø60, сталь 45': 'product_axis',
+    'Вал Ø40, сталь 40Х (новая)': 'product_new',
+}
+
+
+class TeacherRegulator:
+    """Fixed configured teacher, evaluated through the same sensor-only interface as the CNN."""
+
+    need_pid = False
+
+    def __init__(self):
+        cfg = RL_CONFIG['TEACHER']
+        self.gains = {key: np.asarray(cfg[key], dtype=float) for key in ('kp0', 'kp1', 'ki')}
+        self.cfg = cfg
+        self.deadzone = float(RL_CONFIG['HEAD']['DEADZONE_DU'])
+
+    def reset(self, B):
+        self.hist = np.zeros((B, T_TOTAL, N_PARAMS), dtype=np.float32)
+        self.u = np.zeros((B, N_PARAMS), dtype=float)
+
+    def act(self, N, t=0):
+        self.hist[:, t] = N
+        idx = np.maximum(np.arange(t - WINDOW + 1, t + 1), 0)
+        w = (self.hist[:, idx].transpose(0, 2, 1) - 0.5) * 2.0
+        cfg = self.cfg
+        du = Teacher.teacher_du(
+            w, self.gains, 0.9 * RL_CONFIG['HEAD']['DU_MAX'], u_prev=self.u,
+            error_deadband=cfg['E_DEADBAND'], error_window=cfg['E_DEADBAND_WINDOW'],
+            unwind_gain=cfg['UNWIND_GAIN'], unwind_error_min=cfg['UNWIND_ERROR_MIN'],
+            polarity=cfg['POLARITY'], error_direction=cfg['ERROR_DIRECTION'],
+            error_release_scale=cfg['ERROR_RELEASE_SCALE'],
+            persistence_window=cfg['PERSISTENCE_WINDOW'],
+            derivative_scale=cfg['DERIVATIVE_SCALE'],
+            release_persistence_window=cfg['RELEASE_PERSISTENCE_WINDOW'],
+            release_deadband=cfg['RELEASE_DEADBAND'],
+            fast_persistence_window=cfg['FAST_PERSISTENCE_WINDOW'],
+            fast_error_threshold=cfg['FAST_ERROR_THRESHOLD'],
+            fast_trend_window=cfg['FAST_TREND_WINDOW'],
+            fast_trend_threshold=cfg['FAST_TREND_THRESHOLD'],
+            fast_gate_channels=cfg['FAST_GATE_CHANNELS'])
+        du = np.sign(du) * np.maximum(np.abs(du) - self.deadzone, 0.0)
+        self.u = np.clip(self.u + du, -1.0, 1.0)
+        return self.u.copy()
 
 
 def _range_for(key):
@@ -64,9 +115,11 @@ def training_envelope(products=TRAIN_PRODUCTS):
 
 
 def evaluation_profiles():
-    """Build nominal, strict-OOD, and held-out synthetic challenge profiles."""
+    """Build product, strict-OOD, and held-out synthetic challenge profiles."""
     envelope = training_envelope()
     profiles = {'base': O.product_params(O.BASE_PRODUCT, 1)}
+    for product, profile_name in PRODUCT_PROFILE_NAMES.items():
+        profiles[profile_name] = O.product_params(product, 1)
     for profile_name, keys in OOD_PROFILE_KEYS.items():
         profile = O.product_params(O.BASE_PRODUCT, 1)
         for key in keys:
@@ -112,17 +165,39 @@ def _base_pid():
     return pid, 'fallback-tuned-on-base', time.perf_counter() - started
 
 
+def _file_sha256(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _checkpoint_provenance(path):
+    """Expose stored training/validation metadata without returning serialized weights."""
+    if not os.path.isfile(path):
+        return {'metadata_embedded': False, 'reason': 'checkpoint file unavailable'}
+    checkpoint = torch.load(path, map_location='cpu', weights_only=False)
+    fields = ('training_provenance', 'validation_provenance', 'validation_selection',
+              'test_profiles_used_for_training_or_selection')
+    result = {key: checkpoint[key] for key in fields if key in checkpoint}
+    result['metadata_embedded'] = bool(result)
+    return result
+
+
 def _run_case(P, disturbance, noise, regulator, profile_name, scenario, seed):
     started = time.perf_counter()
     env = CL.simulate_batch(O.BASE_PRODUCT, disturbance, noise.copy(), regulator, P=P)
     elapsed = time.perf_counter() - started
     result = SimpleNamespace(N=env.N[0], u=env.U[0], Y_TRUE=env.Y_TRUE[0])
     metrics = Validator.metrics(result, disturbance, profile_name, P=P)
-    checks = Validator.gate(scenario, metrics)
+    checks = Validator.gate(scenario, metrics) if scenario in Validator.THRESH else []
     error = 0.5 * np.tanh(env.Y_TRUE[0] / (2.0 * S_MIN))
     responding = np.asarray(metrics['respond'], dtype=bool)
+    active_ticks = np.flatnonzero(np.max(np.abs(disturbance[0]), axis=1) > 0.0)
+    event_start = int(active_ticks[0]) if active_ticks.size else T_START
     if responding.any():
-        iae = float(np.abs(error[T_START:T_TOTAL, responding]).sum())
+        iae = float(np.abs(error[event_start:T_TOTAL, responding]).sum())
     else:
         iae = 0.0
     saturation = np.abs(env.U[0, T_START:]) >= 0.999
@@ -133,13 +208,16 @@ def _run_case(P, disturbance, noise, regulator, profile_name, scenario, seed):
         'noise_sha256': hashlib.sha256(noise.tobytes()).hexdigest(),
         'metrics': {key: value for key, value in metrics.items() if key != 'respond'},
         'iae_true_normalized': iae,
+        'event_start_tick': event_start,
+        'peak_abs_true_error': float(np.abs(error[event_start:]).max()),
         'saturation_fraction': float(saturation.mean()),
         'simulation_seconds': elapsed,
         'gate_checks': [
             {'name': name, 'value': value, 'limit': limit, 'passed': passed}
             for name, value, limit, passed in checks
         ],
-        'gate_passed': bool(all(row[3] for row in checks)),
+        'gate_passed': bool(all(row[3] for row in checks)) if checks else None,
+        'gate_type': 'official' if checks else 'descriptive_only_no_official_threshold',
     }
 
 
@@ -164,6 +242,7 @@ def _frequency_report(actor, profiles, ticks=None):
                 output = np.zeros((N_PARAMS, matrix.shape[0]), dtype=float)
                 output[:, :O.N_S] = C
                 modes = FA.classify_state_modes(matrix, output)
+                mikhailov = _mikhailov_frequency_summary(modes['full_poles'])
                 reports.append({
                     'profile': profile_name,
                     'tick': int(tick),
@@ -173,15 +252,36 @@ def _frequency_report(actor, profiles, ticks=None):
                     'internal_status': modes['internal_status'],
                     'internal_radius': modes['internal_radius'],
                     'accepted': bool(modes['accepted']),
+                    'mikhailov': mikhailov,
                 })
     return reports
+
+
+def _mikhailov_frequency_summary(poles):
+    """Return JSON-safe Mikhailov diagnostics for the full local closed-loop spectrum."""
+    import freq_analysis as FA
+
+    report = FA.discrete_mikhailov_from_poles(poles)
+    return {
+        'status': report['status'],
+        'spectral_radius': report['spectral_radius'],
+        'characteristic_degree': report['characteristic_degree'],
+        'boundary_roots': report['boundary_roots'],
+        'minus_one_roots': report['minus_one_roots'],
+        'stable_transformed_roots': report['stable_transformed_roots'],
+        'unstable_transformed_roots': report['unstable_transformed_roots'],
+        'phase_change_rad': report['phase_change_rad'],
+        'expected_phase_change_rad': report['expected_phase_change_rad'],
+        'phase_error_rad': report['phase_error_rad'],
+        'phase_consistent': report['phase_consistent'],
+    }
 
 
 def _summary(rows):
     out = []
     profiles = list(dict.fromkeys(row['profile'] for row in rows))
     for profile in profiles:
-        for policy in ('pid_base', 'pid_retuned', 'cnn_rl_zero_shot'):
+        for policy in POLICY_ORDER:
             policy_rows = [row for row in rows if row['profile'] == profile and row['policy'] == policy]
             scenario_rows = []
             for scenario in EVAL_SCENARIOS:
@@ -206,13 +306,63 @@ def _summary(rows):
                 'profile': profile,
                 'policy': policy,
                 'runs': len(policy_rows),
-                'all_gates_passed': bool(policy_rows and all(row['gate_passed'] for row in policy_rows)),
+                'official_gate_runs': sum(row['gate_passed'] is not None for row in policy_rows),
+                'descriptive_only_runs': sum(row['gate_passed'] is None for row in policy_rows),
+                'all_gates_passed': bool(
+                    any(row['gate_passed'] is not None for row in policy_rows)
+                    and all(row['gate_passed'] for row in policy_rows if row['gate_passed'] is not None)),
                 'disturbed_iae_true_normalized_mean': float(np.mean([
-                    row['iae_true_normalized'] for row in policy_rows if row['scenario'] != 'S4'
-                ])) if any(row['scenario'] != 'S4' for row in policy_rows) else 0.0,
+                    row['iae_true_normalized'] for row in policy_rows
+                    if row['scenario'] in ('S1', 'S2', 'S3')
+                ])) if any(row['scenario'] in ('S1', 'S2', 'S3') for row in policy_rows) else 0.0,
                 'scenario_summary': scenario_rows,
             })
     return out
+
+
+def _descriptive_test_summary(rows):
+    """Summarize T1-T12 without inventing official acceptance thresholds."""
+    summary = []
+    for profile in dict.fromkeys(row['profile'] for row in rows):
+        for policy in POLICY_ORDER:
+            for scenario in TEST_SCENARIOS:
+                selected = [row for row in rows if row['profile'] == profile
+                            and row['policy'] == policy and row['scenario'] == scenario]
+                if not selected:
+                    continue
+                summary.append({
+                    'profile': profile,
+                    'policy': policy,
+                    'scenario': scenario,
+                    'official_gate': None,
+                    'runs': len(selected),
+                    'iae_true_normalized_mean': float(np.mean(
+                        [row['iae_true_normalized'] for row in selected])),
+                    'peak_abs_true_error_mean': float(np.mean(
+                        [row['peak_abs_true_error'] for row in selected])),
+                    'max_u_mean': float(np.mean([row['metrics']['max_u'] for row in selected])),
+                    'saturation_fraction_mean': float(np.mean(
+                        [row['saturation_fraction'] for row in selected])),
+                })
+    return summary
+
+
+def _validate_pairing(rows):
+    """Require every controller to see the same noise realization per case and seed."""
+    groups = {}
+    for row in rows:
+        key = (row['profile'], row['scenario'], row['seed'])
+        group = groups.setdefault(key, {})
+        policy = row['policy']
+        if policy in group:
+            raise ValueError(f'Повторный прогон {policy} для общей группы {key}')
+        group[policy] = row['noise_sha256']
+    expected = set(POLICY_ORDER)
+    for key, group in groups.items():
+        if set(group) != expected or len(set(group.values())) != 1:
+            raise ValueError(f'Нарушена парность стратегий или шума для {key}: {group}')
+    return {'verified': bool(groups), 'paired_groups': len(groups),
+            'policies_per_group': len(POLICY_ORDER)}
 
 
 def run_study(weights=None, seeds=DEFAULT_SEEDS, candidates=384, tuning_seed=72000,
@@ -237,37 +387,48 @@ def run_study(weights=None, seeds=DEFAULT_SEEDS, candidates=384, tuning_seed=720
             raise RuntimeError(f'{profile_name} не оказался строго вне train envelope')
 
     from rl_control import load_controller
+    from rl_trainer import COLAB_FILE, OUT_FILE, get_device
 
     started = time.perf_counter()
     controller = load_controller(weights)
     rl_load_seconds = time.perf_counter() - started
+    checkpoint_path = os.path.abspath(
+        weights or (OUT_FILE if os.path.exists(OUT_FILE) else COLAB_FILE))
 
     started = time.perf_counter()
     base_pid, base_pid_source, base_pid_setup_seconds = _base_pid()
     base_pid_access_seconds = time.perf_counter() - started
 
     tuned_pids, tuning_times = {}, {}
+    mpc_controllers, mpc_setup_times = {}, {}
     for index, (profile_name, P) in enumerate(profiles.items()):
         started = time.perf_counter()
         tuned_pids[profile_name] = Regulators.tune_pid_for_params(
             P, n_cand=candidates, seed=tuning_seed + index)
         tuning_times[profile_name] = time.perf_counter() - started
+        started = time.perf_counter()
+        mpc_controllers[profile_name] = Regulators.MPC(O.BASE_PRODUCT, P=P)
+        mpc_setup_times[profile_name] = time.perf_counter() - started
 
     rows = []
+    scenarios = [(name, Sc.scenario(name)) for name in EVAL_SCENARIOS]
+    scenarios.extend((name, values[1]) for name, values in Sc.TESTS.items())
     for profile_name, P in profiles.items():
-        for scenario in EVAL_SCENARIOS:
-            disturbance = Sc.scenario(scenario)
+        for scenario, disturbance in scenarios:
             for seed in seeds:
                 noise = np.random.default_rng(seed).standard_normal((1, T_TOTAL, N_PARAMS))
                 for policy_name, factory in (
+                        ('teacher', TeacherRegulator),
                         ('pid_base', lambda: _clone_pid(base_pid)),
                         ('pid_retuned', lambda name=profile_name: _clone_pid(tuned_pids[name])),
+                        ('mpc_known_model', lambda name=profile_name: mpc_controllers[name]),
                         ('cnn_rl_zero_shot', controller.regulator)):
                     result = _run_case(P, disturbance, noise, factory(), profile_name, scenario, seed)
                     result['policy'] = policy_name
                     rows.append(result)
 
     frequency = _frequency_report(controller.ac, profiles) if include_frequency else []
+    pairing = _validate_pairing(rows)
     stress_profile = profiles['stress_strong_slow']
     stress_keys = tuple(O.AUTH) + tuple(O.TIMES)
     stress_ood = profile_ood_check(stress_profile, envelope, stress_keys)
@@ -305,9 +466,28 @@ def run_study(weights=None, seeds=DEFAULT_SEEDS, candidates=384, tuning_seed=720
     }
     return {
         'study': 'zero-shot transfer across digital plant parameter profiles',
-        'weights': os.path.abspath(weights) if weights else 'default checkpoint resolution via rl_trainer.load',
+        'weights': checkpoint_path,
+        'checkpoint_sha256': _file_sha256(checkpoint_path),
+        'checkpoint_provenance': _checkpoint_provenance(checkpoint_path),
+        'environment': {
+            'python': platform.python_version(),
+            'numpy': np.__version__,
+            'torch': torch.__version__,
+            'device': str(get_device()),
+            'cuda_available': bool(torch.cuda.is_available()),
+        },
         'seeds': [int(seed) for seed in seeds],
         'scenarios': list(EVAL_SCENARIOS),
+        'descriptive_test_scenarios': list(TEST_SCENARIOS),
+        'pairing': pairing,
+        'policy_definitions': {
+            'teacher': 'fixed configured teacher gains, no product-specific retuning',
+            'pid_base': 'fixed PID gains loaded for the base product, no retuning',
+            'pid_retuned': 'offline PID search using the evaluated profile',
+            'mpc_known_model': 'MPC rebuilt from the exact evaluated digital-twin parameter profile',
+            'cnn_rl_zero_shot': 'unchanged loaded checkpoint; no adaptation or fine-tuning',
+        },
+        'product_profiles': {name: product for product, name in PRODUCT_PROFILE_NAMES.items()},
         'pid_tuning_candidates': int(candidates),
         'tuning_seed': int(tuning_seed),
         'controller_deadzone_du': RL_CONFIG['HEAD']['DEADZONE_DU'],
@@ -320,14 +500,19 @@ def run_study(weights=None, seeds=DEFAULT_SEEDS, candidates=384, tuning_seed=720
             'base_pid_profile_source': base_pid_source,
             'base_pid_fallback_tuning': base_pid_setup_seconds,
             'pid_retuned_by_profile': tuning_times,
+            'mpc_model_setup_by_profile': mpc_setup_times,
+            'teacher_adaptation': 0.0,
             'note': 'RL is zero-shot here; full historical training wall time is not stored in the checkpoint.',
         },
         'results': rows,
         'summary': _summary(rows),
+        'descriptive_test_summary': _descriptive_test_summary(rows),
         'rl_frozen_time_frequency': frequency,
         'limits': {
             'acceptance_thresholds': Validator.THRESH,
             'model_is_uncalibrated_digital_twin': True,
+            'real_calibration_data_sources': [],
+            'physical_validation_status': 'not validated against equipment measurements or passport data',
             'zero_shot_checkpoint_may_have_unknown_training_provenance': True,
             'short_finetuning_was_not_run': True,
         },

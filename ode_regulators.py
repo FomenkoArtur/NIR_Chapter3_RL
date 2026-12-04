@@ -16,21 +16,35 @@ DB = 0.12                                   # зона нечувствител�
 class PID:
     """ПИД по каждому каналу: u = sat(kp e + kd de + I), I += ki e (антивиндап, интеграл копится при |e| > DB)."""
 
-    def __init__(self, kp, ki, kd, imax=1.0):
+    def __init__(self, kp, ki, kd, imax=1.0, du_limit=None):
         self.kp, self.ki, self.kd, self.imax = (np.asarray(v, dtype=float) for v in (kp, ki, kd, imax))
+        if du_limit is not None and (not np.isfinite(du_limit) or du_limit <= 0.0):
+            raise ValueError("du_limit must be finite and positive, or None")
+        self.du_limit = None if du_limit is None else float(du_limit)
 
     def reset(self, B):
         self.I = np.zeros((B, N_PARAMS))
         self.e_prev = np.zeros((B, N_PARAMS))
         self.u = np.zeros((B, N_PARAMS))
 
-    def act(self, N, t=0):
+    def act(self, N, t=0, additive=None):
         e = y_from_n(N)
         act = np.abs(e) > DB
         p = np.where(act, self.kp * e + self.kd * (e - self.e_prev), 0.0)       # пропорциональная и дифференциальная части
         raw = p + self.I
-        u = np.clip(raw, -1.0, 1.0)                                              # насыщение привода
-        sat = ((raw > 1) & (e > 0)) | ((raw < -1) & (e < 0))
+        base = np.clip(raw, -1.0, 1.0)                                           # насыщение PID-части
+        requested = base if additive is None else base + np.asarray(additive, dtype=float)
+        if requested.shape != e.shape or not np.isfinite(requested).all():
+            raise ValueError("additive correction must be finite and match the PID batch shape")
+        amplitude_limited = np.clip(requested, -1.0, 1.0)
+        u = amplitude_limited
+        if self.du_limit is not None:
+            u = self.u + np.clip(amplitude_limited - self.u, -self.du_limit, self.du_limit)
+            u = np.clip(u, -1.0, 1.0)
+        # Do not integrate further when the requested correction is blocked in
+        # the direction of the current error (amplitude or slew saturation).
+        sat = (((raw > 1.0) & (e > 0.0)) | ((raw < -1.0) & (e < 0.0))
+               | (((requested - u) * e) > 0.0))
         grow = act & ~sat
         self.I = np.clip(self.I + np.where(grow, self.ki * e, 0.0), -self.imax, self.imax)   # интеграл с антивиндапом
         self.e_prev = e
@@ -99,9 +113,20 @@ class MPC:
     sum (y + d)^2 + r sum (du)^2 при |u| <= 1: решение методом проекций градиента (одна и та же матрица для всех реализаций).
     """
 
-    def __init__(self, product, Np=30, M=8, r=0.4, alpha=0.6):
+    def __init__(self, product, Np=30, M=8, r=0.4, alpha=0.6, P=None, integral_mask=None):
         self.Np, self.M, self.r, self.alpha = Np, M, r, alpha
-        P = O.product_params(product, 1)
+        self.integral_mask = (np.ones(N_PARAMS, dtype=float) if integral_mask is None
+                              else np.asarray(integral_mask, dtype=float))
+        if self.integral_mask.shape != (N_PARAMS,) or not np.isfinite(self.integral_mask).all():
+            raise ValueError(f"integral_mask must be a finite vector of shape ({N_PARAMS},)")
+        self.integral_mask = np.clip(self.integral_mask, 0.0, 1.0)
+        P = O.product_params(product, 1) if P is None else P
+        if not isinstance(P, dict) or 'kc' not in P or np.asarray(P['kc']).shape != (1, 2):
+            raise ValueError("P должен содержать параметры одного изделия с kc формы (1, 2)")
+        P = {key: np.asarray(value, dtype=float) for key, value in P.items()}
+        if any(value.ndim == 0 or value.shape[0] != 1 or not np.isfinite(value).all()
+               for value in P.values()):
+            raise ValueError('Все параметры P должны быть конечными NumPy-массивами с одной средой')
         x, S = O.nominal_program(P, T_TOTAL, states=True)
         h = O.band(x)[0]
         self.A, self.Bm, self.C = [], [], []
@@ -137,8 +162,9 @@ class MPC:
         t = min(t, T_TOTAL - 1)
         y = y_from_n(N)
         y_model = self.dS @ self.C[t].T
-        self.d += self.alpha * ((y - y_model) - self.d)                         # оценка выходного возмущения (ошибка модели)
-        d_eff = np.where(np.abs(self.d) > DB, self.d, 0.0)
+        mask = self.integral_mask[None, :]
+        self.d += self.alpha * mask * ((y - y_model) - self.d)                  # оценка выходного возмущения (ошибка модели)
+        d_eff = np.where((np.abs(self.d) > DB) & (mask > 0.0), self.d, 0.0)
         Gam, F, Hinv, H = self.Gam[t], self.F[t], self.Hinv[t], self.H[t]
         f = np.einsum('bn,ikn->bik', self.dS, F) + d_eff[:, :, None]            # прогноз: свободная реакция + возмущение
         g = np.einsum('ikm,bik->bim', Gam, f)

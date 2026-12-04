@@ -802,6 +802,9 @@ def test_frequency_report_classifies_all_three_unit_circle_regions(monkeypatch):
         rows, ok = validator.frequency_report(['shaft'], np.zeros((O.N_X, 2)), n_w=8)
         assert rows[0]['stability'] == expected
         assert ok is accepted
+        assert rows[0]['mikhailov_active']['status'] == expected
+        assert rows[0]['mikhailov_point']['status'] == expected
+        assert rows[0]['mikhailov_active']['characteristic_coefficients']
 
 
 def test_frequency_report_does_not_hide_unstable_unforced_poles():
@@ -911,6 +914,52 @@ def test_frozen_frequency_analysis_builds_finite_loop_and_poles():
     assert characteristic.shape == (5,)
     assert poles.shape == (17 + 8 + 3 * 8,)
     assert np.isfinite(loop).all() and np.isfinite(poles).all()
+
+
+def test_discrete_mikhailov_bilinear_polynomial_agrees_with_known_poles():
+    import freq_analysis as FA
+
+    for pole, status, expected_phase in (
+            (0.5, 'stable', np.pi / 2.0),
+            (1.2, 'unstable', -np.pi / 2.0)):
+        report = FA.discrete_mikhailov_analysis(np.array([[pole]]), points=512)
+        transformed = (np.array([pole]) - 1.0) / (np.array([pole]) + 1.0)
+        polynomial_roots = np.roots(report['characteristic_coefficients'])
+
+        assert report['status'] == status
+        assert report['boundary_roots'] == 0
+        assert np.allclose(polynomial_roots, transformed / report['bilinear_scale'])
+        assert report['phase_change_rad'] == pytest.approx(expected_phase, abs=1e-3)
+        assert report['phase_consistent']
+
+    marginal = FA.discrete_mikhailov_analysis(np.array([[1.0]]), points=512)
+    assert marginal['status'] == 'marginal'
+    assert marginal['boundary_roots'] == 1
+    assert not marginal['phase_consistent']
+
+
+def test_discrete_mikhailov_handles_pole_at_bilinear_infinity():
+    import freq_analysis as FA
+
+    report = FA.discrete_mikhailov_analysis(np.array([[-1.0]]), points=256)
+
+    assert report['status'] == 'marginal'
+    assert report['boundary_roots'] == 1
+    assert report['minus_one_roots'] == 1
+    assert report['characteristic_coefficients'].shape == (1,)
+
+
+def test_discrete_mikhailov_handles_stable_complex_conjugate_pair():
+    import freq_analysis as FA
+
+    matrix = np.array([[0.5, -0.2], [0.2, 0.5]])
+    report = FA.discrete_mikhailov_analysis(matrix, points=1024)
+
+    assert report['status'] == 'stable'
+    assert report['characteristic_degree'] == 2
+    assert report['stable_transformed_roots'] == 2
+    assert report['phase_change_rad'] == pytest.approx(np.pi, abs=1e-3)
+    assert report['phase_consistent']
 
 
 def test_actor_linearization_exports_full_input_window():
