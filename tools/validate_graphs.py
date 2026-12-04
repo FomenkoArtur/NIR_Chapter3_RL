@@ -170,8 +170,9 @@ def full(curve):
     return np.concatenate([curve, np.conj(curve[::-1])])
 
 
-def frequency_report(keys, fir, n_w=300, u_prev_jac=None, ticks=None):
-    """Analyze output and internal closed-loop modes over the representative schedule ticks."""
+def frequency_report(keys, fir, n_w=300, u_prev_jac=None, ticks=None,
+                    point_fir=None, point_u_prev_jac=None):
+    """Analyze Nyquist, poles, and bilinear Mikhailov polynomials at schedule ticks."""
     ticks = tuple(FA.DEFAULT_FREQUENCY_TICKS if ticks is None else ticks)
     if not ticks or any(int(t) != t or not 0 <= int(t) < T_TOTAL for t in ticks):
         raise ValueError(f'Некорректные такты частотного анализа: {ticks}')
@@ -184,6 +185,18 @@ def frequency_report(keys, fir, n_w=300, u_prev_jac=None, ticks=None):
             analysis = FA.analyze(PRODUCT_OF.get(key, PRODUCT_OF['shaft']), fir, **analysis_args)
             nyq_wind = [winding(full(1.0 + branch)) for branch in analysis['eigenloci']]
             mih_wind = winding(full(analysis['characteristic']))
+            mikhailov_active_raw = FA.discrete_mikhailov_from_poles(analysis['poles'])
+            active_mikhailov = _mikhailov_summary(mikhailov_active_raw)
+            if all(name in analysis for name in ('A', 'B', 'C')):
+                point_taps = fir if point_fir is None else point_fir
+                point_jac = u_prev_jac if point_u_prev_jac is None else point_u_prev_jac
+                point_matrix = FA.closed_loop_matrix(
+                    analysis['A'], analysis['B'], analysis['C'], point_taps,
+                    u_prev_jac=point_jac)
+                point_mikhailov_raw = FA.discrete_mikhailov_analysis(point_matrix)
+            else:
+                point_mikhailov_raw = mikhailov_active_raw
+            point_mikhailov = _mikhailov_summary(point_mikhailov_raw)
             modes = analysis.get('modes')
             if modes is None:
                 stability, radius = FA.classify_poles(analysis['poles'])
@@ -209,8 +222,22 @@ def frequency_report(keys, fir, n_w=300, u_prev_jac=None, ticks=None):
                          'full_radius': full_radius, 'full_stability': full_stability,
                          'internal_radius': internal_radius, 'internal_stability': internal_stability,
                          'neutral_radius': neutral_radius,
-                         'stability': stability, 'ok': ok})
+                         'stability': stability, 'ok': ok,
+                         'mikhailov_active': active_mikhailov,
+                         'mikhailov_point': point_mikhailov})
     return rows, ok_all
+
+
+def _mikhailov_summary(report):
+    """JSON-safe full-polynomial verdict shared by CLI and GUI diagnostics."""
+    keys = ('status', 'spectral_radius', 'boundary_roots', 'minus_one_roots',
+            'stable_transformed_roots', 'unstable_transformed_roots',
+            'characteristic_degree', 'bilinear_scale', 'phase_change_rad',
+            'expected_phase_change_rad', 'phase_error_rad', 'phase_consistent',
+            'coefficient_imaginary_residual')
+    summary = {key: report[key] for key in keys}
+    summary['characteristic_coefficients'] = report['characteristic_coefficients'].tolist()
+    return summary
 
 
 def linearize_controller(ac):
@@ -325,8 +352,11 @@ def main():
     print("УСТОЙЧИВОСТЬ: FIR всего окна + интегратор команды, frozen-time модель")
     print("=" * 78)
     freq_operating, operating_ok = frequency_report(
-        keys, fir_operating, u_prev_jac=u_prev_operating)
-    freq_active, active_ok = frequency_report(keys, fir_active, u_prev_jac=u_prev_active)
+        keys, fir_operating, u_prev_jac=u_prev_operating,
+        point_fir=fir_operating, point_u_prev_jac=u_prev_operating)
+    freq_active, active_ok = frequency_report(
+        keys, fir_active, u_prev_jac=u_prev_active,
+        point_fir=fir_operating, point_u_prev_jac=u_prev_operating)
     all_ok &= operating_ok and active_ok
     print(f"Точка feature=0: operating_du={np.round(base_du, 4).tolist()}, "
           f"deadzone active={active_deadzone.astype(int).tolist()}")
@@ -349,6 +379,17 @@ def main():
               f"rho_full={active_row['full_radius']:.6f}, "
               f"unforced rho={row['neutral_radius']:.6f}; "
               f"wind[-1]={active_row['wind']} wind(det(I+L))={active_row['mih']:+d}")
+        for label, mikhailov in (('point', active_row['mikhailov_point']),
+                                  ('active', active_row['mikhailov_active'])):
+            phase = ('not defined (unit-circle root)' if mikhailov['phase_change_rad'] is None else
+                     f"delta_arg={np.degrees(mikhailov['phase_change_rad']):.2f} deg "
+                     f"expected={np.degrees(mikhailov['expected_phase_change_rad']):.2f}° "
+                     f"phase_check={mikhailov['phase_consistent']}")
+            print(f"  Михайлов {label}: full={mikhailov['status']}, "
+                  f"rho={mikhailov['spectral_radius']:.8f}, degree={mikhailov['characteristic_degree']}, "
+                  f"boundary={mikhailov['boundary_roots']} (z=-1: {mikhailov['minus_one_roots']}), "
+                  f"LHP/RHP={mikhailov['stable_transformed_roots']}/"
+                  f"{mikhailov['unstable_transformed_roots']}; {phase}")
 
     print("=" * 78)
     print(f"OVERALL: {'PASS' if all_ok else 'FAIL'}")

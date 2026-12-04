@@ -18,7 +18,7 @@ import rl_trainer
 from config import G, N_PARAMS
 from config_rl import RL
 from gui.ahp_weights import ahp_stage_reports, weights_at
-from gui.afc_bode import BodePlot, MihailovPlot, NyquistPlot
+from gui.afc_bode import BodePlot, GeneralizedNyquistPlot, MikhailovPlot, NyquistPlot
 from gui.labels import PARAMETERS, config_rows
 from gui.nomenclature import items
 from gui.plots import ChartPlot, SimulationPlot, TrainingPlot
@@ -82,10 +82,12 @@ class MainWindow(QMainWindow):
         # Частотные характеристики замкнутого контура с RL
         self.afc_plot = NyquistPlot()
         self.bode_plot = BodePlot()
-        self.mihailov_plot = MihailovPlot()
+        self.generalized_nyquist_plot = GeneralizedNyquistPlot()
+        self.mikhailov_plot = MikhailovPlot()
         self.tabs.addTab(self._build_afc_tab(), "АФХ")
         self.tabs.addTab(self._build_bode_tab(), "Боде")
-        self.tabs.addTab(self._build_mihailov_tab(), "Обобщённый Найквист det(I+L)")
+        self.tabs.addTab(self._build_generalized_nyquist_tab(), "Обобщённый Найквист det(I+L)")
+        self.tabs.addTab(self._build_mikhailov_tab(), "Михайлов")
 
         self.model_label = QLabel()
         self.statusBar().addPermanentWidget(self.model_label)
@@ -360,11 +362,18 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.bode_plot, 1)
         return tab
 
-    def _build_mihailov_tab(self):
+    def _build_generalized_nyquist_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
-        layout.addLayout(self.mihailov_plot.control_row())
-        layout.addWidget(self.mihailov_plot, 1)
+        layout.addLayout(self.generalized_nyquist_plot.control_row())
+        layout.addWidget(self.generalized_nyquist_plot, 1)
+        return tab
+
+    def _build_mikhailov_tab(self):
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        layout.addLayout(self.mikhailov_plot.control_row())
+        layout.addWidget(self.mikhailov_plot, 1)
         return tab
 
     def _set_model(self, model):
@@ -381,7 +390,8 @@ class MainWindow(QMainWindow):
                             'fir_at_operating_point': fir_at_point.tolist(),
                             'du_du_prev_active': u_prev_active.tolist(),
                             'du_du_prev_at_operating_point': u_prev_at_point.tolist()}
-                for plot in (self.afc_plot, self.bode_plot, self.mihailov_plot):
+                for plot in (self.afc_plot, self.bode_plot,
+                             self.generalized_nyquist_plot, self.mikhailov_plot):
                     plot.set_controller_fir(fir, metadata)
             except Exception as exc:
                 self.statusBar().showMessage(f"Частотная линеаризация сети не выполнена: {exc}", 10000)

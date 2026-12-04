@@ -114,7 +114,8 @@ def open_loop_response(A, B, C, taps, omega, u_prev_jac=None):
     return plant, controller, loop, eigenloci, characteristic
 
 
-def closed_loop_matrix(A, B, C, taps, feature_per_y=FEATURE_PER_Y, u_prev_jac=None):
+def closed_loop_matrix(A, B, C, taps, feature_per_y=FEATURE_PER_Y, u_prev_jac=None,
+                       command_integrator_mask=None):
     """Build the exact local state matrix including FIR history and command state.
 
     ``taps`` follows the actor input-window order (oldest to newest); the state
@@ -124,7 +125,12 @@ def closed_loop_matrix(A, B, C, taps, feature_per_y=FEATURE_PER_Y, u_prev_jac=No
     if taps.ndim != 2 or taps.shape[0] != N_PARAMS:
         raise ValueError(f'Ожидается FIR формы ({N_PARAMS}, window), получено {taps.shape}')
     taps = taps[:, ::-1]
-    command_state = np.eye(N_PARAMS) + _command_jacobian(u_prev_jac)
+    integrator_mask = (np.ones(N_PARAMS, dtype=float) if command_integrator_mask is None
+                       else np.asarray(command_integrator_mask, dtype=float))
+    if (integrator_mask.shape != (N_PARAMS,) or not np.isfinite(integrator_mask).all()
+            or np.any((integrator_mask < 0.0) | (integrator_mask > 1.0))):
+        raise ValueError(f'command_integrator_mask must be a finite vector in [0, 1] of shape ({N_PARAMS},)')
+    command_state = np.diag(integrator_mask) + _command_jacobian(u_prev_jac)
     n, width = A.shape[0], taps.shape[1]
     # State: [plant_state, previous_command, y(t-1), ..., y(t-width+1)].
     history = max(width - 1, 0)
@@ -153,6 +159,109 @@ def closed_loop_matrix(A, B, C, taps, feature_per_y=FEATURE_PER_Y, u_prev_jac=No
 def closed_loop_poles(A, B, C, taps, u_prev_jac=None):
     """Discrete-time poles of the local unsaturated feedback system."""
     return np.linalg.eigvals(closed_loop_matrix(A, B, C, taps, u_prev_jac=u_prev_jac))
+
+
+def discrete_mikhailov_analysis(state_matrix, points=1600, boundary_tolerance=1e-8):
+    """Build the Mikhailov hodograph for a discrete characteristic polynomial.
+
+    The bilinear map ``s=(z-1)/(z+1)`` maps the open unit disk to the open
+    left half-plane. The transformed polynomial is evaluated from its mapped
+    roots; its real coefficients are returned after a positive frequency scale
+    normalization. A pole at ``z=-1`` maps to infinity and lowers its finite
+    polynomial degree, but is still reported as a unit-circle boundary pole.
+    """
+    matrix = np.asarray(state_matrix, dtype=float)
+    tolerance = float(boundary_tolerance)
+    if (matrix.ndim != 2 or matrix.shape[0] != matrix.shape[1] or matrix.size == 0
+            or not np.isfinite(matrix).all() or int(points) < 32
+            or not np.isfinite(tolerance) or tolerance <= 0.0):
+        raise ValueError('Ожидаются конечная квадратная матрица состояния и points >= 32')
+    return discrete_mikhailov_from_poles(np.linalg.eigvals(matrix), points, tolerance)
+
+
+def discrete_mikhailov_from_poles(poles, points=1600, boundary_tolerance=1e-8):
+    """Pole-vector variant for numeric reports where the state matrix is unavailable."""
+    poles = np.asarray(poles, dtype=complex).reshape(-1)
+    tolerance = float(boundary_tolerance)
+    if (poles.size == 0 or int(points) < 32 or not np.isfinite(poles).all()
+            or not np.isfinite(tolerance) or tolerance <= 0.0):
+        raise ValueError('Ожидаются конечные полюса системы, points >= 32 и tolerance > 0')
+    radii = np.abs(poles)
+    boundary = np.abs(radii - 1.0) <= tolerance
+    minus_one = np.abs(poles + 1.0) <= tolerance
+    status = ('unstable' if np.any(radii > 1.0 + tolerance) else
+              'marginal' if np.any(boundary) else 'stable')
+
+    finite_poles = poles[~minus_one]
+    bilinear_poles = (finite_poles - 1.0) / (finite_poles + 1.0)
+    scale = max(1.0, float(np.max(np.abs(bilinear_poles))) if bilinear_poles.size else 1.0)
+    normalized_poles = bilinear_poles / scale
+    coefficients_complex = np.poly(normalized_poles)
+    coefficient_scale = max(1.0, float(np.max(np.abs(coefficients_complex))))
+    coefficient_residual = (float(np.max(np.abs(coefficients_complex.imag))) / coefficient_scale
+                            if np.iscomplexobj(coefficients_complex) else 0.0)
+    coefficients = np.atleast_1d(np.asarray(coefficients_complex.real, dtype=float))
+    if not np.isfinite(coefficients).all():
+        raise ValueError('Коэффициенты преобразованного полинома содержат NaN/Inf')
+
+    root_scales = np.abs(normalized_poles)
+    nonzero_scales = root_scales[root_scales > np.finfo(float).tiny]
+    low = max(1e-10, float(np.min(nonzero_scales)) * 1e-3) if nonzero_scales.size else 1e-6
+    high = max(1e6, float(np.max(root_scales)) * 1e4) if root_scales.size else 1e6
+    omega = np.geomspace(low, high, int(points))
+    omega = np.concatenate(([0.0], omega))
+    if bilinear_poles.size:
+        special = np.abs(bilinear_poles.imag[boundary[~minus_one]]) / scale
+        omega = np.concatenate((omega, special))
+        for root_scale in nonzero_scales:
+            omega = np.concatenate((omega, root_scale * np.array([1e-2, 0.1, 1.0, 10.0, 100.0])))
+    omega = np.unique(omega[np.isfinite(omega) & (omega >= 0.0)])
+
+    factors = 1j * omega[:, None] - normalized_poles[None, :]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        log_magnitude = np.log(np.abs(factors)).sum(axis=1) if normalized_poles.size else np.zeros(omega.size)
+    phase = np.unwrap(np.angle(factors), axis=0).sum(axis=1) if normalized_poles.size else np.zeros(omega.size)
+    finite_magnitude = np.isfinite(log_magnitude)
+    max_log_magnitude = float(np.max(log_magnitude[finite_magnitude])) if finite_magnitude.any() else 0.0
+    magnitude = np.zeros(omega.size, dtype=float)
+    magnitude[finite_magnitude] = np.exp(np.clip(
+        log_magnitude[finite_magnitude] - max_log_magnitude, -745.0, 0.0))
+    response = magnitude * np.exp(1j * phase)
+
+    boundary_count = int(np.count_nonzero(boundary))
+    unstable_count = int(np.count_nonzero(np.real(bilinear_poles) > tolerance))
+    stable_count = int(np.count_nonzero(np.real(bilinear_poles) < -tolerance))
+    if boundary_count:
+        phase_change = expected_phase = phase_error = None
+        phase_consistent = False
+    else:
+        phase_change = float(phase[-1] - phase[0])
+        expected_phase = float((stable_count - unstable_count) * np.pi / 2.0)
+        phase_error = float(abs(phase_change - expected_phase))
+        phase_consistent = (coefficient_residual <= 1e-8
+                            and phase_error <= max(0.02, len(bilinear_poles) * 1e-4))
+
+    return {
+        'status': status,
+        'spectral_radius': float(np.max(radii)),
+        'boundary_roots': boundary_count,
+        'minus_one_roots': int(np.count_nonzero(minus_one)),
+        'unstable_transformed_roots': unstable_count,
+        'stable_transformed_roots': stable_count,
+        'bilinear_scale': scale,
+        'bilinear_poles': bilinear_poles,
+        'normalized_bilinear_poles': normalized_poles,
+        'characteristic_coefficients': coefficients,
+        'characteristic_degree': int(coefficients.size - 1),
+        'coefficient_imaginary_residual': coefficient_residual,
+        'omega': omega,
+        'response': response,
+        'phase_rad': phase,
+        'phase_change_rad': phase_change,
+        'expected_phase_change_rad': expected_phase,
+        'phase_error_rad': phase_error,
+        'phase_consistent': phase_consistent,
+    }
 
 
 def _pole_summary(poles):
@@ -213,5 +322,6 @@ def analyze(product, taps, t=DEFAULT_LINEARIZATION_T, points=1200, u_prev_jac=No
     poles = modes['full_poles']
     return {'A': A, 'B': B, 'C': C, 'omega': omega, 'plant': plant,
             'controller': controller, 'loop': loop, 'eigenloci': eigenloci,
-            'characteristic': characteristic, 'poles': poles, 'modes': modes, 'tick': t,
+            'characteristic': characteristic, 'poles': poles, 'modes': modes,
+            'state_matrix': state_matrix, 'tick': t,
             'u_prev_jac': _command_jacobian(u_prev_jac)}

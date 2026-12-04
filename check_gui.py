@@ -1,5 +1,6 @@
 ﻿import sys
 import os
+import numpy as np
 os.environ["QT_QPA_PLATFORM"] = "offscreen"  # запускаем без реального окна
 
 from PySide6.QtWidgets import QApplication
@@ -23,7 +24,7 @@ def main():
     # 2. Проверка наличия нужных вкладок
     required_tabs = ["Моделирование", "Контрольные карты Шухарта", "Обучение регулятора",
                      "Таблица 1 (эксперимент)", "Параметры модели", "АФХ", "Боде",
-                     "Обобщённый Найквист det(I+L)", "Подбор ПИД"]
+                     "Обобщённый Найквист det(I+L)", "Михайлов", "Подбор ПИД"]
     for req in required_tabs:
         found = any(req in t for t in tabs)
         print(f"Вкладка '{req}': {'OK' if found else 'ОШИБКА (не найдена)'}")
@@ -73,7 +74,8 @@ def main():
         raise AssertionError("Некорректный диапазон Nyquist zoom по Re")
     if tuple(window.afc_plot.ax_zoom.get_ylim()) != NYQUIST_ZOOM_Y:
         raise AssertionError("Некорректный диапазон Nyquist zoom по Im")
-    for plot in (window.afc_plot, window.bode_plot, window.mihailov_plot):
+    for plot in (window.afc_plot, window.bode_plot,
+                 window.generalized_nyquist_plot, window.mikhailov_plot):
         status = plot.status_label.text()
         frequency_ticks = [plot.tick_combo.itemData(i) for i in range(plot.tick_combo.count())]
         if frequency_ticks != list(DEFAULT_FREQUENCY_TICKS):
@@ -86,11 +88,30 @@ def main():
         if plot._analysis is None or plot._analysis['tick'] != plot.tick_combo.currentData():
             raise AssertionError("Смена такта не пересчитала frozen-time линеаризацию")
         plot.tick_combo.setCurrentIndex(default_index)
-        if ('ОУ:' not in status or 'такт линеаризации:' not in status or
-                not any(marker in status for marker in ('Замороженная локальная',
-                                                         'локальная устойчивость не рассчитана'))):
+        local_scope_present = ('локальная замороженная' in status if plot is window.mikhailov_plot else
+                               any(marker in status for marker in ('Замороженная локальная',
+                                                                   'локальная устойчивость не рассчитана')))
+        if 'ОУ:' not in status or 'такт линеаризации:' not in status or not local_scope_present:
             raise AssertionError("Частотная вкладка не вывела обоснованный локальный статус")
-        if plot._analysis is not None and not all(
+        if plot is window.mikhailov_plot:
+            markers = ('характеристического полинома', 'Точная точка deadzone:',
+                       'Выходной frozen-time gate:')
+            missing = [marker for marker in markers if marker not in status]
+            if 'phase check=' not in status and 'not defined:' not in status:
+                missing.append('phase check= or boundary explanation')
+            if plot._mikhailov is None or missing:
+                raise AssertionError(
+                    f"Вкладка Михайлова не построила характеристический годограф; "
+                    f"missing={missing}, report={plot._mikhailov is not None}")
+            from freq_analysis import discrete_mikhailov_from_poles
+            numeric_report = discrete_mikhailov_from_poles(plot._analysis['poles'])
+            gui_report = plot._mikhailov['active']
+            if (gui_report['status'] != numeric_report['status']
+                    or gui_report['boundary_roots'] != numeric_report['boundary_roots']
+                    or not np.allclose(gui_report['characteristic_coefficients'],
+                                       numeric_report['characteristic_coefficients'])):
+                raise AssertionError("GUI и численный Михайлов не совпадают для одной active-ветви")
+        elif plot._analysis is not None and not all(
                 marker in status for marker in ('Точная точка deadzone:', 'Внутренние моды:',
                                                  'Частотный gate:')):
             raise AssertionError("Частотная вкладка не показывает point/internal modes и итоговый gate")

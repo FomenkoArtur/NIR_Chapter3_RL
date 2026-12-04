@@ -320,7 +320,7 @@ class BodePlot(FrequencyResponseBase, FigureWidget):
         self.canvas.draw_idle()
 
 
-class MihailovPlot(FrequencyResponseBase, FigureWidget):
+class GeneralizedNyquistPlot(FrequencyResponseBase, FigureWidget):
     """Обобщённый MIMO-критерий Найквиста по det(I + L(z))."""
 
     def __init__(self, parent=None):
@@ -354,4 +354,92 @@ class MihailovPlot(FrequencyResponseBase, FigureWidget):
         winding = winding_number(D)
         self.status_label.setText(self._status_text(
             key, 'Обобщённый Найквист det(I+L)', winding=winding))
+        self.canvas.draw_idle()
+
+
+MihailovPlot = GeneralizedNyquistPlot
+
+
+class MikhailovPlot(FrequencyResponseBase, FigureWidget):
+    """Classical Mikhailov diagram after a bilinear map of the discrete closed loop."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.ax_curve, self.ax_phase = self.figure.subplots(1, 2, gridspec_kw={'width_ratios': [1.2, 1.0]})
+        self._mikhailov = None
+        self.refresh()
+
+    @staticmethod
+    def _result_line(title, result):
+        phase = ('not defined: the characteristic curve crosses the origin at a unit-circle pole'
+                 if result['phase_change_rad'] is None else
+                 f"Δarg={np.degrees(result['phase_change_rad']):.3f}°, "
+                 f"expected={np.degrees(result['expected_phase_change_rad']):.3f}°, "
+                 f"phase check={'consistent' if result['phase_consistent'] else 'not verified'}")
+        return (f"{title}: full-state {result['status']}, ρ={result['spectral_radius']:.8f}, "
+                f"boundary roots={result['boundary_roots']} (z=-1: {result['minus_one_roots']}), "
+                f"bilinear roots: LHP={result['stable_transformed_roots']}, "
+                f"RHP={result['unstable_transformed_roots']}; {phase}.")
+
+    def refresh(self):
+        key = self.combo.currentData()
+        self.ax_curve.clear()
+        self.ax_phase.clear()
+        self.ax_curve.set_title('Годограф характеристического полинома', fontsize=13, pad=10)
+        self.ax_curve.set_xlabel('Re q(jΩ)', fontsize=11)
+        self.ax_curve.set_ylabel('Im q(jΩ)', fontsize=11)
+        self.ax_phase.set_title('Фазовый ход Михайлова', fontsize=13, pad=10)
+        self.ax_phase.set_xlabel('Нормированная частота Ω', fontsize=11)
+        self.ax_phase.set_ylabel('arg q(jΩ), град', fontsize=11)
+        self.ax_phase.set_xscale('log')
+        for ax in (self.ax_curve, self.ax_phase):
+            ax.grid(alpha=0.3)
+            ax.tick_params(labelsize=10)
+        if self._fir is None:
+            self.status_label.setText(self._status_text(key, 'Михайлов'))
+            self.canvas.draw_idle()
+            return
+
+        self._responses(key)
+        analysis = self._analysis
+        active = FA.discrete_mikhailov_from_poles(analysis['poles'])
+        point_fir = np.asarray(
+            self._fir_meta.get('fir_at_operating_point', self._fir), dtype=float)
+        point_u_prev = np.asarray(
+            self._fir_meta.get('du_du_prev_at_operating_point', np.zeros((config.N_PARAMS, config.N_PARAMS))),
+            dtype=float)
+        point_state = FA.closed_loop_matrix(
+            analysis['A'], analysis['B'], analysis['C'], point_fir,
+            u_prev_jac=point_u_prev)
+        point = FA.discrete_mikhailov_analysis(point_state)
+        self._mikhailov = {'active': active, 'point': point}
+
+        for label, result, color, style in (
+                ('Активная локальная ветвь', active, 'tab:blue', '-'),
+                ('Точная точка deadzone', point, 'tab:orange', '--')):
+            self.ax_curve.plot(result['response'].real, result['response'].imag,
+                               color=color, linestyle=style, lw=2.0, label=label)
+            self.ax_phase.plot(result['omega'][1:], np.degrees(result['phase_rad'][1:]),
+                               color=color, linestyle=style, lw=1.8, label=label)
+        self.ax_curve.plot([0.0], [0.0], 'rx', ms=9, mew=2, label='Нуль полинома')
+        self.ax_curve.axhline(0.0, color='k', lw=0.7, alpha=0.5)
+        self.ax_curve.axvline(0.0, color='k', lw=0.7, alpha=0.5)
+        self.ax_curve.set_aspect('equal', adjustable='datalim')
+        self.ax_curve.legend(loc='best', fontsize=8, framealpha=0.9)
+        self.ax_phase.legend(loc='best', fontsize=8, framealpha=0.9)
+
+        output_modes = analysis['modes']
+        status = '\n'.join((
+            'Михайлов: критерий полного характеристического полинома после билинейного преобразования.',
+            f"ОУ: {PRODUCT_OF.get(key, PRODUCT_OF['shaft'])}; такт линеаризации: {analysis['tick']}.",
+            self._result_line('Активная ветвь', active),
+            self._result_line('Точная точка deadzone', point),
+            (f"Выходной frozen-time gate: {'PASS' if output_modes['accepted'] else 'FAIL'}; "
+             f"ρ_out={output_modes['output_radius']:.8f}, internal={output_modes['internal_status']} "
+             f"(ρ_int={output_modes['internal_radius']:.8f})."),
+            'Дискретные полюса преобразованы z=(1+s)/(1-s); годограф построен для полного '
+            'характеристического полинома замкнутой LTI-линеаризации. Это локальная замороженная '
+            'модель ненасыщенной ветви, не доказательство глобальной устойчивости нелинейного объекта.'
+        ))
+        self.status_label.setText(status)
         self.canvas.draw_idle()

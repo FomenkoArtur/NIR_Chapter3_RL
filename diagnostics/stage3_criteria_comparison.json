@@ -1,0 +1,2165 @@
+{
+  "study": "stage3 criterion A/B comparison on shared frozen-time product/tick cases",
+  "case_count": 20,
+  "products": [
+    "Вал Ø32, сталь 45",
+    "Фланец Ø80, сталь 40Х",
+    "Корпус, сталь 20",
+    "Ось Ø60, сталь 45",
+    "Вал Ø40, сталь 40Х (новая)"
+  ],
+  "ticks": [
+    40,
+    70,
+    85,
+    100
+  ],
+  "horizon_ticks": 100,
+  "criterion_A": {
+    "unchanged_rho_limit": 0.999,
+    "note": "No other acceptance threshold changed; existing nonlinear S1-S4 gates remain separate."
+  },
+  "criterion_B_proposal_not_approved": {
+    "stability": "all output-visible closed-loop modes strictly inside the unit circle; any discarded internal modes must be stable or explicitly proven bounded-neutral",
+    "robustness_metric": "complex unstructured additive stability radius of the full closed-loop state matrix in the declared normalized coordinates",
+    "finite_horizon_metric": "induced l2 gain from a 100-tick sequence of nominal-amplitude process disturbances to true normalized outputs",
+    "thresholds": "not selected; numerical thresholds require supervisor approval before any candidate evaluation or training"
+  },
+  "common_normalization": {
+    "plant_states": "nominal-state-scaled coordinates from the frozen-time ODE linearization",
+    "outputs": "true deviations divided by time-local tolerance; measurement noise excluded",
+    "disturbance_inputs": "eight process disturbances scaled by ode_scenarios.AMP_NOM",
+    "actuator_limits": {
+      "abs_u": 1.0,
+      "abs_du": 1.0
+    }
+  },
+  "summary": {
+    "reduced_lqi": {
+      "case_count": 20,
+      "output_stable_cases": 20,
+      "all_internal_modes_stable_cases": 20,
+      "unchanged_rho_0_999_passes": 0,
+      "full_radius": {
+        "min": 0.9998910533519026,
+        "median": 0.9998933551310296,
+        "max": 0.9998956952796484
+      },
+      "output_radius": {
+        "min": 0.9998910533519026,
+        "median": 0.9998933551310296,
+        "max": 0.9998956952796484
+      },
+      "complex_unstructured_stability_radius": {
+        "min": 1.9741872292883574e-06,
+        "median": 1.2434668655688706e-05,
+        "max": 6.959436941245295e-05
+      },
+      "finite_horizon_induced_l2_gain": {
+        "min": 0.6788387405796232,
+        "median": 0.93633096332645,
+        "max": 1.8137637926122647
+      },
+      "finite_horizon_gain_converged_cases": 20
+    },
+    "pid": {
+      "case_count": 20,
+      "output_stable_cases": 0,
+      "all_internal_modes_stable_cases": 0,
+      "unchanged_rho_0_999_passes": 0,
+      "full_radius": {
+        "min": 1.0000023872780288,
+        "median": 1.0000088444173527,
+        "max": 1.0073016160300774
+      },
+      "output_radius": {
+        "min": 1.0000023872780288,
+        "median": 1.0000088444173527,
+        "max": 1.0073016160300772
+      },
+      "complex_unstructured_stability_radius": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "finite_horizon_induced_l2_gain": {
+        "min": 1.1422435725771438,
+        "median": 1.5211987442923944,
+        "max": 4.888342473175352
+      },
+      "finite_horizon_gain_converged_cases": 20
+    },
+    "mpc": {
+      "case_count": 20,
+      "output_stable_cases": 0,
+      "all_internal_modes_stable_cases": 0,
+      "unchanged_rho_0_999_passes": 0,
+      "full_radius": {
+        "min": 1.0000059466773397,
+        "median": 1.0000265722921977,
+        "max": 1.0000763882246784
+      },
+      "output_radius": {
+        "min": 1.0000059466773397,
+        "median": 1.0000265722921977,
+        "max": 1.0000763882246784
+      },
+      "complex_unstructured_stability_radius": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0
+      },
+      "finite_horizon_induced_l2_gain": {
+        "min": 1.5586151345001893,
+        "median": 1.5593207623591439,
+        "max": 2.389587082175226
+      },
+      "finite_horizon_gain_converged_cases": 20
+    }
+  },
+  "cases": [
+    {
+      "product": "Вал Ø32, сталь 45",
+      "product_key": "shaft",
+      "tick": 40,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998916644168854,
+          "output_visible_radius": 0.9998916644168854,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 1.7611637027373588e-05,
+            "peak_resolvent": 56780.63875866339,
+            "closed_loop_radius": 0.9998916644168854,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.783912805790933,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.9662903446809687e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998916644168854,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0073016160300774,
+          "output_visible_radius": 1.0073016160300772,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0073016160300774,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 3.7713218883574795,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 7.545450376014276e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "ode_regulators.tune_pid in-memory fallback",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000049280496057,
+          "output_visible_radius": 1.000049280496057,
+          "unobservable_internal_radius": 1.000000000000117,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000049280496057,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 2.3465575795271376,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 4.758951690415458e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Вал Ø32, сталь 45",
+      "product_key": "shaft",
+      "tick": 70,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998916660405968,
+          "output_visible_radius": 0.9998916660405968,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 2.07530590039799e-05,
+            "peak_resolvent": 48185.66746272084,
+            "closed_loop_radius": 0.9998916660405968,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.7004733531404366,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 7.608334941386012e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998916660405968,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000087302031484,
+          "output_visible_radius": 1.0000087302031484,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000087302031484,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.142296538605759,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 9.998589204804392e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "ode_regulators.tune_pid in-memory fallback",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000279469323017,
+          "output_visible_radius": 1.0000279469323017,
+          "unobservable_internal_radius": 1.000000000000045,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000279469323017,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5593552791104421,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.1692131903857378e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Вал Ø32, сталь 45",
+      "product_key": "shaft",
+      "tick": 85,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998949931216604,
+          "output_visible_radius": 0.9998949931216604,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 9.114593616728321e-06,
+            "peak_resolvent": 109714.1619308914,
+            "closed_loop_radius": 0.9998949931216604,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9356730552820274,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.6456637081277637e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998949931216604,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.000006222083064,
+          "output_visible_radius": 1.000006222083064,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000006222083064,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5305181093549014,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.1564279794328817e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "ode_regulators.tune_pid in-memory fallback",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000166341687173,
+          "output_visible_radius": 1.0000166341687173,
+          "unobservable_internal_radius": 1.0000000000001492,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000166341687173,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5588531857310095,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 7.415955067079578e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Вал Ø32, сталь 45",
+      "product_key": "shaft",
+      "tick": 100,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998949979589697,
+          "output_visible_radius": 0.9998949979589697,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 4.016423531108342e-06,
+            "peak_resolvent": 248977.72664030961,
+            "closed_loop_radius": 0.9998949979589697,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.937100729813161,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.5743336984241328e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998949979589697,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000023872780288,
+          "output_visible_radius": 1.0000023872780288,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000023872780288,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5074034271393255,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.2164375418891645e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "ode_regulators.tune_pid in-memory fallback",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000059466773397,
+          "output_visible_radius": 1.0000059466773397,
+          "unobservable_internal_radius": 0.9999999999998139,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000059466773397,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5586151345001893,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.897502072930036e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Фланец Ø80, сталь 40Х",
+      "product_key": "flange",
+      "tick": 40,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998914678806621,
+          "output_visible_radius": 0.9998914678806621,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 6.93940715492386e-05,
+            "peak_resolvent": 14410.452905770913,
+            "closed_loop_radius": 0.9998914678806621,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.7769520680291417,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.8614025974239003e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998914678806621,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0072032839865777,
+          "output_visible_radius": 1.0072032839865777,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0072032839865777,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 4.427378609129302,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 6.399113828190126e-13,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000659628153559,
+          "output_visible_radius": 1.0000659628153559,
+          "unobservable_internal_radius": 0.9999999999999474,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000659628153559,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 2.3428046995710643,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.2190421129562593e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Фланец Ø80, сталь 40Х",
+      "product_key": "flange",
+      "tick": 70,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998914703211108,
+          "output_visible_radius": 0.9998914703211108,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 1.7764344843727732e-05,
+            "peak_resolvent": 56292.534782282266,
+            "closed_loop_radius": 0.9998914703211108,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.7347028940969059,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 5.22194653255695e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998914703211108,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000111031970589,
+          "output_visible_radius": 1.0000111031970589,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000111031970589,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.148718895709213,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 8.648352443042751e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000372902751462,
+          "output_visible_radius": 1.0000372902751462,
+          "unobservable_internal_radius": 0.9999999999999504,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000372902751462,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5598467790382788,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 5.675627699278578e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Фланец Ø80, сталь 40Х",
+      "product_key": "flange",
+      "tick": 85,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998953668455288,
+          "output_visible_radius": 0.9998953668455288,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 5.9013766269470435e-06,
+            "peak_resolvent": 169451.98776735752,
+            "closed_loop_radius": 0.9998953668455288,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9355854299688778,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.9642478679080674e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998953668455288,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.000007957108795,
+          "output_visible_radius": 1.000007957108795,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000007957108795,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5358149193480763,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.3512816331594186e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000021940779123,
+          "output_visible_radius": 1.000021940779123,
+          "unobservable_internal_radius": 1.0000000000001472,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000021940779123,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5591217858514137,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 4.113793123935326e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Фланец Ø80, сталь 40Х",
+      "product_key": "flange",
+      "tick": 100,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998953733542331,
+          "output_visible_radius": 0.9998953733542331,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 1.9741872292883574e-06,
+            "peak_resolvent": 506537.56906353496,
+            "closed_loop_radius": 0.9998953733542331,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.937012268073487,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 4.659774556530386e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998953733542331,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000029678499622,
+          "output_visible_radius": 1.0000029678499622,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000029678499622,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5126992604537315,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.2354447164946236e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000076894532264,
+          "output_visible_radius": 1.0000076894532264,
+          "unobservable_internal_radius": 0.9999999999999475,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000076894532264,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.558707938054234,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.174018051452631e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Корпус, сталь 20",
+      "product_key": "housing",
+      "tick": 40,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998910533519026,
+          "output_visible_radius": 0.9998910533519026,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 6.959436941245295e-05,
+            "peak_resolvent": 14368.978531488265,
+            "closed_loop_radius": 0.9998910533519026,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.8137637926122647,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.1735575641759856e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998910533519026,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0072713736723748,
+          "output_visible_radius": 1.0072713736723746,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0072713736723748,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 4.792094249593767,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 5.154662739034849e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000069071443732,
+          "output_visible_radius": 1.000069071443732,
+          "unobservable_internal_radius": 0.999999999999826,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000069071443732,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 2.389587082175226,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 4.235585054551516e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Корпус, сталь 20",
+      "product_key": "housing",
+      "tick": 70,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998910564213003,
+          "output_visible_radius": 0.9998910564213003,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 1.4936152945102723e-05,
+            "peak_resolvent": 66951.64435416958,
+            "closed_loop_radius": 0.9998910564213003,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.6992168033687528,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 9.772609045018131e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998910564213003,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000121936473958,
+          "output_visible_radius": 1.0000121936473958,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000121936473958,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.1422435725771438,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 6.544200403256787e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000039202806499,
+          "output_visible_radius": 1.000039202806499,
+          "unobservable_internal_radius": 0.9999999999998801,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000039202806499,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5600185783776768,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 4.275409789179495e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Корпус, сталь 20",
+      "product_key": "housing",
+      "tick": 85,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998950510085808,
+          "output_visible_radius": 0.9998950510085808,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 8.344494524392316e-06,
+            "peak_resolvent": 119839.4938215655,
+            "closed_loop_radius": 0.9998950510085808,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9356773198308203,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 5.139233793235612e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998950510085808,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.000008695603409,
+          "output_visible_radius": 1.000008695603409,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000008695603409,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5296982281310574,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.212972626046632e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000023343588558,
+          "output_visible_radius": 1.000023343588558,
+          "unobservable_internal_radius": 0.9999999999998073,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000023343588558,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5592501482014736,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.344811959725185e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Корпус, сталь 20",
+      "product_key": "housing",
+      "tick": 100,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998950552210603,
+          "output_visible_radius": 0.9998950552210603,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 4.527473700924439e-06,
+            "peak_resolvent": 220873.729160661,
+            "closed_loop_radius": 0.9998950552210603,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9371042354593611,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 6.186769661945417e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998950552210603,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000033355893614,
+          "output_visible_radius": 1.0000033355893614,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000033355893614,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5065960970405774,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.9335745192466966e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000083410547258,
+          "output_visible_radius": 1.0000083410547258,
+          "unobservable_internal_radius": 1.0000000000000453,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000083410547258,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5587587199521435,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.8585377829377017e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Ось Ø60, сталь 45",
+      "product_key": "axis",
+      "tick": 40,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998917150180554,
+          "output_visible_radius": 0.9998917150180554,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 6.954395524350757e-05,
+            "peak_resolvent": 14379.394966802054,
+            "closed_loop_radius": 0.9998917150180554,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.8030551858274186,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.015194853483072e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998917150180554,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0072479950536781,
+          "output_visible_radius": 1.0072479950536783,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0072479950536781,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 4.846609581370344,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.1961719681161628e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000064593092032,
+          "output_visible_radius": 1.000064593092032,
+          "unobservable_internal_radius": 0.9999999999998143,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000064593092032,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 2.368971723311344,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 5.438387483916105e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Ось Ø60, сталь 45",
+      "product_key": "axis",
+      "tick": 70,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998917171403989,
+          "output_visible_radius": 0.9998917171403989,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 1.7863284883835057e-05,
+            "peak_resolvent": 55980.74522703971,
+            "closed_loop_radius": 0.9998917171403989,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.6942256150820735,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.1932497418340994e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998917171403989,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000111806813299,
+          "output_visible_radius": 1.0000111806813299,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000111806813299,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.142719435847169,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 5.362205334699458e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000365920589114,
+          "output_visible_radius": 1.0000365920589114,
+          "unobservable_internal_radius": 0.999999999999929,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000365920589114,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.559839425010799,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.0593063967382114e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Ось Ø60, сталь 45",
+      "product_key": "axis",
+      "tick": 85,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998952167494247,
+          "output_visible_radius": 0.9998952167494247,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 9.63800415834447e-06,
+            "peak_resolvent": 103755.92120223478,
+            "closed_loop_radius": 0.9998952167494247,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9356513699407658,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 5.566133272607565e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998952167494247,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000079881632609,
+          "output_visible_radius": 1.0000079881632609,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000079881632609,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.530302456383612,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.182040166638366e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000216730252964,
+          "output_visible_radius": 1.0000216730252964,
+          "unobservable_internal_radius": 0.9999999999999571,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000216730252964,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5591320563634512,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 4.1172714590153845e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Ось Ø60, сталь 45",
+      "product_key": "axis",
+      "tick": 100,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998952213284509,
+          "output_visible_radius": 0.9998952213284509,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 5.087784178173194e-06,
+            "peak_resolvent": 196549.21769088428,
+            "closed_loop_radius": 0.9998952213284509,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9370787464975908,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 6.544953882057371e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998952213284509,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000030265409463,
+          "output_visible_radius": 1.0000030265409463,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000030265409463,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5071959955108827,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.0356345127122536e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000076794771475,
+          "output_visible_radius": 1.0000076794771475,
+          "unobservable_internal_radius": 0.9999999999999768,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000076794771475,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.558714094309501,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 7.114063650727113e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Вал Ø40, сталь 40Х (новая)",
+      "product_key": "new",
+      "tick": 40,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998911723006938,
+          "output_visible_radius": 0.9998911723006938,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 2.325388757674755e-05,
+            "peak_resolvent": 43003.56216566292,
+            "closed_loop_radius": 0.9998911723006938,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.794893392417453,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.110638787044848e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998911723006938,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0071399159172247,
+          "output_visible_radius": 1.0071399159172245,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0071399159172247,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 4.888342473175352,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.8216934717521437e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000763882246784,
+          "output_visible_radius": 1.0000763882246784,
+          "unobservable_internal_radius": 1.0000000000000802,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000763882246784,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 2.357659661393249,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 4.108545273065731e-09,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Вал Ø40, сталь 40Х (новая)",
+      "product_key": "new",
+      "tick": 70,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998911754896369,
+          "output_visible_radius": 0.9998911754896369,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 2.015601384148127e-05,
+            "peak_resolvent": 49612.98438593004,
+            "closed_loop_radius": 0.9998911754896369,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.6788387405796232,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.6546723584501455e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998911754896369,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000124512765085,
+          "output_visible_radius": 1.0000124512765085,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000124512765085,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.1759863671998523,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 7.175148013587572e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000043107678632,
+          "output_visible_radius": 1.000043107678632,
+          "unobservable_internal_radius": 0.9999999999999076,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000043107678632,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5601519190191802,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.1324496299038941e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Вал Ø40, сталь 40Х (новая)",
+      "product_key": "new",
+      "tick": 85,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998956889686059,
+          "output_visible_radius": 0.9998956889686059,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 9.933184366274688e-06,
+            "peak_resolvent": 100672.6506955027,
+            "closed_loop_radius": 0.9998956889686059,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9355576205147006,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.779536062199266e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998956889686059,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000089586315573,
+          "output_visible_radius": 1.0000089586315573,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000089586315573,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5335334799743385,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.487100660926753e-15,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.0000251976520935,
+          "output_visible_radius": 1.0000251976520935,
+          "unobservable_internal_radius": 1.0000000000001457,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000251976520935,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5592862456078458,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 3.2857492543344704e-11,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    },
+    {
+      "product": "Вал Ø40, сталь 40Х (новая)",
+      "product_key": "new",
+      "tick": 100,
+      "controllers": {
+        "reduced_lqi": {
+          "full_closed_loop_radius": 0.9998956952796484,
+          "output_visible_radius": 0.9998956952796484,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": true,
+          "output_asymptotically_stable": true,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 4.8624621454608865e-06,
+            "peak_resolvent": 205657.12803204052,
+            "closed_loop_radius": 0.9998956952796484,
+            "strictly_stable": true,
+            "frequency_rad_per_tick": 0.0,
+            "frequency_cycles_per_tick": 0.0,
+            "definition": "min_{|z|=1} sigma_min(zI-F); complex unstructured additive perturbation of full closed-loop F"
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 0.9369846068220797,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 1.741640405828524e-12,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "candidate_output_radius": 0.9998956952796484,
+            "dare_stabilizable": true,
+            "state_feedback": true
+          }
+        },
+        "pid": {
+          "full_closed_loop_radius": 1.0000032890869424,
+          "output_visible_radius": 1.0000032890869424,
+          "unobservable_internal_radius": 0.0,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.0000032890869424,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.510440986313996,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 2.789660289428148e-15,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "gain_source": "tuned/pid_ode_profiles.json",
+            "disabled_integrators": [
+              "x3",
+              "x6"
+            ]
+          }
+        },
+        "mpc": {
+          "full_closed_loop_radius": 1.000008729644327,
+          "output_visible_radius": 1.000008729644327,
+          "unobservable_internal_radius": 1.000000000000003,
+          "all_internal_modes_asymptotically_stable": false,
+          "output_asymptotically_stable": false,
+          "passes_unchanged_rho_0_999": false,
+          "complex_unstructured_stability_radius": {
+            "radius": 0.0,
+            "peak_resolvent": null,
+            "closed_loop_radius": 1.000008729644327,
+            "strictly_stable": false,
+            "frequency_rad_per_tick": null
+          },
+          "finite_horizon_disturbance_gain": {
+            "induced_l2_gain": 1.5587640656873412,
+            "horizon_ticks": 100,
+            "converged": true,
+            "eigen_residual": 7.968509128563763e-10,
+            "iteration_limit": 3000,
+            "input_definition": "eight disturbance channels scaled by ode_scenarios.AMP_NOM; unit l2 norm over the full horizon",
+            "output_definition": "eight true process-output deviations normalized by the time-local tolerance; measurement noise excluded"
+          },
+          "controller_details": {
+            "disabled_disturbance_estimators": [
+              "x3",
+              "x6"
+            ],
+            "linearization": "active unsaturated MPC branch; finite-difference disturbance injection"
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "Frozen-time unsaturated linear diagnostics only. The reduced LQI uses full-state feedback, so it is a benchmark, not yet a deployable output-feedback imitation teacher. PID/MPC are local active-branch approximations. No threshold was changed, no CNN training was run, and production checkpoints were not modified.",
+  "cnn_training_started": false,
+  "production_checkpoint_modified": false
+}

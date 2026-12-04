@@ -171,6 +171,51 @@ def test_k_statistics_reports_noise_excursions_without_changing_limits():
     assert np.isclose(stats['p99_abs_error'], np.quantile(np.abs(values - G), 0.99))
 
 
+def test_episode_k_gate_uses_wilson_upper_bound_not_per_tick_fraction():
+    import numpy as np
+    import pytest
+
+    from config import DELTA, G
+    from tools.validate_k import episode_k_statistics, noiseless_k_reference, wilson_interval
+
+    assert wilson_interval(0, 100)[1] == pytest.approx(0.02633, abs=1e-4)
+    values = np.full((100, 20), G)
+    values[0, 0] = G + DELTA + 0.01
+    stats = episode_k_statistics(values)
+
+    assert stats['episodes_with_any_excursion'] == 1
+    assert stats['episode_exit_fraction'] == 0.01
+    assert stats['tick_exit_fraction'] == 0.0005
+    assert stats['wilson_95_one_sided']['upper'] <= 0.05
+    assert stats['passes_5_percent_gate']
+    reference = noiseless_k_reference(np.full((1, 140), G))
+    assert reference['passes_noiseless_reference']
+    assert 'passes_5_percent_gate' not in reference
+    assert 'wilson_95_one_sided' not in reference
+
+
+def test_switch_acceptance_requires_sustained_true_output_recovery_and_k_gate():
+    import numpy as np
+
+    from config import DELTA, G, N_PARAMS
+    from tools.validate_k import product_switch_statistics
+
+    y_true = np.zeros((100, 20, N_PARAMS))
+    measured_k = np.full((100, 20), G)
+    true_k = np.full((100, 20), G)
+    commands = np.zeros_like(y_true)
+    y_true[-2:, -1, 0] = DELTA + 0.01
+    measured_k[-2:, -1] = G + DELTA + 0.01
+    true_k[-2:, -1] = G + DELTA + 0.01
+
+    report = product_switch_statistics(y_true, measured_k, true_k, commands, switch_tick=2)
+
+    assert report['output_recovery']['episodes_recovered_and_stayed_in_band'] == 98
+    assert report['output_recovery']['recovery_tick_from_episode_start'][0] == 2
+    assert report['measured_K_after_switch']['episodes_with_any_excursion'] == 2
+    assert not report['passes_switch_gate']
+
+
 def test_iae_reduction_is_relative_to_pid_and_handles_zero_reference():
     import closed_loop as CL
 
@@ -262,6 +307,19 @@ def test_det_i_plus_l_tab_is_labeled_as_generalized_nyquist():
     assert "не классический скалярный критерий Михайлова" not in plot_source
 
 
+def test_classical_mikhailov_has_a_separate_gui_tab():
+    main_source = Path('gui/main_window.py').read_text(encoding='utf-8')
+    check_source = Path('check_gui.py').read_text(encoding='utf-8')
+    validator_source = Path('tools/validate_graphs.py').read_text(encoding='utf-8')
+
+    assert 'MikhailovPlot' in main_source
+    assert 'self.tabs.addTab(self._build_mikhailov_tab(), "Михайлов")' in main_source
+    assert 'Обобщённый Найквист det(I+L)' in main_source
+    assert 'Михайлов' in check_source
+    assert 'mikhailov_active' in validator_source
+    assert 'delta_arg=' in validator_source
+
+
 def test_gui_pid_and_rl_simulations_share_identical_noise(monkeypatch):
     import numpy as np
 
@@ -323,6 +381,33 @@ def test_plant_product_switch_preserves_state_and_rebases_nominal_profile():
     assert not np.allclose(env.x_star[:, 70:], old_reference)
     env.step(zero)
     assert np.isfinite(env.S).all()
+
+
+def test_frozen_regulator_is_not_reset_during_product_switch():
+    import numpy as np
+
+    import closed_loop as CL
+    import plant_equations as O
+    from config import N_PARAMS, T_TOTAL
+
+    class FrozenRegulator:
+        def __init__(self):
+            self.reset_calls = 0
+
+        def reset(self, batch):
+            self.reset_calls += 1
+            self.batch = batch
+
+        def act(self, values, tick):
+            return np.zeros_like(values)
+
+    disturbance = np.zeros((1, T_TOTAL, N_PARAMS))
+    noise = np.zeros_like(disturbance)
+    regulator = FrozenRegulator()
+    CL.simulate_batch(O.BASE_PRODUCT, disturbance, noise, regulator,
+                      product_switch=(int(O.T_RAMP), 'Фланец Ø80, сталь 40Х'))
+
+    assert regulator.reset_calls == 1
 
 
 def test_gui_exposes_switch_controls_and_marks_switch_on_plot():

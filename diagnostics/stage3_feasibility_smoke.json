@@ -1,0 +1,3515 @@
+{
+  "study": "Stage 3 feasibility-first modal effort; LQI bisection and tuned PID/MPC frozen-time comparison",
+  "threshold": {
+    "near_unit_inclusive": 0.999,
+    "required_rho_strictly_below": 0.999
+  },
+  "limits": {
+    "abs_u": 1.0,
+    "abs_du": 1.0
+  },
+  "finite_horizon_ticks": 100,
+  "seed_status": "deterministic frozen-time calculation; no stochastic evaluation",
+  "case_count": 1,
+  "cases": [
+    {
+      "product": "Вал Ø32, сталь 45",
+      "product_key": "shaft",
+      "tick": 40,
+      "state_scale": [
+        145.5828284776566,
+        7.306925096712613,
+        15.01200000000005,
+        1.0,
+        3.537269245641324,
+        2.4397599972541464,
+        171.6063879917341,
+        3.548050557902384,
+        15.289999999999948,
+        1.0,
+        1.0,
+        1.485153712446557,
+        840.0342134979363,
+        13.205383449112146,
+        840.0,
+        106.53874447532269,
+        1.0
+      ],
+      "linearization": {
+        "A": [
+          [
+            1.0000073731565744,
+            0.0,
+            0.0,
+            0.000503144607441122,
+            0.0,
+            0.0012826385687461335,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.002312926288684948,
+            0.9355069856914824,
+            0.0,
+            0.18184076928553894,
+            0.0,
+            1.5820978947153998e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999999999999728,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.7165330756569999,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.00027931757751218186,
+            0.0,
+            0.0,
+            1.2381649320828358,
+            0.7788012227456235,
+            0.0010309518734582478,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.009263040715167304,
+            0.0,
+            0.0,
+            0.5950768145042274,
+            0.0,
+            0.7165396749725017,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0000041003788194,
+            0.0,
+            0.0,
+            0.0005295374068284082,
+            0.0,
+            0.0008095710055639228,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0016515143971604334,
+            0.960789439205199,
+            0.0,
+            0.2649400279828602,
+            0.0,
+            7.100586912677457e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0000000000004947,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.7165330756570693,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0009607450529729194,
+            0.0,
+            0.0,
+            1.8257782113600962,
+            0.7788012227455399,
+            0.0022198914905705294,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.008161555239885467,
+            0.0,
+            0.0,
+            0.9922668864524579,
+            0.0,
+            0.7165367456891443,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9444807316122827,
+            0.02667533878271829,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5134636594183004,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.9165068709261998,
+            0.007141174789318208,
+            0.005428399224307495
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0657282184249093,
+            0.9913826772211507,
+            -0.004272825594878459
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.6065428256988525
+          ]
+        ],
+        "B": [
+          [
+            0.0,
+            -5.311467851711473e-06,
+            -0.00013454288395783236,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0029147876068761117,
+            -1.0824660558158013e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.07993605115907196,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.025512023190866207,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.020514884800788138,
+            -0.00011317744135477416,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.010008840240220526,
+            -0.16903446151977805,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -2.3292193167597134e-06,
+            -8.473095762048452e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0017608511697249495,
+            -4.8362997691908104e-08,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.14388489208633184,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.010630009662861012,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.012602399090092531,
+            -0.00024315505891880917,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.006953947561005602,
+            -0.16865609879117444,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0010317214625185918,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.05023781422306402,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0014701584118998177
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.001157907875902561
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3934571743011474
+          ]
+        ],
+        "C": [
+          [
+            2.4087340711830776,
+            0.22895031969875454,
+            -2.001599999999952,
+            7.353959705660884,
+            0.0,
+            0.04879519994445899,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            10.003047723689898,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.594921124160484,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.8716174456756305,
+            0.40802581415861666,
+            -0.7645000000003755,
+            2.56528358238306,
+            0.0,
+            0.018564421405722106,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            12.499999999998623,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.243296321275898,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            105.00427668722178,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            60.28551045338389,
+            -5.018475866716322,
+            -5.000000000013846
+          ]
+        ]
+      },
+      "open_loop_modal_effort": {
+        "near_unit_threshold_inclusive": 0.999,
+        "near_unit_modes": [
+          {
+            "eigenvalue": [
+              1.0000492804960566,
+              0.0
+            ],
+            "radius": 1.0000492804960566,
+            "pbh_control_min_relative_singular_value": 0.0002336567194404058,
+            "pbh_observe_min_relative_singular_value": 3.037443365810817e-05,
+            "pbh_control_rank_at_relative_1e-8": 17,
+            "pbh_observe_rank_at_relative_1e-8": 17,
+            "directions": [
+              {
+                "real_direction_index": 0,
+                "unit_scaled_state_target": [
+                  0.9988251864454591,
+                  0.03579452309991761,
+                  0.0,
+                  0.0,
+                  0.0014130469806470812,
+                  0.03263437354192277,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min_energy_sum_du_squared": 17.158113269745783,
+                "rms_du": 0.14645013344883723,
+                "peak_du_min_energy_sequence": 0.7205788151441109,
+                "peak_u_min_energy_sequence": 17.10026589166575,
+                "target_residual_norm": 2.2885079290829123e-14,
+                "reachability_rank": 25,
+                "reachability_min_singular_value": 0.0117926143171715
+              }
+            ]
+          },
+          {
+            "eigenvalue": [
+              1.000027407525657,
+              0.0
+            ],
+            "radius": 1.000027407525657,
+            "pbh_control_min_relative_singular_value": 0.00023326228426579382,
+            "pbh_observe_min_relative_singular_value": 3.016822271425875e-05,
+            "pbh_control_rank_at_relative_1e-8": 17,
+            "pbh_observe_rank_at_relative_1e-8": 17,
+            "directions": [
+              {
+                "real_direction_index": 0,
+                "unit_scaled_state_target": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.99869163468809,
+                  0.042035153681542,
+                  0.0,
+                  0.0,
+                  0.004625645937870323,
+                  0.028751835744130864,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min_energy_sum_du_squared": 44.36946790515813,
+                "rms_du": 0.23550336490472418,
+                "peak_du_min_energy_sequence": 1.1724819893622938,
+                "peak_u_min_energy_sequence": 27.842437852060314,
+                "target_residual_norm": 3.185578697268983e-14,
+                "reachability_rank": 25,
+                "reachability_min_singular_value": 0.0117926143171715
+              }
+            ]
+          },
+          {
+            "eigenvalue": [
+              0.9999999999999728,
+              0.0
+            ],
+            "radius": 0.9999999999999728,
+            "pbh_control_min_relative_singular_value": 0.0002334053692591643,
+            "pbh_observe_min_relative_singular_value": 2.9909874817968135e-05,
+            "pbh_control_rank_at_relative_1e-8": 17,
+            "pbh_observe_rank_at_relative_1e-8": 17,
+            "directions": [
+              {
+                "real_direction_index": 0,
+                "unit_scaled_state_target": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min_energy_sum_du_squared": 0.0018781890189070356,
+                "rms_du": 0.0015322324476507456,
+                "peak_du_min_energy_sequence": 0.007431683168330317,
+                "peak_u_min_energy_sequence": 0.18766876687694475,
+                "target_residual_norm": 5.34321950467238e-16,
+                "reachability_rank": 25,
+                "reachability_min_singular_value": 0.0117926143171715
+              }
+            ]
+          },
+          {
+            "eigenvalue": [
+              1.0000000000004947,
+              0.0
+            ],
+            "radius": 1.0000000000004947,
+            "pbh_control_min_relative_singular_value": 0.00023340536924969,
+            "pbh_observe_min_relative_singular_value": 2.9909874822887906e-05,
+            "pbh_control_rank_at_relative_1e-8": 17,
+            "pbh_observe_rank_at_relative_1e-8": 17,
+            "directions": [
+              {
+                "real_direction_index": 0,
+                "unit_scaled_state_target": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "min_energy_sum_du_squared": 0.0005796879687681952,
+                "rms_du": 0.0008512402486726317,
+                "peak_du_min_energy_sequence": 0.004128712871218338,
+                "peak_u_min_energy_sequence": 0.10426042604002465,
+                "target_residual_norm": 1.3722582068033611e-15,
+                "reachability_rank": 25,
+                "reachability_min_singular_value": 0.0117926143171715
+              }
+            ]
+          }
+        ],
+        "near_unit_mode_count_including_conjugates": 4,
+        "gramian_input_model": "incremental actuator: state [scaled plant deviation, previous u], input du",
+        "target_definition": "unit Euclidean norm in scaled plant-state eigenvector direction, terminal previous command zero",
+        "energy_interpretation": "finite-horizon unconstrained minimum sum(du^2); feasible peak sequence is a witness, but an over-limit minimum-energy sequence does not alone prove constrained infeasibility",
+        "structural_pbh_near_unit_modes": [
+          {
+            "eigenvalue": [
+              1.0000492804960566,
+              0.0
+            ],
+            "radius": 1.0000492804960566,
+            "controllable": true,
+            "observable": true,
+            "pbh_control_min_relative_singular_value": 0.0002336567194404058,
+            "pbh_observe_min_relative_singular_value": 3.037443365810817e-05,
+            "category": "controllable_observable",
+            "mathematically_stable": false,
+            "inside_requested_radius": false
+          },
+          {
+            "eigenvalue": [
+              1.000027407525657,
+              0.0
+            ],
+            "radius": 1.000027407525657,
+            "controllable": true,
+            "observable": true,
+            "pbh_control_min_relative_singular_value": 0.00023326228426579382,
+            "pbh_observe_min_relative_singular_value": 3.016822271425875e-05,
+            "category": "controllable_observable",
+            "mathematically_stable": false,
+            "inside_requested_radius": false
+          },
+          {
+            "eigenvalue": [
+              0.9999999999999728,
+              0.0
+            ],
+            "radius": 0.9999999999999728,
+            "controllable": true,
+            "observable": true,
+            "pbh_control_min_relative_singular_value": 0.0002334053692591643,
+            "pbh_observe_min_relative_singular_value": 2.9909874817968135e-05,
+            "category": "controllable_observable",
+            "mathematically_stable": false,
+            "inside_requested_radius": false
+          },
+          {
+            "eigenvalue": [
+              1.0000000000004947,
+              0.0
+            ],
+            "radius": 1.0000000000004947,
+            "controllable": true,
+            "observable": true,
+            "pbh_control_min_relative_singular_value": 0.00023340536924969,
+            "pbh_observe_min_relative_singular_value": 2.9909874822887906e-05,
+            "category": "controllable_observable",
+            "mathematically_stable": false,
+            "inside_requested_radius": false
+          }
+        ]
+      },
+      "matched_lqi": {
+        "controller": "matched-model incremental LQI with full-state feedback (frozen-time)",
+        "input": "du; u(t)=u(t-1)+du(t)",
+        "integral_state": "sum of normalized output deviation C x; anti-windup/nonlinear saturation not modeled",
+        "weights_swept": {
+          "Q_integral": [
+            1.0,
+            10.0,
+            100.0
+          ],
+          "R_increment": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "limits": {
+          "abs_u": 1.0,
+          "abs_du": 1.0
+        },
+        "required_output_radius_strictly_below": 0.999,
+        "lqi_augmented_pair_stabilizable_for_dare": false,
+        "lqi_augmented_near_unit_pbh": {
+          "near_unit_modes": [
+            {
+              "eigenvalue": [
+                1.000000000000026,
+                0.0
+              ],
+              "radius": 1.000000000000026,
+              "algebraic_multiplicity": 18,
+              "eigenspace_dimension": 8,
+              "output_visible_eigenspace_dimension": 6,
+              "hidden_eigenspace_dimension": 2,
+              "pbh_control_nullity": 2,
+              "pbh_control_min_relative_singular_value": 6.893926593986528e-13,
+              "pbh_observe_nullity": 10,
+              "pbh_observe_min_relative_singular_value": 1.2316321689642445e-16,
+              "pbh_controllable_at_tolerance": false,
+              "output_visible_at_tolerance": true
+            },
+            {
+              "eigenvalue": [
+                1.000027407525657,
+                0.0
+              ],
+              "radius": 1.000027407525657,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "pbh_control_nullity": 0,
+              "pbh_control_min_relative_singular_value": 1.6640072970670575e-07,
+              "pbh_observe_nullity": 0,
+              "pbh_observe_min_relative_singular_value": 1.1783489493328226e-07,
+              "pbh_controllable_at_tolerance": true,
+              "output_visible_at_tolerance": true
+            },
+            {
+              "eigenvalue": [
+                1.0000492804960566,
+                0.0
+              ],
+              "radius": 1.0000492804960566,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "pbh_control_nullity": 0,
+              "pbh_control_min_relative_singular_value": 1.943034899799191e-07,
+              "pbh_observe_nullity": 0,
+              "pbh_observe_min_relative_singular_value": 2.118757696824397e-07,
+              "pbh_controllable_at_tolerance": true,
+              "output_visible_at_tolerance": true
+            }
+          ],
+          "stabilizable_for_discrete_dare": false,
+          "near_unit_uncontrollable_modes": [
+            {
+              "eigenvalue": [
+                1.000000000000026,
+                0.0
+              ],
+              "radius": 1.000000000000026,
+              "algebraic_multiplicity": 18,
+              "eigenspace_dimension": 8,
+              "output_visible_eigenspace_dimension": 6,
+              "hidden_eigenspace_dimension": 2,
+              "pbh_control_nullity": 2,
+              "pbh_control_min_relative_singular_value": 6.893926593986528e-13,
+              "pbh_observe_nullity": 10,
+              "pbh_observe_min_relative_singular_value": 1.2316321689642445e-16,
+              "pbh_controllable_at_tolerance": false,
+              "output_visible_at_tolerance": true
+            }
+          ],
+          "near_unit_output_unobservable_modes": [],
+          "relative_pbh_tolerance": 1e-08,
+          "dare_precondition_note": "Uncontrollable modes on or outside the unit circle prevent a stabilizing discrete algebraic Riccati solution."
+        },
+        "near_unit_plant_mode_count": 4,
+        "solver_candidate_count": 11,
+        "solver_failure_count": 1,
+        "solver_failures": [
+          {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "synthesis_error": "Failed to find a finite solution."
+          }
+        ],
+        "stages": {
+          "1_unconstrained_output_radius": {
+            "best_candidate": {
+              "integral_weight": 100.0,
+              "increment_weight": 1.0,
+              "synthesis_status": "ok",
+              "full_closed_loop_radius": 1.0000000002458933,
+              "output_visible_closed_loop_radius": 0.9996893833326777,
+              "unobservable_internal_radius": 1.000000000178416,
+              "max_full_mode": {
+                "eigenvalue": [
+                  1.0000000002458933,
+                  0.0
+                ],
+                "radius": 1.0000000002458933
+              },
+              "max_output_visible_mode": {
+                "eigenvalue": [
+                  0.9996893833326777,
+                  0.0
+                ],
+                "radius": 0.9996893833326777,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 1.8136372001887643e-11,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              "near_unit_closed_loop_modes": [
+                {
+                  "eigenvalue": [
+                    1.000000000178416,
+                    0.0
+                  ],
+                  "radius": 1.000000000178416,
+                  "algebraic_multiplicity": 2,
+                  "eigenspace_dimension": 2,
+                  "pbh_observability_nullity": 2,
+                  "pbh_observability_min_relative_singular_value": 5.941547679908331e-14,
+                  "output_visible_eigenspace_dimension": 0,
+                  "hidden_eigenspace_dimension": 2,
+                  "jordan_defect": 0,
+                  "output_visible": false
+                },
+                {
+                  "eigenvalue": [
+                    0.9996893833326777,
+                    0.0
+                  ],
+                  "radius": 0.9996893833326777,
+                  "algebraic_multiplicity": 1,
+                  "eigenspace_dimension": 1,
+                  "pbh_observability_nullity": 1,
+                  "pbh_observability_min_relative_singular_value": 1.8136372001887643e-11,
+                  "output_visible_eigenspace_dimension": 1,
+                  "hidden_eigenspace_dimension": 0,
+                  "jordan_defect": 0,
+                  "output_visible": true
+                }
+              ],
+              "unobservable_internal_modes_numerically_marginal": 2,
+              "unobservable_internal_modes_unstable": 0,
+              "hidden_internal_jordan_defective_near_unit_modes": [],
+              "hidden_internal_bounded_neutrality": true,
+              "spectral_gate": false,
+              "asymptotic_output_stability": true,
+              "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+              "horizon_ticks": 100,
+              "max_peak_u_mode": {
+                "eigenvalue": [
+                  0.9996893833326777,
+                  0.0
+                ],
+                "radius": 0.9996893833326777,
+                "output_visible": true,
+                "real_direction_index": 0,
+                "peak_abs_u": 0.7054762239172934,
+                "peak_u_to_limit": 0.7054762239172934,
+                "peak_abs_du": 0.0002192007608432076,
+                "peak_du_to_limit": 0.0002192007608432076,
+                "u_within_limit": true,
+                "du_within_limit": true
+              },
+              "max_peak_du_mode": {
+                "eigenvalue": [
+                  0.9996893833326777,
+                  0.0
+                ],
+                "radius": 0.9996893833326777,
+                "output_visible": true,
+                "real_direction_index": 0,
+                "peak_abs_u": 0.7054762239172934,
+                "peak_u_to_limit": 0.7054762239172934,
+                "peak_abs_du": 0.0002192007608432076,
+                "peak_du_to_limit": 0.0002192007608432076,
+                "u_within_limit": true,
+                "du_within_limit": true
+              },
+              "peak_abs_u": 0.7054762239172934,
+              "peak_u_to_limit": 0.7054762239172934,
+              "peak_abs_du": 0.0002192007608432076,
+              "peak_du_to_limit": 0.0002192007608432076,
+              "u_gate": true,
+              "du_gate": true
+            },
+            "best_finite_candidate_unfiltered": {
+              "integral_weight": 100.0,
+              "increment_weight": 1.0,
+              "synthesis_status": "ok",
+              "full_closed_loop_radius": 1.0000000002458933,
+              "output_visible_closed_loop_radius": 0.9996893833326777,
+              "unobservable_internal_radius": 1.000000000178416,
+              "max_full_mode": {
+                "eigenvalue": [
+                  1.0000000002458933,
+                  0.0
+                ],
+                "radius": 1.0000000002458933
+              },
+              "max_output_visible_mode": {
+                "eigenvalue": [
+                  0.9996893833326777,
+                  0.0
+                ],
+                "radius": 0.9996893833326777,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 1.8136372001887643e-11,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              "near_unit_closed_loop_modes": [
+                {
+                  "eigenvalue": [
+                    1.000000000178416,
+                    0.0
+                  ],
+                  "radius": 1.000000000178416,
+                  "algebraic_multiplicity": 2,
+                  "eigenspace_dimension": 2,
+                  "pbh_observability_nullity": 2,
+                  "pbh_observability_min_relative_singular_value": 5.941547679908331e-14,
+                  "output_visible_eigenspace_dimension": 0,
+                  "hidden_eigenspace_dimension": 2,
+                  "jordan_defect": 0,
+                  "output_visible": false
+                },
+                {
+                  "eigenvalue": [
+                    0.9996893833326777,
+                    0.0
+                  ],
+                  "radius": 0.9996893833326777,
+                  "algebraic_multiplicity": 1,
+                  "eigenspace_dimension": 1,
+                  "pbh_observability_nullity": 1,
+                  "pbh_observability_min_relative_singular_value": 1.8136372001887643e-11,
+                  "output_visible_eigenspace_dimension": 1,
+                  "hidden_eigenspace_dimension": 0,
+                  "jordan_defect": 0,
+                  "output_visible": true
+                }
+              ],
+              "unobservable_internal_modes_numerically_marginal": 2,
+              "unobservable_internal_modes_unstable": 0,
+              "hidden_internal_jordan_defective_near_unit_modes": [],
+              "hidden_internal_bounded_neutrality": true,
+              "spectral_gate": false,
+              "asymptotic_output_stability": true,
+              "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+              "horizon_ticks": 100,
+              "max_peak_u_mode": {
+                "eigenvalue": [
+                  0.9996893833326777,
+                  0.0
+                ],
+                "radius": 0.9996893833326777,
+                "output_visible": true,
+                "real_direction_index": 0,
+                "peak_abs_u": 0.7054762239172934,
+                "peak_u_to_limit": 0.7054762239172934,
+                "peak_abs_du": 0.0002192007608432076,
+                "peak_du_to_limit": 0.0002192007608432076,
+                "u_within_limit": true,
+                "du_within_limit": true
+              },
+              "max_peak_du_mode": {
+                "eigenvalue": [
+                  0.9996893833326777,
+                  0.0
+                ],
+                "radius": 0.9996893833326777,
+                "output_visible": true,
+                "real_direction_index": 0,
+                "peak_abs_u": 0.7054762239172934,
+                "peak_u_to_limit": 0.7054762239172934,
+                "peak_abs_du": 0.0002192007608432076,
+                "peak_du_to_limit": 0.0002192007608432076,
+                "u_within_limit": true,
+                "du_within_limit": true
+              },
+              "peak_abs_u": 0.7054762239172934,
+              "peak_u_to_limit": 0.7054762239172934,
+              "peak_abs_du": 0.0002192007608432076,
+              "peak_du_to_limit": 0.0002192007608432076,
+              "u_gate": true,
+              "du_gate": true
+            },
+            "passes_rho_lt_1": true,
+            "passes_rho_lt_limit": false,
+            "certified_passes_rho_lt_limit": false,
+            "first_failure_if_any": "no candidate met rho_out < 0.999; best output-stable candidate rho_out=0.999689383"
+          },
+          "2_add_absolute_u_limit": {
+            "best_candidate": null,
+            "passes": false,
+            "certified_passes": false,
+            "first_failure_if_any": "blocked: no candidate meets rho target"
+          },
+          "3_add_incremental_du_limit": {
+            "best_candidate": null,
+            "passes": false,
+            "certified_passes": false,
+            "first_failure_if_any": "blocked: no candidate meets rho and |u| limits"
+          }
+        },
+        "candidate_summaries": [
+          {
+            "integral_weight": 1.0,
+            "increment_weight": 0.01,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458915,
+            "output_visible_closed_loop_radius": 0.9996894251931164,
+            "unobservable_internal_radius": 1.000000000178415,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458915,
+                0.0
+              ],
+              "radius": 1.0000000002458915
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996894251931164,
+                0.0
+              ],
+              "radius": 0.9996894251931164,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 1.9488471613718506e-09,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  0.9996894251931164,
+                  0.0
+                ],
+                "radius": 0.9996894251931164,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 1.9488471613718506e-09,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              {
+                "eigenvalue": [
+                  1.000000000178415,
+                  0.0
+                ],
+                "radius": 1.000000000178415,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 6.389348002605732e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996894251931164,
+                0.0
+              ],
+              "radius": 0.9996894251931164,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054636757444182,
+              "peak_u_to_limit": 0.7054636757444182,
+              "peak_abs_du": 0.0002191673127667066,
+              "peak_du_to_limit": 0.0002191673127667066,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996894251931164,
+                0.0
+              ],
+              "radius": 0.9996894251931164,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054636757444182,
+              "peak_u_to_limit": 0.7054636757444182,
+              "peak_abs_du": 0.0002191673127667066,
+              "peak_du_to_limit": 0.0002191673127667066,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054636757444182,
+            "peak_u_to_limit": 0.7054636757444182,
+            "peak_abs_du": 0.0002191673127667066,
+            "peak_du_to_limit": 0.0002191673127667066,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 1.0,
+            "increment_weight": 0.1,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458935,
+            "output_visible_closed_loop_radius": 0.9996894251931167,
+            "unobservable_internal_radius": 1.0000000001784164,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458935,
+                0.0
+              ],
+              "radius": 1.0000000002458935
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996894251931167,
+                0.0
+              ],
+              "radius": 0.9996894251931167,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 3.067579668870841e-09,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  0.9996894251931167,
+                  0.0
+                ],
+                "radius": 0.9996894251931167,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 3.067579668870841e-09,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              {
+                "eigenvalue": [
+                  1.0000000001784164,
+                  0.0
+                ],
+                "radius": 1.0000000001784164,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 1.0070426652369745e-13,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996894251931167,
+                0.0
+              ],
+              "radius": 0.9996894251931167,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054636757446635,
+              "peak_u_to_limit": 0.7054636757446635,
+              "peak_abs_du": 0.0002191673127109156,
+              "peak_du_to_limit": 0.0002191673127109156,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996894251931167,
+                0.0
+              ],
+              "radius": 0.9996894251931167,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054636757446635,
+              "peak_u_to_limit": 0.7054636757446635,
+              "peak_abs_du": 0.0002191673127109156,
+              "peak_du_to_limit": 0.0002191673127109156,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054636757446635,
+            "peak_u_to_limit": 0.7054636757446635,
+            "peak_abs_du": 0.0002191673127109156,
+            "peak_du_to_limit": 0.0002191673127109156,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 1.0,
+            "increment_weight": 1.0,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458933,
+            "output_visible_closed_loop_radius": 0.9996894251931128,
+            "unobservable_internal_radius": 1.0000000001784166,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458933,
+                0.0
+              ],
+              "radius": 1.0000000002458933
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996894251931128,
+                0.0
+              ],
+              "radius": 0.9996894251931128,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 5.052806512665179e-09,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  0.9996894251931128,
+                  0.0
+                ],
+                "radius": 0.9996894251931128,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 5.052806512665179e-09,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              {
+                "eigenvalue": [
+                  1.0000000001784166,
+                  0.0
+                ],
+                "radius": 1.0000000001784166,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 1.6560787994405935e-13,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996894251931128,
+                0.0
+              ],
+              "radius": 0.9996894251931128,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054636757468058,
+              "peak_u_to_limit": 0.7054636757468058,
+              "peak_abs_du": 0.00021916731271831268,
+              "peak_du_to_limit": 0.00021916731271831268,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996894251931128,
+                0.0
+              ],
+              "radius": 0.9996894251931128,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054636757468058,
+              "peak_u_to_limit": 0.7054636757468058,
+              "peak_abs_du": 0.00021916731271831268,
+              "peak_du_to_limit": 0.00021916731271831268,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054636757468058,
+            "peak_u_to_limit": 0.7054636757468058,
+            "peak_abs_du": 0.00021916731271831268,
+            "peak_du_to_limit": 0.00021916731271831268,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 1.0,
+            "increment_weight": 10.0,
+            "synthesis_status": "failed",
+            "synthesis_error": "Failed to find a finite solution."
+          },
+          {
+            "integral_weight": 10.0,
+            "increment_weight": 0.01,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458982,
+            "output_visible_closed_loop_radius": 0.9996893871388688,
+            "unobservable_internal_radius": 1.0000000001784182,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458982,
+                0.0
+              ],
+              "radius": 1.0000000002458982
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893871388688,
+                0.0
+              ],
+              "radius": 0.9996893871388688,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 1.2347168544642656e-10,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  0.9996893871388688,
+                  0.0
+                ],
+                "radius": 0.9996893871388688,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 1.2347168544642656e-10,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              {
+                "eigenvalue": [
+                  1.0000000001784182,
+                  0.0
+                ],
+                "radius": 1.0000000001784182,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 4.045633550967276e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893871388688,
+                0.0
+              ],
+              "radius": 0.9996893871388688,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054761044894502,
+              "peak_u_to_limit": 0.7054761044894502,
+              "peak_abs_du": 0.0002191980370074039,
+              "peak_du_to_limit": 0.0002191980370074039,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893871388688,
+                0.0
+              ],
+              "radius": 0.9996893871388688,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054761044894502,
+              "peak_u_to_limit": 0.7054761044894502,
+              "peak_abs_du": 0.0002191980370074039,
+              "peak_du_to_limit": 0.0002191980370074039,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054761044894502,
+            "peak_u_to_limit": 0.7054761044894502,
+            "peak_abs_du": 0.0002191980370074039,
+            "peak_du_to_limit": 0.0002191980370074039,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 10.0,
+            "increment_weight": 0.1,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458926,
+            "output_visible_closed_loop_radius": 0.9996893871388702,
+            "unobservable_internal_radius": 1.0000000001784162,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458926,
+                0.0
+              ],
+              "radius": 1.0000000002458926
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893871388702,
+                0.0
+              ],
+              "radius": 0.9996893871388702,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 1.827354762177702e-10,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  1.0000000001784162,
+                  0.0
+                ],
+                "radius": 1.0000000001784162,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 5.98740092068681e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              },
+              {
+                "eigenvalue": [
+                  0.9996893871388702,
+                  0.0
+                ],
+                "radius": 0.9996893871388702,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 1.827354762177702e-10,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893871388702,
+                0.0
+              ],
+              "radius": 0.9996893871388702,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.705476104489456,
+              "peak_u_to_limit": 0.705476104489456,
+              "peak_abs_du": 0.00021919803699362654,
+              "peak_du_to_limit": 0.00021919803699362654,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893871388702,
+                0.0
+              ],
+              "radius": 0.9996893871388702,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.705476104489456,
+              "peak_u_to_limit": 0.705476104489456,
+              "peak_abs_du": 0.00021919803699362654,
+              "peak_du_to_limit": 0.00021919803699362654,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.705476104489456,
+            "peak_u_to_limit": 0.705476104489456,
+            "peak_abs_du": 0.00021919803699362654,
+            "peak_du_to_limit": 0.00021919803699362654,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 10.0,
+            "increment_weight": 1.0,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458937,
+            "output_visible_closed_loop_radius": 0.9996893871388696,
+            "unobservable_internal_radius": 1.0000000001784164,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458937,
+                0.0
+              ],
+              "radius": 1.0000000002458937
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893871388696,
+                0.0
+              ],
+              "radius": 0.9996893871388696,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 3.0398109394244084e-10,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  1.0000000001784164,
+                  0.0
+                ],
+                "radius": 1.0000000001784164,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 9.960460957079717e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              },
+              {
+                "eigenvalue": [
+                  0.9996893871388696,
+                  0.0
+                ],
+                "radius": 0.9996893871388696,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 3.0398109394244084e-10,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893871388696,
+                0.0
+              ],
+              "radius": 0.9996893871388696,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054761044894651,
+              "peak_u_to_limit": 0.7054761044894651,
+              "peak_abs_du": 0.00021919803703210065,
+              "peak_du_to_limit": 0.00021919803703210065,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893871388696,
+                0.0
+              ],
+              "radius": 0.9996893871388696,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054761044894651,
+              "peak_u_to_limit": 0.7054761044894651,
+              "peak_abs_du": 0.00021919803703210065,
+              "peak_du_to_limit": 0.00021919803703210065,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054761044894651,
+            "peak_u_to_limit": 0.7054761044894651,
+            "peak_abs_du": 0.00021919803703210065,
+            "peak_du_to_limit": 0.00021919803703210065,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 10.0,
+            "increment_weight": 10.0,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458915,
+            "output_visible_closed_loop_radius": 0.9996893871388661,
+            "unobservable_internal_radius": 1.000000000178415,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458915,
+                0.0
+              ],
+              "radius": 1.0000000002458915
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893871388661,
+                0.0
+              ],
+              "radius": 0.9996893871388661,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 5.049642153449853e-10,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  0.9996893871388661,
+                  0.0
+                ],
+                "radius": 0.9996893871388661,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 5.049642153449853e-10,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              {
+                "eigenvalue": [
+                  1.000000000178415,
+                  0.0
+                ],
+                "radius": 1.000000000178415,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 1.6548804988229478e-13,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893871388661,
+                0.0
+              ],
+              "radius": 0.9996893871388661,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054761044896802,
+              "peak_u_to_limit": 0.7054761044896802,
+              "peak_abs_du": 0.00021919803701371882,
+              "peak_du_to_limit": 0.00021919803701371882,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893871388661,
+                0.0
+              ],
+              "radius": 0.9996893871388661,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054761044896802,
+              "peak_u_to_limit": 0.7054761044896802,
+              "peak_abs_du": 0.00021919803701371882,
+              "peak_du_to_limit": 0.00021919803701371882,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054761044896802,
+            "peak_u_to_limit": 0.7054761044896802,
+            "peak_abs_du": 0.00021919803701371882,
+            "peak_du_to_limit": 0.00021919803701371882,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 100.0,
+            "increment_weight": 0.01,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458982,
+            "output_visible_closed_loop_radius": 0.9996893833326783,
+            "unobservable_internal_radius": 1.0000000001784182,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458982,
+                0.0
+              ],
+              "radius": 1.0000000002458982
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893833326783,
+                0.0
+              ],
+              "radius": 0.9996893833326783,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 8.89541443432219e-12,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  0.9996893833326783,
+                  0.0
+                ],
+                "radius": 0.9996893833326783,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 8.89541443432219e-12,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              {
+                "eigenvalue": [
+                  1.0000000001784182,
+                  0.0
+                ],
+                "radius": 1.0000000001784182,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 2.914766253743921e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893833326783,
+                0.0
+              ],
+              "radius": 0.9996893833326783,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.705476223917235,
+              "peak_u_to_limit": 0.705476223917235,
+              "peak_abs_du": 0.00021920076095897505,
+              "peak_du_to_limit": 0.00021920076095897505,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893833326783,
+                0.0
+              ],
+              "radius": 0.9996893833326783,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.705476223917235,
+              "peak_u_to_limit": 0.705476223917235,
+              "peak_abs_du": 0.00021920076095897505,
+              "peak_du_to_limit": 0.00021920076095897505,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.705476223917235,
+            "peak_u_to_limit": 0.705476223917235,
+            "peak_abs_du": 0.00021920076095897505,
+            "peak_du_to_limit": 0.00021920076095897505,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 100.0,
+            "increment_weight": 0.1,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458986,
+            "output_visible_closed_loop_radius": 0.9996893833326778,
+            "unobservable_internal_radius": 1.000000000178417,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458986,
+                0.0
+              ],
+              "radius": 1.0000000002458986
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893833326778,
+                0.0
+              ],
+              "radius": 0.9996893833326778,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 1.18007963856908e-11,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  1.000000000178417,
+                  0.0
+                ],
+                "radius": 1.000000000178417,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 3.8663622397111255e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              },
+              {
+                "eigenvalue": [
+                  0.9996893833326778,
+                  0.0
+                ],
+                "radius": 0.9996893833326778,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 1.18007963856908e-11,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893833326778,
+                0.0
+              ],
+              "radius": 0.9996893833326778,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054762239172334,
+              "peak_u_to_limit": 0.7054762239172334,
+              "peak_abs_du": 0.00021920076096266193,
+              "peak_du_to_limit": 0.00021920076096266193,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893833326778,
+                0.0
+              ],
+              "radius": 0.9996893833326778,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054762239172334,
+              "peak_u_to_limit": 0.7054762239172334,
+              "peak_abs_du": 0.00021920076096266193,
+              "peak_du_to_limit": 0.00021920076096266193,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054762239172334,
+            "peak_u_to_limit": 0.7054762239172334,
+            "peak_abs_du": 0.00021920076096266193,
+            "peak_du_to_limit": 0.00021920076096266193,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 100.0,
+            "increment_weight": 1.0,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458933,
+            "output_visible_closed_loop_radius": 0.9996893833326777,
+            "unobservable_internal_radius": 1.000000000178416,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458933,
+                0.0
+              ],
+              "radius": 1.0000000002458933
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893833326777,
+                0.0
+              ],
+              "radius": 0.9996893833326777,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 1.8136372001887643e-11,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  1.000000000178416,
+                  0.0
+                ],
+                "radius": 1.000000000178416,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 5.941547679908331e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              },
+              {
+                "eigenvalue": [
+                  0.9996893833326777,
+                  0.0
+                ],
+                "radius": 0.9996893833326777,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 1.8136372001887643e-11,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893833326777,
+                0.0
+              ],
+              "radius": 0.9996893833326777,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054762239172934,
+              "peak_u_to_limit": 0.7054762239172934,
+              "peak_abs_du": 0.0002192007608432076,
+              "peak_du_to_limit": 0.0002192007608432076,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893833326777,
+                0.0
+              ],
+              "radius": 0.9996893833326777,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054762239172934,
+              "peak_u_to_limit": 0.7054762239172934,
+              "peak_abs_du": 0.0002192007608432076,
+              "peak_du_to_limit": 0.0002192007608432076,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054762239172934,
+            "peak_u_to_limit": 0.7054762239172934,
+            "peak_abs_du": 0.0002192007608432076,
+            "peak_du_to_limit": 0.0002192007608432076,
+            "u_gate": true,
+            "du_gate": true
+          },
+          {
+            "integral_weight": 100.0,
+            "increment_weight": 10.0,
+            "synthesis_status": "ok",
+            "full_closed_loop_radius": 1.0000000002458922,
+            "output_visible_closed_loop_radius": 0.9996893833326779,
+            "unobservable_internal_radius": 1.0000000001784155,
+            "max_full_mode": {
+              "eigenvalue": [
+                1.0000000002458922,
+                0.0
+              ],
+              "radius": 1.0000000002458922
+            },
+            "max_output_visible_mode": {
+              "eigenvalue": [
+                0.9996893833326779,
+                0.0
+              ],
+              "radius": 0.9996893833326779,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 3.0369667895033194e-11,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            "near_unit_closed_loop_modes": [
+              {
+                "eigenvalue": [
+                  0.9996893833326779,
+                  0.0
+                ],
+                "radius": 0.9996893833326779,
+                "algebraic_multiplicity": 1,
+                "eigenspace_dimension": 1,
+                "pbh_observability_nullity": 1,
+                "pbh_observability_min_relative_singular_value": 3.0369667895033194e-11,
+                "output_visible_eigenspace_dimension": 1,
+                "hidden_eigenspace_dimension": 0,
+                "jordan_defect": 0,
+                "output_visible": true
+              },
+              {
+                "eigenvalue": [
+                  1.0000000001784155,
+                  0.0
+                ],
+                "radius": 1.0000000001784155,
+                "algebraic_multiplicity": 2,
+                "eigenspace_dimension": 2,
+                "pbh_observability_nullity": 2,
+                "pbh_observability_min_relative_singular_value": 9.953211126295678e-14,
+                "output_visible_eigenspace_dimension": 0,
+                "hidden_eigenspace_dimension": 2,
+                "jordan_defect": 0,
+                "output_visible": false
+              }
+            ],
+            "unobservable_internal_modes_numerically_marginal": 2,
+            "unobservable_internal_modes_unstable": 0,
+            "hidden_internal_jordan_defective_near_unit_modes": [],
+            "hidden_internal_bounded_neutrality": true,
+            "spectral_gate": false,
+            "asymptotic_output_stability": true,
+            "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+            "horizon_ticks": 100,
+            "max_peak_u_mode": {
+              "eigenvalue": [
+                0.9996893833326779,
+                0.0
+              ],
+              "radius": 0.9996893833326779,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054762239172359,
+              "peak_u_to_limit": 0.7054762239172359,
+              "peak_abs_du": 0.00021920076096517487,
+              "peak_du_to_limit": 0.00021920076096517487,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "max_peak_du_mode": {
+              "eigenvalue": [
+                0.9996893833326779,
+                0.0
+              ],
+              "radius": 0.9996893833326779,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.7054762239172359,
+              "peak_u_to_limit": 0.7054762239172359,
+              "peak_abs_du": 0.00021920076096517487,
+              "peak_du_to_limit": 0.00021920076096517487,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            "peak_abs_u": 0.7054762239172359,
+            "peak_u_to_limit": 0.7054762239172359,
+            "peak_abs_du": 0.00021920076096517487,
+            "peak_du_to_limit": 0.00021920076096517487,
+            "u_gate": true,
+            "du_gate": true
+          }
+        ],
+        "state_feedback_caveat": "Full-state active linear branch only. An unsolved DARE is a failure of this LQI formulation/numerics, not proof that the plant itself is unreachable. Nonlinear saturation, output observer, product/tick switching and S1-S4 acceptance are not tested."
+      },
+      "pid": {
+        "controller": "configured tuned PID",
+        "linearization_branch": "active, unsaturated local branch; controller deadband disabled for derivative",
+        "spectrum": {
+          "full_closed_loop_radius": 1.0073146314957362,
+          "output_visible_closed_loop_radius": 1.0073146314957362,
+          "unobservable_internal_radius": 1.0000000001784242,
+          "max_full_mode": {
+            "eigenvalue": [
+              0.5479292056518987,
+              0.8452551995812093
+            ],
+            "radius": 1.0073146314957362
+          },
+          "max_output_visible_mode": {
+            "eigenvalue": [
+              0.5479292056518987,
+              0.8452551995812093
+            ],
+            "radius": 1.0073146314957362,
+            "algebraic_multiplicity": 1,
+            "eigenspace_dimension": 1,
+            "pbh_observability_nullity": 0,
+            "pbh_observability_min_relative_singular_value": 0.0006992939873341348,
+            "output_visible_eigenspace_dimension": 1,
+            "hidden_eigenspace_dimension": 0,
+            "jordan_defect": 0,
+            "output_visible": true
+          },
+          "near_unit_closed_loop_modes": [
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 0,
+              "pbh_observability_min_relative_singular_value": 0.0006992939873341348,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 0,
+              "pbh_observability_min_relative_singular_value": 0.0006992939873341348,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                0.9997123109089293,
+                0.0
+              ],
+              "radius": 0.9997123109089293,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 0,
+              "pbh_observability_min_relative_singular_value": 5.065629669470164e-07,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                1.0000000001784242,
+                0.0
+              ],
+              "radius": 1.0000000001784242,
+              "algebraic_multiplicity": 2,
+              "eigenspace_dimension": 2,
+              "pbh_observability_nullity": 2,
+              "pbh_observability_min_relative_singular_value": 1.3520012929540629e-13,
+              "output_visible_eigenspace_dimension": 0,
+              "hidden_eigenspace_dimension": 2,
+              "jordan_defect": 0,
+              "output_visible": false
+            }
+          ],
+          "unobservable_internal_modes_numerically_marginal": 2,
+          "unobservable_internal_modes_unstable": 0,
+          "hidden_internal_jordan_defective_near_unit_modes": [],
+          "hidden_internal_bounded_neutrality": true,
+          "spectral_gate": false,
+          "asymptotic_output_stability": false
+        },
+        "effort": {
+          "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+          "horizon_ticks": 100,
+          "near_unit_mode_efforts": [
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 1.6758629916143881,
+              "peak_u_to_limit": 1.6758629916143881,
+              "peak_abs_du": 1.6378812098185949,
+              "peak_du_to_limit": 1.6378812098185949,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 1,
+              "peak_abs_u": 1.9247943663174865,
+              "peak_u_to_limit": 1.9247943663174865,
+              "peak_abs_du": 1.840799758952011,
+              "peak_du_to_limit": 1.840799758952011,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 2,
+              "peak_abs_u": 2.3207542186083616,
+              "peak_u_to_limit": 2.3207542186083616,
+              "peak_abs_du": 2.203943856169709,
+              "peak_du_to_limit": 2.203943856169709,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 3,
+              "peak_abs_u": 3.074292657634845,
+              "peak_u_to_limit": 3.074292657634845,
+              "peak_abs_du": 2.896436826568592,
+              "peak_du_to_limit": 2.896436826568592,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 4,
+              "peak_abs_u": 2.6624352004917955,
+              "peak_u_to_limit": 2.6624352004917955,
+              "peak_abs_du": 2.544231278694186,
+              "peak_du_to_limit": 2.544231278694186,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 5,
+              "peak_abs_u": 2.1347265062071417,
+              "peak_u_to_limit": 2.1347265062071417,
+              "peak_abs_du": 1.9808478755095962,
+              "peak_du_to_limit": 1.9808478755095962,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 6,
+              "peak_abs_u": 1.7820356464860416,
+              "peak_u_to_limit": 1.7820356464860416,
+              "peak_abs_du": 1.7008393986577524,
+              "peak_du_to_limit": 1.7008393986577524,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 7,
+              "peak_abs_u": 1.5594978262429642,
+              "peak_u_to_limit": 1.5594978262429642,
+              "peak_abs_du": 1.4867135154320839,
+              "peak_du_to_limit": 1.4867135154320839,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 8,
+              "peak_abs_u": 1.6758629916143881,
+              "peak_u_to_limit": 1.6758629916143881,
+              "peak_abs_du": 1.6378812098185949,
+              "peak_du_to_limit": 1.6378812098185949,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 9,
+              "peak_abs_u": 1.9247943663174865,
+              "peak_u_to_limit": 1.9247943663174865,
+              "peak_abs_du": 1.840799758952011,
+              "peak_du_to_limit": 1.840799758952011,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 10,
+              "peak_abs_u": 2.320754218608361,
+              "peak_u_to_limit": 2.320754218608361,
+              "peak_abs_du": 2.2039438561697082,
+              "peak_du_to_limit": 2.2039438561697082,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 11,
+              "peak_abs_u": 3.074292657634849,
+              "peak_u_to_limit": 3.074292657634849,
+              "peak_abs_du": 2.896436826568595,
+              "peak_du_to_limit": 2.896436826568595,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 12,
+              "peak_abs_u": 2.6624352004917955,
+              "peak_u_to_limit": 2.6624352004917955,
+              "peak_abs_du": 2.544231278694186,
+              "peak_du_to_limit": 2.544231278694186,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 13,
+              "peak_abs_u": 2.1347265062071417,
+              "peak_u_to_limit": 2.1347265062071417,
+              "peak_abs_du": 1.9808478755095964,
+              "peak_du_to_limit": 1.9808478755095964,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 14,
+              "peak_abs_u": 1.7820356464860416,
+              "peak_u_to_limit": 1.7820356464860416,
+              "peak_abs_du": 1.7008393986577524,
+              "peak_du_to_limit": 1.7008393986577524,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 15,
+              "peak_abs_u": 1.559497826242965,
+              "peak_u_to_limit": 1.559497826242965,
+              "peak_abs_du": 1.486713515432085,
+              "peak_du_to_limit": 1.486713515432085,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 1.6758629916143881,
+              "peak_u_to_limit": 1.6758629916143881,
+              "peak_abs_du": 1.6378812098185949,
+              "peak_du_to_limit": 1.6378812098185949,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 1,
+              "peak_abs_u": 1.5594978262429642,
+              "peak_u_to_limit": 1.5594978262429642,
+              "peak_abs_du": 1.4867135154320839,
+              "peak_du_to_limit": 1.4867135154320839,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 2,
+              "peak_abs_u": 1.7820356464860416,
+              "peak_u_to_limit": 1.7820356464860416,
+              "peak_abs_du": 1.7008393986577524,
+              "peak_du_to_limit": 1.7008393986577524,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 3,
+              "peak_abs_u": 2.1347265062071443,
+              "peak_u_to_limit": 2.1347265062071443,
+              "peak_abs_du": 1.9808478755095984,
+              "peak_du_to_limit": 1.9808478755095984,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 4,
+              "peak_abs_u": 2.6624352004917955,
+              "peak_u_to_limit": 2.6624352004917955,
+              "peak_abs_du": 2.5442312786941854,
+              "peak_du_to_limit": 2.5442312786941854,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 5,
+              "peak_abs_u": 3.074292657634848,
+              "peak_u_to_limit": 3.074292657634848,
+              "peak_abs_du": 2.8964368265685945,
+              "peak_du_to_limit": 2.8964368265685945,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 6,
+              "peak_abs_u": 2.3207542186083616,
+              "peak_u_to_limit": 2.3207542186083616,
+              "peak_abs_du": 2.203943856169709,
+              "peak_du_to_limit": 2.203943856169709,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 7,
+              "peak_abs_u": 1.9247943663174878,
+              "peak_u_to_limit": 1.9247943663174878,
+              "peak_abs_du": 1.8407997589520122,
+              "peak_du_to_limit": 1.8407997589520122,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 8,
+              "peak_abs_u": 1.6758629916143881,
+              "peak_u_to_limit": 1.6758629916143881,
+              "peak_abs_du": 1.6378812098185949,
+              "peak_du_to_limit": 1.6378812098185949,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 9,
+              "peak_abs_u": 1.559497826242964,
+              "peak_u_to_limit": 1.559497826242964,
+              "peak_abs_du": 1.4867135154320836,
+              "peak_du_to_limit": 1.4867135154320836,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 10,
+              "peak_abs_u": 1.7820356464860416,
+              "peak_u_to_limit": 1.7820356464860416,
+              "peak_abs_du": 1.7008393986577524,
+              "peak_du_to_limit": 1.7008393986577524,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 11,
+              "peak_abs_u": 2.1347265062071403,
+              "peak_u_to_limit": 2.1347265062071403,
+              "peak_abs_du": 1.9808478755095953,
+              "peak_du_to_limit": 1.9808478755095953,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 12,
+              "peak_abs_u": 2.6624352004917955,
+              "peak_u_to_limit": 2.6624352004917955,
+              "peak_abs_du": 2.5442312786941854,
+              "peak_du_to_limit": 2.5442312786941854,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 13,
+              "peak_abs_u": 3.074292657634848,
+              "peak_u_to_limit": 3.074292657634848,
+              "peak_abs_du": 2.8964368265685945,
+              "peak_du_to_limit": 2.8964368265685945,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 14,
+              "peak_abs_u": 2.3207542186083625,
+              "peak_u_to_limit": 2.3207542186083625,
+              "peak_abs_du": 2.203943856169709,
+              "peak_du_to_limit": 2.203943856169709,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.5479292056518987,
+                -0.8452551995812093
+              ],
+              "radius": 1.0073146314957362,
+              "output_visible": true,
+              "real_direction_index": 15,
+              "peak_abs_u": 1.9247943663174851,
+              "peak_u_to_limit": 1.9247943663174851,
+              "peak_abs_du": 1.8407997589520102,
+              "peak_du_to_limit": 1.8407997589520102,
+              "u_within_limit": false,
+              "du_within_limit": false
+            },
+            {
+              "eigenvalue": [
+                0.9997123109089293,
+                0.0
+              ],
+              "radius": 0.9997123109089293,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.5763640495321736,
+              "peak_u_to_limit": 0.5763640495321736,
+              "peak_abs_du": 0.0001658613660455721,
+              "peak_du_to_limit": 0.0001658613660455721,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                1.0000000001109437,
+                0.0
+              ],
+              "radius": 1.0000000001109437,
+              "output_visible": false,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.029567731784265545,
+              "peak_u_to_limit": 0.029567731784265545,
+              "peak_abs_du": 3.2807355725354423e-12,
+              "peak_du_to_limit": 3.2807355725354423e-12,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                1.0000000002459046,
+                0.0
+              ],
+              "radius": 1.0000000002459046,
+              "output_visible": false,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.0344192687237592,
+              "peak_u_to_limit": 0.0344192687237592,
+              "peak_abs_du": 8.46509811499563e-12,
+              "peak_du_to_limit": 8.46509811499563e-12,
+              "u_within_limit": true,
+              "du_within_limit": true
+            }
+          ],
+          "max_peak_u_mode": {
+            "eigenvalue": [
+              0.5479292056518987,
+              0.8452551995812093
+            ],
+            "radius": 1.0073146314957362,
+            "output_visible": true,
+            "real_direction_index": 11,
+            "peak_abs_u": 3.074292657634849,
+            "peak_u_to_limit": 3.074292657634849,
+            "peak_abs_du": 2.896436826568595,
+            "peak_du_to_limit": 2.896436826568595,
+            "u_within_limit": false,
+            "du_within_limit": false
+          },
+          "max_peak_du_mode": {
+            "eigenvalue": [
+              0.5479292056518987,
+              0.8452551995812093
+            ],
+            "radius": 1.0073146314957362,
+            "output_visible": true,
+            "real_direction_index": 11,
+            "peak_abs_u": 3.074292657634849,
+            "peak_u_to_limit": 3.074292657634849,
+            "peak_abs_du": 2.896436826568595,
+            "peak_du_to_limit": 2.896436826568595,
+            "u_within_limit": false,
+            "du_within_limit": false
+          },
+          "peak_abs_u": 3.074292657634849,
+          "peak_u_to_limit": 3.074292657634849,
+          "peak_abs_du": 2.896436826568595,
+          "peak_du_to_limit": 2.896436826568595,
+          "u_gate": false,
+          "du_gate": false
+        },
+        "passes_rho_lt_1": false,
+        "passes_rho_lt_limit": false,
+        "passes_rho_and_u": false,
+        "passes_rho_u_and_du": false,
+        "failure_reasons": [
+          "output-visible radius is not below 0.999",
+          "near-unit modal command demand exceeds |u| limit",
+          "near-unit modal increment demand exceeds |du| limit"
+        ],
+        "details": {
+          "gain_source": "ode_regulators.tune_pid in-memory fallback",
+          "kp": [
+            3.3991266765246686,
+            2.3833636143690993,
+            1.1226298889357194,
+            3.206696194033204,
+            1.3533206168735807,
+            0.7637504698732096,
+            2.467116855724155,
+            0.4219910266839518
+          ],
+          "ki": [
+            0.15478180022097232,
+            0.23936681110833866,
+            0.289796258437288,
+            0.021924846459316052,
+            0.24191350223068045,
+            0.22474932187817104,
+            0.21680144483288039,
+            0.20201087653425548
+          ],
+          "kd": [
+            0.914678815600269,
+            0.02102379497105222,
+            0.0,
+            1.9324741294306107,
+            0.0,
+            0.139708428789056,
+            0.2301776687752033,
+            0.059189477978318986
+          ]
+        }
+      },
+      "mpc": {
+        "controller": "configured MPC",
+        "linearization_branch": "active, unsaturated local branch; controller deadband disabled for derivative",
+        "spectrum": {
+          "full_closed_loop_radius": 1.0000492804960424,
+          "output_visible_closed_loop_radius": 1.0000492804960424,
+          "unobservable_internal_radius": 1.0000000000002343,
+          "max_full_mode": {
+            "eigenvalue": [
+              1.0000492804960424,
+              0.0
+            ],
+            "radius": 1.0000492804960424
+          },
+          "max_output_visible_mode": {
+            "eigenvalue": [
+              1.0000492804960424,
+              0.0
+            ],
+            "radius": 1.0000492804960424,
+            "algebraic_multiplicity": 1,
+            "eigenspace_dimension": 1,
+            "pbh_observability_nullity": 3,
+            "pbh_observability_min_relative_singular_value": 1.3833094520319763e-09,
+            "output_visible_eigenspace_dimension": 1,
+            "hidden_eigenspace_dimension": 0,
+            "jordan_defect": 0,
+            "output_visible": true
+          },
+          "near_unit_closed_loop_modes": [
+            {
+              "eigenvalue": [
+                1.0000492804960424,
+                0.0
+              ],
+              "radius": 1.0000492804960424,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 3,
+              "pbh_observability_min_relative_singular_value": 1.3833094520319763e-09,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                1.0000274075256603,
+                0.0
+              ],
+              "radius": 1.0000274075256603,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 3,
+              "pbh_observability_min_relative_singular_value": 6.315655826441518e-10,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                0.9996886538376174,
+                0.0
+              ],
+              "radius": 0.9996886538376174,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 1,
+              "pbh_observability_min_relative_singular_value": 7.71362703287156e-10,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                0.9999999443092595,
+                0.0
+              ],
+              "radius": 0.9999999443092595,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 5,
+              "pbh_observability_min_relative_singular_value": 2.4628546753189233e-11,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                0.9999998367451551,
+                0.0
+              ],
+              "radius": 0.9999998367451551,
+              "algebraic_multiplicity": 1,
+              "eigenspace_dimension": 1,
+              "pbh_observability_nullity": 5,
+              "pbh_observability_min_relative_singular_value": 7.224045359889273e-11,
+              "output_visible_eigenspace_dimension": 1,
+              "hidden_eigenspace_dimension": 0,
+              "jordan_defect": 0,
+              "output_visible": true
+            },
+            {
+              "eigenvalue": [
+                1.0000000000002343,
+                0.0
+              ],
+              "radius": 1.0000000000002343,
+              "algebraic_multiplicity": 2,
+              "eigenspace_dimension": 2,
+              "pbh_observability_nullity": 5,
+              "pbh_observability_min_relative_singular_value": 1.1469883408826295e-16,
+              "output_visible_eigenspace_dimension": 0,
+              "hidden_eigenspace_dimension": 2,
+              "jordan_defect": 0,
+              "output_visible": false
+            }
+          ],
+          "unobservable_internal_modes_numerically_marginal": 2,
+          "unobservable_internal_modes_unstable": 0,
+          "hidden_internal_jordan_defective_near_unit_modes": [],
+          "hidden_internal_bounded_neutrality": true,
+          "spectral_gate": false,
+          "asymptotic_output_stability": false
+        },
+        "effort": {
+          "initial_condition_definition": "unit Euclidean norm in the closed-loop eigenvector direction; unsaturated linear response",
+          "horizon_ticks": 100,
+          "near_unit_mode_efforts": [
+            {
+              "eigenvalue": [
+                1.0000492804960424,
+                0.0
+              ],
+              "radius": 1.0000492804960424,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 8.687244456380167e-10,
+              "peak_u_to_limit": 8.687244456380167e-10,
+              "peak_abs_du": 4.376829556743773e-14,
+              "peak_du_to_limit": 4.376829556743773e-14,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                1.0000274075256603,
+                0.0
+              ],
+              "radius": 1.0000274075256603,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 2.8059969105056043e-09,
+              "peak_u_to_limit": 2.8059969105056043e-09,
+              "peak_abs_du": 7.716498609793704e-14,
+              "peak_du_to_limit": 7.716498609793704e-14,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                0.9996886538376174,
+                0.0
+              ],
+              "radius": 0.9996886538376174,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.014227828850945116,
+              "peak_u_to_limit": 0.014227828850945116,
+              "peak_abs_du": 4.431159535684195e-06,
+              "peak_du_to_limit": 4.431159535684195e-06,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                0.9999999443092595,
+                0.0
+              ],
+              "radius": 0.9999999443092595,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.0003685109483973009,
+              "peak_u_to_limit": 0.0003685109483973009,
+              "peak_abs_du": 2.0522854086730408e-11,
+              "peak_du_to_limit": 2.0522854086730408e-11,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                0.9999998367451551,
+                0.0
+              ],
+              "radius": 0.9999998367451551,
+              "output_visible": true,
+              "real_direction_index": 0,
+              "peak_abs_u": 0.00026415444534828554,
+              "peak_u_to_limit": 0.00026415444534828554,
+              "peak_abs_du": 4.3125022972009255e-11,
+              "peak_du_to_limit": 4.3125022972009255e-11,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                0.9999999999999732,
+                0.0
+              ],
+              "radius": 0.9999999999999732,
+              "output_visible": false,
+              "real_direction_index": 0,
+              "peak_abs_u": 4.57858512651634e-12,
+              "peak_u_to_limit": 4.57858512651634e-12,
+              "peak_abs_du": 1.9104388507883463e-15,
+              "peak_du_to_limit": 1.9104388507883463e-15,
+              "u_within_limit": true,
+              "du_within_limit": true
+            },
+            {
+              "eigenvalue": [
+                1.0000000000004952,
+                0.0
+              ],
+              "radius": 1.0000000000004952,
+              "output_visible": false,
+              "real_direction_index": 0,
+              "peak_abs_u": 8.297237419384234e-11,
+              "peak_u_to_limit": 8.297237419384234e-11,
+              "peak_abs_du": 8.132978434466008e-16,
+              "peak_du_to_limit": 8.132978434466008e-16,
+              "u_within_limit": true,
+              "du_within_limit": true
+            }
+          ],
+          "max_peak_u_mode": {
+            "eigenvalue": [
+              0.9996886538376174,
+              0.0
+            ],
+            "radius": 0.9996886538376174,
+            "output_visible": true,
+            "real_direction_index": 0,
+            "peak_abs_u": 0.014227828850945116,
+            "peak_u_to_limit": 0.014227828850945116,
+            "peak_abs_du": 4.431159535684195e-06,
+            "peak_du_to_limit": 4.431159535684195e-06,
+            "u_within_limit": true,
+            "du_within_limit": true
+          },
+          "max_peak_du_mode": {
+            "eigenvalue": [
+              0.9996886538376174,
+              0.0
+            ],
+            "radius": 0.9996886538376174,
+            "output_visible": true,
+            "real_direction_index": 0,
+            "peak_abs_u": 0.014227828850945116,
+            "peak_u_to_limit": 0.014227828850945116,
+            "peak_abs_du": 4.431159535684195e-06,
+            "peak_du_to_limit": 4.431159535684195e-06,
+            "u_within_limit": true,
+            "du_within_limit": true
+          },
+          "peak_abs_u": 0.014227828850945116,
+          "peak_u_to_limit": 0.014227828850945116,
+          "peak_abs_du": 4.431159535684195e-06,
+          "peak_du_to_limit": 4.431159535684195e-06,
+          "u_gate": true,
+          "du_gate": true
+        },
+        "passes_rho_lt_1": false,
+        "passes_rho_lt_limit": false,
+        "passes_rho_and_u": false,
+        "passes_rho_u_and_du": false,
+        "failure_reasons": [
+          "output-visible radius is not below 0.999"
+        ],
+        "details": {
+          "deadband": 0.12,
+          "finite-difference_step": 1e-06
+        }
+      },
+      "case_gates": {
+        "lqi_rho_lt_1": true,
+        "lqi_rho": false,
+        "lqi_rho_u": false,
+        "lqi_rho_u_du": false,
+        "lqi_dare_certified": false,
+        "lqi_certified_rho": false,
+        "lqi_certified_rho_u": false,
+        "lqi_certified_rho_u_du": false,
+        "pid_rho_u_du": false,
+        "mpc_rho_u_du": false
+      }
+    }
+  ],
+  "near_unit_mode_summary": {
+    "mode_instances": 4,
+    "pbh_control_relative_singular_value_min": 0.00023326228426579382,
+    "pbh_observation_relative_singular_value_min": 2.9909874817968135e-05,
+    "minimum_energy_sum_du_squared_range": [
+      0.0005796879687681952,
+      44.36946790515813
+    ],
+    "minimum_energy_peak_u_range": [
+      0.10426042604002465,
+      27.842437852060314
+    ],
+    "minimum_energy_peak_du_range": [
+      0.004128712871218338,
+      1.1724819893622938
+    ],
+    "limits": {
+      "abs_u": 1.0,
+      "abs_du": 1.0
+    }
+  },
+  "gate_counts": {
+    "lqi_rho_lt_1": 1,
+    "lqi_rho_target": 0,
+    "lqi_rho_then_u": 0,
+    "lqi_rho_then_u_then_du": 0,
+    "lqi_dare_certified_cases": 0,
+    "lqi_certified_rho_then_u_then_du": 0,
+    "tuned_pid_rho_u_du": 0,
+    "mpc_rho_u_du": 0,
+    "case_count": 1
+  },
+  "lqi_output_gate_candidate_metrics": {
+    "candidate_count": 0,
+    "output_radius_range": [
+      null,
+      null
+    ],
+    "hidden_internal_radius_range": [
+      null,
+      null
+    ],
+    "maximum_peak_u_to_limit": null,
+    "maximum_peak_du_to_limit": null
+  },
+  "baseline_failure_reason_counts": {
+    "pid": {
+      "output-visible radius is not below 0.999": 1,
+      "near-unit modal command demand exceeds |u| limit": 1,
+      "near-unit modal increment demand exceeds |du| limit": 1
+    },
+    "mpc": {
+      "output-visible radius is not below 0.999": 1
+    }
+  },
+  "all_cases_output_gate_feasible": false,
+  "all_cases_feasible": false,
+  "all_cases_with_certified_lqi_feasible": false,
+  "interpretation": "Frozen-time active-branch feasibility only. The LQI sequence separately tests rho < 1, rho < 0.999, then |u| and |du|. PID and MPC use the same output-visible rho and unit-mode actuator-demand criteria. Unobservable internal modes must be stable or numerically marginal. This does not prove nonlinear or output-feedback acceptance and does not authorize CNN training. Riccati gains from an augmented pair that fails the PBH stabilizability test are exploratory candidates, not certified infinite-horizon LQI solutions.",
+  "cnn_or_training_started": false,
+  "production_checkpoint_modified": false
+}
