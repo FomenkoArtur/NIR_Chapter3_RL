@@ -21,14 +21,14 @@
 1. **Train:** будущая DR-выборка в диапазоне коэффициентов `0,4–1,8`; в реестре сохранены 8 воспроизводимых support-профилей, но фактические rollout обязаны семплировать полный диапазон. Ранее просмотренные recipes не считаются свежими обучающими данными.
 2. **Validation:** профили с мягкой экстраполяцией `1,8–2,2` по тем же механизмам, а также отдельный nominal `validation_control` subset, предварительно отобранный только на PID; отдельные seed используются только для early stopping/checkpoint selection.
 3. **Development:** все ранее просмотренные stress/hard-product профили и прежние recipes. Здесь разрешено разрабатывать RLS comparator, скрининг control и конфигурацию; эти профили исключены из confirmatory final.
-4. **Final:** 24 новых профиля — по 8 на механизм мёртвого времени, сильной перекрёстной связи и actuator authority `×2–3`. Holdout открывается один раз после заморозки модели/config, и не используется для настройки `alpha`, reward, PID/RLS, margins или эпохи. CLI намеренно не открывает final.
+4. **Final:** 24 новых профиля — по 8 на механизм мёртвого времени, сильной перекрёстной связи и actuator authority `×2–3`. До обучения допускается baseline-only tuning matched PID/MPC на отдельных design seeds; этот профильный oracle замораживается до training. CNN/hybrid outcomes остаются locked и открываются один раз после заморозки модели/config; final не используется для настройки fixed PID, RLS, `alpha`, reward, margins или эпохи.
 5. **Control:** 5 имеющихся изделий и свежие номинальные соседи — кандидаты. Включать профили только по зафиксированному PID-only screen; после фильтра должно остаться не менее 8 independent profile clusters, иначе до CNN расширить список без изменения критерия.
 
-Все сравнения парные: одному profile/scenario/replicate соответствуют одинаковые возмущение, измерительный шум и seed для fixed PID, RLS-adaptive PID, гибрида, matched/retuned PID и MPC. Независимая единица вывода — profile cluster, а не шумовой seed. Для стрессовой цели гибрид сравнивается с fixed shaft PID; matched PID/MPC остаются performance references, не обязательными победителями гибрида.
+Все сравнения парные: одному profile/scenario/replicate соответствуют одинаковые возмущение, измерительный шум и evaluation seed для fixed PID, RLS-adaptive PID, гибрида, matched/retuned PID и MPC. Matched PID/MPC заранее настраиваются только на отдельном baseline-design seed block. Независимая единица вывода — profile cluster, а не шумовой seed. Для стрессовой цели гибрид сравнивается с fixed shaft PID; matched PID/MPC остаются performance references, не обязательными победителями гибрида.
 
 ## Предлагаемая оценка и решения руководителя
 
-План — 40 paired seed на сочетание профиля и сценария и не менее 8 независимых profile clusters на механизм. Cluster bootstrap ресэмплирует сначала профили, затем seed внутри профиля. Авторские дообучающие margins (`IAE ratio ≤1.05`, `FA difference ≤+0.01`, хвостовая static difference `≤+0.005`) и `q_min=0.30` зафиксированы в [`PREREGISTRATION.md`](PREREGISTRATION.md); подтверждение руководителя ожидается.
+План — 40 paired seed на сочетание профиля и сценария и не менее 8 независимых profile clusters на механизм после PID-only gap screen. Cluster bootstrap ресэмплирует сначала профили, затем seed внутри профиля. Авторские margins (`IAE ratio ≤1.05`, `FA difference ≤+0.01`, хвостовая static difference `≤+0.005`) и `q_min=0.30` зафиксированы в [`PREREGISTRATION.md`](PREREGISTRATION.md); подтверждение руководителя ожидается.
 
 Для stress-пар считать
 `gap = (IAE_fixed_shaft_PID − IAE_hybrid) / (IAE_fixed_shaft_PID − IAE_retuned_PID)`.
@@ -37,7 +37,7 @@
 Нужно заранее утвердить:
 
 - подтвердить авторские non-inferiority margins, `q_min=0.30` и правило confidence interval;
-- PID-only критерий отбора control-профилей, максимум 3 запуска на каждую из 3 архитектур, по 20 PPO updates на run и финальный profile registry;
+- PID-only критерий отбора control-профилей и baseline-gap eligible final profiles, максимум 3 запуска на каждую из 3 архитектур, по 20 PPO updates на run и frozen profile registry;
 - окончательный реестр профилей и fingerprints train/validation/final/control;
 - SPC-правило `K`. Пока оно не утверждено, EWMA — только report-only; raw-`K` и существующий официальный gate остаются без изменений;
 - episode count, seed blocks, полный config и safety bounds.
@@ -57,6 +57,6 @@
 3. Закрыть Package 2: held-out model mismatch implementation/tests; final profiles остаются закрытыми.
 4. Сравнить 3 архитектуры: максимум 3 runs/variant, ровно 20 PPO updates/run × 64 среды × 139 решений = 177,920 environment transitions/run, одинаковые PPO epochs/minibatch settings, validation selection only, полный provenance.
 5. Заморозить один validation-selected checkpoint/config/hash и подготовить отчёт только по train/validation.
-6. ОСТАНОВИТЬСЯ. Не открывать независимые `control` или `final` результаты и не запускать confirmatory evaluation до отдельного подтверждения автора.
+6. ОСТАНОВИТЬСЯ. Не открывать CNN/hybrid outcome на независимых `control` или `final` наборах и не запускать confirmatory evaluation до отдельного подтверждения автора. PID-only baseline screen не является открытием CNN outcome.
 
 **Текущий стоп:** протокол зафиксирован автором до обучения, согласование руководителя ожидается. Training возможен только после Packages 1–2; независимые control/final outcome sets закрыты до отдельного подтверждения автора.
