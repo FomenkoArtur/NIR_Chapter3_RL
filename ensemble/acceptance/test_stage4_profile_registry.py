@@ -6,8 +6,12 @@ import plant_equations as O
 from config import N_PARAMS, T_TOTAL
 from plant_batch import PlantBatch
 from ode_regulators import tune_pid_for_params
-from tools.scalability_profiles import stage4_profile_registry
-from tools.scalability_profiles import measurement_noise, sensor_arguments
+from tools.scalability_profiles import (
+    measurement_noise,
+    sensor_arguments,
+    stage4_a2_validation_profiles,
+    stage4_profile_registry,
+)
 from tools.stage4_hybrid_benchmark import DelayedActuator, profile_fingerprint
 
 
@@ -51,6 +55,26 @@ def test_frozen_stage4_registry_has_unique_predeclared_split_profiles():
     assert all(0.5 <= profile['actuator_lag_ticks'] <= 1.5
                and 0.55 <= profile['sensor_model']['colored_noise_rho'] <= 0.8
                for profile in first['final'].values())
+
+
+def test_a2_validation_profiles_are_fresh_deterministic_and_outside_training_range():
+    first = stage4_a2_validation_profiles()
+    second = stage4_a2_validation_profiles()
+    fingerprints = [profile_fingerprint(item) for item in first]
+    registered = stage4_profile_registry()
+    existing = {profile_fingerprint(item) for split in registered.values()
+                for item in split.values()}
+
+    assert len(first) == 16
+    assert len(set(fingerprints)) == 16
+    assert fingerprints == [profile_fingerprint(item) for item in second]
+    assert not set(fingerprints) & existing
+    assert all(profile['split'] == 'validation' and profile['validation_role'] is None
+               and not profile['control_screening_required'] for profile in first)
+    for profile in first:
+        factors = np.concatenate([np.asarray(values, dtype=float).reshape(-1)
+                                  for values in profile['multipliers'].values()])
+        assert np.all((factors >= 1.8) & (factors <= 2.2))
 
 
 def test_final_colored_sensor_noise_is_deterministic_and_has_declared_correlation():

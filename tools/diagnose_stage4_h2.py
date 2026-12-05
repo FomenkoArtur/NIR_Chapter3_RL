@@ -295,7 +295,7 @@ def _seed(split, profile_index, scenario_index, replicate):
 def _retuned_gains(profiles, pid_screen):
     screen_rows = {
         row['profile']: row for row in pid_screen.get('profiles', [])
-        if str(row.get('profile', '')).startswith('validation_extrapolation_')
+        if str(row.get('profile', '')).startswith(('validation_extrapolation_', 'validation_extrapolation_a2_'))
     }
     gains = {}
     for index, profile in enumerate(profiles):

@@ -333,7 +333,7 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
                         bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES,
                         seed=SCREEN_SEED, workers=1, profile_names=None,
                         profile_index_offset=0, retune_seed_base=RETUNE_SEED,
-                        include_validation_extrapolation=False):
+                        include_validation_extrapolation=False, extra_profiles=None):
     """Evaluate fixed/retuned PID only; this function accepts no actor or checkpoint."""
     allowed = {'validation', 'final', 'control'}
     if not splits or any(split not in allowed for split in splits):
@@ -347,7 +347,12 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
     found_names = set()
     index = 0
     for split in splits:
-        for profile in registry[split].values():
+        split_profiles = list(registry[split].values())
+        if split == 'validation':
+            split_profiles.extend(extra_profiles or ())
+        for profile in split_profiles:
+            if profile.get('split') != split:
+                continue
             profile_index = profile_index_offset + index
             index += 1
             if requested_names is not None and profile['name'] not in requested_names:

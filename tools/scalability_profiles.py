@@ -37,6 +37,9 @@ FINAL_ACTUATOR_LAG_RANGE = (0.5, 1.5)
 FINAL_SENSOR_BIAS_RANGE = (-0.02, 0.02)
 FINAL_COLORED_NOISE_RHO_RANGE = (0.55, 0.80)
 FINAL_SENSOR_QUANTIZATION_STEP = 0.02
+A2_VALIDATION_PROFILE_COUNT = 16
+A2_VALIDATION_PROFILE_SEED = 82_000_000
+A2_VALIDATION_MULTIPLIER_RANGE = (1.8, 2.2)
 
 # Predeclared digital what-if products. These are engineering stress axes,
 # not measured machine specifications and not selected using CNN results.
@@ -279,6 +282,32 @@ def stage4_profile_registry():
             'control_screen_only', 'nominal_neighbour')
         registry['control'][name]['control_screening_required'] = True
     return registry
+
+
+def stage4_a2_validation_profiles():
+    """Fresh, isolated validation clusters for the preregistered A2 run."""
+    rng = np.random.default_rng(A2_VALIDATION_PROFILE_SEED)
+    keys = tuple(dict.fromkeys(O.RANDOMIZED + ('j',)))
+    profiles = []
+    for index in range(A2_VALIDATION_PROFILE_COUNT):
+        name = f'validation_extrapolation_a2_{index:02d}'
+        params = O.product_params(O.BASE_PRODUCT, 1)
+        multipliers = {}
+        for key in keys:
+            factor = rng.uniform(*A2_VALIDATION_MULTIPLIER_RANGE, size=params[key].shape)
+            params[key] *= factor
+            multipliers[key] = factor.tolist()
+        profiles.append({
+            'name': name, 'split': 'validation', 'P': params,
+            'actuator_delay_ticks': 0, 'actuator_lag_ticks': 0.0,
+            'sensor_model': None, 'multipliers': multipliers,
+            'rationale': 'fresh A2-only validation extrapolation profile, generated before A2 training',
+            'synthetic': True, 'calibrated_to_equipment': False,
+            'cnn_training_exposure': 'A2_validation_only_never_train_control_or_final',
+            'validation_role': None, 'control_screening_required': False,
+            'mechanism': 'parameter_extrapolation',
+        })
+    return profiles
 
 
 def measurement_noise(profile, seeds, horizon, n_channels):

@@ -5,8 +5,10 @@ import numpy as np
 
 import plant_equations as O
 from config import N_PARAMS, T_TOTAL, WINDOW
+from config_rl import RL
 from freq_analysis import FEATURE_PER_Y
 from tools.linearize_network import linearize as linearize_actor
+from rl_core_ode import hybrid_local_gain_scale
 
 RHO_ALLOWANCE = 0.005
 SMALL_GAIN_LIMIT = 0.5
@@ -85,11 +87,28 @@ def _small_gain_product(A, B, C, taps, kp, ki, kd, residual_scale):
 
 
 def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 70, 85, 100),
-                             alpha=0.25, residual_max=0.10):
+                             alpha=None, residual_max=None, local_gain_limit=None,
+                             apply_local_gain_limit=None):
     """Report active/point branch radii and small-gain reserve for frozen nominal plants."""
+    hybrid_cfg = RL['HYBRID']
+    alpha = float(hybrid_cfg['ALPHA'] if alpha is None else alpha)
+    residual_max = float(hybrid_cfg['RESIDUAL_MAX'] if residual_max is None else residual_max)
+    local_gain_limit = float(hybrid_cfg['LOCAL_GAIN_LIMIT'] if local_gain_limit is None
+                             else local_gain_limit)
+    apply_local_gain_limit = (bool(hybrid_cfg.get('APPLY_LOCAL_GAIN_LIMIT', False))
+                              if apply_local_gain_limit is None else bool(apply_local_gain_limit))
     products = tuple(O.PRODUCTS) if products is None else tuple(products)
     taps, _, _, _, _, _, _ = linearize_actor(
         actor, WINDOW, output_scale=1.0, deadzone=0.0)
+    projected_local_gain = None
+    if apply_local_gain_limit:
+        import torch
+
+        parameter = next(actor.parameters())
+        features = torch.zeros((1, N_PARAMS, WINDOW), dtype=parameter.dtype, device=parameter.device)
+        scale, _, _ = hybrid_local_gain_scale(actor, features, local_gain_limit, residual_max)
+        projected_local_gain = float(scale[0].cpu())
+        taps = taps * projected_local_gain
     kp, ki, kd = (np.asarray(fixed_pid_gains[key], dtype=float) for key in ('kp', 'ki', 'kd'))
     cache_key = (products, tuple(int(tick) for tick in ticks))
     if cache_key not in _FROZEN_CASE_CACHE:
@@ -115,6 +134,7 @@ def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 7
             row = {
                 'product': product, 'tick': tick, 'branch': branch,
                 'rho_pid': rho_base, 'rho_hybrid': rho_hybrid,
+                'local_gain_projection_scale': projected_local_gain,
                 'rho_allowance': RHO_ALLOWANCE,
                 'rho_pass': bool(rho_hybrid <= rho_base + RHO_ALLOWANCE),
                 'rho_0p999_reference_only': bool(rho_hybrid < 0.999),
@@ -129,6 +149,9 @@ def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 7
             row['small_gain_product'] = product_gain
             row['small_gain_limit'] = SMALL_GAIN_LIMIT
             row['small_gain_pass'] = bool(product_gain <= SMALL_GAIN_LIMIT)
+            row['linearization_note'] = (
+                'local Jacobian limiter applied to the actor FIR' if apply_local_gain_limit
+                else 'local Jacobian limiter disabled for this candidate')
     return {
         'case_count': len(cases),
         'rho_margin_pass': all(item['rho_pass'] for item in cases),

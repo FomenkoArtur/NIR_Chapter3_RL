@@ -183,6 +183,41 @@ def command(head, raw, u_prev, u_pid=None, deadzone=True):
     return torch.clamp(u_prev + du, -1.0, 1.0)
 
 
+def hybrid_local_gain_scale(actor, features, local_gain_limit=None, residual_max=None,
+                            u_prev=None):
+    """Compute the shared per-sample Jacobian limiter used in hybrid rollout/evaluation."""
+    hybrid = RL['HYBRID']
+    local_gain_limit = float(hybrid['LOCAL_GAIN_LIMIT'] if local_gain_limit is None
+                             else local_gain_limit)
+    residual_max = float(hybrid['RESIDUAL_MAX'] if residual_max is None else residual_max)
+    if not np.isfinite(local_gain_limit) or local_gain_limit <= 0.0 or residual_max <= 0.0:
+        raise ValueError('hybrid local-gain and residual limits must be positive and finite')
+    use_u_prev = bool(getattr(actor, 'use_u_prev', False))
+    with torch.enable_grad():
+        x = features.detach().requires_grad_(True)
+        previous = None
+        if use_u_prev:
+            previous = (torch.zeros((len(x), N_PARAMS), dtype=x.dtype, device=x.device)
+                        if u_prev is None else u_prev.detach())
+            previous.requires_grad_(True)
+        empty = torch.zeros((len(x), 0), dtype=x.dtype, device=x.device)
+        raw = actor(x, empty, previous)
+        residual = residual_max * torch.tanh(raw)
+        norm_squared = torch.zeros(len(x), dtype=x.dtype, device=x.device)
+        inputs = (x, previous) if use_u_prev else (x,)
+        for channel in range(N_PARAMS):
+            gradients = torch.autograd.grad(
+                residual[:, channel].sum(), inputs,
+                retain_graph=channel + 1 < N_PARAMS, allow_unused=True)
+            if gradients[0] is not None:
+                norm_squared += gradients[0].reshape(len(x), -1).square().sum(dim=1)
+            if use_u_prev and gradients[1] is not None:
+                norm_squared += gradients[1].square().sum(dim=1)
+        local_norm = torch.sqrt(norm_squared)
+        scale = torch.clamp(local_gain_limit / local_norm.clamp_min(1e-12), max=1.0)
+    return scale.detach(), local_norm.detach(), residual.detach()
+
+
 _TH = {}
 
 
@@ -235,10 +270,16 @@ class RLPolicy:
         pass
 
     def act(self, env):
-        raw = self.ac.actor(env.window(self.feat), env.extra(),
+        features, extra = env.window(self.feat), env.extra()
+        raw = self.ac.actor(features, extra,
                             env.u_last.float() if self.ac.use_u_prev else None)
         if self.hybrid:
-            return RL['HYBRID']['RESIDUAL_MAX'] * torch.tanh(raw.to(env.dt))
+            residual = RL['HYBRID']['RESIDUAL_MAX'] * torch.tanh(raw.to(env.dt))
+            if RL['HYBRID'].get('APPLY_LOCAL_GAIN_LIMIT', False):
+                scale, _, _ = hybrid_local_gain_scale(self.ac.actor, features)
+                residual = residual * scale[:, None].to(env.dt)
+            return torch.clamp(residual, -RL['HYBRID']['RESIDUAL_MAX'],
+                               RL['HYBRID']['RESIDUAL_MAX'])
         return command(self.head, raw.to(env.dt), env.u_last)
 
 
@@ -430,8 +471,15 @@ class PPO:
             self.raw[t], self.ulb[t] = raw, ul
             self.logp[t] = gauss_logp(raw, mu, ac.log_std)
             self.val[t] = ac.value(x, e, p, ul)
-            action = (RL['HYBRID']['RESIDUAL_MAX'] * torch.tanh(raw.to(env.dt))
-                      if self.hybrid else command(self.head, raw.to(env.dt), env.u_last))
+            if self.hybrid:
+                action = RL['HYBRID']['RESIDUAL_MAX'] * torch.tanh(raw.to(env.dt))
+                if RL['HYBRID'].get('APPLY_LOCAL_GAIN_LIMIT', False):
+                    scale, _, _ = hybrid_local_gain_scale(ac.actor, x)
+                    action = action * scale[:, None].to(env.dt)
+                action = torch.clamp(action, -RL['HYBRID']['RESIDUAL_MAX'],
+                                     RL['HYBRID']['RESIDUAL_MAX'])
+            else:
+                action = command(self.head, raw.to(env.dt), env.u_last)
             self.rew[t] = env.step(action)
         last = ac.value(env.window(self.feat), env.extra(), env.priv(), env.u_last.float())
         advantage = torch.zeros_like(self.val[0])

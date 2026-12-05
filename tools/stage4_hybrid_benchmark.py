@@ -149,11 +149,15 @@ class DelayedActuator:
 class CNNResidual:
     """Bounded local actor correction; this is a limiter, not a stability proof."""
     def __init__(self, actor_critic, alpha=RESIDUAL_ALPHA,
-                 amplitude_limit=RESIDUAL_AMPLITUDE_LIMIT,
-                 local_gain_limit=RESIDUAL_LOCAL_GAIN_LIMIT, initialize_output=False,
+                 amplitude_limit=None,
+                 local_gain_limit=None, initialize_output=False,
                  collect_diagnostics=False):
         import torch
 
+        amplitude_limit = (RL['HYBRID']['RESIDUAL_MAX'] if amplitude_limit is None
+                           else float(amplitude_limit))
+        local_gain_limit = (RL['HYBRID']['LOCAL_GAIN_LIMIT'] if local_gain_limit is None
+                            else float(local_gain_limit))
         if not 0.0 <= alpha <= 1.0 or amplitude_limit <= 0.0 or local_gain_limit <= 0.0:
             raise ValueError('residual alpha and limits must be non-negative/positive')
         self.torch = torch
@@ -193,18 +197,10 @@ class CNNResidual:
             raw = self.actor(features, empty, previous if self.use_u_prev else None)
             residual_max = float(RL['HYBRID']['RESIDUAL_MAX'])
             residual = residual_max * torch.tanh(raw)
-            jacobian_norm_sq = torch.zeros(len(N), dtype=torch.float32)
-            for channel in range(N_PARAMS):
-                inputs = (features, previous) if self.use_u_prev else (features,)
-                grads = torch.autograd.grad(residual[:, channel].sum(), inputs,
-                                            retain_graph=channel + 1 < N_PARAMS,
-                                            allow_unused=True)
-                if grads[0] is not None:
-                    jacobian_norm_sq += grads[0].reshape(len(N), -1).square().sum(dim=1)
-                if self.use_u_prev and grads[1] is not None:
-                    jacobian_norm_sq += grads[1].square().sum(dim=1)
-            local_norm = torch.sqrt(jacobian_norm_sq)
-            scale = torch.clamp(self.local_gain_limit / local_norm.clamp_min(1e-12), max=1.0)
+            from rl_core_ode import hybrid_local_gain_scale
+            scale, local_norm, _ = hybrid_local_gain_scale(
+                self.actor, features, self.local_gain_limit, residual_max,
+                previous if self.use_u_prev else None)
             limited_gain = (local_norm * scale).detach().numpy()
             requested = residual.detach().numpy()
             residual_before_amplitude = (residual * scale[:, None]).detach().numpy()

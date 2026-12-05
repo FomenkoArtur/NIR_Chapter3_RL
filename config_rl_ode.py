@@ -90,6 +90,8 @@ RL = {
     'HYBRID': {
         'ALPHA': 0.25,
         'RESIDUAL_MAX': 0.10,
+        'LOCAL_GAIN_LIMIT': 0.25,
+        'APPLY_LOCAL_GAIN_LIMIT': False,
         'RESIDUAL_PENALTY': 0.1,
         'ACTUATOR_DU_MAX': 1.0,
         'LOG_STD_INIT': -2.0,
