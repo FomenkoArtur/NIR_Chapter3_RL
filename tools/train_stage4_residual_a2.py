@@ -52,8 +52,9 @@ from tools.stage4_hybrid_stability import analyze_hybrid_stability
 from tools.train_stage4_residual import evaluate_validation
 
 A2_ID = 'A2_PROJECTED_ORACLE_IMITATION_PLUS_PPO'
-A2_RUN_SEEDS = (9_200_001, 9_200_002)
-A2_TRAIN_NOISE_SEED = 63_000_000
+A2_CONSUMED_RUN_SEEDS = (9_200_001,)
+A2_RUN_SEEDS = (9_200_002,)
+A2_TRAIN_NOISE_SEED = 63_100_000
 A2_RETUNE_SEED = 38_000_000
 A2_TRAIN_REPLICATES = 6
 A2_RETUNE_CANDIDATES = 128
@@ -64,12 +65,13 @@ A2_PPO_UPDATES = 20
 A2_EVALUATION_EVERY = 5
 A2_VALIDATION_REPLICATES = 40
 A2_VALIDATION_SCREEN = os.path.join(ROOT, 'diagnostics', 'stage4_a2_validation_pid_screen_frozen_v2.json')
-A2_PROTOCOL = os.path.join(ROOT, 'docs', 'PREREGISTRATION_A2.md')
-A2_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_training_result.json')
-A2_HOLDOUT_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_control_final.json')
-A2_CHECKPOINT_DIR = os.path.join(ROOT, 'checkpoints', 'stage4_a2')
-A2_SELECTED_WEIGHTS = os.path.join(ROOT, 'controller_rl_a2_candidate.pt')
-RUNS_MAX = 2
+A2_PROTOCOL = os.path.join(ROOT, 'docs', 'PREREGISTRATION_A2_PATCH1.md')
+A2_PRIOR_ATTEMPT_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_run1_preflight_failure.json')
+A2_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_training_result_patch1.json')
+A2_HOLDOUT_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_control_final_patch1.json')
+A2_CHECKPOINT_DIR = os.path.join(ROOT, 'checkpoints', 'stage4_a2_patch1')
+A2_SELECTED_WEIGHTS = os.path.join(ROOT, 'controller_rl_a2_candidate_patch1.pt')
+RUNS_MAX = 1
 RESIDUAL_ALPHA = 0.25
 RESIDUAL_CAP_MULTIPLIER = 4.0
 RESIDUAL_AMPLITUDE_LIMIT = 0.10 * RESIDUAL_CAP_MULTIPLIER
@@ -554,6 +556,14 @@ def train_a2(expected_commit=None, output_report=A2_REPORT,
         raise FileExistsError('refusing to overwrite an A2 report, checkpoint directory, or selected candidate')
     protocol, screen, code_commit, protocol_commit = _load_frozen_protocol(expected_commit)
     protocol_sha = hashlib.sha256(protocol.encode('utf-8')).hexdigest()
+    if not os.path.isfile(A2_PRIOR_ATTEMPT_REPORT):
+        raise FileNotFoundError('A2.1 requires the preserved first-attempt failure record')
+    with open(A2_PRIOR_ATTEMPT_REPORT, encoding='utf-8') as stream:
+        prior_attempt = json.load(stream)
+    if (prior_attempt.get('seed') != A2_CONSUMED_RUN_SEEDS[0]
+            or prior_attempt.get('ppo_updates_completed') != 0
+            or prior_attempt.get('checkpoint_created') is not False):
+        raise ValueError('A2.1 prior-attempt record does not match the consumed run')
     fixed_gains, _ = _load_base_pid()
     validation_episode, groups, baseline, profiles, profile_hashes = _frozen_validation_groups(screen)
     profile_hashes, screen_summaries = _validation_h2_screen(screen, groups, profiles)
@@ -572,7 +582,7 @@ def train_a2(expected_commit=None, output_report=A2_REPORT,
     for seed in A2_RUN_SEEDS[:RUNS_MAX]:
         attempts.append(_run_one(
             seed, device, protocol_sha, code_commit,
-            to_device(validation_episode, device), groups, baseline, profiles,
+            validation_episode, groups, baseline, profiles,
             profile_hashes, fixed_gains, train_profiles, checkpoint_dir, log))
     valid = [item['best_validation_candidate'] for item in attempts
              if item['best_validation_candidate'] is not None]
@@ -597,8 +607,14 @@ def train_a2(expected_commit=None, output_report=A2_REPORT,
         'code_commit': code_commit, 'protocol_commit': protocol_commit,
         'git_commit': protocol_commit, 'created_local_date': date.today().isoformat(),
         'device': str(device), 'cuda_available': bool(torch.cuda.is_available()),
-        'cnn_training_performed': True, 'runs_budget': RUNS_MAX,
-        'runs_completed': len(attempts), 'updates_per_run': A2_PPO_UPDATES,
+        'cnn_training_performed': True, 'protocol_total_run_limit': 2,
+        'prior_consumed_run_seeds': list(A2_CONSUMED_RUN_SEEDS),
+        'runs_budget_remaining': RUNS_MAX,
+        'runs_completed_this_amendment': len(attempts),
+        'runs_completed_total': len(A2_CONSUMED_RUN_SEEDS) + len(attempts),
+        'prior_attempt_report_sha256': _sha256(A2_PRIOR_ATTEMPT_REPORT),
+        'prior_attempt': prior_attempt,
+        'updates_per_run': A2_PPO_UPDATES,
         'validation_every_updates': A2_EVALUATION_EVERY,
         'validation_replicates_per_profile_scenario': A2_VALIDATION_REPLICATES,
         'validation_profile_count': len(profiles),

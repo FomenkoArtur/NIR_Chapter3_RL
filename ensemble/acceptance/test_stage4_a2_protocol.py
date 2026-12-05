@@ -42,7 +42,10 @@ def test_a2_h2_rejects_insufficient_pid_only_eligible_profile_clusters(monkeypat
 def test_a2_seed_blocks_are_disjoint_and_train_budget_is_predeclared():
     from tools.prepare_stage4_a2_validation import A2_RETUNE_SEED, A2_SCREEN_SEED
 
-    assert len(set(a2.A2_RUN_SEEDS)) == a2.RUNS_MAX == 2
+    assert len(set(a2.A2_CONSUMED_RUN_SEEDS + a2.A2_RUN_SEEDS)) == 2
+    assert a2.A2_CONSUMED_RUN_SEEDS == (9_200_001,)
+    assert a2.A2_RUN_SEEDS == (9_200_002,)
+    assert a2.RUNS_MAX == 1
     seed_blocks = (A2_RETUNE_SEED, A2_SCREEN_SEED, a2.A2_TRAIN_NOISE_SEED,
                    a2.A2_RETUNE_SEED, 82_000_000)
     assert len(set(seed_blocks)) == len(seed_blocks)
