@@ -1,6 +1,6 @@
 # Stage 4: sweep пределов bounded PID-difference oracle
 
-Дата: 2026-12-05; commit `7e0400cc15dad27efb9263f8183447dd2175cd45`.
+Дата: 2026-12-05; commit `1a2f7e5f8fa8157772e91d6d17358e977fc7d55f`.
 Только train и validation-extrapolation; control/final не открывались. Обучение не запускалось.
 Результат — потолок конкретного command-matching oracle, не глобальная верхняя граница для всех residual-политик.
 

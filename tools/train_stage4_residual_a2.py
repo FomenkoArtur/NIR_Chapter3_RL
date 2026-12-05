@@ -88,6 +88,13 @@ A2_RUNTIME_FILES = (
     'rl_core_ode.py', 'rl_env.py', 'config_rl_ode.py', 'plant_equations.py',
     'plant_batch.py', 'closed_loop.py', 'ode_regulators.py',
 )
+A2_SCREEN_SOURCE_FILES = (
+    'tools/prepare_stage4_a2_validation.py', 'tools/scalability_profiles.py',
+    'tools/screen_stage4_baselines.py', 'tools/stage4_hybrid_benchmark.py',
+    'tools/diagnose_stage4_h2.py', 'plant_equations.py', 'plant_batch.py',
+    'closed_loop.py', 'ode_regulators.py', 'ode_scenarios.py', 'config.py',
+    'gui/ahp_weights.py', 'metrics.py',
+)
 
 
 def _sha256(path):
@@ -103,6 +110,18 @@ def _protocol_code_commit(protocol):
     if match is None:
         raise RuntimeError('A2 protocol is missing its machine-readable CODE_COMMIT field')
     return match.group(1)
+
+
+def _validate_screen_source_ancestry(screen_commit, code_commit):
+    ancestor = subprocess.run(['git', 'merge-base', '--is-ancestor', screen_commit, code_commit],
+                               cwd=ROOT, check=False)
+    if ancestor.returncode != 0:
+        raise ValueError('frozen PID screen must come from this code lineage')
+    source_diff = subprocess.run(
+        ['git', 'diff', '--quiet', screen_commit, code_commit, '--', *A2_SCREEN_SOURCE_FILES],
+        cwd=ROOT, check=False)
+    if source_diff.returncode != 0:
+        raise ValueError('PID-screen generation sources changed after the frozen screen commit')
 
 
 def _configure_a2():
@@ -151,8 +170,7 @@ def _load_frozen_protocol(expected_commit=None):
         raise ValueError('A2 PID screen must not load or evaluate any CNN checkpoint')
     if screen.get('a2_protocol_variant') != A2_ID:
         raise ValueError('A2 PID screen does not match the frozen A2 protocol')
-    if screen.get('git_commit') != code_commit:
-        raise ValueError('frozen A2 PID screen was not generated from the A2 code commit')
+    _validate_screen_source_ancestry(screen.get('git_commit', ''), code_commit)
     if int(screen.get('a2_validation_profile_count', 0)) != 16:
         raise ValueError('frozen A2 screen must cover exactly 16 fresh validation profiles')
     if int(screen.get('replicates_per_profile_scenario', 0)) != A2_VALIDATION_REPLICATES:
@@ -547,7 +565,7 @@ def train_a2(expected_commit=None, output_report=A2_REPORT,
 
     hw.configure_torch_threads()
     _configure_a2()
-    device = hw.get_device()
+    device = torch.device(hw.pick_device())
     os.makedirs(os.path.dirname(os.path.abspath(output_report)), exist_ok=True)
     os.makedirs(checkpoint_dir, exist_ok=False)
     attempts = []
