@@ -6,7 +6,7 @@
 
 ## Актуальное состояние после A2 execution attempts (05.12.2026)
 
-- Последняя проверка ПО на CPU: `pytest` — `303 passed, 1 xfailed`; offscreen `check_gui.py` — 11 вкладок, сценарий S5/report-only и таблица PID/MPC/RL проверены; `pip check` и `git diff --check` чистые. На физическом GPU CUDA не проверялась.
+- Последняя проверка ПО на CPU: `pytest` — `318 passed, 1 xfailed`; offscreen `check_gui.py` — 11 вкладок, включая отдельный классический Mikhailov, сценарий S5/report-only и таблица PID/MPC/RL; `pip check` — чисто. На физическом GPU CUDA не проверялась.
 - Исправлена несогласованность масштаба внешнего residual evaluator: он теперь использует `RESIDUAL_MAX · tanh(actor)` перед `alpha`, как PPO rollout. Предыдущий H2 отчёт с `DU_MAX` масштабом заменён диагностикой с сохранёнными code/checkpoint SHA-256.
 - Bounded command-difference oracle дал eligible median gap closure `0.1232` на train и `0.3554` на validation-extrapolation. Это конкретная проверка `u_retuned − u_fixed` с residual caps, а не глобальная оценка достижимости.
 - Зафиксирован авторский DRAFT A1 amendment SHA-256 `8508f33ac988ba2b3c27eb344f08691b8f782b5e399bcd3a91695e165da65e7d`; руководитель не подтверждал критерии.

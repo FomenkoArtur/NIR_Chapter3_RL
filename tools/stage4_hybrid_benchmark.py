@@ -27,6 +27,7 @@ import ode_regulators as R
 import ode_scenarios as Sc
 import plant_equations as O
 from config import DELTA, G, IDLE_THRESHOLD, N_PARAMS, T_START, T_TOTAL
+from config_rl import RL
 from gui.ahp_weights import weighted_k
 from hybrid_controller import (PIDCNNResidual as HybridPID, RLSAdaptivePID,
                                zero_initialize_residual_head)
