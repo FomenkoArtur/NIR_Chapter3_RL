@@ -1,0 +1,36 @@
+{
+  "study": "A2 run 1 execution failure before PPO",
+  "recorded_local_date": "2026-12-05",
+  "protocol_id": "A2_PROJECTED_ORACLE_IMITATION_PLUS_PPO",
+  "protocol_commit": "642ec133393c776fe7bb18c3a47d2d1335a8639f",
+  "code_commit": "813a4887438a4d886670d576a696baac98baa2d2",
+  "seed": 9200001,
+  "device": "cpu",
+  "imitation_epochs_completed": 20,
+  "imitation_loss_by_epoch_checkpoints": {
+    "1": 26.330686,
+    "5": 24.666801,
+    "10": 23.249956,
+    "15": 21.946493,
+    "20": 20.448013
+  },
+  "train_profiles": 8,
+  "train_scenarios": ["S1", "S2", "S3", "S4"],
+  "replicates_per_profile_scenario": 6,
+  "ppo_updates_completed": 0,
+  "validation_metrics_computed": false,
+  "checkpoint_created": false,
+  "candidate_selected": false,
+  "production_checkpoint_changed": false,
+  "control_profiles_evaluated": false,
+  "final_profiles_evaluated": false,
+  "failure": {
+    "type": "KeyError",
+    "message": "quiet",
+    "location": "tools/train_stage4_residual.py:_slice_episode",
+    "cause": "the caller passed an already device-reduced episode to evaluate_validation, which expects the complete numpy episode and performs its own slicing/conversion",
+    "fix": "pass the original numpy validation episode; the evaluator owns slicing and device transfer"
+  },
+  "run_budget_accounting": "consumed; do not rerun seed 9200001",
+  "protocol_effect": "software-only continuation amendment; H1/H2 thresholds, cap, validation screen, and holdout rules unchanged"
+}
