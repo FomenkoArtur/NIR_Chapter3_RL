@@ -13,6 +13,14 @@ def test_a3_attempt_seeds_are_fresh_and_budget_is_two():
     assert not set(a3.A3_SEEDS) & {9_200_001, 9_200_002}
 
 
+def test_frozen_protocol_documents_exact_runner_and_validation_hashes():
+    with open(a3.A3_PROTOCOL, encoding='utf-8') as stream:
+        protocol = stream.read()
+
+    assert f'**A3_RUNNER_SHA256:** {a3.sha256_file(a3.A3_SOURCE)}' in protocol
+    assert f'**A2_VALIDATION_SCREEN_SHA256:** {a3.sha256_file(a3.a2.A2_VALIDATION_SCREEN)}' in protocol
+
+
 def test_atomic_json_write_replaces_complete_file(tmp_path):
     path = tmp_path / 'progress.json'
     a3.atomic_write_json(path, {'epoch': np.int64(1), 'ok': np.bool_(True)})

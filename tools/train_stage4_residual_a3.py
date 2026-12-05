@@ -189,9 +189,9 @@ def verify_a3_protocol(expected_commit):
     code_commit = _git('rev-parse', f'{tag_target}^')
     if f'**CODE_COMMIT:** {code_commit}' not in protocol:
         raise RuntimeError('A3 preregistration CODE_COMMIT does not match the tagged commit parent')
-    if f'A3_RUNNER_SHA256: {sha256_file(A3_SOURCE)}' not in protocol:
+    if f'**A3_RUNNER_SHA256:** {sha256_file(A3_SOURCE)}' not in protocol:
         raise RuntimeError('A3 runner SHA-256 differs from the frozen preregistration')
-    if f'A2_VALIDATION_SCREEN_SHA256: {sha256_file(a2.A2_VALIDATION_SCREEN)}' not in protocol:
+    if f'**A2_VALIDATION_SCREEN_SHA256:** {sha256_file(a2.A2_VALIDATION_SCREEN)}' not in protocol:
         raise RuntimeError('frozen A2 validation screen hash differs from the preregistration')
     frozen_files = tuple(dict.fromkeys((
         'tools/train_stage4_residual_a3.py', 'docs/PREREGISTRATION_A3.md',
