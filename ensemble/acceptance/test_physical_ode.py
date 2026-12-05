@@ -988,7 +988,7 @@ def test_gui_simulation_adapter_returns_time_varying_program_and_limits():
 
     results = simulate_all('S4', 23, 1.0, 'shaft')
 
-    assert set(results) == {'none', 'pid', 'mpc'}
+    assert set(results) == {'none', 'pid_shaft_fixed', 'pid', 'mpc'}
     for result in results.values():
         assert result.X.shape == (T_TOTAL, 8)
         assert result.X_star.shape == result.H.shape == result.Y.shape == result.X.shape

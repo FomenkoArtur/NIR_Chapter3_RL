@@ -60,14 +60,29 @@ def test_time_varying_weights():
 
 def test_gui_scenario_choices_include_physical_furnace_cases():
     from gui.simulation import available_scenarios, scenario_profile, scenario_start
+    from ode_scenarios import REPORT_ONLY_SCENARIOS, SCENARIOS
 
     choices = dict(available_scenarios())
-    assert all(key in choices for key in ("S1", "S2", "S3", "S4", "T6", "T11", "T12"))
+    assert all(key in choices for key in ("S1", "S2", "S3", "S4", "S5", "T6", "T11", "T12"))
+    assert REPORT_ONLY_SCENARIOS == frozenset({'S5'})
+    assert 'report-only' in choices['S5'].lower()
     assert all(scenario_profile(key, 1.0).shape[2] == 8 for key in ("T6", "T11", "T12"))
     assert scenario_start("T6") == 41
     assert scenario_start("T1") == 55
+    assert scenario_start("S5") == 45
+    assert tuple(key for key in ('S1', 'S2', 'S3') if key in SCENARIOS) == ('S1', 'S2', 'S3')
     source = Path("gui/main_window.py").read_text(encoding="utf-8")
     assert "available_scenarios()" in source
+
+
+def test_requirements_traceability_records_negative_and_unverified_outcomes():
+    source = Path('docs/REQUIREMENTS_TRACEABILITY.md').read_text(encoding='utf-8')
+    for requirement in ('1.docx', 'validation H2', 'CUDA runtime',
+                        'не откалибрована', 'Реальные испытания не разрешены'):
+        assert requirement in source
+    for evidence in ('controller_api.py', 'tools/replay_log.py',
+                     'docs/STAGE4_A1_RESULT.md', 'docs/REAL_EQUIPMENT_ROADMAP.md'):
+        assert evidence in source
 
 
 def test_rpms_indicator_uses_rl_result_only():
@@ -293,9 +308,11 @@ def test_experiment_compares_rl_to_pid_on_identical_noise(monkeypatch):
 def test_gui_metric_tables_include_mpc_and_both_iae_references():
     source = Path("gui/main_window.py").read_text(encoding="utf-8")
 
-    assert '"Показатель", "PID", "MPC", "CNN/RL"' in source
+    assert '"Показатель", "PID с вала (fixed)", "PID изделия (retuned)"' in source
     assert '"IAE_PID", "IAE_MPC", "IAE_RL"' in source
     assert "Снижение IAE RL относительно MPC" in source
+    assert "Диагностическое закрытие IAE-разрыва" in source
+    assert "один прогон, не acceptance" in source
 
 
 def test_det_i_plus_l_tab_is_labeled_as_generalized_nyquist():
@@ -346,11 +363,11 @@ def test_gui_pid_and_rl_simulations_share_identical_noise(monkeypatch):
     controller = type('Controller', (), {'regulator': lambda self: zero})()
     results = simulate_all('S4', 37, 1.0, 'shaft', controller, 'flange', 70)
 
-    assert set(results) == {'none', 'pid', 'mpc', 'rl'}
-    assert len(noise_runs) == 4
+    assert set(results) == {'none', 'pid_shaft_fixed', 'pid', 'mpc', 'rl'}
+    assert len(noise_runs) == 5
     assert all(np.array_equal(noise_runs[0][0], row[0]) for row in noise_runs[1:])
     assert all(row[1] == (70, 'Фланец Ø80, сталь 40Х') for row in noise_runs)
-    assert noise_runs[0][2] is None and noise_runs[3][2] is None
+    assert noise_runs[0][2] is None and noise_runs[4][2] is None
     assert all(results[key].switch_tick == 70 for key in results)
     assert all(results[key].product_schedule == ('Вал Ø32, сталь 45', 'Фланец Ø80, сталь 40Х')
                for key in results)
@@ -424,8 +441,9 @@ def test_simulation_and_experiment_tables_name_pid_rl_and_reference_columns():
     main_window = Path('gui/main_window.py').read_text(encoding='utf-8')
     experiment = Path('experiment.py').read_text(encoding='utf-8')
 
-    assert '"Показатель", "PID", "MPC", "CNN/RL", "ОУ (справ.)"' in main_window
+    assert '"Показатель", "PID с вала (fixed)", "PID изделия (retuned)"' in main_window
     assert 'reduction_percent(pid.iae, rl.iae)' in main_window
+    assert 'Диагностическое закрытие IAE-разрыва' in main_window
     assert "'IAE_PID'" in experiment and "'IAE_RL'" in experiment
     assert 'Снижение IAE относительно PID, %' in experiment
     assert 'IAE без регулятора (справочно)' in experiment

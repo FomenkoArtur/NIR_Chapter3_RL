@@ -9,6 +9,7 @@ from gui.labels import PARAMETERS, zone_labels
 
 MODE_STYLE = {
     'rl': ('RL (Свёрточная сеть)', 'tab:blue', 3.8),
+    'pid_shaft_fixed': ('PID с вала (без перенастройки)', 'tab:purple', 2.8),
     'pid': ('PID-регулятор', 'tab:green', 2.8),
     'mpc': ('MPC (Предсказание)', 'tab:orange', 2.8),
 }
@@ -100,8 +101,8 @@ class SimulationPlot(FigureWidget):
 
         k_values = [G - DELTA, G + DELTA]
 
-        # Отрисовка K(t) для всех трех регуляторов
-        for mode in ('rl', 'pid', 'mpc'):
+        # K(t) и физический x(t) показывают все четыре регуляторные версии.
+        for mode in ('rl', 'pid_shaft_fixed', 'pid', 'mpc'):
             if mode not in results or mode not in MODE_STYLE:
                 continue
             result = results[mode]
@@ -153,7 +154,7 @@ class SimulationPlot(FigureWidget):
                        label='Программа x*(t)')
         x_values = list(reference.X_star[:, ch] + reference.H[:, ch])
         x_values += list(reference.X_star[:, ch] - reference.H[:, ch])
-        for mode in ('rl', 'pid', 'mpc'):
+        for mode in ('rl', 'pid_shaft_fixed', 'pid', 'mpc'):
             if mode not in results or mode not in MODE_STYLE:
                 continue
             line, = self.ax_x.plot([], [], color=MODE_STYLE[mode][1],

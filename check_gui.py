@@ -24,10 +24,15 @@ def main():
     # 2. Проверка наличия нужных вкладок
     required_tabs = ["Моделирование", "Контрольные карты Шухарта", "Обучение регулятора",
                      "Таблица 1 (эксперимент)", "Параметры модели", "АФХ", "Боде",
-                     "Обобщённый Найквист det(I+L)", "Михайлов", "Подбор ПИД"]
+                     "Обобщённый Найквист det(I+L)", "Михайлов", "Как читать графики", "Подбор ПИД"]
+    missing_tabs = []
     for req in required_tabs:
         found = any(req in t for t in tabs)
         print(f"Вкладка '{req}': {'OK' if found else 'ОШИБКА (не найдена)'}")
+        if not found:
+            missing_tabs.append(req)
+    if missing_tabs:
+        raise AssertionError(f"Не найдены обязательные вкладки: {missing_tabs}")
         
     # 3. Проверка отсутствия лишних вкладок
     banned_tabs = ["Подбор архитектуры"]
@@ -47,11 +52,21 @@ def main():
             nomenclature_found = True
         keys = [c.itemData(i) for i in range(c.count())]
         if "S1" in keys:
-            required_scenarios = {"S1", "S2", "S3", "S4", "T6", "T11", "T12"}
+            required_scenarios = {"S1", "S2", "S3", "S4", "S5", "T6", "T11", "T12"}
             scenario_found = required_scenarios.issubset(keys)
             print(f"ComboBox сценариев: {'OK' if scenario_found else 'ОШИБКА'}; ключи: {keys}")
     if not nomenclature_found:
         raise AssertionError(f"Ожидалась полная номенклатура: {expected_nomenclature}")
+    if not scenario_found:
+        raise AssertionError("Не найден S5 report-only или обязательный печной сценарий")
+    scenario_index = window.scenario_box.findData('S5')
+    window.scenario_box.setCurrentIndex(scenario_index)
+    if 'report-only' not in window.scenario_note.text().lower():
+        raise AssertionError("Для S5 не показано предупреждение report-only")
+    if window.metrics_table.columnCount() != 6:
+        raise AssertionError("Таблица симуляции не показывает четыре регулятора и справочный ОУ")
+    if 'что считать браком' not in window.graph_reading_browser.toPlainText().lower():
+        raise AssertionError("Вкладка чтения графиков не загрузила критерии оценки")
     for selector in (window.nomenclature_box, window.product_switch_box):
         selector_items = [selector.itemText(i) for i in range(selector.count())]
         if selector_items != expected_nomenclature:
@@ -63,11 +78,6 @@ def main():
             or window.product_switch_tick.isEnabled()):
         raise AssertionError("Контролы смены изделия должны содержать полную номенклатуру и быть выключены по умолчанию")
     print("Смена изделия внутри эпизода: контролы и начальное состояние OK")
-    if not scenario_found:
-        raise AssertionError("В GUI должны быть доступны S1-S4 и печные сценарии T6/T11/T12")
-    if not all(any(req in tab for tab in tabs) for req in required_tabs):
-        raise AssertionError(f"Отсутствуют обязательные вкладки: {required_tabs}")
-
     from freq_analysis import DEFAULT_FREQUENCY_TICKS, DEFAULT_LINEARIZATION_T
     from gui.afc_bode import NYQUIST_ZOOM_X, NYQUIST_ZOOM_Y
     if tuple(window.afc_plot.ax_zoom.get_xlim()) != NYQUIST_ZOOM_X:

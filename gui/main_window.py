@@ -4,7 +4,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QAbstractItemView, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMainWindow, QMessageBox, QPlainTextEdit,
-    QProgressBar, QPushButton, QSlider, QSpinBox, QTableWidget, QTableWidgetItem,
+    QProgressBar, QPushButton, QSlider, QSpinBox, QTableWidget, QTableWidgetItem, QTextBrowser,
     QTabWidget, QVBoxLayout, QWidget,
 )
 
@@ -35,7 +35,12 @@ except ImportError:
     attach_rpms_indicator = None
 
 WEIGHTS_PATH = Path(rl_trainer.OUT_FILE)
-MODE_LABELS = {'rl': "С регулятором (RL)", 'pid': "PID-регулятор", 'mpc': "MPC"}
+MODE_LABELS = {
+    'rl': "CNN/RL",
+    'pid_shaft_fixed': "PID с вала (без перенастройки)",
+    'pid': "PID для изделия",
+    'mpc': "MPC для изделия",
+}
 
 
 def make_table(headers, rows=0):
@@ -88,6 +93,7 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self._build_bode_tab(), "Боде")
         self.tabs.addTab(self._build_generalized_nyquist_tab(), "Обобщённый Найквист det(I+L)")
         self.tabs.addTab(self._build_mikhailov_tab(), "Михайлов")
+        self.tabs.addTab(self._build_graph_reading_tab(), "Как читать графики")
 
         self.model_label = QLabel()
         self.statusBar().addPermanentWidget(self.model_label)
@@ -104,6 +110,9 @@ class MainWindow(QMainWindow):
         self.scenario_box = QComboBox()
         for key, description in available_scenarios():
             self.scenario_box.addItem(f"{key} — {description}", key)
+        self.scenario_note = QLabel()
+        self.scenario_note.setWordWrap(True)
+        self.scenario_box.currentIndexChanged.connect(self._update_scenario_notice)
 
         self.scale_spin = QDoubleSpinBox()
         self.scale_spin.setRange(0.5, 1.5)
@@ -137,6 +146,7 @@ class MainWindow(QMainWindow):
         self.run_button.clicked.connect(self.run_simulation)
 
         form.addRow("Сценарий", self.scenario_box)
+        form.addRow(self.scenario_note)
         form.addRow("Масштаб возмущения", self.scale_spin)
         form.addRow("Зерно ГСЧ (seed)", self.seed_spin)
         form.addRow("Номенклатура", self.nomenclature_box)
@@ -165,16 +175,23 @@ class MainWindow(QMainWindow):
         playback.addWidget(QLabel("Скорость"))
         playback.addWidget(self.speed_slider)
 
-        metrics_box = QGroupBox("Сравнение качества: PID, MPC и CNN/RL (разомкнутый ОУ — справочно)")
+        metrics_box = QGroupBox("Базы масштабирования и регуляторы (разомкнутый ОУ — справочно)")
         metrics_layout = QVBoxLayout(metrics_box)
-        self.metrics_table = make_table(["Показатель", "PID", "MPC", "CNN/RL", "ОУ (справ.)"], 5)
+        self.metrics_table = make_table([
+            "Показатель", "PID с вала (fixed)", "PID изделия (retuned)",
+            "MPC изделия", "CNN/RL", "ОУ (справ.)",
+        ], 5)
         self.metrics_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        self.metrics_table.setMaximumHeight(230)
-        self.reduction_label = QLabel("Снижение IAE RL относительно PID: —")
+        self.metrics_table.setMaximumHeight(255)
+        self.reduction_label = QLabel("Снижение IAE RL относительно перенастроенного PID: —")
         self.mpc_reduction_label = QLabel("Снижение IAE RL относительно MPC: —")
+        self.gap_closure_label = QLabel(
+            "Диагностическое закрытие IAE-разрыва (fixed PID → retuned PID): —; один прогон, не acceptance"
+        )
         metrics_layout.addWidget(self.metrics_table)
         metrics_layout.addWidget(self.reduction_label)
         metrics_layout.addWidget(self.mpc_reduction_label)
+        metrics_layout.addWidget(self.gap_closure_label)
 
         self.save_plot_button = QPushButton("Сохранить график в PNG")
         self.save_plot_button.clicked.connect(self.save_simulation_plot)
@@ -203,6 +220,16 @@ class MainWindow(QMainWindow):
     def _set_product_switch_controls(self, enabled):
         self.product_switch_box.setEnabled(enabled)
         self.product_switch_tick.setEnabled(enabled)
+
+    def _update_scenario_notice(self, *_):
+        if self.scenario_box.currentData() == 'S5':
+            self.scenario_note.setText(
+                "S5 — report-only сценарий печи. Он не входит в официальные S1–S4 acceptance gates и не заменяет их."
+            )
+            self.scenario_note.setStyleSheet('color: #9c5700; font-weight: bold;')
+        else:
+            self.scenario_note.setText('')
+            self.scenario_note.setStyleSheet('')
 
     def _build_chart_tab(self):
         tab = QWidget()
@@ -376,6 +403,16 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.mikhailov_plot, 1)
         return tab
 
+    def _build_graph_reading_tab(self):
+        tab = QWidget()
+        layout = QVBoxLayout(tab)
+        browser = QTextBrowser()
+        guide_path = Path(__file__).resolve().parents[1] / 'docs' / 'GRAPH_READING_GUIDE.md'
+        browser.setMarkdown(guide_path.read_text(encoding='utf-8'))
+        layout.addWidget(browser)
+        self.graph_reading_browser = browser
+        return tab
+
     def _set_model(self, model):
         self.model = model
         if model is None:
@@ -456,6 +493,8 @@ class MainWindow(QMainWindow):
             self.scenario = scenario
 
             description = scenario_description(scenario)
+            if scenario == 'S5':
+                description += " [REPORT-ONLY; excluded from official S1–S4 gates]"
             if next_nom_key is not None:
                 next_name = self.product_switch_box.currentText()
                 description += (f"; смена изделия на {next_name} в такте "
@@ -483,24 +522,28 @@ class MainWindow(QMainWindow):
         rows = ["Ts, тактов", "IAE", "Доля тактов |u| > порога, %", "Макс. |ΔK| после t0",
                 "Доля тактов с Nᵢ вне [0,05; 0,95], %"]
         none = self.results.get('none')  # Если нет регулятора, считаем пустым
+        fixed_pid = self.results.get('pid_shaft_fixed')
         pid = self.results.get('pid')
         mpc = self.results.get('mpc')
         rl = self.results.get('rl')
 
         for row, name in enumerate(rows):
             set_cell(self.metrics_table, row, 0, name, Qt.AlignLeft)
-            set_cell(self.metrics_table, row, 1, self._metric_text(pid, row))
-            set_cell(self.metrics_table, row, 2, self._metric_text(mpc, row))
-            set_cell(self.metrics_table, row, 3, self._metric_text(rl, row))
-            set_cell(self.metrics_table, row, 4, self._metric_text(none, row))
+            set_cell(self.metrics_table, row, 1, self._metric_text(fixed_pid, row))
+            set_cell(self.metrics_table, row, 2, self._metric_text(pid, row))
+            set_cell(self.metrics_table, row, 3, self._metric_text(mpc, row))
+            set_cell(self.metrics_table, row, 4, self._metric_text(rl, row))
+            set_cell(self.metrics_table, row, 5, self._metric_text(none, row))
 
         reduction = reduction_percent(pid.iae, rl.iae) if pid is not None and rl is not None else None
         if reduction is not None:
-            self.reduction_label.setText(f"Снижение IAE RL относительно PID: {reduction:.1f} %")
+            self.reduction_label.setText(f"Снижение IAE RL относительно перенастроенного PID: {reduction:.1f} %")
         elif pid is not None and rl is not None:
-            self.reduction_label.setText("Снижение IAE RL относительно PID: не определено (IAE_PID ≈ 0)")
+            self.reduction_label.setText(
+                "Снижение IAE RL относительно перенастроенного PID: не определено (IAE_PID ≈ 0)"
+            )
         else:
-            self.reduction_label.setText("Снижение IAE RL относительно PID: —")
+            self.reduction_label.setText("Снижение IAE RL относительно перенастроенного PID: —")
 
         mpc_reduction = reduction_percent(mpc.iae, rl.iae) if mpc is not None and rl is not None else None
         if mpc_reduction is not None:
@@ -509,6 +552,24 @@ class MainWindow(QMainWindow):
             self.mpc_reduction_label.setText("Снижение IAE RL относительно MPC: не определено (IAE_MPC ≈ 0)")
         else:
             self.mpc_reduction_label.setText("Снижение IAE RL относительно MPC: —")
+
+        if fixed_pid is not None and pid is not None and rl is not None:
+            reference_gap = fixed_pid.iae - pid.iae
+            if reference_gap >= 0.10 * max(fixed_pid.iae, 1e-12):
+                closure = (fixed_pid.iae - rl.iae) / reference_gap
+                self.gap_closure_label.setText(
+                    f"Диагностическое закрытие IAE-разрыва (fixed PID → retuned PID): "
+                    f"{closure:.3f}; один прогон, не acceptance"
+                )
+            else:
+                self.gap_closure_label.setText(
+                    "Диагностическое закрытие IAE-разрыва: не определено "
+                    "(разрыв PID меньше 10% fixed IAE); один прогон, не acceptance"
+                )
+        else:
+            self.gap_closure_label.setText(
+                "Диагностическое закрытие IAE-разрыва (fixed PID → retuned PID): —; один прогон, не acceptance"
+            )
 
     @staticmethod
     def _metric_text(result, row):
