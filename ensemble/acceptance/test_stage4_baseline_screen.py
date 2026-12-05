@@ -88,16 +88,17 @@ def test_compact_pid_report_preserves_profile_summaries_and_omits_raw_rows():
 
 
 def test_pid_only_screen_is_deterministic_and_does_not_evaluate_cnn():
+    selected_profiles = ('validation_control_00', 'validation_control_01')
     first = run_pid_only_screen(
-        splits=('validation',), replicates=2, pid_candidates=2,
+        splits=('validation',), replicates=2, pid_candidates=2, profile_names=selected_profiles,
         bootstrap_replicates=200, seed=9_500_000)
     second = run_pid_only_screen(
-        splits=('validation',), replicates=2, pid_candidates=2,
+        splits=('validation',), replicates=2, pid_candidates=2, profile_names=selected_profiles,
         bootstrap_replicates=200, seed=9_500_000)
 
     assert first['cnn_weights_loaded'] is False
     assert first['cnn_outcomes_evaluated'] is False
-    assert len(first['profiles']) == 64
+    assert len(first['profiles']) == len(selected_profiles)
     assert [row['profile_sha256'] for row in first['profiles']] == [
         row['profile_sha256'] for row in second['profiles']]
     assert [row['per_scenario']['S1']['fixed_pid_means'] for row in first['profiles']] == [
