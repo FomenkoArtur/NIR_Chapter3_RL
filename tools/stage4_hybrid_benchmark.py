@@ -150,7 +150,8 @@ class CNNResidual:
     """Bounded local actor correction; this is a limiter, not a stability proof."""
     def __init__(self, actor_critic, alpha=RESIDUAL_ALPHA,
                  amplitude_limit=RESIDUAL_AMPLITUDE_LIMIT,
-                 local_gain_limit=RESIDUAL_LOCAL_GAIN_LIMIT, initialize_output=False):
+                 local_gain_limit=RESIDUAL_LOCAL_GAIN_LIMIT, initialize_output=False,
+                 collect_diagnostics=False):
         import torch
 
         if not 0.0 <= alpha <= 1.0 or amplitude_limit <= 0.0 or local_gain_limit <= 0.0:
@@ -166,11 +167,14 @@ class CNNResidual:
         self.alpha = float(alpha)
         self.amplitude_limit = float(amplitude_limit)
         self.local_gain_limit = float(local_gain_limit)
+        self.collect_diagnostics = bool(collect_diagnostics)
         self.last_limited_local_gain = None
+        self.diagnostic_samples = []
 
     def reset(self, batch_size):
         self.history = np.zeros((batch_size, T_TOTAL, N_PARAMS), dtype=np.float32)
         self.last_limited_local_gain = np.zeros(batch_size, dtype=np.float32)
+        self.diagnostic_samples = []
 
     def correction(self, N, t, u_prev):
         torch = self.torch
@@ -184,22 +188,40 @@ class CNNResidual:
             (self.history[:, indices].transpose(0, 2, 1) - 0.5) * 2.0)).float().requires_grad_(True)
         previous = torch.as_tensor(u_prev, dtype=torch.float32).detach().requires_grad_(self.use_u_prev)
         empty = torch.zeros((len(N), 0), dtype=torch.float32)
+
         with torch.enable_grad():
             raw = self.actor(features, empty, previous if self.use_u_prev else None)
-            delta = RL['HEAD']['DU_MAX'] * torch.tanh(raw)
+            residual_max = float(RL['HYBRID']['RESIDUAL_MAX'])
+            residual = residual_max * torch.tanh(raw)
             jacobian_norm_sq = torch.zeros(len(N), dtype=torch.float32)
             for channel in range(N_PARAMS):
                 inputs = (features, previous) if self.use_u_prev else (features,)
-                grads = torch.autograd.grad(delta[:, channel].sum(), inputs,
-                                            retain_graph=channel + 1 < N_PARAMS)
-                jacobian_norm_sq += grads[0].reshape(len(N), -1).square().sum(dim=1)
-                if self.use_u_prev:
+                grads = torch.autograd.grad(residual[:, channel].sum(), inputs,
+                                            retain_graph=channel + 1 < N_PARAMS,
+                                            allow_unused=True)
+                if grads[0] is not None:
+                    jacobian_norm_sq += grads[0].reshape(len(N), -1).square().sum(dim=1)
+                if self.use_u_prev and grads[1] is not None:
                     jacobian_norm_sq += grads[1].square().sum(dim=1)
             local_norm = torch.sqrt(jacobian_norm_sq)
             scale = torch.clamp(self.local_gain_limit / local_norm.clamp_min(1e-12), max=1.0)
-            self.last_limited_local_gain = (local_norm * scale).detach().numpy()
-            correction = (self.alpha * delta * scale[:, None]).detach().numpy()
-        return np.clip(correction, -self.amplitude_limit, self.amplitude_limit)
+            limited_gain = (local_norm * scale).detach().numpy()
+            requested = residual.detach().numpy()
+            residual_before_amplitude = (residual * scale[:, None]).detach().numpy()
+            bounded_residual = np.clip(residual_before_amplitude,
+                                       -self.amplitude_limit, self.amplitude_limit)
+            correction = self.alpha * bounded_residual
+            self.last_limited_local_gain = limited_gain
+            if self.collect_diagnostics:
+                self.diagnostic_samples.append({
+                    'requested': requested.copy(),
+                    'after_local_gain': residual_before_amplitude.copy(),
+                    'applied': bounded_residual.copy(),
+                    'command_correction': correction.copy(),
+                    'local_gain_raw': local_norm.detach().numpy().copy(),
+                    'local_gain_scale': scale.detach().numpy().copy(),
+                })
+        return correction
 
 
 def make_fresh_residual_actor():
