@@ -6,12 +6,14 @@
 
 ## Stage 4: baseline-only подготовка до CNN (05.12.2026)
 
+- Software verification on CPU: `pytest` — `265 passed, 1 xfailed`; `check_gui.py` проверил 10 вкладок; `pip check` и `git diff --check` прошли. CUDA на физическом GPU не проверялась.
+
 - Авторская preregistration опубликована под tag `prereg-final`; подтверждение научного руководителя ожидается. Это не заявление о его согласовании. CNN training, checkpoint selection и CNN control/final outcome не выполнялись; `controller_rl.pt` не изменялся.
 - PID-only screening охватил 24 final baseline-профиля и 133 control-кандидата, каждый с 40 парными seed и 128 PID tuning candidates. Использованы только фиксированный и matched/retuned PID; ни checkpoint, ни CNN результат не загружались.
 - Final PID gap screen: eligible profile-сценариев `S1=17`, `S2=23`, `S3=20`; в каждом из механизмов есть `8/8` уникальных профилей с положительным baseline-разрывом по заранее установленному правилу. Это позволяет сохранить preregistered H2-профили, но ничего не говорит о CNN gap closure.
 - Control PID-only screen использует IAE/static на S1/S3, а FA и абсолютные gates остаются результатами отчёта, не фильтром отбора. Eligible control: `34/133` уникальных профилей; eligible profile-сценарии `S1=18`, `S3=19`. Two-level paired bootstrap фиксированного/retuned PID дал ratio estimate `0.9077`, 95% CI `[0.8802,0.9342]`, half-width `0.02751` при цели точности `≤0.03`; это precision proxy, не power guarantee для CNN эффекта.
 - Development-only RLS-PID grid использовал 27 параметризаций и `540,432` RLS environment transitions (в `1.0125×` бюджета трёх CNN запусков). Замороженный comparator: forgetting factor `0.99`, error deadband `0.12`, excitation threshold `0.02`, gain scale `[0.5,2.0]`, covariance `100`. На использованных development-эпизодах geometric mean IAE ratio RLS/fixed PID `0.9707`, S4 FA difference `−0.0074`, S1–S3 static difference `+0.00051`; это отбор сравнительного алгоритма, не acceptance.
-- Полные episode rows, profile fingerprints, seeds и bootstrap: `diagnostics/stage4_pid_only_screen_final.json`; RLS grid, выбор и SHA-256: `diagnostics/stage4_rls_development_tuning.json`. Эти синтетические what-if профили не калиброваны по реальному оборудованию; CUDA на физическом GPU не проверялась.
+- Compact profile-level summary, fingerprints, seeds и clustered bootstrap: `diagnostics/stage4_pid_only_screen_summary.json`; RLS grid, выбор и SHA-256: `diagnostics/stage4_rls_development_tuning.json`. Повторяемые episode rows не включены в commit; их можно пересчитать из профилей/seed. Эти синтетические what-if профили не калиброваны по реальному оборудованию; CUDA на физическом GPU не проверялась.
 
 ## Нелинейная бисекция LQI и предложение относительной оценки (04.12.2026)
 
