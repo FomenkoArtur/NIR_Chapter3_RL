@@ -7,7 +7,7 @@ CODE_COMMIT: 28b239678fff72b6609749ec3f6a10efae0ebf17
 VALIDATION_SCREEN_SHA256: 4cf8f92351c0507ef049a10f8e305ee9b01cf3666e1328dcc7d0be55c335a0c4
 VALIDATION_SCREEN_SEED: 61400000
 PID_RETUNE_SEED: 38400000
-**Oracle-cap report SHA-256:** f6547339b2ddfdc5b9577892a6071e68240776bc8880267d140ea153f5be7f7e
+**Oracle-cap report SHA-256:** 9e6f8ecc6cfe3e2f438c200d6c75aac2b6dc6905c388690dea24a9fddaad481b
 **Cap-sweep summary:** `docs/STAGE4_ORACLE_CAP_SWEEP.md`
 **Prerequisite result:** the largest output-rho-qualified cap is `4×` (`residual amplitude=0.40`, pre-alpha; `local gain=1.00`, `alpha=0.25`). At that cap the validation command-matching oracle has median S1–S3 gap closure `0.8365` (family-stratified 95% CI `[0.7885, 0.9587]`); this is a bounded counterfactual, not a global attainability proof.
 
