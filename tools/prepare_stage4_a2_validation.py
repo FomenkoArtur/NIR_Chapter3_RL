@@ -19,12 +19,12 @@ from tools.scalability_profiles import (
 from tools.screen_stage4_baselines import run_pid_only_screen
 from tools.stage4_hybrid_benchmark import profile_fingerprint
 
-A2_SCREEN_SEED = 61_300_000
-A2_RETUNE_SEED = 38_300_000
+A2_SCREEN_SEED = 61_400_000
+A2_RETUNE_SEED = 38_400_000
 A2_PID_CANDIDATES = 128
 A2_REPLICATES = 40
 A2_BOOTSTRAP_REPLICATES = 5000
-DEFAULT_OUTPUT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_validation_pid_screen_frozen.json')
+DEFAULT_OUTPUT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_validation_pid_screen_frozen_v2.json')
 
 
 def _sha256(path):

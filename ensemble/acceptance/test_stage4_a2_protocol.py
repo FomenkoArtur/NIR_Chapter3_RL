@@ -50,3 +50,10 @@ def test_a2_seed_blocks_are_disjoint_and_train_budget_is_predeclared():
     assert a2.A2_EVALUATION_EVERY == 5
     assert a2.A2_IMITATION_EPOCHS == 20
     assert a2.A2_VALIDATION_REPLICATES == 40
+
+
+def test_protocol_code_commit_field_is_machine_readable_and_exact():
+    code = '7e0400cc15dad27efb9263f8183447dd2175cd45'
+    assert a2._protocol_code_commit(f'CODE_COMMIT: {code}') == code
+    with pytest.raises(RuntimeError, match='CODE_COMMIT'):
+        a2._protocol_code_commit(f'**CODE_COMMIT:** {code}')

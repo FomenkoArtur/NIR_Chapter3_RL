@@ -12,6 +12,7 @@ from datetime import date
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -62,7 +63,7 @@ A2_IMITATION_LR = 1e-3
 A2_PPO_UPDATES = 20
 A2_EVALUATION_EVERY = 5
 A2_VALIDATION_REPLICATES = 40
-A2_VALIDATION_SCREEN = os.path.join(ROOT, 'diagnostics', 'stage4_a2_validation_pid_screen_frozen.json')
+A2_VALIDATION_SCREEN = os.path.join(ROOT, 'diagnostics', 'stage4_a2_validation_pid_screen_frozen_v2.json')
 A2_PROTOCOL = os.path.join(ROOT, 'docs', 'PREREGISTRATION_A2.md')
 A2_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_training_result.json')
 A2_HOLDOUT_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_control_final.json')
@@ -79,6 +80,14 @@ BOOTSTRAP_SEED = 64_000_000
 TRAIN_SCENARIOS = ('S1', 'S2', 'S3', 'S4')
 EVALUATION_SCENARIOS = ('S1', 'S2', 'S3', 'S4')
 ARCHITECTURE = {**RL_ARCH, 'variant': 'channel_cnn', 'head': 'residual', 'use_u_prev': False}
+A2_RUNTIME_FILES = (
+    'tools/train_stage4_residual_a2.py', 'tools/prepare_stage4_a2_validation.py',
+    'tools/scalability_profiles.py', 'tools/screen_stage4_baselines.py',
+    'tools/diagnose_stage4_h2.py', 'tools/train_stage4_residual.py',
+    'tools/stage4_hybrid_benchmark.py', 'tools/stage4_hybrid_stability.py',
+    'rl_core_ode.py', 'rl_env.py', 'config_rl_ode.py', 'plant_equations.py',
+    'plant_batch.py', 'closed_loop.py', 'ode_regulators.py',
+)
 
 
 def _sha256(path):
@@ -87,6 +96,13 @@ def _sha256(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _protocol_code_commit(protocol):
+    match = re.search(r'(?m)^CODE_COMMIT:\s*([0-9a-f]{40})\s*$', protocol)
+    if match is None:
+        raise RuntimeError('A2 protocol is missing its machine-readable CODE_COMMIT field')
+    return match.group(1)
 
 
 def _configure_a2():
@@ -108,13 +124,23 @@ def _load_frozen_protocol(expected_commit=None):
     with open(A2_PROTOCOL, encoding='utf-8') as stream:
         protocol = stream.read()
     protocol_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    code_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], cwd=ROOT, text=True).strip()
+    code_commit = _protocol_code_commit(protocol)
     tags = subprocess.check_output(
         ['git', 'tag', '--points-at', protocol_commit], cwd=ROOT, text=True).splitlines()
     if 'prereg-A2' not in tags:
         raise RuntimeError('the frozen A2 protocol commit must carry the prereg-A2 tag before training')
-    if f'CODE_COMMIT: {code_commit}' not in protocol:
-        raise RuntimeError('A2 protocol must bind to the exact parent code commit before training')
+    ancestor = subprocess.run(['git', 'merge-base', '--is-ancestor', code_commit, protocol_commit],
+                               cwd=ROOT, check=False)
+    if ancestor.returncode != 0:
+        raise RuntimeError('A2 code commit must be an ancestor of the tagged protocol commit')
+    source_diff = subprocess.run(['git', 'diff', '--quiet', code_commit, protocol_commit,
+                                  '--', *A2_RUNTIME_FILES], cwd=ROOT, check=False)
+    if source_diff.returncode != 0:
+        raise RuntimeError('A2 runtime source changed after CODE_COMMIT; freeze a new code commit')
+    worktree_diff = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', *A2_RUNTIME_FILES],
+                                   cwd=ROOT, check=False)
+    if worktree_diff.returncode != 0:
+        raise RuntimeError('A2 runtime source has uncommitted changes')
     if f'VALIDATION_SCREEN_SHA256: {_sha256(A2_VALIDATION_SCREEN)}' not in protocol:
         raise RuntimeError('A2 protocol must bind to the exact frozen PID-only screen before training')
     if expected_commit and expected_commit != protocol_commit:
