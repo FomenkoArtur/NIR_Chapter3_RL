@@ -155,7 +155,7 @@ def run_rls_development_tuning(candidate_configs=RLS_CONFIGS, profile_names=DEVE
         'protocol_version': 1,
         'cnn_weights_loaded': False, 'cnn_outcomes_evaluated': False,
         'split': 'development', 'profile_names': list(profile_names),
-        'profile_fingerprints': {profile['name']: profile['name'] for profile in profiles},
+        'profile_fingerprints': {profile['name']: profile_fingerprint(profile) for profile in profiles},
         'scenarios': list(SCENARIOS), 'replicates_per_profile_scenario': replicates,
         'candidate_grid': {'forgetting_factor': FORGETTING_FACTORS,
                            'adaptation_deadband': ADAPTATION_DEADBANDS,

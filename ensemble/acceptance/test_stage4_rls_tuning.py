@@ -6,6 +6,7 @@ from tools.tune_stage4_rls import (
     RLS_TRANSITIONS,
     run_rls_development_tuning,
 )
+from tools.stage4_hybrid_benchmark import profile_fingerprint
 
 
 def test_rls_search_grid_is_development_only_and_matches_network_budget():
@@ -38,3 +39,5 @@ def test_rls_tuning_smoke_uses_only_development_and_returns_finite_metrics():
     }
     assert result['selected_development_metrics']['development_selection_objective'] == \
         result['candidate_results'][0]['development_selection_objective']
+    profile = stage4_profile_registry()['development'][DEVELOPMENT_PROFILE_NAMES[0]]
+    assert result['profile_fingerprints'][profile['name']] == profile_fingerprint(profile)
