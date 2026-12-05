@@ -64,6 +64,7 @@ RLS_FORGETTING_FACTOR = 0.99
 RLS_GAIN_SCALE_BOUNDS = (0.5, 2.0)
 RLS_ADAPTATION_DEADBAND = 0.12
 RLS_EXCITATION_MIN = 0.02
+RLS_INITIAL_COVARIANCE = 100.0
 RLS_REFERENCE_SEED = 8_250_000
 
 
@@ -366,7 +367,8 @@ def _controller_set(profile, fixed_pid, retuned_pid, base_params, cnn_actor,
             forgetting_factor=RLS_FORGETTING_FACTOR,
             scale_bounds=RLS_GAIN_SCALE_BOUNDS,
             adaptation_deadband=RLS_ADAPTATION_DEADBAND,
-            excitation_min=RLS_EXCITATION_MIN),
+            excitation_min=RLS_EXCITATION_MIN,
+            initial_covariance=RLS_INITIAL_COVARIANCE),
     }
     if cnn_actor is not None:
         import copy
@@ -470,6 +472,7 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
                 'gain_scale_bounds': list(RLS_GAIN_SCALE_BOUNDS),
                 'adaptation_deadband': RLS_ADAPTATION_DEADBAND,
                 'excitation_min': RLS_EXCITATION_MIN,
+                'initial_covariance': RLS_INITIAL_COVARIANCE,
                 'reference_model': 'frozen tick-40 linearization of base shaft; deterministic PRBS identification',
             },
             'cnn_training_exposure': profile.get('cnn_training_exposure'),
@@ -556,8 +559,9 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
             'gain_scale_bounds': list(RLS_GAIN_SCALE_BOUNDS),
             'adaptation_deadband': RLS_ADAPTATION_DEADBAND,
             'excitation_min': RLS_EXCITATION_MIN,
+            'initial_covariance': RLS_INITIAL_COVARIANCE,
             'reference_model': 'base-shaft tick-40 frozen linearization, identified with deterministic independent PRBS',
-            'status': 'provisional comparator; hyperparameters require development-only freeze before confirmatory evaluation',
+            'status': 'development-only frozen comparator; selected before CNN training; not an acceptance result',
         },
         'actuator_limits': {'abs_u': 1.0, 'abs_du': SCHEDULE_LIMIT,
                             'delay_applied_equally_to_all_six': True},

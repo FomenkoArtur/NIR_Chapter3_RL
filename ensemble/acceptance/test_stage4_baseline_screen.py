@@ -9,6 +9,7 @@ from config import N_PARAMS, T_TOTAL
 from tools.scalability_profiles import stage4_profile_registry
 from tools.screen_stage4_baselines import (
     _baseline_gap,
+    compact_pid_only_screen_report,
     _metrics_batch,
     _paired_screen_interval,
     _response_mask,
@@ -71,6 +72,19 @@ def test_control_reclassification_uses_only_pid_iae_and_static_screen():
     assert result['control_minimum_met'] is False
     assert profile['control_pid_only_eligibility'] is True
     assert profile['control_screen_components']['FA_is_not_used_for_profile_selection'] is True
+
+
+def test_compact_pid_report_preserves_profile_summaries_and_omits_raw_rows():
+    report = {
+        'profiles': [{'profile': 'control_a', 'profile_sha256': 'abc',
+                      'episode_records': [{'seed': 1}], 'per_scenario': {'S1': {'IAE': 1.0}}}],
+        'h1_precision_proxy_clustered': {'half_width': 0.02},
+    }
+    compact = compact_pid_only_screen_report(report)
+    assert compact['profiles'] == [{'profile': 'control_a', 'profile_sha256': 'abc',
+                                    'per_scenario': {'S1': {'IAE': 1.0}}}]
+    assert compact['raw_episode_rows_retained'] is False
+    assert compact['h1_precision_proxy_clustered'] == {'half_width': 0.02}
 
 
 def test_pid_only_screen_is_deterministic_and_does_not_evaluate_cnn():

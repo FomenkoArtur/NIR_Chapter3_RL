@@ -493,17 +493,33 @@ def reclassify_pid_only_screen(result):
     result['final_minimum_met'] = all(
         value['profiles'] >= 8 and value['eligible_profile_union'] >= 8
         for value in final_by_mechanism.values()) and len(final_by_mechanism) == 3
-    result['h1_precision_proxy_clustered'] = _control_precision_proxy(
-        [profile for profile in result.get('profiles', []) if profile.get('split') == 'control'
-         and profile.get('control_pid_only_eligibility')],
-        bootstrap_replicates=int(result.get('bootstrap_replicates', DEFAULT_BOOTSTRAP_REPLICATES)),
-        seed=9_600_000)
+    has_episode_rows = any(profile.get('episode_records') for profile in result.get('profiles', []))
+    if has_episode_rows:
+        result['h1_precision_proxy_clustered'] = _control_precision_proxy(
+            [profile for profile in result.get('profiles', []) if profile.get('split') == 'control'
+             and profile.get('control_pid_only_eligibility')],
+            bootstrap_replicates=int(result.get('bootstrap_replicates', DEFAULT_BOOTSTRAP_REPLICATES)),
+            seed=9_600_000)
     result['selection_rule_applied'] = (
         'PID-only: per-scenario upper one-sided 95% paired bounds for IAE fixed/retuned <= 1.05 '
         'and static fixed-retuned <= 0.005 on S1/S3; select the union of eligible profile clusters; '
         'FA and absolute gates are report-only for selection')
     result['selection_rule_status'] = 'AUTHOR_PREREGISTERED_SUPERVISOR_CONFIRMATION_PENDING'
     return result
+
+
+def compact_pid_only_screen_report(result):
+    """Keep profile-level metrics/provenance while omitting reproducible episode rows."""
+    compact = dict(result)
+    compact['profiles'] = [
+        {key: value for key, value in profile.items() if key != 'episode_records'}
+        for profile in result.get('profiles', [])
+    ]
+    compact['raw_episode_rows_retained'] = False
+    compact['raw_episode_rows_note'] = (
+        'Per-episode raw rows omitted from this compact artifact; deterministic PID-only runs can be '
+        'reproduced from profile fingerprints, seed blocks, and tools/screen_stage4_baselines.py.')
+    return compact
 
 
 def _control_precision_proxy(profiles, bootstrap_replicates, seed):
@@ -574,13 +590,17 @@ def main():
     parser.add_argument('--merge-existing', help='merge a disjoint existing PID-only report with this run')
     parser.add_argument('--output')
     parser.add_argument('--reclassify-existing', help='reclassify an existing PID-only JSON without rerunning simulations')
+    parser.add_argument('--compact', action='store_true',
+                        help='omit reproducible per-episode rows after calculating clustered summaries')
     args = parser.parse_args()
     if args.reclassify_existing:
         if args.merge_existing or args.profiles or args.profile_index_range:
             parser.error('reclassification cannot be combined with merge/profile selection')
         with open(args.reclassify_existing, encoding='utf-8') as stream:
             result = reclassify_pid_only_screen(json.load(stream))
-        default_output = os.path.join(ROOT, 'diagnostics', 'stage4_pid_only_screen_reclassified.json')
+        default_output = os.path.join(ROOT, 'diagnostics',
+                                      'stage4_pid_only_screen_summary.json' if args.compact
+                                      else 'stage4_pid_only_screen_reclassified.json')
     else:
         if args.profiles and args.profile_index_range:
             parser.error('--profiles and --profile-index-range are mutually exclusive')
@@ -605,8 +625,13 @@ def main():
         else:
             result = reclassify_pid_only_screen(result)
         default_output = os.path.join(ROOT, 'diagnostics',
+                                      'stage4_pid_only_screen_merged_summary.json'
+                                      if args.merge_existing and args.compact else
                                       'stage4_pid_only_screen_merged.json' if args.merge_existing
+                                      else 'stage4_pid_only_screen_summary.json' if args.compact
                                       else 'stage4_pid_only_screen.json')
+    if args.compact:
+        result = compact_pid_only_screen_report(result)
     try:
         result['git_commit'] = subprocess.check_output(
             ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()

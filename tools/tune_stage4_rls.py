@@ -58,6 +58,13 @@ RLS_CONFIGS = tuple(
      'initial_covariance': INITIAL_COVARIANCE}
     for ff, deadband, excitation in itertools.product(
         FORGETTING_FACTORS, ADAPTATION_DEADBANDS, EXCITATION_THRESHOLDS))
+FROZEN_DEVELOPMENT_CONFIG = {
+    'forgetting_factor': 0.99,
+    'adaptation_deadband': 0.12,
+    'excitation_min': 0.02,
+    'scale_bounds': GAIN_SCALE_BOUNDS,
+    'initial_covariance': INITIAL_COVARIANCE,
+}
 RLS_TRANSITIONS = (len(RLS_CONFIGS) * len(DEVELOPMENT_PROFILE_NAMES) * len(SCENARIOS)
                    * REPLICATES_PER_PROFILE_SCENARIO * DECISIONS_PER_EPISODE)
 DEFAULT_OUTPUT = os.path.join(ROOT, 'diagnostics', 'stage4_rls_development_tuning.json')

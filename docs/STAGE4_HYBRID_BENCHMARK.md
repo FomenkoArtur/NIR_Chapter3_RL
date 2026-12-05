@@ -14,7 +14,7 @@
 6. `cnn_frozen_standalone` — существующий checkpoint без обучения, только как отдельная описательная справка;
 7. `pid_shaft_cnn_residual` — PID вала с ограниченной residual-CNN поправкой.
 
-Если совместимый checkpoint не передан, CNN-строки явно пропускаются; их нельзя выдавать за измеренные результаты. История обучения и provenance весов не выводятся из имени файла. RLS-параметры предварительные и могут настраиваться только на development до фиксации протокола.
+Если совместимый checkpoint не передан, CNN-строки явно пропускаются; их нельзя выдавать за измеренные результаты. История обучения и provenance весов не выводятся из имени файла. RLS выбран по заранее зафиксированному development-only grid; замороженные параметры приведены ниже.
 
 ## Реестр профилей и защита от утечки
 
@@ -74,7 +74,15 @@ Seed-блоки разделены: `calibration` для оценки средн
 
 Raw-`K` excursions и официальные абсолютные gates также остаются отдельными результатами: в S4 у frozen CNN `FA` близко к `1` на большинстве контрольных изделий, а у гибрида SPC recovery и gate pass fraction не образуют устойчивого PASS. EWMA остаётся report-only, официальный raw-`K` gate не менялся. Полные метрики `static`, `Ts`, `OS`, `FA`, `K`, recovery, episode rows и Wilson intervals находятся в JSON/CSV; `n=5` недостаточно для окончательного статистического заключения.
 
-В реализации benchmark используется общий `hybrid_controller.PIDCNNResidual` и небесный `RLSAdaptivePID`: RLS подгоняет поканальную модель `e[t]=a·e[t−1]+b·u[t−1]`, ограничивает масштаб `kp/ki/kd` в `[0,5; 2]`, при малой ошибке/недостаточном возбуждении не адаптируется и получает фактически приложенную команду после delay/slew wrapper. Его начальная ARX reference идентифицируется отдельным PRBS на frozen tick-40 модели вала; это предварительная конфигурация, не принятый победивший baseline. Финальные метрики требуют заморозить её параметры только на development. CNN residual сохраняет amplitude/Jacobian limits и PID anti-windup; ограничения не являются доказательством устойчивости.
+В реализации benchmark используется общий `hybrid_controller.PIDCNNResidual` и небесный `RLSAdaptivePID`: RLS подгоняет поканальную модель `e[t]=a·e[t−1]+b·u[t−1]`, ограничивает масштаб `kp/ki/kd` в `[0.5; 2]`, при малой ошибке/недостаточном возбуждении не адаптируется и получает фактически приложенную команду после delay/slew wrapper. Его начальная ARX reference идентифицируется отдельным PRBS на frozen tick-40 модели вала; comparator заморожен после development-only grid. CNN residual сохраняет amplitude/Jacobian limits и PID anti-windup; ограничения не являются доказательством устойчивости.
+
+## PID-only screening и RLS freeze до обучения (05.12.2026)
+
+- Сохранённый compact-результат `diagnostics/stage4_pid_only_screen_summary.json` охватывает 24 final-кандидата и 133 control-кандидата (5 продуктов + 128 свежих nominal-neighbour профилей), по 40 парных seed на профиль/сценарий. Episode rows исключены из compact-файла, но прогон воспроизводим по сохранённым seed/fingerprints и `tools/screen_stage4_baselines.py`. Никакой CNN/checkpoint не загружался: `cnn_weights_loaded=false`, `cnn_outcomes_evaluated=false`.
+- PID-only control screen использует только per-profile-scenario IAE fixed/retuned ratio и хвостовую static разность на S1/S3; FA и абсолютные gates сохранены в отчёте, но не отбирают control. Получено 34 уникальных eligible control profile clusters из 133; eligible cases: S1 `18`, S3 `19` (часть профилей общая). Иерархический bootstrap fixed/retuned IAE ratio: `0.9077`, 95% CI `[0.8802,0.9342]`, half-width `0.02751` при preregistered target `≤0.03`. Это proxy точности для baseline-различия, не мощность для неизвестного CNN-эффекта.
+- PID-only H2 gap screen по final: eligible profile-сценариев `S1=17`, `S2=23`, `S3=20`; в каждом механизме есть 8 из 8 уникальных профилей, имеющих хотя бы одно eligible семейство. У `strong_cross_coupling` сценарные числа `S1=1`, `S2=7`, `S3=4`, но объединение по механизму равно 8; это baseline eligibility, не CNN gap-closure result.
+- Development-only RLS grid: выбран `forgetting_factor=0.99`, `adaptation_deadband=0.12`, `excitation_min=0.02`, gain scale `[0.5,2.0]`, covariance `100`. На использованных development-парах геометрическое mean IAE ratio RLS/fixed PID `0.9707`, S4 FA difference `−0.0074`, S1–S3 static difference `+0.00051`. Grid потратил `540,432` RLS transitions против `533,760` transitions трёх CNN запусков; эти числа не являются подтверждением превосходства или controller PASS.
+- RLS grid/score, profile hashes, seeds и точные ограничения сохранены в `diagnostics/stage4_rls_development_tuning.json`. Эти результаты — подготовительная baseline selection; CNN training ещё не запускался, независимый H1/H2 outcome не открыт, руководительское подтверждение ожидается.
 
 `tools/checkpoint_provenance.py` формирует `diagnostics/checkpoint_provenance.json`: SHA-256 и размер всех `.pt` в проекте вычисляются без `torch.load`/pickle-десериализации. Для исторических весов training config, run id и seeds записаны как неизвестные; ни один такой файл не служит residual initialization.
 
