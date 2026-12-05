@@ -47,6 +47,7 @@ $env:NIR_DEVICE = 'cpu' # замените на 'auto' на машине с GPU
 python -m pip check
 python -m pytest -q
 python check_gui.py
+python tools\validate_graphs.py --no-png --keys shaft --scen S1,S2,S3,S4 --weights controller_rl.pt
 python tools\diagnose_stage4_h2.py --summary-existing
 python tools\evaluate_stage4_a1_train.py --render-existing
 ```
@@ -57,6 +58,8 @@ python tools\evaluate_stage4_a1_train.py --render-existing
 Команду `validate_graphs.py` для `controller_rl_step4_cv_candidate.pt` выполняйте, только если отдельный candidate-файл создан локально; этот файл игнорируется Git и не является production checkpoint.
 
 Последний A1 run (`seed=9100004`, 20 PPO updates после supervised PID-difference warm start) завершился без validation-qualified candidate: stability gate пройден, H2 validation — FAIL на всех updates. Train audit median gap closure по updates `5/10/15/20` равен `−0.176/−0.226/+0.027/−0.020`. Полные результаты: [`docs/STAGE4_A1_RESULT.md`](docs/STAGE4_A1_RESULT.md), [`docs/STAGE4_TRAINING_PLAN.md`](docs/STAGE4_TRAINING_PLAN.md) и [`docs/DEFENSE_READINESS.md`](docs/DEFENSE_READINESS.md). Independent control/final CNN outcomes не открывались; production `controller_rl.pt` не изменялся.
+
+A2 oracle sizing выбрал `4×` residual cap на основании output-rho gate; это ограниченный command-matching oracle, не гарантия CNN. A2/A2.1 израсходовали оба preregistered run seeds из-за software handoff/stability errors; candidate отсутствует, A2 H2 технически не завершён, control/final остались закрыты. Смотрите [`docs/STAGE4_A2_RESULT.md`](docs/STAGE4_A2_RESULT.md) и failure records в `diagnostics/`; не запускайте новое обучение без новой датированной preregistration и отдельного разрешения.
 
 Оффлайн replay записанных normalized `N[8]` измерений: `python tools\replay_log.py --input .\logs\recorded.csv --output .\logs\replay.csv`. Входной CSV должен существовать, а output path — быть новым; этот скрипт не подключается к оборудованию. См. [`docs/REAL_EQUIPMENT_ROADMAP.md`](docs/REAL_EQUIPMENT_ROADMAP.md); готовность к реальному оборудованию не заявляется.
 

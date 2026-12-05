@@ -109,7 +109,7 @@ def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 7
     products = tuple(O.PRODUCTS) if products is None else tuple(products)
     policy_actor = getattr(actor, 'actor', actor)
     taps, _, _, _, _, _, _ = linearize_actor(
-        policy_actor, WINDOW, output_scale=1.0, deadzone=0.0)
+        actor, WINDOW, output_scale=1.0, deadzone=0.0)
     projected_local_gain = None
     if apply_local_gain_limit:
         import torch

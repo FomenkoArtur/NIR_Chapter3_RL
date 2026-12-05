@@ -4,7 +4,7 @@
 
 **Итог:** программные тесты и GUI проходят; приемочные критерии для текущего RL-регулятора не пройдены. Проект нельзя представлять как завершенную и проверенную на реальном производстве систему.
 
-## Актуальное состояние после A1 (05.12.2026)
+## Актуальное состояние после A2 execution attempts (05.12.2026)
 
 - Последняя проверка ПО на CPU: `pytest` — `303 passed, 1 xfailed`; offscreen `check_gui.py` — 11 вкладок, сценарий S5/report-only и таблица PID/MPC/RL проверены; `pip check` и `git diff --check` чистые. На физическом GPU CUDA не проверялась.
 - Исправлена несогласованность масштаба внешнего residual evaluator: он теперь использует `RESIDUAL_MAX · tanh(actor)` перед `alpha`, как PPO rollout. Предыдущий H2 отчёт с `DU_MAX` масштабом заменён диагностикой с сохранёнными code/checkpoint SHA-256.
@@ -14,6 +14,9 @@
 - A1 target clipping составил `12.37%`. Validation family closure на update 20: S1 `−0.142`, S2 `+0.085`, S3 `−0.533`; lower one-sided 95% cluster-bootstrap границы S1/S2/S3 все отрицательны. Это отрицательный результат, не PASS.
 - Control/final CNN outcomes не читались и не открывались; `controller_rl.pt` не менялся. A1 checkpoints остаются локальными/игнорируемыми и не являются production весами.
 - Отчёты: [`STAGE4_H2_DIAGNOSTIC.md`](STAGE4_H2_DIAGNOSTIC.md), [`STAGE4_A1_RESULT.md`](STAGE4_A1_RESULT.md), `diagnostics/stage4_a1_train_validation.json`, `diagnostics/stage4_a1_train_audit.json`.
+- Oracle-only cap sweep, без обучения и без доступа к control/final, выбрал `4×` по `rho_output_hybrid ≤ rho_output_PID + 0.005`; bounded command-matching oracle дал validation median closure `0.8365` (95% family-stratified CI `[0.7885, 0.9587]`). Это не глобальная оценка достижимости и не доказательство, что CNN его выучит; сам residual-controller small-gain проверяется на кандидате отдельно.
+- A2/A2.1 израсходовали оба preregistered seeds: `9200001` завершил imitation и упал до PPO из-за evaluator input schema; `9200002` завершил imitation и 5 PPO updates, затем stability helper упал на ActorCritic wrapper. H2 summary/checkpoint не сохранились; A2 технически не завершён, H2 для A2 не установлен, candidate отсутствует. Оба отказа и бюджет зафиксированы в `docs/STAGE4_A2_RESULT.md` и двух diagnostics JSON.
+- Stability helper после этих попыток исправлен и покрыт regression; это software fix, не новая модельная попытка. Frozen A2 protocol теперь stale относительно post-run source commit, и trainer блокирует дальнейшее обучение без нового датированного протокола и отдельного разрешения.
 - `controller_api.py`, `tools/replay_log.py` и R0–R4 roadmap реализованы как offline/research interface; ни готовность к real equipment, ни safety certification не заявляются. EWMA fallback остаётся opt-in/report-only.
 - Требования из записки и уточнений автора сведены в [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md), включая отрицательные, частичные и не проверенные результаты.
 
@@ -92,7 +95,7 @@
 - RL-актор получает 8 выходных каналов и окно их истории, использует общие временные сверточные веса, residual connection и для новой архитектуры — собственную предыдущую команду канала. Внутренние 17 состояний объекта не подаются в актор.
 - В GUI есть выбор номенклатуры и смена изделия внутри одного эпизода без сброса 17 состояний ОДУ; PID/MPC перенастраиваются по новому профилю, RL сохраняет тот же checkpoint и историю. Метрики и экспериментальная таблица сравнивают PID/MPC/RL на общих возмущениях и seed.
 - `K(t)` рассчитывается с динамическими весами МАИ, привязанными к началу закалки, окончанию нагрева и двум переключениям черновой/чистовой обработки. GUI показывает веса в контрольных тактах и `CI/CR` исходных матриц фаз.
-- Частотный анализ включает производные актора по полному окну и предыдущей команде, точную deadzone-точку и активную ветвь; проверяются такты 40, 70, 85 и 100. Экран `Обобщённый Найквист det(I+L)` честно обозначает MIMO determinant criterion, а не классический Михайлов.
+- Частотный анализ включает производные актора по полному окну и предыдущей команде, точную deadzone-точку и активную ветвь; проверяются такты 40, 70, 85 и 100. Обобщённый Найквист `det(I+L)` остаётся отдельной MIMO-вкладкой; дополнительно реализован классический дискретный Михайлов для характеристического полинома замкнутой системы (`freq_analysis.discrete_mikhailov_from_poles`, `gui/afc_bode.py`, `check_gui.py`). Все статусы локальные frozen-time, не глобальная нелинейная гарантия.
 
 ## Ограничения, которые нужно раскрыть на защите
 
