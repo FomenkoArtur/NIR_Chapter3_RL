@@ -33,8 +33,8 @@ import plant_equations as O
 from config import N_PARAMS, T_TOTAL, WINDOW
 from config_rl import RL, RL_ARCH, RL_TRAIN
 from ode_regulators import tune_pid_for_params
-from rl_core_ode import ActorCritic, PPO, RLPolicy, hybrid_local_gain_scale
-from rl_env import _cat_eps, _episode, to_device
+from rl_core_ode import ActorCritic, PPO, hybrid_local_gain_scale
+from rl_env import _cat_eps, _episode
 from tools.diagnose_stage4_h2 import ACTIVE_SCENARIOS, PIDDifferenceResidual
 from tools.scalability_profiles import (
     measurement_noise,
@@ -485,7 +485,7 @@ def _evaluate_control_final_once(weights_path):
 
 
 def _run_one(seed, device, protocol_sha, code_commit,
-             validation_episode, groups, baseline, profiles, profile_hashes,
+             validation_episode, groups, baseline, profile_hashes,
              fixed_gains, train_profiles, checkpoint_dir, log=print):
     torch.manual_seed(seed)
     dataset, targets, dataset_meta = _imitation_dataset(
@@ -582,7 +582,7 @@ def train_a2(expected_commit=None, output_report=A2_REPORT,
     for seed in A2_RUN_SEEDS[:RUNS_MAX]:
         attempts.append(_run_one(
             seed, device, protocol_sha, code_commit,
-            validation_episode, groups, baseline, profiles,
+            validation_episode, groups, baseline,
             profile_hashes, fixed_gains, train_profiles, checkpoint_dir, log))
     valid = [item['best_validation_candidate'] for item in attempts
              if item['best_validation_candidate'] is not None]
