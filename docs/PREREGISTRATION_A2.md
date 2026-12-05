@@ -3,7 +3,8 @@
 **Статус:** зафиксировано автором до запуска; подтверждение научного руководителя ожидается. Не является согласованием кафедры или разрешением на реальные испытания.
 
 **Дата фиксации:** 2026-12-05
-CODE_COMMIT: 28b239678fff72b6609749ec3f6a10efae0ebf17
+CODE_COMMIT: 813a4887438a4d886670d576a696baac98baa2d2
+VALIDATION_SCREEN_CODE_COMMIT: 28b239678fff72b6609749ec3f6a10efae0ebf17
 VALIDATION_SCREEN_SHA256: 4cf8f92351c0507ef049a10f8e305ee9b01cf3666e1328dcc7d0be55c335a0c4
 VALIDATION_SCREEN_SEED: 61400000
 PID_RETUNE_SEED: 38400000

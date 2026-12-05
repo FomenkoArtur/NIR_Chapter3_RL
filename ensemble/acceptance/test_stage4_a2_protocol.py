@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+import subprocess
 
 import tools.train_stage4_residual_a2 as a2
 
@@ -57,3 +58,14 @@ def test_protocol_code_commit_field_is_machine_readable_and_exact():
     assert a2._protocol_code_commit(f'CODE_COMMIT: {code}') == code
     with pytest.raises(RuntimeError, match='CODE_COMMIT'):
         a2._protocol_code_commit(f'**CODE_COMMIT:** {code}')
+
+
+def test_frozen_a2_protocol_is_bound_to_tagged_code_and_pid_screen():
+    protocol_commit = subprocess.check_output(
+        ['git', 'rev-parse', 'HEAD'], cwd=a2.ROOT, text=True).strip()
+    protocol, screen, code_commit, actual_protocol_commit = a2._load_frozen_protocol(protocol_commit)
+    assert actual_protocol_commit == protocol_commit
+    assert code_commit in protocol
+    assert screen['cnn_weights_loaded'] is False
+    assert screen['cnn_outcomes_evaluated'] is False
+    assert 'VALIDATION_SCREEN_SHA256:' in protocol
