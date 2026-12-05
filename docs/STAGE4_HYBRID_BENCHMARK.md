@@ -30,7 +30,7 @@
 
 Все ранее опубликованные recipes, включая `deadtime_only_final_2`, перенесены в `development`; они не считаются независимым final holdout. Новые профили имеют отдельные deterministic seed и fingerprints. Все stress-профили — синтетические what-if, не калиброванные по паспорту или данным реального станка. Список профилей, параметры, множители, задержка и rationale входят в отчёт.
 
-Seed-блоки разделены: `calibration` для оценки среднего/дисперсии и независимого порога S4, `design` для выбора `lambda` EWMA и настройки эталонного PID, `evaluation` для парного сравнения. Evaluation seed нельзя использовать для подбора PID, `lambda`, порога или CNN checkpoint. Пороговая сетка и процедура фиксируются до оценки. При недостаточном числе calibration-эпизодов команда должна завершиться ошибкой, а не молча подменять доверительный уровень.
+Seed-блоки разделены: `8_100_000` — SPC calibration, `8_200_000` — EWMA lambda design, `30_000_000` — matched PID/MPC tuning, `10_500_000` — PID-only profile screen, и отдельный `evaluation` block для парного сравнения. Evaluation seed нельзя использовать для подбора PID, `lambda`, порога или CNN checkpoint. Пороговая сетка и процедура фиксируются до оценки. При недостаточном числе calibration-эпизодов команда должна завершиться ошибкой, а не молча подменять доверительный уровень.
 
 Плановый объём — 40 paired seed на профиль/сценарий и не менее 8 независимых profile clusters на механизм; 30 seed — только ориентир для описательной оценки. Парой считается совпадающий `replicate × seed × profile fingerprint`. Per-profile paired Student-t intervals остаются описательными; confirmatory CI используют двухуровневый bootstrap: сначала profile clusters, затем seeds внутри профиля. Авторский H1 использует IAE ratio margin `1,05`, FA difference `+0,01` и хвостовую static difference `+0,005`; подтверждение руководителя ожидается. Точность CI проверяется до обучения на baseline-only данных.
 
@@ -79,10 +79,23 @@ Raw-`K` excursions и официальные абсолютные gates такж
 ## PID-only screening и RLS freeze до обучения (05.12.2026)
 
 - Сохранённый compact-результат `diagnostics/stage4_pid_only_screen_summary.json` охватывает 24 final-кандидата и 133 control-кандидата (5 продуктов + 128 свежих nominal-neighbour профилей), по 40 парных seed на профиль/сценарий. Episode rows исключены из compact-файла, но прогон воспроизводим по сохранённым seed/fingerprints и `tools/screen_stage4_baselines.py`. Никакой CNN/checkpoint не загружался: `cnn_weights_loaded=false`, `cnn_outcomes_evaluated=false`.
-- PID-only control screen использует только per-profile-scenario IAE fixed/retuned ratio и хвостовую static разность на S1/S3; FA и абсолютные gates сохранены в отчёте, но не отбирают control. Получено 34 уникальных eligible control profile clusters из 133; eligible cases: S1 `18`, S3 `19` (часть профилей общая). Иерархический bootstrap fixed/retuned IAE ratio: `0.9077`, 95% CI `[0.8802,0.9342]`, half-width `0.02751` при preregistered target `≤0.03`. Это proxy точности для baseline-различия, не мощность для неизвестного CNN-эффекта.
-- PID-only H2 gap screen по final: eligible profile-сценариев `S1=17`, `S2=23`, `S3=20`; в каждом механизме есть 8 из 8 уникальных профилей, имеющих хотя бы одно eligible семейство. У `strong_cross_coupling` сценарные числа `S1=1`, `S2=7`, `S3=4`, но объединение по механизму равно 8; это baseline eligibility, не CNN gap-closure result.
-- Development-only RLS grid: выбран `forgetting_factor=0.99`, `adaptation_deadband=0.12`, `excitation_min=0.02`, gain scale `[0.5,2.0]`, covariance `100`. На использованных development-парах геометрическое mean IAE ratio RLS/fixed PID `0.9707`, S4 FA difference `−0.0074`, S1–S3 static difference `+0.00051`. Grid потратил `540,432` RLS transitions против `533,760` transitions трёх CNN запусков; эти числа не являются подтверждением превосходства или controller PASS.
-- RLS grid/score, profile hashes, seeds и точные ограничения сохранены в `diagnostics/stage4_rls_development_tuning.json`. Эти результаты — подготовительная baseline selection; CNN training ещё не запускался, независимый H1/H2 outcome не открыт, руководительское подтверждение ожидается.
+- PID-only control screen использует только per-profile-scenario IAE fixed/retuned ratio и хвостовую static разность на S1/S3; FA и абсолютные gates сохранены в отчёте, но не отбирают control. Получено `55/133` eligible control clusters; eligible cases: S1 `26`, S3 `32` (часть профилей общая). Иерархический bootstrap fixed/retuned IAE ratio: `0.90665`, 95% CI `[0.88805,0.92464]`, half-width `0.01861` при preregistered target `≤0.03`. Это proxy точности для baseline-различия, не мощность для неизвестного CNN-эффекта.
+- PID-only H2 gap screen по mismatch final: eligible profile-сценариев `S1=24`, `S2=24`, `S3=24`; в каждом механизме есть 8 из 8 eligible профилей. Это baseline eligibility, не CNN gap-closure result.
+- Development-only RLS grid: выбран `forgetting_factor=0.99`, `adaptation_deadband=0.12`, `excitation_min=0.02`, gain scale `[0.5,2.0]`, covariance `100`. На development-парах геометрическое mean IAE ratio RLS/fixed PID `0.9707`, S4 FA difference `−0.0074`, S1–S3 static difference `+0.00051`. Grid потратил `540,432` RLS transitions против `533,760` transitions трёх CNN запусков; это не подтверждает превосходство или controller PASS.
+- RLS grid/score, profile hashes, seeds и ограничения сохранены в `diagnostics/stage4_rls_development_tuning_final.json`. CNN training ещё не запускался, H1/H2 CNN outcome не открыт, подтверждение руководителя ожидается.
+
+## Held-out model-mismatch baseline comparison (05.12.2026)
+
+Исполнено `diagnostics/stage4_model_mismatch_baselines.json` (paired seed block `40_000_000`, 40 repeats/profile/scenario) и profile-cluster summary `diagnostics/stage4_model_mismatch_summary.json`. В сравнении участвовали `pid_shaft_fixed`, `pid_profile_retuned`, `mpc_shaft_fixed`, `mpc_profile_matched` и development-frozen RLS; итог охватывает 24 final и 55 PID-screened control профилей. CNN и hybrid не загружались.
+
+| Final model-mismatch scenario | Fixed shaft PID IAE | Retuned PID IAE | Shaft MPC IAE | Matched MPC IAE | RLS PID IAE |
+|---|---:|---:|---:|---:|---:|
+| S1 | 77.71 | 20.37 | 23.42 | 24.61 | 61.33 |
+| S2 | 132.79 | 29.83 | 28.32 | 27.92 | 114.06 |
+| S3 | 78.01 | 22.83 | 12.95 | 13.52 | 66.33 |
+| S4 (quiet) | 59.29 | 9.39 | 0.269 | 0.206 | 44.60 |
+
+Это baseline-only результат: fixed shaft PID заметно теряет IAE на held-out mismatch, matched PID/MPC используют точную модель, а RLS улучшает fixed PID, но не догоняет performance references на S1–S3. На final S4 fixed PID `FA=0.866`, retuned PID `0.490`, RLS `0.791`; S4 OS нестабилен к делению на почти нулевой начальный peak, поэтому не интерпретируется. Эти цифры не являются доказательством пользы residual-CNN, acceptance PASS или готовности реального оборудования.
 
 `tools/checkpoint_provenance.py` формирует `diagnostics/checkpoint_provenance.json`: SHA-256 и размер всех `.pt` в проекте вычисляются без `torch.load`/pickle-десериализации. Для исторических весов training config, run id и seeds записаны как неизвестные; ни один такой файл не служит residual initialization.
 

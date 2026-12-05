@@ -37,6 +37,7 @@ MODEL_MISMATCH_EVALUATION_SEED = 40_000_000
 RLS_TUNING_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_rls_development_tuning_final.json')
 PID_SCREEN_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_pid_only_screen_summary.json')
 DEFAULT_OUTPUT = os.path.join(ROOT, 'diagnostics', 'stage4_model_mismatch_baselines.json')
+SUMMARY_OUTPUT = os.path.join(ROOT, 'diagnostics', 'stage4_model_mismatch_summary.json')
 
 
 def _read_json(path):
@@ -180,8 +181,67 @@ def run_mismatch_baselines(splits=('final', 'control'), replicates=40,
     }
 
 
+def summarize_mismatch_baselines(result, bootstrap_replicates=5000, seed=40_100_000):
+    """Aggregate profile-level metrics and paired profile-cluster bootstrap intervals."""
+    if result.get('cnn_weights_loaded') or result.get('cnn_outcomes_evaluated'):
+        raise ValueError('baseline summary accepts PID/MPC/RLS-only output; CNN outcomes are locked')
+    if bootstrap_replicates < 200:
+        raise ValueError('profile-cluster summary requires at least 200 bootstrap draws')
+    grouped = {}
+    for profile in result.get('profiles', []):
+        for scenario, scenario_result in profile.get('scenario_results', {}).items():
+            grouped.setdefault((profile['split'], scenario), []).append(scenario_result['controllers'])
+    summaries = []
+    rng = np.random.default_rng(seed)
+    for (split, scenario), profile_rows in sorted(grouped.items()):
+        fixed = [row['pid_shaft_fixed'] for row in profile_rows]
+        row = {'split': split, 'scenario': scenario, 'profile_clusters': len(profile_rows),
+               'controller_means': {}}
+        for controller in CONTROLLERS:
+            row['controller_means'][controller] = {
+                metric: float(np.mean([item[controller][metric] for item in profile_rows]))
+                for metric in ('IAE', 'static', 'Ts', 'OS', 'FA', 'max_u')
+            }
+        row['paired_vs_fixed_pid'] = {}
+        for controller in CONTROLLERS:
+            if controller == 'pid_shaft_fixed':
+                continue
+            ratios, differences = [], {metric: [] for metric in ('static', 'Ts', 'OS', 'FA', 'max_u')}
+            for profile_row in profile_rows:
+                base, candidate = profile_row['pid_shaft_fixed'], profile_row[controller]
+                ratios.append((base['IAE'], candidate['IAE']))
+                for metric in differences:
+                    differences[metric].append(candidate[metric] - base[metric])
+            base_iae = np.asarray([pair[0] for pair in ratios], dtype=float)
+            candidate_iae = np.asarray([pair[1] for pair in ratios], dtype=float)
+            point_ratio = float(candidate_iae.mean() / max(base_iae.mean(), 1e-12))
+            boot_ratio = np.empty(bootstrap_replicates)
+            for draw in range(bootstrap_replicates):
+                indices = rng.integers(0, len(profile_rows), size=len(profile_rows))
+                boot_ratio[draw] = candidate_iae[indices].mean() / max(base_iae[indices].mean(), 1e-12)
+            interval = [float(value) for value in np.quantile(boot_ratio, (0.025, 0.975))]
+            row['paired_vs_fixed_pid'][controller] = {
+                'IAE_ratio_candidate_over_fixed': {'estimate': point_ratio, 'profile_cluster_ci95': interval},
+                'mean_differences_candidate_minus_fixed': {
+                    metric: float(np.mean(values)) for metric, values in differences.items()},
+            }
+        summaries.append(row)
+    return {
+        'study': 'profile-cluster summary of paired model-mismatch baselines; no CNN outcomes',
+        'source_seed_block': result.get('evaluation_seed_block'),
+        'source_profiles': len(result.get('profiles', [])),
+        'bootstrap_replicates': bootstrap_replicates,
+        'controller_names': list(CONTROLLERS),
+        'cnn_weights_loaded': False, 'cnn_outcomes_evaluated': False,
+        'groups': summaries,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description='Paired final/control baseline comparison with model mismatch; no CNN')
+    parser.add_argument('--summarize-only', action='store_true',
+                        help='aggregate an existing baseline JSON without running simulations')
+    parser.add_argument('--input', default=DEFAULT_OUTPUT, help='input baseline JSON for --summarize-only')
     parser.add_argument('--splits', default='final,control')
     parser.add_argument('--replicates', type=int, default=40)
     parser.add_argument('--scenarios', default='S1,S2,S3,S4')
@@ -190,6 +250,14 @@ def main():
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--output', default=DEFAULT_OUTPUT)
     args = parser.parse_args()
+    if args.summarize_only:
+        result = summarize_mismatch_baselines(_read_json(args.input))
+        output = args.output if args.output != DEFAULT_OUTPUT else SUMMARY_OUTPUT
+        os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
+        with open(output, 'w', encoding='utf-8') as stream:
+            json.dump(result, stream, ensure_ascii=False, indent=2)
+        print(f"groups={len(result['groups'])}; profiles={result['source_profiles']}; saved={output}")
+        return 0
     result = run_mismatch_baselines(
         tuple(value.strip() for value in args.splits.split(',') if value.strip()),
         args.replicates,
