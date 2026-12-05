@@ -2,7 +2,7 @@
 
 Авторская preregistration с зафиксированными до обучения критериями находится в [`PREREGISTRATION.md`](PREREGISTRATION.md). Подтверждение научного руководителя ожидается; этот файл и preregistration не утверждают его согласия.
 
-**Статус: протокол зафиксирован автором до обучения; подтверждение руководителя ожидается.** Обучение разрешается только после стендовых gate Package 1 и реализации модельного рассогласования Package 2; независимые control/final outcome наборы закрыты до отдельного подтверждения автора. Исторический самостоятельный CNN не считается residual-инициализацией.
+**Статус: авторский preregistration исполнен только на train/validation; подтверждение руководителя ожидается.** Independent control/final CNN outcomes remain locked until separate author authorization; historical standalone CNN weights were not used.
 
 ## Цель и гипотеза
 
@@ -15,6 +15,13 @@
 - После прохождения Packages 1–2 обучать policy как residual-контроллер: наблюдение — то же окно восьми доступных каналов; действие — ограниченное `r_CNN`; среда сначала вычисляет PID с базовыми коэффициентами, затем применяет `u = sat_and_slew(u_PID + alpha*r_CNN)`. PID anti-windup и общий actuator/slew limiter остаются включёнными во время каждого rollout.
 - Сохранить фиксированные safety-ограничения на амплитуду остатка, локальную производную residual-policy, `|u|` и `|Δu|`. Они ограничивают действие, но не заявляются как доказательство устойчивости.
 - Награда включает качество регулирования и статическую ошибку, сильный штраф за ложные срабатывания на тихих каналах/эпизодах, а также штрафы за величину residual и его скачки. Точные веса/пределы фиксируются до запуска и записываются в config snapshot; менять их по финальному набору запрещено.
+
+## Фактический результат Package 3 (05.12.2026)
+
+- Запущены все три preregistered архитектуры на CPU, свежих инициализациях, без загрузки standalone `.pt`; ни один run не превысил 20 PPO updates, 64 env, 139 steps/episode (`177,920` environment transitions/run). Завершено по два fixed-budget run на вариант; третий `channel_cnn` seed остановился на update 5 и отмечен как incomplete, не eligible.
+- Из 25 validation checkpoints выбран `channel_cnn`, seed `9_100_002`, update 10 (`checkpoints/stage4_residual_v1/channel_cnn_seed9100002_update10.pt`, SHA-256 `a4d7a4e5e8e415335bd0afe22eebaf6ddf026263a96c58cafbf0f8a23f46af71`). Validation PID control point estimates: IAE ratio `1.02817`, static difference `−0.000079`, FA difference `+0.00224`; validation H1 point margins pass. Frozen-time relative stability margin passes (`max Δrho=0.0001143 ≤0.005`), and small-gain product `0.00150 ≤0.5`; absolute `rho<0.999` remains reference-only and is not met in all modes.
+- Median validation gap closure is `−0.00173` (not positive; well below `q_min=0.30`), so validation does not support H2 benefit. These are selection-only point estimates on validation, not confirmatory H1/H2 or a controller acceptance PASS.
+- **Stop point:** selected weights/config are frozen in local ignored checkpoints and the aggregate report; no independent control/final CNN outcomes, post-training `check_rl.py` acceptance, checkpoint promotion, or real-equipment claim were made. Await explicit authorization before opening the independent control/final outcomes.
 
 ## Разбиение данных и baseline
 
@@ -65,4 +72,4 @@ Development selection score: среднее `log(IAE_RLS / IAE_fixed_PID)` на 
 5. Заморозить один validation-selected checkpoint/config/hash и подготовить отчёт только по train/validation.
 6. ОСТАНОВИТЬСЯ. Не открывать CNN/hybrid outcome на независимых `control` или `final` наборах и не запускать confirmatory evaluation до отдельного подтверждения автора. PID-only baseline screen не является открытием CNN outcome.
 
-**Текущий стоп:** протокол зафиксирован автором до обучения, согласование руководителя ожидается. Training возможен только после Packages 1–2; независимые control/final outcome sets закрыты до отдельного подтверждения автора.
+**Текущий стоп:** Package 3 train/validation завершён, preregistration зафиксирована автором, согласование руководителя ожидается. Независимые control/final CNN outcomes закрыты до отдельного подтверждения автора.

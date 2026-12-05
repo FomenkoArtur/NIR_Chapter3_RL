@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -58,9 +59,10 @@ VALIDATION_SCENARIOS = ('S1', 'S2', 'S3', 'S4')
 ACTIVE_SCENARIOS = ('S1', 'S2', 'S3')
 CONTROL_SCENARIOS = ('S1', 'S3')
 VALIDATION_BATCH_SIZE = 128
-DEFAULT_SCREEN = os.path.join(ROOT, 'diagnostics', 'stage4_validation_pid_screen_v3.json')
+DEFAULT_SCREEN = os.path.join(ROOT, 'diagnostics', 'stage4_validation_pid_screen_v2.json')
 DEFAULT_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_train_validation_report.json')
 DEFAULT_CHECKPOINT_DIR = os.path.join(ROOT, 'checkpoints', 'stage4_residual_v1')
+ATTEMPT_LEDGER = os.path.join(ROOT, 'diagnostics', 'stage4_training_attempts.json')
 TOTAL_TRANSITIONS_PER_RUN = 64 * (T_TOTAL - 1) * TRAIN_UPDATES
 
 
@@ -90,6 +92,58 @@ def _config_snapshot(architecture):
 def _jsonable_hash(payload):
     encoded = json.dumps(payload, sort_keys=True, separators=(',', ':'), default=list).encode('utf-8')
     return hashlib.sha256(encoded).hexdigest()
+
+
+def _write_attempt_ledger(ledger):
+    temporary = ATTEMPT_LEDGER + '.tmp'
+    with open(temporary, 'w', encoding='utf-8') as stream:
+        json.dump(ledger, stream, ensure_ascii=False, indent=2)
+    os.replace(temporary, ATTEMPT_LEDGER)
+
+
+def _load_attempt_ledger():
+    if os.path.exists(ATTEMPT_LEDGER):
+        with open(ATTEMPT_LEDGER, encoding='utf-8') as stream:
+            ledger = json.load(stream)
+    else:
+        ledger = {'attempts': []}
+    checkpoint_root = os.path.join(ROOT, 'checkpoints')
+    pattern = re.compile(r'^(channel_cnn|shared_mlp|light_residual_cnn)_seed(\d+)_update(\d+)\.pt$')
+    existing = {}
+    if os.path.isdir(checkpoint_root):
+        for directory, _, filenames in os.walk(checkpoint_root):
+            for filename in filenames:
+                match = pattern.match(filename)
+                if match:
+                    key = (match.group(1), int(match.group(2)))
+                    existing.setdefault(key, {'paths': [], 'updates': []})['paths'].append(
+                        os.path.relpath(os.path.join(directory, filename), ROOT))
+                    existing[key]['updates'].append(int(match.group(3)))
+    known = {(item['architecture'], int(item['seed'])) for item in ledger['attempts']}
+    for (architecture, seed), data in existing.items():
+        if (architecture, seed) not in known:
+            updates = sorted(set(data['updates']))
+            ledger['attempts'].append({
+                'architecture': architecture, 'seed': seed,
+                'status': ('PREEXISTING_COMPLETE' if TRAIN_UPDATES in updates
+                           else 'PREEXISTING_INCOMPLETE'),
+                'completed_updates': updates, 'checkpoint_paths': data['paths'],
+                'attempt_budget': TRAIN_UPDATES,
+            })
+    return ledger
+
+
+def _begin_training_attempt(ledger, architecture, seed):
+    existing = [item for item in ledger['attempts'] if item['architecture'] == architecture]
+    if any(int(item['seed']) == seed for item in existing):
+        raise RuntimeError(f'this architecture/seed was already attempted: {architecture}/{seed}')
+    if len(existing) >= 3:
+        raise RuntimeError(f'preregistered run limit exceeded for architecture {architecture}')
+    item = {'architecture': architecture, 'seed': seed, 'status': 'STARTED',
+            'attempt_budget': TRAIN_UPDATES, 'transitions_per_run': TOTAL_TRANSITIONS_PER_RUN}
+    ledger['attempts'].append(item)
+    _write_attempt_ledger(ledger)
+    return item
 
 
 def prepare_validation_screen(output=DEFAULT_SCREEN, workers=4):
@@ -328,7 +382,7 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
     if len(registry) != 72:
         raise ValueError('validation registry size does not match the preregistration')
     episode, groups = build_validation_suite()
-    validation_screen_path = os.path.join(ROOT, 'diagnostics', 'stage4_validation_pid_screen_v3.json')
+    validation_screen_path = os.path.join(ROOT, 'diagnostics', 'stage4_validation_pid_screen_v2.json')
     screen_hash = _sha256(validation_screen_path)
     validation_fingerprints = {profile['name']: profile_fingerprint(profile)
                                for profile in registry.values()}
@@ -347,12 +401,15 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
     hw.configure_torch_threads()
     RL['PPO']['N_ENVS'] = {'cpu': 64, 'cuda': 64, 'xpu': 64}
     fixed_gains, _ = _load_base_pid()
+    attempt_ledger = _load_attempt_ledger()
     os.makedirs(output_dir, exist_ok=False)
     os.makedirs(os.path.dirname(os.path.abspath(report_path)), exist_ok=True)
+    attempt_ledger = _load_attempt_ledger()
     all_checkpoints, run_summaries = [], []
     for architecture_name in selected_architectures:
         architecture = ARCHITECTURES[architecture_name]
         for seed in selected_seeds:
+            attempt = _begin_training_attempt(attempt_ledger, architecture_name, seed)
             log(f'train {architecture_name} seed={seed} on {device}')
             trainer = PPO(architecture, RL_TRAIN, device, seed, log=log, hybrid=True)
             if trainer.n_env != 64:
@@ -407,6 +464,10 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
             if not training_trace or training_trace[-1]['update'] != TRAIN_UPDATES:
                 raise RuntimeError(f'{architecture_name}/{seed} did not complete the fixed update budget')
             best_for_run['training_trace'] = training_trace
+            attempt['status'] = 'COMPLETED_FIXED_BUDGET'
+            attempt['validation_best_update'] = best_for_run['updates']
+            attempt['checkpoint_sha256'] = best_for_run['checkpoint_sha256']
+            _write_attempt_ledger(attempt_ledger)
             run_summaries.append(best_for_run)
 
     selected = min(run_summaries, key=lambda row: _selection_key(row['validation']))
@@ -424,7 +485,14 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
         'updates_per_run': TRAIN_UPDATES, 'environments_per_update': 64,
         'decisions_per_episode': T_TOTAL - 1,
         'seeds': list(selected_seeds), 'architectures': list(selected_architectures),
-        'attempt_budget_per_variant': 3,
+        'attempt_budget_per_variant': 3, 'attempted_runs': len(selected_architectures) * len(selected_seeds),
+        'completed_fixed_budget_runs': len(run_summaries),
+        'attempts_by_architecture': {
+            name: sum(item['architecture'] == name for item in attempt_ledger['attempts'])
+            for name in ARCHITECTURES
+        },
+        'attempt_ledger_path': os.path.relpath(ATTEMPT_LEDGER, ROOT),
+        'attempt_ledger': os.path.relpath(ATTEMPT_LEDGER, ROOT),
         'validation_replicates_per_profile_scenario': VALIDATION_REPLICATES,
         'validation_seed_block': VALIDATION_SEED,
         'validation_pid_screen_commit': screen_report.get('git_commit'),

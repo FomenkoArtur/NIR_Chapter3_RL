@@ -12,6 +12,7 @@ from tools.stage4_hybrid_stability import (
     analyze_hybrid_stability,
     hybrid_closed_loop_matrix,
 )
+from tools.collect_stage4_training import _channel_run_summaries
 from tools.screen_stage4_baselines import _load_base_pid
 
 
@@ -83,3 +84,29 @@ def test_zero_initialized_actor_meets_relative_frozen_time_stability_gate():
     assert result['combined_pass']
     assert result['maximum_rho_increase'] == pytest.approx(0.0, abs=1e-12)
     assert result['maximum_small_gain_product'] == 0.0
+
+
+def test_training_collector_marks_partial_seed_incomplete(tmp_path):
+    validation = {
+        'stability_gate_pass': True, 'control_point_noninferior': True,
+        'median_gap_closure': 0.1, 'control_margin_excess': 0.0,
+        'stability_margin_excess': 0.0,
+    }
+    for seed, updates in ((9_100_001, (5, 20)), (9_100_002, (5,))):
+        for update in updates:
+            path = tmp_path / f'channel_cnn_seed{seed}_update{update}.pt'
+            torch.save({
+                'architecture': {'variant': 'channel_cnn'}, 'hybrid': True,
+                'seed': seed, 'updates': update, 'validation': validation,
+                'git_commit': 'test', 'config_sha256': 'config-test',
+            }, path)
+
+    candidates, incomplete, history = _channel_run_summaries(str(tmp_path))
+
+    assert len(candidates) == 1
+    assert candidates[0]['seed'] == 9_100_001
+    assert candidates[0]['updates'] == 20
+    assert len(incomplete) == 1
+    assert incomplete[0]['seed'] == 9_100_002
+    assert len(history) == 3
+    assert sum(row['run_complete'] for row in history) == 2
