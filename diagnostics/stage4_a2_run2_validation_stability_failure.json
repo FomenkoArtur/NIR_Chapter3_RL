@@ -1,0 +1,40 @@
+{
+  "study": "A2.1 remaining run execution failure at first validation stability gate",
+  "recorded_local_date": "2026-12-05",
+  "protocol_id": "A2_PROJECTED_ORACLE_IMITATION_PLUS_PPO",
+  "protocol_commit": "40909e72ae92109512486d8882b5c28ba1d519b8",
+  "code_commit": "2dd788cefca5dbdc7a2c19f12c3ce179b4dd3cf2",
+  "seed": 9200002,
+  "device": "cpu",
+  "imitation_epochs_completed": 20,
+  "imitation_loss_by_epoch_checkpoints": {
+    "1": 25.523749,
+    "5": 24.449085,
+    "10": 23.014351,
+    "15": 21.443705,
+    "20": 20.203967
+  },
+  "ppo_updates_completed": 5,
+  "validation_rollout_completed_at_update": 5,
+  "validation_summary_persisted": false,
+  "checkpoint_created": false,
+  "candidate_selected": false,
+  "production_checkpoint_changed": false,
+  "control_profiles_evaluated": false,
+  "final_profiles_evaluated": false,
+  "failure": {
+    "type": "NotImplementedError",
+    "message": "Module [ActorCritic] is missing the required forward function",
+    "location": "tools/stage4_hybrid_stability.py:analyze_hybrid_stability",
+    "cause": "the diagnostic received the ActorCritic wrapper rather than its actor submodule when the A2 local Jacobian limiter was enabled",
+    "fix_after_attempt": "unwrap ActorCritic.actor before actor FIR linearization and local-gain evaluation"
+  },
+  "run_budget_accounting": "consumed; do not rerun seed 9200002",
+  "h2_interpretation": "undetermined; the validation summary was computed in memory but stability failed before it could be recorded or used for selection",
+  "a2_budget": {
+    "maximum_runs": 2,
+    "consumed_seeds": [9200001, 9200002],
+    "remaining_runs": 0
+  },
+  "protocol_effect": "no further A2 training authorized by the frozen two-run budget; new training requires explicit user authorization and a new preregistration"
+}

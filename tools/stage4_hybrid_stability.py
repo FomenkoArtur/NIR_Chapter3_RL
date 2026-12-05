@@ -107,15 +107,16 @@ def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 7
     apply_local_gain_limit = (bool(hybrid_cfg.get('APPLY_LOCAL_GAIN_LIMIT', False))
                               if apply_local_gain_limit is None else bool(apply_local_gain_limit))
     products = tuple(O.PRODUCTS) if products is None else tuple(products)
+    policy_actor = getattr(actor, 'actor', actor)
     taps, _, _, _, _, _, _ = linearize_actor(
-        actor, WINDOW, output_scale=1.0, deadzone=0.0)
+        policy_actor, WINDOW, output_scale=1.0, deadzone=0.0)
     projected_local_gain = None
     if apply_local_gain_limit:
         import torch
 
-        parameter = next(actor.parameters())
+        parameter = next(policy_actor.parameters())
         features = torch.zeros((1, N_PARAMS, WINDOW), dtype=parameter.dtype, device=parameter.device)
-        scale, _, _ = hybrid_local_gain_scale(actor, features, local_gain_limit, residual_max)
+        scale, _, _ = hybrid_local_gain_scale(policy_actor, features, local_gain_limit, residual_max)
         projected_local_gain = float(scale[0].cpu())
         taps = taps * projected_local_gain
     kp, ki, kd = (np.asarray(fixed_pid_gains[key], dtype=float) for key in ('kp', 'ki', 'kd'))

@@ -65,10 +65,15 @@ def test_protocol_code_commit_field_is_machine_readable_and_exact():
 
 
 def test_frozen_a2_protocol_is_bound_to_tagged_code_and_pid_screen():
-    protocol_commit = subprocess.check_output(
-        ['git', 'rev-parse', 'HEAD'], cwd=a2.ROOT, text=True).strip()
-    protocol, screen, code_commit, actual_protocol_commit = a2._load_frozen_protocol(protocol_commit)
-    assert actual_protocol_commit == protocol_commit
+    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=a2.ROOT, text=True).strip()
+    tag_target = subprocess.check_output(['git', 'rev-parse', 'prereg-A2'], cwd=a2.ROOT, text=True).strip()
+    if head != tag_target:
+        with pytest.raises(RuntimeError, match='prereg-A2 tag'):
+            a2._load_frozen_protocol(head)
+        return
+
+    protocol, screen, code_commit, actual_protocol_commit = a2._load_frozen_protocol(head)
+    assert actual_protocol_commit == head
     assert code_commit in protocol
     assert screen['cnn_weights_loaded'] is False
     assert screen['cnn_outcomes_evaluated'] is False

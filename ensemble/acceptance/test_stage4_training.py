@@ -81,11 +81,16 @@ def test_zero_residual_hybrid_stability_matches_pid_and_has_zero_small_gain():
 
 
 def test_zero_initialized_actor_meets_relative_frozen_time_stability_gate():
+    old_apply_local_gain = RL['HYBRID']['APPLY_LOCAL_GAIN_LIMIT']
+    RL['HYBRID']['APPLY_LOCAL_GAIN_LIMIT'] = True
     actor = ActorCritic(
         {'variant': 'shared_mlp', 'hidden': 32, 'skip': 4, 'head': 'residual'},
         hybrid=True)
     fixed_pid, _ = _load_base_pid()
-    result = analyze_hybrid_stability(actor, fixed_pid, products=(O.BASE_PRODUCT,), ticks=(40,))
+    try:
+        result = analyze_hybrid_stability(actor, fixed_pid, products=(O.BASE_PRODUCT,), ticks=(40,))
+    finally:
+        RL['HYBRID']['APPLY_LOCAL_GAIN_LIMIT'] = old_apply_local_gain
 
     assert result['case_count'] == 2
     assert result['combined_pass']
