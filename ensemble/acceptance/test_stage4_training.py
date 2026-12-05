@@ -32,9 +32,13 @@ def test_residual_ppo_smoke_runs_one_fixed_budget_update_without_legacy_weights(
     old_n_envs = RL['PPO']['N_ENVS']
     old_epochs = RL['PPO']['EPOCHS']
     old_cuda_graph = RL['PPO']['CUDA_GRAPH']
+    old_local_gain = RL['HYBRID']['LOCAL_GAIN_LIMIT']
+    old_apply_local_gain = RL['HYBRID']['APPLY_LOCAL_GAIN_LIMIT']
     RL['PPO']['N_ENVS'] = {'cpu': 2, 'cuda': 2, 'xpu': 2}
     RL['PPO']['EPOCHS'] = 1
     RL['PPO']['CUDA_GRAPH'] = False
+    RL['HYBRID']['LOCAL_GAIN_LIMIT'] = 0.25
+    RL['HYBRID']['APPLY_LOCAL_GAIN_LIMIT'] = True
     try:
         trainer = PPO(
             arch, {'LR': 3e-4, 'WEIGHT_DECAY': 1e-8, 'BATCH_SIZE': 256},
@@ -53,6 +57,8 @@ def test_residual_ppo_smoke_runs_one_fixed_budget_update_without_legacy_weights(
         RL['PPO']['N_ENVS'] = old_n_envs
         RL['PPO']['EPOCHS'] = old_epochs
         RL['PPO']['CUDA_GRAPH'] = old_cuda_graph
+        RL['HYBRID']['LOCAL_GAIN_LIMIT'] = old_local_gain
+        RL['HYBRID']['APPLY_LOCAL_GAIN_LIMIT'] = old_apply_local_gain
 
 
 def test_zero_residual_hybrid_stability_matches_pid_and_has_zero_small_gain():
