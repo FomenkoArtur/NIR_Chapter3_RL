@@ -114,6 +114,7 @@ def atomic_torch_save(path, payload):
 
 
 def _memory_bytes():
+    rss = None
     if os.name == 'nt':
         try:
             import ctypes
@@ -124,26 +125,59 @@ def _memory_bytes():
                             ('PeakWorkingSetSize', ctypes.c_size_t), ('WorkingSetSize', ctypes.c_size_t),
                             ('QuotaPeakPagedPoolUsage', ctypes.c_size_t), ('QuotaPagedPoolUsage', ctypes.c_size_t),
                             ('QuotaPeakNonPagedPoolUsage', ctypes.c_size_t), ('QuotaNonPagedPoolUsage', ctypes.c_size_t),
-                            ('PagefileUsage', ctypes.c_size_t), ('PeakPagefileUsage', ctypes.c_size_t),
-                            ('PrivateUsage', ctypes.c_size_t)]
+                            ('PagefileUsage', ctypes.c_size_t), ('PeakPagefileUsage', ctypes.c_size_t)]
 
             counters = Counters()
             counters.cb = ctypes.sizeof(counters)
-            handle = ctypes.windll.kernel32.GetCurrentProcess()
-            ok = ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb)
+            process_handle = wintypes.HANDLE(ctypes.c_void_p(-1).value)
+            get_memory_info = ctypes.WinDLL('psapi', use_last_error=True).GetProcessMemoryInfo
+            get_memory_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+            get_memory_info.restype = wintypes.BOOL
+            ok = get_memory_info(process_handle, ctypes.byref(counters), counters.cb)
             if ok:
                 return {'rss_bytes': int(counters.WorkingSetSize),
                         'peak_rss_bytes': int(counters.PeakWorkingSetSize), 'source': 'Win32'}
-        except (AttributeError, OSError):
+            raise ctypes.WinError(ctypes.get_last_error())
+        except (AttributeError, OSError, TypeError):
+            pass
+    elif sys.platform.startswith('linux'):
+        try:
+            with open('/proc/self/statm', encoding='ascii') as stream:
+                resident_pages = int(stream.read().split()[1])
+            rss = resident_pages * int(os.sysconf('SC_PAGE_SIZE'))
+        except (OSError, ValueError, IndexError, AttributeError):
             pass
     try:
         import resource
         peak = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
         if sys.platform != 'darwin':
             peak *= 1024
-        return {'rss_bytes': None, 'peak_rss_bytes': peak, 'source': 'resource'}
+        if rss is not None:
+            return {'rss_bytes': rss, 'peak_rss_bytes': peak, 'source': 'proc+resource'}
+        if os.name != 'nt':
+            try:
+                import importlib
+                import importlib.util
+                if importlib.util.find_spec('psutil') is not None:
+                    psutil = importlib.import_module('psutil')
+                    current_rss = int(psutil.Process(os.getpid()).memory_info().rss)
+                    return {'rss_bytes': current_rss, 'peak_rss_bytes': peak, 'source': 'psutil+resource'}
+            except (ImportError, AttributeError, OSError):
+                pass
+        return {'rss_bytes': rss, 'peak_rss_bytes': peak, 'source': 'resource'}
     except (ImportError, AttributeError, OSError):
-        return {'rss_bytes': None, 'peak_rss_bytes': None, 'source': 'unavailable'}
+        try:
+            import importlib
+            import importlib.util
+            if importlib.util.find_spec('psutil') is not None:
+                psutil = importlib.import_module('psutil')
+                memory = psutil.Process(os.getpid()).memory_info()
+                peak = getattr(memory, 'peak_wset', None)
+                if peak is not None:
+                    return {'rss_bytes': int(memory.rss), 'peak_rss_bytes': int(peak), 'source': 'psutil'}
+        except (ImportError, AttributeError, OSError):
+            pass
+        return {'rss_bytes': rss, 'peak_rss_bytes': None, 'source': 'unavailable'}
 
 
 def runtime_manifest(device):
@@ -167,6 +201,12 @@ def runtime_manifest(device):
                          'reserved_bytes': int(torch.cuda.memory_reserved(index))}
                         for index in range(torch.cuda.device_count())] if cuda else []),
     }
+
+
+def _require_memory_telemetry(manifest):
+    memory = manifest['memory']
+    if memory.get('rss_bytes') is None or memory.get('peak_rss_bytes') is None:
+        raise RuntimeError(f"process memory telemetry is unavailable: {memory!r}")
 
 
 def _git(*args):
@@ -619,8 +659,10 @@ def run_attempt(attempt, expected_commit, resume=False):
     os.makedirs(output_dir, exist_ok=True)
     row = rows.get(attempt, {'attempt': attempt, 'seed': seed, 'started_at_utc':
                              datetime.now(timezone.utc).isoformat(), 'resumes': 0})
+    preflight_runtime = runtime_manifest(torch.device(hw.pick_device()))
+    _require_memory_telemetry(preflight_runtime)
     row.update({'status': 'RUNNING', 'resume_requested': bool(resume),
-                'device_preflight': runtime_manifest(torch.device(hw.pick_device()))})
+                'device_preflight': preflight_runtime})
     if resume:
         row['resumes'] = int(row.get('resumes', 0)) + 1
     if attempt not in rows:
@@ -732,11 +774,13 @@ def preflight(expected_commit):
     a2._configure_a2()
     screen, episode, groups, baseline, profiles, fingerprints = _load_validation()
     device = torch.device(hw.pick_device())
+    runtime = runtime_manifest(device)
+    _require_memory_telemetry(runtime)
     return {'study': A3_ID, 'training_started': False,
             'validation_profiles': len(profiles), 'validation_groups': len(groups),
             'validation_episodes': int(episode['D'].shape[0]),
             'baseline_records': len(baseline), 'validation_fingerprints': fingerprints,
-            'runtime': runtime_manifest(device), 'protocol': protocol,
+            'runtime': runtime, 'protocol': protocol,
             'cnn_weights_loaded': False, 'control_final_opened': False}
 
 

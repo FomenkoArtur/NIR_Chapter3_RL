@@ -21,6 +21,14 @@ def test_frozen_protocol_documents_exact_runner_and_validation_hashes():
     assert f'**A2_VALIDATION_SCREEN_SHA256:** {a3.sha256_file(a3.a2.A2_VALIDATION_SCREEN)}' in protocol
 
 
+def test_runtime_memory_telemetry_has_current_and_peak_rss():
+    memory = a3._memory_bytes()
+
+    assert memory['rss_bytes'] > 0
+    assert memory['peak_rss_bytes'] >= memory['rss_bytes']
+    assert memory['source'] != 'unavailable'
+
+
 def test_atomic_json_write_replaces_complete_file(tmp_path):
     path = tmp_path / 'progress.json'
     a3.atomic_write_json(path, {'epoch': np.int64(1), 'ok': np.bool_(True)})
