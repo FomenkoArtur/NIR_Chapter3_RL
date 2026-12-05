@@ -4,6 +4,10 @@ Protocol: `docs/PREREGISTRATION_A1.md`, SHA-256 `8508f33ac988ba2b3c27eb344f08691
 A1 commit: `59833ce817569940e693ff3933b7884da0bdf266`; seed `9100004`; device `cpu`.
 Control/final outcomes were not evaluated; production weights were not changed.
 
+## Validity of earlier runs
+
+An implementation audit found that the external CNN evaluator applied a different residual scale from PPO. Metrics/checkpoint selections produced before the scale was aligned (`r = RESIDUAL_MAX · tanh(actor)`, followed by `u = sat(u_PID + alpha · r)`) are therefore invalid for quantitative comparison or checkpoint selection and are retained only as historical diagnostics. A1 is the only training run in this record using the corrected, aligned scale; it did not pass validation H2. No earlier result is used to claim success, and no control/final outcome was opened.
+
 ## Outcome
 
 A1 did not produce a validation-qualified candidate. All four checkpoints passed the configured local stability gate, but H2 remained negative on S1 and S3; no checkpoint is selected or promoted.
