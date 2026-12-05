@@ -311,7 +311,8 @@ def _checkpoint_hash(path):
 
 
 def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DIR,
-                         report_path=DEFAULT_REPORT, log=print):
+                         report_path=DEFAULT_REPORT, log=print,
+                         architecture_names=None, seeds=None):
     if os.path.exists(output_dir):
         raise FileExistsError(f'candidate output directory already exists; refusing to overwrite: {output_dir}')
     if os.path.exists(report_path):
@@ -336,6 +337,12 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
         raise ValueError('validation PID screen profiles do not match the frozen registry')
     if screen_report.get('validation_control_pid_only_eligible_profiles', 0) < 8:
         raise ValueError('validation control subset has fewer than eight PID-only eligible profile clusters')
+    selected_architectures = tuple(architecture_names or ARCHITECTURES)
+    selected_seeds = tuple(TRAIN_SEEDS if seeds is None else seeds)
+    if not selected_architectures or any(name not in ARCHITECTURES for name in selected_architectures):
+        raise ValueError('architecture_names must be a non-empty subset of the preregistered variants')
+    if not selected_seeds or any(seed not in TRAIN_SEEDS for seed in selected_seeds):
+        raise ValueError('seeds must be a non-empty subset of the preregistered three run seeds')
 
     hw.configure_torch_threads()
     RL['PPO']['N_ENVS'] = {'cpu': 64, 'cuda': 64, 'xpu': 64}
@@ -343,8 +350,9 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
     os.makedirs(output_dir, exist_ok=False)
     os.makedirs(os.path.dirname(os.path.abspath(report_path)), exist_ok=True)
     all_checkpoints, run_summaries = [], []
-    for architecture_name, architecture in ARCHITECTURES.items():
-        for seed in TRAIN_SEEDS:
+    for architecture_name in selected_architectures:
+        architecture = ARCHITECTURES[architecture_name]
+        for seed in selected_seeds:
             log(f'train {architecture_name} seed={seed} on {device}')
             trainer = PPO(architecture, RL_TRAIN, device, seed, log=log, hybrid=True)
             if trainer.n_env != 64:
@@ -376,6 +384,8 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
                     'config_sha256': _jsonable_hash(_config_snapshot(architecture)),
                     'validation_screen_sha256': screen_hash,
                     'validation_profile_fingerprints': validation_fingerprints,
+                    'training_return': float(metrics['ret']),
+                    'training_kl': float(metrics['kl']),
                     'validation': validation_metrics,
                 }
                 checkpoint_name = f'{architecture_name}_seed{seed}_update{update}.pt'
@@ -413,7 +423,8 @@ def run_train_validation(screen_report, device, output_dir=DEFAULT_CHECKPOINT_DI
         'environment_transitions_per_run': TOTAL_TRANSITIONS_PER_RUN,
         'updates_per_run': TRAIN_UPDATES, 'environments_per_update': 64,
         'decisions_per_episode': T_TOTAL - 1,
-        'seeds': list(TRAIN_SEEDS), 'architectures': list(ARCHITECTURES),
+        'seeds': list(selected_seeds), 'architectures': list(selected_architectures),
+        'attempt_budget_per_variant': 3,
         'validation_replicates_per_profile_scenario': VALIDATION_REPLICATES,
         'validation_seed_block': VALIDATION_SEED,
         'validation_pid_screen_commit': screen_report.get('git_commit'),
@@ -441,6 +452,8 @@ def main():
     parser.add_argument('--selection-smoke', action='store_true',
                         help='run validation metrics/stability with a zero-initialized actor only')
     parser.add_argument('--validation-screen', default=DEFAULT_SCREEN)
+    parser.add_argument('--architectures', help='comma-separated subset of preregistered architecture names')
+    parser.add_argument('--seeds', help='comma-separated subset of preregistered run seed integers')
     parser.add_argument('--output-dir', default=DEFAULT_CHECKPOINT_DIR)
     parser.add_argument('--report', default=DEFAULT_REPORT)
     args = parser.parse_args()
@@ -473,7 +486,12 @@ def main():
         return 0 if finite else 1
     with open(args.validation_screen, encoding='utf-8') as stream:
         screen_report = json.load(stream)
-    report = run_train_validation(screen_report, device, args.output_dir, args.report)
+    architecture_names = (tuple(value.strip() for value in args.architectures.split(',') if value.strip())
+                          if args.architectures else None)
+    seeds = (tuple(int(value.strip()) for value in args.seeds.split(',') if value.strip())
+             if args.seeds else None)
+    report = run_train_validation(screen_report, device, args.output_dir, args.report,
+                                  architecture_names=architecture_names, seeds=seeds)
     print(f"selected={report['selected_checkpoint']['architecture']} seed="
           f"{report['selected_checkpoint']['seed']} update={report['selected_checkpoint']['updates']} "
           f"sha256={report['selected_checkpoint']['sha256']}")
