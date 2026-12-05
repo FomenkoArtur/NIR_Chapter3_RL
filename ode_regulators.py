@@ -56,22 +56,34 @@ class PID:
 _TUNE_D = np.array([3.0, 0.15, 0.8, 12.0, 0.06, 0.8, 0.8, 0.20])
 
 
-def _tune_run(P, kp, ki, kd, D, seed):
+def _tune_run(P, kp, ki, kd, D, seed, actuator_delay=0):
     C = kp.shape[0]
     Pc = {k: np.broadcast_to(v, (C,) + v.shape[1:]).copy() for k, v in P.items()}
     noise = np.random.default_rng(seed).standard_normal((C, T_TOTAL, N_PARAMS))
     env = PlantBatch(Pc, np.broadcast_to(D, (C,) + D.shape[1:]), noise)
     pid = PID(kp, ki, kd)
     pid.reset(C)
+    queue = [np.zeros((C, N_PARAMS)) for _ in range(actuator_delay)]
+    previous_applied = np.zeros((C, N_PARAMS))
     for t in range(T_TOTAL):
-        env.step(pid.act(env.N[:, t], t))
+        requested = np.clip(pid.act(env.N[:, t], t), -1.0, 1.0)
+        if actuator_delay:
+            queue.append(requested.copy())
+            requested = queue.pop(0)
+        applied = previous_applied + np.clip(requested - previous_applied, -1.0, 1.0)
+        applied = np.clip(applied, -1.0, 1.0)
+        previous_applied = applied
+        env.step(applied)
     return env
 
 
-def tune_pid_for_params(P, n_cand=384, seed=0):
-    """Tune channel-wise PID gains for one explicit NumPy plant parameter set."""
+def tune_pid_for_params(P, n_cand=384, seed=0, actuator_delay=0):
+    """Tune channel-wise PID gains for one explicit NumPy plant and actuator delay."""
     if int(n_cand) < 1:
         raise ValueError('n_cand должен быть положительным')
+    if int(actuator_delay) != actuator_delay or actuator_delay < 0:
+        raise ValueError('actuator_delay должен быть неотрицательным целым числом')
+    actuator_delay = int(actuator_delay)
     if not isinstance(P, dict) or 'kc' not in P or np.asarray(P['kc']).shape != (1, 2):
         raise ValueError("P должен содержать параметры одного изделия с kc формы (1, 2)")
     P = {key: np.asarray(value, dtype=float) for key, value in P.items()}
@@ -87,8 +99,8 @@ def tune_pid_for_params(P, n_cand=384, seed=0):
     D = np.zeros((1, T_TOTAL, N_PARAMS))
     for i in range(N_PARAMS):
         D[0, :, i] = _TUNE_D[i] * (np.arange(T_TOTAL) >= T_START)
-    a = _tune_run(P, kp, ki, kd, D, seed + 1)
-    q = _tune_run(P, kp, ki, kd, np.zeros_like(D), seed + 2)
+    a = _tune_run(P, kp, ki, kd, D, seed + 1, actuator_delay)
+    q = _tune_run(P, kp, ki, kd, np.zeros_like(D), seed + 2, actuator_delay)
     y = np.abs(a.Y[:, T_START:])
     iae = y.sum(1) / 100.0
     tail = y[:, -20:].mean(1)
@@ -100,9 +112,10 @@ def tune_pid_for_params(P, n_cand=384, seed=0):
     return PID(kp[best, ar], ki[best, ar], kd[best, ar])
 
 
-def tune_pid(product, n_cand=384, seed=0):
+def tune_pid(product, n_cand=384, seed=0, actuator_delay=0):
     """Tune a product-specific PID using the registered digital-twin profile."""
-    return tune_pid_for_params(O.product_params(product, 1), n_cand=n_cand, seed=seed)
+    return tune_pid_for_params(O.product_params(product, 1), n_cand=n_cand, seed=seed,
+                               actuator_delay=actuator_delay)
 
 
 class MPC:

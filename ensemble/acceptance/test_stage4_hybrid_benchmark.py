@@ -1,9 +1,13 @@
 import numpy as np
 import pytest
 
+import closed_loop as CL
+import ode_scenarios as Sc
+import plant_equations as O
 from config import N_PARAMS, T_TOTAL
 from hybrid_controller import PIDCNNResidual, RLSAdaptivePID
-from ode_regulators import PID
+from ode_regulators import DB, PID
+from plant_batch import y_from_n
 from tools.checkpoint_provenance import build_manifest, write_manifest
 from tools.scalability_profiles import stage4_profile_registry
 from tools.stage4_hybrid_benchmark import (
@@ -15,6 +19,7 @@ from tools.stage4_hybrid_benchmark import (
     DelayedActuator,
     HybridPID,
     _open_loop_k,
+    _load_base_pid,
     _pid,
     aggregate_records,
     apply_amplitude_and_slew,
@@ -89,6 +94,54 @@ def test_zero_residual_hybrid_is_bitwise_identical_to_pid():
         observation = np.full((1, N_PARAMS), 0.5 + 0.08 * np.sin(tick))
         np.testing.assert_array_equal(hybrid.act(observation, tick), plain.act(observation, tick))
     assert isinstance(hybrid, PIDCNNResidual)
+
+
+def test_zero_and_retuned_oracle_residual_reproduce_their_pid_references():
+    class RetunedPIDOracle:
+        def __init__(self, base_pid, reference_pid):
+            self.base_pid = base_pid
+            self.reference_pid = reference_pid
+
+        def reset(self, batch_size):
+            self.reference_pid.reset(batch_size)
+
+        def correction(self, observations, tick, previous):
+            error = y_from_n(observations)
+            active = np.abs(error) > DB
+            proportional = np.where(
+                active, self.base_pid.kp * error + self.base_pid.kd * (error - self.base_pid.e_prev), 0.0)
+            base_request = np.clip(proportional + self.base_pid.I, -1.0, 1.0)
+            reference_request = self.reference_pid.act(observations, tick)
+            return reference_request - base_request
+
+    profile = stage4_profile_registry()['development']['deadtime_only_final_2']
+    disturbance = Sc.scenario('S1')
+    noise = np.random.default_rng(8091).standard_normal((1, T_TOTAL, N_PARAMS))
+    base_gains, _ = _load_base_pid()
+    retuned_gains = {key: value * 1.15 for key, value in base_gains.items()}
+
+    fixed_pid = _pid(base_gains)
+    retuned_pid = _pid(retuned_gains)
+    zero_hybrid = PIDCNNResidual(_pid(base_gains), ZeroResidual())
+    oracle_base = _pid(base_gains)
+    oracle_hybrid = PIDCNNResidual(oracle_base,
+                                   RetunedPIDOracle(oracle_base, _pid(retuned_gains)))
+    fixed_env = CL.simulate_batch(
+        O.BASE_PRODUCT, disturbance, noise, DelayedActuator(fixed_pid, 2), P=profile['P'])
+    zero_env = CL.simulate_batch(
+        O.BASE_PRODUCT, disturbance, noise, DelayedActuator(zero_hybrid, 2), P=profile['P'])
+    retuned_env = CL.simulate_batch(
+        O.BASE_PRODUCT, disturbance, noise, DelayedActuator(retuned_pid, 2), P=profile['P'])
+    oracle_env = CL.simulate_batch(
+        O.BASE_PRODUCT, disturbance, noise, DelayedActuator(oracle_hybrid, 2), P=profile['P'])
+
+    np.testing.assert_array_equal(zero_env.U, fixed_env.U)
+    np.testing.assert_allclose(oracle_env.U, retuned_env.U, rtol=1e-14, atol=1e-14)
+    fixed_iae = np.abs(fixed_env.Y_TRUE[:, 40:]).sum()
+    retuned_iae = np.abs(retuned_env.Y_TRUE[:, 40:]).sum()
+    oracle_iae = np.abs(oracle_env.Y_TRUE[:, 40:]).sum()
+    assert abs(fixed_iae - retuned_iae) > 1e-8
+    assert (fixed_iae - oracle_iae) / (fixed_iae - retuned_iae) == pytest.approx(1.0)
 
 
 def test_cnn_residual_enforces_local_jacobian_and_amplitude_bounds():
@@ -226,9 +279,15 @@ def test_stage4_registry_keeps_train_validation_final_and_control_disjoint():
     assert registry['development']['deadtime_only_final_2']['actuator_delay_ticks'] == 2
     assert all(profile['synthetic'] for profile in registry['final'].values())
     assert len(registry['train']) == 8
-    assert len(registry['validation']) == 8
+    assert len(registry['validation']) == 16
+    validation_control = [profile for profile in registry['validation'].values()
+                          if profile.get('validation_role') == 'control_candidate']
+    validation_extrapolation = [profile for profile in registry['validation'].values()
+                                if profile.get('validation_role') is None]
+    assert len(validation_control) == 8
+    assert len(validation_extrapolation) == 8
     assert len(registry['final']) == 24
-    assert len(registry['control']) >= 8
+    assert len(registry['control']) == 133
     assert {profile['mechanism'] for profile in registry['final'].values()} == {
         'actuator_deadtime', 'strong_cross_coupling', 'high_actuator_authority'}
     fingerprints = [profile_fingerprint(profile) for profile in registry['final'].values()]
@@ -239,10 +298,13 @@ def test_stage4_registry_keeps_train_validation_final_and_control_disjoint():
     assert not set(fingerprints).intersection(development_fingerprints)
     train_factors = [np.asarray(value) for item in registry['train'].values()
                      for value in item['multipliers'].values()]
-    validation_factors = [np.asarray(value) for item in registry['validation'].values()
+    validation_factors = [np.asarray(value) for item in validation_extrapolation
                           for value in item['multipliers'].values()]
+    control_validation_factors = [np.asarray(value) for item in validation_control
+                                  for value in item['multipliers'].values()]
     assert all(np.all((value >= 0.4) & (value <= 1.8)) for value in train_factors)
     assert all(np.all((value >= 1.8) & (value <= 2.2)) for value in validation_factors)
+    assert all(np.all((value >= 0.9) & (value <= 1.1)) for value in control_validation_factors)
 
 
 def test_profile_fingerprint_changes_with_delay_and_is_repeatable():
@@ -311,11 +373,10 @@ def test_paired_statistics_report_ci_gap_closure_and_unapproved_noninferiority()
     assert difference['mean'] == pytest.approx(-1.195)
     assert difference['ci95'][0] < difference['mean'] < difference['ci95'][1]
     gap = comparison['gap_closure_hybrid_vs_retuned_pid']
-    assert gap['eligible_positive_baseline_gap_pairs'] == 40
-    assert gap['mean'] == pytest.approx(0.2)
-    assert gap['ci95'][0] < gap['mean'] < gap['ci95'][1]
-    assert comparison['control_noninferiority']['IAE']['margin'] is None
-    assert comparison['control_noninferiority']['IAE']['status'].startswith('NOT_EVALUATED')
+    assert gap['eligible_baseline_gap_profile']
+    assert gap['estimate'] == pytest.approx(0.2)
+    assert gap['ci95'] == [None, None]
+    assert comparison['control_noninferiority']['status'] == 'DESCRIPTIVE_ONLY_USE_CLUSTERED_BOOTSTRAP_FOR_H1'
 
 
 def test_paired_statistics_require_matching_seed_and_mark_small_sample():
@@ -333,14 +394,14 @@ def test_paired_statistics_require_matching_seed_and_mark_small_sample():
 
     assert comparison['paired_replicates'] == 0
     assert not comparison['inference_sample_adequate']
-    assert comparison['gap_closure_hybrid_vs_retuned_pid']['mean'] is None
+    assert comparison['gap_closure_hybrid_vs_retuned_pid']['estimate'] is None
 
 
 def test_cluster_bootstrap_counts_profiles_as_independent_units_and_compares_rls_pid():
     records = []
     for profile_index in range(8):
         profile_scale = 1.0 + profile_index * 0.05
-        for replicate in range(5):
+        for replicate in range(40):
             fixed_iae = 10.0 * profile_scale + replicate * 0.01
             for controller, iae in (
                     ('pid_shaft_fixed', fixed_iae),
@@ -363,6 +424,9 @@ def test_cluster_bootstrap_counts_profiles_as_independent_units_and_compares_rls
     assert rls['IAE_ratio_candidate_over_fixed_pid']['estimate'] == pytest.approx(0.9)
     assert cnn['IAE_ratio_candidate_over_fixed_pid']['estimate'] == pytest.approx(0.8)
     assert cnn['gap_closure_candidate_vs_retuned_pid']['estimate'] == pytest.approx(0.4, rel=1e-3)
+    assert cnn['gap_closure_candidate_vs_retuned_pid']['baseline_eligible_profiles'] == 8
+    assert cnn['control_noninferiority']['status'] == 'NONINFERIOR'
+    assert cnn['control_noninferiority']['confirmation_status'].endswith('PENDING')
 
 
 def test_rls_pid_starts_at_base_and_learns_bounded_effectiveness_scale():
@@ -403,6 +467,8 @@ def test_rls_reference_is_repeatable_and_final_split_is_locked():
         run_benchmark(splits=('final',))
     with pytest.raises(ValueError, match='frozen, provenance-tracked residual actor'):
         run_benchmark(splits=('final',), allow_final=True)
+    with pytest.raises(ValueError, match='control outcome set is locked'):
+        run_benchmark(splits=('control',), weights_path='checkpoint.pt')
 
 
 def test_delayed_actuator_reports_command_after_delay_and_slew_to_rls_controller():

@@ -296,7 +296,8 @@ def summarize_spc(k_measured, reference, onset, is_quiet=False):
 def _pid(gains):
     values = ({key: getattr(gains, key) for key in ('kp', 'ki', 'kd')}
               if isinstance(gains, R.PID) else gains)
-    return R.PID(values['kp'], values['ki'], values['kd'], du_limit=SCHEDULE_LIMIT)
+    # The outer DelayedActuator applies slew after delay; do not constrain it twice.
+    return R.PID(values['kp'], values['ki'], values['kd'])
 
 
 def _gains_dict(pid):
@@ -419,16 +420,18 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
                   weights_path=None, calibration_seed=CALIBRATION_SEED,
                   design_seed=DESIGN_SEED, evaluation_seed=EVALUATION_SEED,
                   selected_scenarios=SCENARIOS, residual_actor=None,
-                  allow_final=False):
+                  allow_final=False, allow_control=False):
     """Run paired, report-only profile/scenario evaluations; never trains a CNN."""
     if not eval_replicates or eval_replicates < 1 or pid_candidates < 1:
         raise ValueError('replicates and PID candidates must be positive')
     if any(split not in SPLITS for split in splits) or not splits:
         raise ValueError(f'splits must be a non-empty subset of {SPLITS}')
     if 'final' in splits and not allow_final:
-        raise ValueError('final holdout is locked; pass allow_final=True only after model/config freeze and explicit authorization')
+        raise ValueError('final holdout is locked; explicit author authorization is required')
     if 'final' in splits and residual_actor is None:
         raise ValueError('final holdout requires the frozen, provenance-tracked residual actor')
+    if 'control' in splits and (weights_path or residual_actor is not None) and not allow_control:
+        raise ValueError('control outcome set is locked for checkpoint evaluation until explicit author authorization')
     if any(name not in SCENARIOS for name in selected_scenarios):
         raise ValueError(f'scenarios must be selected from {SCENARIOS}')
 
@@ -449,10 +452,14 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
         name, P = profile['name'], profile['P']
         profile_key = f'{split}/{name}'
         design_pid_seed = int(design_seed + profile_index)
-        retuned_pid = R.tune_pid_for_params(P, n_cand=pid_candidates, seed=design_pid_seed)
+        retuned_pid = R.tune_pid_for_params(
+            P, n_cand=pid_candidates, seed=design_pid_seed,
+            actuator_delay=profile['actuator_delay_ticks'])
         profile_setups[profile_key] = {
             'split': split, 'profile_sha256': profile_fingerprint(profile),
             'actuator_delay_ticks': int(profile['actuator_delay_ticks']),
+            'control_screening_required': bool(profile.get('control_screening_required', False)),
+            'validation_role': profile.get('validation_role'),
             'fixed_pid_source': os.path.relpath(fixed_pid_path, ROOT),
             'retuned_pid_design_seed': design_pid_seed,
             'retuned_pid_candidates': int(pid_candidates),
@@ -490,6 +497,8 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
                     if policy_name not in controllers:
                         records.append({
                             'split': split, 'profile': name, 'profile_sha256': profile_setups[profile_key]['profile_sha256'],
+                            'control_screening_required': profile_setups[profile_key]['control_screening_required'],
+                            'validation_role': profile_setups[profile_key]['validation_role'],
                             'scenario': scenario, 'replicate': replicate, 'seed': seed,
                             'controller': policy_name,
                             'status': ('SKIPPED_NO_CHECKPOINT' if policy_name == 'cnn_frozen_standalone'
@@ -504,6 +513,8 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
                     record = {
                         'split': split, 'profile': name,
                         'profile_sha256': profile_setups[profile_key]['profile_sha256'],
+                        'control_screening_required': profile_setups[profile_key]['control_screening_required'],
+                        'validation_role': profile_setups[profile_key]['validation_role'],
                         'scenario': scenario, 'replicate': replicate, 'seed': seed,
                         'controller': policy_name, 'status': 'evaluated', **result,
                     }
@@ -511,7 +522,7 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
     aggregates = aggregate_records(records)
     return {
         'study': 'Stage 4 report-only transfer benchmark with RLS-adaptive PID and bounded CNN residual',
-        'protocol_version': 2,
+        'protocol_version': 3,
         'splits': list(splits), 'scenarios': list(selected_scenarios),
         'evaluation_replicates': int(eval_replicates),
         'paired_inference': {
@@ -523,8 +534,9 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
             'descriptive_interval': 'two-sided paired Student-t interval per profile; not a cluster-level confirmatory interval',
             'confirmatory_interval': 'two-level paired percentile bootstrap resampling profiles, then seeds within profile',
             'bootstrap_resamples': 2000,
-            'noninferiority_margin': None,
-            'noninferiority_status': 'NOT_EVALUATED_MARGIN_REQUIRES_SUPERVISOR_APPROVAL',
+            'noninferiority_margins_author_locked': {'IAE_ratio': 1.05, 'FA_difference': 0.01,
+                                                     'static_difference_N': 0.005},
+            'noninferiority_status': 'AUTHOR_PREREGISTERED_SUPERVISOR_CONFIRMATION_PENDING',
         },
         'seed_blocks': {'spc_calibration': int(calibration_seed), 'pid_design': int(design_seed),
                         'evaluation': int(evaluation_seed), 'rls_reference': RLS_REFERENCE_SEED,
@@ -570,13 +582,17 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
             'noise_and_true_K': 'raw measured K, raw excursions, true K, and shadow signals are retained separately',
         },
         'relative_acceptance_margins': {
-            'status': 'NOT_APPROVED; no m values or relative PASS status computed',
-            'comparators': 'fixed shaft PID as lower baseline; best profile-matched PID/MPC as performance references',
-            'required_decision': 'supervisor must approve per-metric margins and aggregation before using final split for selection',
+            'status': 'AUTHOR_PREREGISTERED_BEFORE_TRAINING; SUPERVISOR_CONFIRMATION_PENDING',
+            'values': {'IAE_ratio_upper': 1.05, 'FA_difference_upper': 0.01,
+                       'tail_static_difference_upper_N': 0.005},
+            'comparators': 'fixed shaft PID is H1 baseline; retuned PID and MPC are performance references',
+            'inference': 'one-sided 95% two-level paired bootstrap; classify each margin as noninferior, inferior, or inconclusive',
         },
         'holdout_access': {
             'final_requested': 'final' in splits,
             'final_opening_authorized': bool(allow_final and residual_actor is not None),
+            'control_requested': 'control' in splits,
+            'control_opening_authorized': bool(allow_control and residual_actor is not None),
             'final_requires_frozen_actor': True,
             'previously_viewed_stress_profiles_split': 'development',
         },
@@ -653,7 +669,7 @@ def _mean_t_interval(values, confidence=0.95):
 
 
 def paired_comparisons(records):
-    """Summarize per-profile paired comparator deltas without selecting margins."""
+    """Per-profile descriptive paired deltas; confirmatory inference is clustered below."""
     grouped = {}
     for row in records:
         if row.get('status') != 'evaluated':
@@ -668,9 +684,8 @@ def paired_comparisons(records):
             if not any(candidate in controllers for controllers in pairs.values()):
                 continue
             deltas = {metric: [] for metric in PAIRED_METRICS}
-            gap_closure = []
             paired_n = 0
-            gap_eligible = 0
+            fixed_iae, compared_iae, retuned_iae = [], [], []
             for controllers in pairs.values():
                 fixed = controllers.get('pid_shaft_fixed')
                 comparison = controllers.get(candidate)
@@ -680,27 +695,41 @@ def paired_comparisons(records):
                 paired_n += 1
                 for metric in PAIRED_METRICS:
                     deltas[metric].append(float(comparison[metric]) - float(fixed[metric]))
+                fixed_iae.append(float(fixed['IAE']))
+                compared_iae.append(float(comparison['IAE']))
                 if retuned is not None:
-                    denominator = float(fixed['IAE']) - float(retuned['IAE'])
-                    if denominator > 1e-12:
-                        gap_eligible += 1
-                        gap_closure.append((float(fixed['IAE']) - float(comparison['IAE'])) / denominator)
+                    retuned_iae.append(float(retuned['IAE']))
+                else:
+                    retuned_iae.append(np.nan)
 
             difference_stats = {metric: _mean_t_interval(values) for metric, values in deltas.items() if values}
             control = group_key[0] == 'control'
             noninferiority = {
-                metric: {
-                    'margin': None,
-                    'rule': f'upper bound of paired 95% CI for ({candidate} - fixed shaft PID) <= supervisor-approved margin',
-                    'status': 'NOT_EVALUATED_MARGIN_REQUIRES_SUPERVISOR_APPROVAL',
-                }
-                for metric in PAIRED_METRICS
-            } if control else None
+                'status': 'DESCRIPTIVE_ONLY_USE_CLUSTERED_BOOTSTRAP_FOR_H1',
+                'author_margins': {'IAE_ratio': 1.05, 'FA_difference': 0.01, 'static_difference': 0.005},
+                'supervisor_confirmation': 'PENDING',
+            } if control and candidate == 'pid_shaft_cnn_residual' else None
+            fixed_mean = float(np.mean(fixed_iae)) if fixed_iae else None
+            compared_mean = float(np.mean(compared_iae)) if compared_iae else None
+            retuned_values = np.asarray(retuned_iae, dtype=float)
+            has_retuned = bool(paired_n and retuned_values.size == paired_n
+                                and np.isfinite(retuned_values).all())
+            retuned_mean = float(retuned_values.mean()) if has_retuned else None
+            baseline_gap = fixed_mean - retuned_mean if has_retuned and fixed_mean is not None else None
+            baseline_eligible = bool(has_retuned and fixed_mean > 0.0
+                                     and baseline_gap >= 0.10 * fixed_mean)
+            gap_estimate = (((fixed_mean - compared_mean) / baseline_gap)
+                            if baseline_eligible and baseline_gap > 1e-12 else None)
             gap_summary = {
-                **_mean_t_interval(gap_closure),
+                'estimate': gap_estimate,
+                'ci95': [None, None],
+                'paired_seed_bootstrap_ci95_descriptive': [None, None],
                 'formula': f'(IAE_fixed_shaft_PID - IAE_{candidate}) / (IAE_fixed_shaft_PID - IAE_retuned_PID)',
-                'eligible_positive_baseline_gap_pairs': gap_eligible,
-                'status': 'ESTIMATED' if gap_closure else 'UNDEFINED_NO_POSITIVE_PID_RETUNING_GAP',
+                'fixed_pid_mean': fixed_mean, 'candidate_mean': compared_mean,
+                'retuned_pid_mean': retuned_mean, 'baseline_gap': baseline_gap,
+                'eligible_baseline_gap_profile': baseline_eligible,
+                'status': ('DESCRIPTIVE_ESTIMATE_CLUSTER_CI_REQUIRED' if gap_estimate is not None
+                           else 'UNDEFINED_BASELINE_GAP_BELOW_10_PERCENT'),
             }
             row = {
                 'split': group_key[0], 'profile': group_key[1], 'profile_sha256': group_key[2],
@@ -740,12 +769,15 @@ def clustered_paired_comparisons(records, bootstrap_replicates=2000, seed=8_500_
                 if fixed is not None and compared is not None:
                     matched.append((fixed, compared, retuned))
             if matched:
-                key = (profile_key[0], profile_key[3], candidate)
+                fixed = matched[0][0]
+                scope = ('control_outcome' if profile_key[0] == 'control' else
+                         'validation_control' if fixed.get('control_screening_required') else 'standard')
+                key = (profile_key[0], profile_key[3], candidate, scope)
                 by_comparison.setdefault(key, []).append((profile_key, matched))
 
     rng = np.random.default_rng(seed)
     summaries = []
-    for (split, scenario, candidate), clusters in sorted(by_comparison.items()):
+    for (split, scenario, candidate, scope), clusters in sorted(by_comparison.items()):
         profile_data = []
         for profile_key, matched in clusters:
             fixed = np.asarray([pair[0]['IAE'] for pair in matched], dtype=float)
@@ -757,18 +789,32 @@ def clustered_paired_comparisons(records, bootstrap_replicates=2000, seed=8_500_
             }
             profile_data.append({'key': profile_key, 'fixed': fixed, 'compared': compared,
                                  'retuned': retuned, 'differences': differences,
-                                 'paired_replicates': len(fixed)})
+                                 'paired_replicates': len(fixed),
+                                 'control_screening_required': bool(matched[0][0].get('control_screening_required'))})
 
         def summarize(values):
             values = np.asarray(values, dtype=float)
             return {'estimate': float(np.mean(values)),
-                    'ci95': [float(v) for v in np.quantile(values, (0.025, 0.975))]}
+                    'ci95': [float(v) for v in np.quantile(values, (0.025, 0.975))],
+                    'one_sided_95': {'lower': float(np.quantile(values, 0.05)),
+                                     'upper': float(np.quantile(values, 0.95))}}
 
         point_differences = {
             metric: float(np.mean([cluster['differences'][metric].mean() for cluster in profile_data]))
             for metric in PAIRED_METRICS
         }
-        eligible = [cluster for cluster in profile_data if np.isfinite(cluster['retuned']).all()]
+        eligible = []
+        for cluster in profile_data:
+            if not np.isfinite(cluster['retuned']).all():
+                continue
+            paired_gap = cluster['fixed'] - cluster['retuned']
+            if cluster['fixed'].mean() <= 0.0 or paired_gap.mean() < 0.10 * cluster['fixed'].mean():
+                continue
+            profile_rng = np.random.default_rng(seed + len(eligible) + sum(ord(c) for c in cluster['key'][1]))
+            indices = profile_rng.integers(0, len(paired_gap), size=(bootstrap_replicates, len(paired_gap)))
+            gap_lower = float(np.quantile(paired_gap[indices].mean(axis=1), 0.05))
+            if gap_lower > 0.0:
+                eligible.append(cluster)
         point_ratio = (float(np.mean([cluster['compared'].mean() for cluster in profile_data])
                              / np.mean([cluster['fixed'].mean() for cluster in profile_data])))
         if eligible:
@@ -813,28 +859,69 @@ def clustered_paired_comparisons(records, bootstrap_replicates=2000, seed=8_500_
                     boot_gaps.append(float((np.mean(gap_fixed_sample) - np.mean(gap_compared_sample)) / denominator))
 
         difference_stats = {metric: {'estimate': point_differences[metric],
-                                     'ci95': summarize(boot_differences[metric])['ci95']}
+                                     'ci95': summarize(boot_differences[metric])['ci95'],
+                                     'one_sided_95': summarize(boot_differences[metric])['one_sided_95']}
                             for metric in PAIRED_METRICS}
         log_ratio_summary = summarize(boot_log_ratios)
         ratio_ci = [float(np.exp(value)) for value in log_ratio_summary['ci95']]
+        ratio_one_sided = {'lower': float(np.exp(log_ratio_summary['one_sided_95']['lower'])),
+                           'upper': float(np.exp(log_ratio_summary['one_sided_95']['upper']))}
         gap_ci = summarize(boot_gaps)['ci95'] if boot_gaps else [None, None]
+        gap_one_sided = (summarize(boot_gaps)['one_sided_95'] if boot_gaps else
+                         {'lower': None, 'upper': None})
+        adequate = bool(len(profile_data) >= MIN_PROFILE_CLUSTERS
+                        and all(cluster['paired_replicates'] >= MIN_INFERENCE_REPLICATES
+                                for cluster in profile_data))
+        noninferiority = None
+        if scope in ('control_outcome', 'validation_control') and candidate == 'pid_shaft_cnn_residual':
+            margins = {'IAE_ratio': 1.05, 'FA_difference': 0.01, 'static_difference': 0.005}
+            applicable_margins = (margins if scenario in ('S1', 'S2', 'S3')
+                                  else {'FA_difference': margins['FA_difference']})
+            if not adequate:
+                decisions = {name: 'INCONCLUSIVE_INSUFFICIENT_CLUSTERS_OR_SEEDS' for name in margins}
+            else:
+                bounds = {'IAE_ratio': ratio_one_sided,
+                          'FA_difference': difference_stats['FA']['one_sided_95'],
+                          'static_difference': difference_stats['static']['one_sided_95']}
+                decisions = {name: 'NOT_APPLICABLE_S4' for name in margins
+                             if scenario == 'S4' and name != 'FA_difference'}
+                for name, margin in applicable_margins.items():
+                    lower, upper = bounds[name]['lower'], bounds[name]['upper']
+                    if upper <= margin:
+                        decisions[name] = 'NONINFERIOR'
+                    elif lower > margin:
+                        decisions[name] = 'INFERIOR'
+                    else:
+                        decisions[name] = 'INCONCLUSIVE'
+            applied_decisions = [decisions[name] for name in applicable_margins]
+            status = ('NONINFERIOR' if all(value == 'NONINFERIOR' for value in applied_decisions) else
+                      'INFERIOR' if any(value == 'INFERIOR' for value in applied_decisions) else
+                      'INCONCLUSIVE')
+            noninferiority = {'status': status, 'metrics': decisions, 'margins': margins,
+                              'scope': scope, 'scenario': scenario,
+                              'applicable_metrics': list(applicable_margins),
+                              'confirmation_status': 'AUTHOR_PREREGISTERED_SUPERVISOR_CONFIRMATION_PENDING'}
         summaries.append({
-            'split': split, 'scenario': scenario, 'candidate_controller': candidate,
+            'split': split, 'scope': scope, 'scenario': scenario, 'candidate_controller': candidate,
             'profile_clusters': len(profile_data),
             'paired_replicates_total': int(sum(len(cluster['fixed']) for cluster in profile_data)),
-            'cluster_inference_adequate': bool(len(profile_data) >= MIN_PROFILE_CLUSTERS),
+            'cluster_inference_adequate': adequate,
             'bootstrap_replicates': int(bootstrap_replicates),
             'method': 'two-level paired percentile bootstrap: resample profile clusters, then seeds within profile',
             'paired_differences_candidate_minus_fixed_pid': difference_stats,
             'IAE_ratio_candidate_over_fixed_pid': {
                 'estimate': point_ratio, 'ci95': ratio_ci,
+                'one_sided_95': ratio_one_sided,
                 'point_estimate': 'ratio of equal-profile-weighted mean IAE; CI bootstraps its logarithm',
             },
             'gap_closure_candidate_vs_retuned_pid': {
-                'estimate': point_gap, 'ci95': gap_ci,
+                'estimate': point_gap, 'ci95': gap_ci, 'one_sided_95': gap_one_sided,
                 'formula': '(mean IAE_fixed - mean IAE_candidate) / (mean IAE_fixed - mean IAE_retuned)',
-                'status': 'ESTIMATED' if point_gap is not None and boot_gaps else 'UNDEFINED_NO_POSITIVE_BASELINE_GAP',
+                'baseline_eligible_profiles': len(eligible),
+                'eligibility': 'PID-only gap >= 10% of fixed PID IAE and within-profile paired seed-bootstrap lower 95% bound > 0',
+                'status': 'ESTIMATED' if point_gap is not None and boot_gaps else 'UNDEFINED_NO_ELIGIBLE_BASELINE_GAP',
             },
+            'control_noninferiority': noninferiority,
         })
     return summaries
 
