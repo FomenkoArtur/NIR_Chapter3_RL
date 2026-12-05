@@ -1,5 +1,7 @@
 # Stage 4 preregistration — AUTHOR-FROZEN BEFORE TRAINING
 
+> A1 amendment and outcome are documented separately in [`PREREGISTRATION_A1.md`](PREREGISTRATION_A1.md) and [`STAGE4_A1_RESULT.md`](STAGE4_A1_RESULT.md). They are author-authored, supervisor approval is pending, and A1 validation selection did not open the independent control/final sets or alter the H1-then-H2 confirmatory rule below.
+
 **Статус:** зафиксировано автором до обучения; подтверждение научного руководителя ожидается. Это авторский preregistration, не заявление об одобрении руководителем или кафедрой. **Дата фиксации:** 2026-12-05. Содержательные изменения после начала обучения запрещены, кроме исправления ошибки реализации с полным журналом; изменение гипотезы/критерия требует новой версии до доступа к затрагиваемому результату.
 
 - Научный руководитель: подтверждение ожидается.

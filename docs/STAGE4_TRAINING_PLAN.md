@@ -73,3 +73,13 @@ Development selection score: среднее `log(IAE_RLS / IAE_fixed_PID)` на 
 6. ОСТАНОВИТЬСЯ. Не открывать CNN/hybrid outcome на независимых `control` или `final` наборах и не запускать confirmatory evaluation до отдельного подтверждения автора. PID-only baseline screen не является открытием CNN outcome.
 
 **Текущий стоп:** Package 3 train/validation завершён, preregistration зафиксирована автором, согласование руководителя ожидается. Независимые control/final CNN outcomes закрыты до отдельного подтверждения автора.
+
+## A1 amendment и результат (05.12.2026)
+
+После H2 capacity-диагностики был зафиксирован авторский DRAFT `PREREGISTRATION_A1.md` (SHA-256 `8508f33ac988ba2b3c27eb344f08691b8f782b5e399bcd3a91695e165da65e7d`; commit `59833ce817569940e693ff3933b7884da0bdf266`). В нём разрешён один дополнительный `channel_cnn` run с imitation-start, потому что command-difference oracle проходил `q_min` на validation-extrapolation, но не на train; подтверждение руководителя ожидается.
+
+- A1: seed `9100004`, 20 PPO updates, 64 env, 177,920 transitions; train-only PID-difference distillation на восьми train profiles и S1–S4, 3 шума/profile-scenario, 20 supervised epochs. `12.37%` targets упёрлись в cap residual `0.10`.
+- Stability gate пройден во всех четырёх checkpoint points, однако H2 validation не прошёл ни на одном: median gap closure updates 5/10/15/20 = `−0.153/−0.112/−0.105/−0.142`. S1/S3 closure отрицателен на каждом update; validation cluster-bootstrap нижние границы по S1/S3 также ниже нуля.
+- PPO return за 20 updates изменился `−26.96→−17.55`, но H2 от этого не прошёл. Post-hoc train-only audit median S1–S3 = `−0.176/−0.226/+0.027/−0.020` по тем же updates (один audit seed/profile-scenario, diagnostics only).
+- A1 не дал validation-qualified candidate. H1/control не открывался, final не открывался, production `controller_rl.pt` не менялся. Все четыре checkpoint остаются локальными ignored `.pt`; ни один не выбирается/не продвигается.
+- Полные таблицы и кривые: [`STAGE4_A1_RESULT.md`](STAGE4_A1_RESULT.md), `diagnostics/stage4_a1_train_validation.json`, `diagnostics/stage4_a1_train_audit.json`. Следующий шаг — не дополнительное обучение, а Package 4 safety API/roadmap; confirmatory control/final остаются locked.

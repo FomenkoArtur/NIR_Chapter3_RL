@@ -15,6 +15,8 @@ python -m pip install -r requirements.txt
 
 `hw.py` автоматически выбирает CUDA/XPU или CPU. По умолчанию используется `auto`; можно явно задать `$env:NIR_DEVICE = 'cpu'` или `$env:NIR_DEVICE = 'cuda'`. Для CUDA установите подходящую сборку PyTorch для своей системы до установки зависимостей.
 
+Для точного воспроизведения текущего Windows/CPU тестового окружения (Python 3.13.5, PyTorch 2.15.0+cpu) используйте `python -m pip install -r requirements-lock-cpu.txt`. Этот lock CPU-only и не является CUDA-совместимым; CUDA wheel нужно выбирать отдельно, CUDA runtime в проекте не проверялся.
+
 ## Запуск GUI
 
 ```powershell
@@ -28,13 +30,15 @@ python run_gui.py
 ## Как читать графики
 
 - `K(t)` — динамический суперкритерий МАИ; зелёная полоса `[0,47; 0,53]` — неизменный допуск. Приёмка `tools/validate_k.py` разделяет истинный `K` процесса и измеренный `K`; noisy S4 считает эпизод нарушением при хотя бы одном raw-выходе за полосу и требует верхнюю одностороннюю 95%-ю Wilson-границу не выше 5%. Текущие raw измерения этот gate не проходят из-за гауссового шума датчика; см. фактические доли и CI в `docs/DEFENSE_READINESS.md`.
-- `uᵢ(t)` и `Nᵢ(t)` показывают только CNN/RL. `K(t)` и физический `x(t)` сравнивают PID, MPC и CNN/RL; разомкнутый ОУ показывается отдельно как справочный результат.
+- `uᵢ(t)` и `Nᵢ(t)` показывают только CNN/RL. `K(t)` и физический `x(t)` сравнивают четыре режима: PID с вала без перенастройки, PID для выбранного изделия, MPC для выбранного изделия и CNN/RL; разомкнутый ОУ показывается отдельно как справочный результат.
 - На физическом графике сравнивайте измеренный `x(t)` с заданием `x*(t)` и коридором `x*(t) ± h(t)`. Выход за коридор — нарушение допуска; смотрите, возвращается ли показатель в полосу без большого перерегулирования и постоянного остатка.
 - Вертикальная фиолетовая линия отмечает смену изделия; надпись показывает старое и новое изделие. Это модель непрерывной переналадки, а не холодный рестарт или эксперимент на реальном оборудовании.
-- В таблице проверяйте `Ts`, `IAE`, долю активности/выходов и отдельно проценты снижения IAE CNN/RL относительно PID и MPC. Для формальной оценки используйте `tools.validate_graphs`, а не только визуальное впечатление.
+- В таблице проверяйте `Ts`, `IAE`, долю активности/выходов и отдельно проценты снижения IAE CNN/RL относительно matched PID и MPC. Диагностическое закрытие разрыва `fixed PID → retuned PID` для одного прогона не является acceptance. Для формальной оценки используйте `tools.validate_graphs`, а не только визуальное впечатление.
 - Веса МАИ в таблице параметров приведены для `t=0`, начала закалки, конца нагрева/чистового точения и чистового фрезерования; рядом показаны `CR` исходных матриц Саати. Вкладка `Обобщённый Найквист det(I+L)` строит MIMO-обход; отдельная вкладка `Михайлов` строит характеристический годограф полной локальной замкнутой дискретной модели после билинейного преобразования. Все частотные статусы относятся к локальной frozen-time линеаризации и не гарантируют глобальную устойчивость нелинейного объекта.
 
 Чтобы продемонстрировать перенос одного и того же RL-регулятора при смене изделия, загрузите checkpoint, включите «Смена изделия в этом прогоне», выберите другое изделие и установите такт перехода. Текущий production checkpoint не проходит formal acceptance; это будет видно по метрикам и остаётся ограничением результата.
+
+Сценарий `S5` моделирует рост теплопотерь печи и помечен в GUI как **report-only**. Он не входит в официальный S1–S4 gate. Подробный визуальный чек-лист находится во вкладке «Как читать графики» и в [`docs/GRAPH_READING_GUIDE.md`](docs/GRAPH_READING_GUIDE.md).
 
 ## Проверки и приёмка S1–S4
 
@@ -43,17 +47,17 @@ $env:NIR_DEVICE = 'cpu' # замените на 'auto' на машине с GPU
 python -m pip check
 python -m pytest -q
 python check_gui.py
-python tools\validate_k.py --noise-seeds 1000 --switch-seeds 100 --seed 62000 --noise-scale 1.0 --weights controller_rl.pt --output diagnostics\k_acceptance.json
-python tools\validate_graphs.py --no-png --keys shaft,flange,housing,axis,new --scen S1,S2,S3,S4 --weights controller_rl.pt
-# Команда ниже требует локально созданный candidate-файл; он не хранится в Git.
-python tools\validate_graphs.py --no-png --keys shaft,flange,housing,axis,new --scen S1,S2,S3,S4 --weights controller_rl_step4_cv_candidate.pt
-python tools\evaluate_scalability.py --weights controller_rl.pt --seeds 20261206,20261207,20261208 --candidates 384 --no-frequency --output diagnostics\scalability_production_final.json
-python tools\evaluate_scalability.py --weights controller_rl_step4_cv_candidate.pt --seeds 20261206,20261207,20261208 --candidates 384 --no-frequency --output diagnostics\scalability_step4_cv_candidate_verified.json
+python tools\diagnose_stage4_h2.py --summary-existing
+python tools\evaluate_stage4_a1_train.py --render-existing
 ```
 
-`tools.validate_k.py` и `tools.validate_graphs.py` возвращают exit code `1` при gate FAIL; production и исторические standalone candidates имеют задокументированные FAIL, а новый residual candidate ещё не оценивался на независимых control/final наборах. Не заменяйте ими production weights до отдельного разрешения и полной приёмки. Тесты кода проверяют реализацию, но не доказывают качество регулятора, калибровку цифровой модели или выполнение CUDA на GPU.
+`tools.validate_k.py` и `tools.validate_graphs.py` возвращают exit code `1` при gate FAIL; production и исторические standalone candidates имеют задокументированные FAIL. A1 imitation-start candidate также **не прошёл validation H2**, поэтому ни один candidate не продвигается в production. Не заменяйте production weights до отдельного разрешения и полной приёмки. Тесты кода проверяют реализацию, но не доказывают качество регулятора, калибровку цифровой модели или выполнение CUDA на GPU.
 Повторная проверка `controller_rl_step4_cv_candidate.pt` от 04.12.2026 подтвердила FAIL S1–S4 и локальной устойчивости; подробные числа и raw-K шумовой reference приведены в [`docs/SCALABILITY_EXPERIMENT.md`](docs/SCALABILITY_EXPERIMENT.md). Raw-K event gate даёт 751/1000 выходов даже у безрегуляторного reference, поэтому его результат остаётся отдельной официальной диагностикой и не будет подменён EWMA.
 Результаты SPC/modal/LQI: [`docs/STAGE1_2_SPC_MODAL_REPORT.md`](docs/STAGE1_2_SPC_MODAL_REPORT.md) и [`docs/STAGE3_FEASIBILITY_REPORT.md`](docs/STAGE3_FEASIBILITY_REPORT.md); LQI feasibility завершилась FAIL, EWMA остаётся report-only. Stage 4 preregistration автора закреплена tag `prereg-final`; подтверждение научного руководителя ожидается.
 Команду `validate_graphs.py` для `controller_rl_step4_cv_candidate.pt` выполняйте, только если отдельный candidate-файл создан локально; этот файл игнорируется Git и не является production checkpoint.
 
-Stage 4 train/validation завершён: три residual-архитектуры обучались только на train и выбирались на validation; выбранный локальный candidate и его hash, incomplete run, отрицательный validation gap и stability metrics описаны в [`docs/STAGE4_TRAINING_PLAN.md`](docs/STAGE4_TRAINING_PLAN.md) и [`docs/DEFENSE_READINESS.md`](docs/DEFENSE_READINESS.md). Выбранные веса не являются принятым controller и не заменяют `controller_rl.pt`. Independent control/final CNN outcomes не открывались; для их запуска требуется отдельное подтверждение автора. Полный baseline-only результат по mismatch профилям — [`docs/STAGE4_HYBRID_BENCHMARK.md`](docs/STAGE4_HYBRID_BENCHMARK.md).
+Последний A1 run (`seed=9100004`, 20 PPO updates после supervised PID-difference warm start) завершился без validation-qualified candidate: stability gate пройден, H2 validation — FAIL на всех updates. Train audit median gap closure по updates `5/10/15/20` равен `−0.176/−0.226/+0.027/−0.020`. Полные результаты: [`docs/STAGE4_A1_RESULT.md`](docs/STAGE4_A1_RESULT.md), [`docs/STAGE4_TRAINING_PLAN.md`](docs/STAGE4_TRAINING_PLAN.md) и [`docs/DEFENSE_READINESS.md`](docs/DEFENSE_READINESS.md). Independent control/final CNN outcomes не открывались; production `controller_rl.pt` не изменялся.
+
+Оффлайн replay записанных normalized `N[8]` измерений: `python tools\replay_log.py --input .\logs\recorded.csv --output .\logs\replay.csv`. Входной CSV должен существовать, а output path — быть новым; этот скрипт не подключается к оборудованию. См. [`docs/REAL_EQUIPMENT_ROADMAP.md`](docs/REAL_EQUIPMENT_ROADMAP.md); готовность к реальному оборудованию не заявляется.
+
+Сверка технических требований записки с кодом, статусом и проверяемыми доказательствами: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).

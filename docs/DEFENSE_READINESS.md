@@ -4,7 +4,20 @@
 
 **Итог:** программные тесты и GUI проходят; приемочные критерии для текущего RL-регулятора не пройдены. Проект нельзя представлять как завершенную и проверенную на реальном производстве систему.
 
-## Stage 4: baseline-only подготовка до CNN (05.12.2026)
+## Актуальное состояние после A1 (05.12.2026)
+
+- Последняя проверка ПО на CPU: `pytest` — `303 passed, 1 xfailed`; offscreen `check_gui.py` — 11 вкладок, сценарий S5/report-only и таблица PID/MPC/RL проверены; `pip check` и `git diff --check` чистые. На физическом GPU CUDA не проверялась.
+- Исправлена несогласованность масштаба внешнего residual evaluator: он теперь использует `RESIDUAL_MAX · tanh(actor)` перед `alpha`, как PPO rollout. Предыдущий H2 отчёт с `DU_MAX` масштабом заменён диагностикой с сохранёнными code/checkpoint SHA-256.
+- Bounded command-difference oracle дал eligible median gap closure `0.1232` на train и `0.3554` на validation-extrapolation. Это конкретная проверка `u_retuned − u_fixed` с residual caps, а не глобальная оценка достижимости.
+- Зафиксирован авторский DRAFT A1 amendment SHA-256 `8508f33ac988ba2b3c27eb344f08691b8f782b5e399bcd3a91695e165da65e7d`; руководитель не подтверждал критерии.
+- Выполнен один A1 run `channel_cnn`, seed `9100004`, 20 PPO updates, 64 env, после PID-difference supervised warm start. Локальный stability gate прошёл на четырёх checkpoint points, но validation H2 провален на всех updates; ни один checkpoint не выбран. Train median closure по updates 5/10/15/20: `−0.176/−0.226/+0.027/−0.020`; PPO reward trace повысился `−26.96→−17.55`, но H2 от этого не прошёл.
+- A1 target clipping составил `12.37%`. Validation family closure на update 20: S1 `−0.142`, S2 `+0.085`, S3 `−0.533`; lower one-sided 95% cluster-bootstrap границы S1/S2/S3 все отрицательны. Это отрицательный результат, не PASS.
+- Control/final CNN outcomes не читались и не открывались; `controller_rl.pt` не менялся. A1 checkpoints остаются локальными/игнорируемыми и не являются production весами.
+- Отчёты: [`STAGE4_H2_DIAGNOSTIC.md`](STAGE4_H2_DIAGNOSTIC.md), [`STAGE4_A1_RESULT.md`](STAGE4_A1_RESULT.md), `diagnostics/stage4_a1_train_validation.json`, `diagnostics/stage4_a1_train_audit.json`.
+- `controller_api.py`, `tools/replay_log.py` и R0–R4 roadmap реализованы как offline/research interface; ни готовность к real equipment, ни safety certification не заявляются. EWMA fallback остаётся opt-in/report-only.
+- Требования из записки и уточнений автора сведены в [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md), включая отрицательные, частичные и не проверенные результаты.
+
+## Историческая Stage 4 baseline-only подготовка до CNN (05.12.2026)
 
 - Software verification on CPU: `pytest` — `283 passed, 1 xfailed`; `check_gui.py` проверил 10 вкладок; `pip check` и `git diff --check` прошли. CUDA на физическом GPU не проверялась.
 
@@ -248,7 +261,7 @@ Production `controller_rl.pt`: `tools/validate_graphs.py --no-png --keys shaft,f
 | `controller_rl_u_prev_100.pt` | Отдельный экспериментальный checkpoint | S4 проходит, S1–S3 и frozen-time частотные gates — FAIL. |
 | Остальные checkpoints | Иные кандидаты/снимки обучения | Для каждого нет подтверждённой полной таблицы S1–S4 + частотных результатов в доступном актуальном протоколе; считаются неоценёнными, не приписывать им PASS. |
 
-Итоговый технический отчёт — этот файл. `AUDIT.md`, `WORK_REPORT.md` и `GRAPH_MEMO.md` сохранены как архивные записи; в них добавлены предупреждения/ссылки, чтобы старые состояния не использовались как текущие инструкции. Перед удалением чекпойнтов или перестройкой ZIP необходим отдельный выбор сохраняемых экспериментальных результатов.
+Итоговый технический отчёт — этот файл. Исторические `AUDIT.md`, `WORK_REPORT.md` и `GRAPH_MEMO.md` перемещены в `docs/archive/`; короткие redirect-страницы сохранены на прежних путях для обратных ссылок. `docs/work.md` оставлен как вход `split_docs.py`. Перед удалением checkpoint-файлов или перестройкой ZIP нужен отдельный выбор сохраняемых экспериментальных результатов.
 
 ## Предыдущие проверки, выполненные 27.11.2026
 

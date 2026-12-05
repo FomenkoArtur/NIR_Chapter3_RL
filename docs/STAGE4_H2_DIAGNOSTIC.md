@@ -72,3 +72,7 @@ Validation gap взят только из заранее сохранённых 
 Недозавершённый `channel_cnn` run seed `9100003` с 5 updates засчитан как использованная 3-я попытка. Новых обучений этот анализ не выполнял.
 Если bounded command-difference oracle проходит H2, следующий возможный шаг — только после фиксации протокольной поправки A1 (причина, метод imitation-start, дата и commit hash). Если он не проходит, фиксируется провал этого oracle при caps; универсальная недостижимость не заявляется.
 Final/control остаются закрытыми до отдельного подтверждения и замороженного кандидата, прошедшего validation.
+
+## Последующее решение A1
+
+После выравнивания residual action scale с PPO был разрешён один авторский A1 imitation-start run; он не изменил caps и не открыл control/final. A1 stability прошёл, но H2 validation остался отрицательным на всех четырёх checkpoint points, поэтому кандидата нет; train-only gap curve и family bootstrap приведены в [`STAGE4_A1_RESULT.md`](STAGE4_A1_RESULT.md). Результат A1 не является H1 или confirmatory H2 acceptance.
