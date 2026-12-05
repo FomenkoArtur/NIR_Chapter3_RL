@@ -7,6 +7,7 @@ from tools.sweep_stage4_oracle_caps import (
     _cluster_bootstrap,
     _effective_oracle_gains,
     _pid_closed_loop_matrix,
+    _radii,
     _small_gain_product,
     _select_limit,
 )
@@ -52,6 +53,16 @@ def test_active_pid_matrix_contains_expected_integral_hold_mode():
     matrix = _pid_closed_loop_matrix(A, B, C, _gains(0.0))
     assert matrix.shape == (1 + 2 * N_PARAMS, 1 + 2 * N_PARAMS)
     assert np.max(np.abs(np.linalg.eigvals(matrix))) == 1.0
+
+
+def test_output_radius_reports_hidden_unstable_internal_mode_separately():
+    A = np.array([[1.1]])
+    B = np.zeros((1, N_PARAMS))
+    C = np.zeros((N_PARAMS, 1))
+    radii = _radii(A, B, C, _gains(0.0))
+    assert radii['output'] == 0.0
+    assert radii['internal'] == pytest.approx(1.1)
+    assert radii['internal_status'] == 'unstable'
 
 
 def test_small_gain_product_scales_with_projected_oracle_difference():

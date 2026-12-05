@@ -110,7 +110,8 @@ def _radii(A, B, C, gains):
     output[:, :A.shape[0]] = C
     modes = classify_state_modes(matrix, output)
     return {'full': float(modes['full_radius']), 'output': float(modes['output_radius']),
-            'internal': float(modes['internal_radius'])}
+            'internal': float(modes['internal_radius']),
+            'output_status': modes['output_status'], 'internal_status': modes['internal_status']}
 
 
 def _small_gain_product(A, B, C, fixed_gains, retuned_gains, projection_scale):
@@ -171,9 +172,15 @@ def _stability_sweep(profiles, fixed_gains, tuned_gains):
                     'rho_pid_full': pid_radii['full'], 'rho_hybrid_full': hybrid_radii['full'],
                     'rho_pid_internal': pid_radii['internal'],
                     'rho_hybrid_internal': hybrid_radii['internal'],
+                    'rho_pid_output_status': pid_radii['output_status'],
+                    'rho_hybrid_output_status': hybrid_radii['output_status'],
+                    'rho_pid_internal_status': pid_radii['internal_status'],
+                    'rho_hybrid_internal_status': hybrid_radii['internal_status'],
                     'rho_allowance': RHO_ALLOWANCE,
                     'rho_pass': bool(hybrid_radii['output']
-                                     <= pid_radii['output'] + RHO_ALLOWANCE),
+                                     <= pid_radii['output'] + RHO_ALLOWANCE
+                                     and hybrid_radii['internal_status'] != 'unstable'),
+                    'internal_modes_safe': hybrid_radii['internal_status'] != 'unstable',
                     'small_gain_base_sensitivity_norm': sensitivity,
                     'small_gain_residual_norm': residual_norm,
                     'small_gain_product': small_gain_product,

@@ -6,7 +6,7 @@ import numpy as np
 import plant_equations as O
 from config import N_PARAMS, T_TOTAL, WINDOW
 from config_rl import RL
-from freq_analysis import FEATURE_PER_Y
+from freq_analysis import FEATURE_PER_Y, classify_state_modes
 from tools.linearize_network import linearize as linearize_actor
 from rl_core_ode import hybrid_local_gain_scale
 
@@ -86,6 +86,15 @@ def _small_gain_product(A, B, C, taps, kp, ki, kd, residual_scale):
     return sensitivity_norm, residual_norm, sensitivity_norm * residual_norm
 
 
+def _mode_radii(matrix, output_matrix):
+    modes = classify_state_modes(matrix, output_matrix)
+    return {
+        'full': modes['full_radius'], 'output': modes['output_radius'],
+        'internal': modes['internal_radius'], 'full_status': modes['full_status'],
+        'output_status': modes['output_status'], 'internal_status': modes['internal_status'],
+    }
+
+
 def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 70, 85, 100),
                              alpha=None, residual_max=None, local_gain_limit=None,
                              apply_local_gain_limit=None):
@@ -124,19 +133,30 @@ def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 7
     cases = []
     for product, tick, A, B, C in _FROZEN_CASE_CACHE[cache_key]:
         branch_rows = []
+        output_matrix = np.zeros((N_PARAMS, A.shape[0] + 2 * N_PARAMS + (WINDOW - 1) * N_PARAMS))
+        output_matrix[:, :A.shape[0]] = C
         for active, branch in ((True, 'active'), (False, 'point')):
             base = hybrid_closed_loop_matrix(A, B, C, np.zeros_like(taps), kp, ki, kd,
                                               alpha * residual_max, active_pid=active)
             hybrid = hybrid_closed_loop_matrix(A, B, C, taps, kp, ki, kd,
                                                 alpha * residual_max, active_pid=active)
-            rho_base = float(np.max(np.abs(np.linalg.eigvals(base))))
-            rho_hybrid = float(np.max(np.abs(np.linalg.eigvals(hybrid))))
+            base_modes = _mode_radii(base, output_matrix)
+            hybrid_modes = _mode_radii(hybrid, output_matrix)
+            rho_base, rho_hybrid = base_modes['output'], hybrid_modes['output']
             row = {
                 'product': product, 'tick': tick, 'branch': branch,
                 'rho_pid': rho_base, 'rho_hybrid': rho_hybrid,
+                'rho_pid_full': base_modes['full'], 'rho_hybrid_full': hybrid_modes['full'],
+                'rho_pid_internal': base_modes['internal'], 'rho_hybrid_internal': hybrid_modes['internal'],
+                'rho_pid_output_status': base_modes['output_status'],
+                'rho_hybrid_output_status': hybrid_modes['output_status'],
+                'rho_pid_internal_status': base_modes['internal_status'],
+                'rho_hybrid_internal_status': hybrid_modes['internal_status'],
                 'local_gain_projection_scale': projected_local_gain,
                 'rho_allowance': RHO_ALLOWANCE,
-                'rho_pass': bool(rho_hybrid <= rho_base + RHO_ALLOWANCE),
+                'rho_pass': bool(rho_hybrid <= rho_base + RHO_ALLOWANCE
+                                 and hybrid_modes['internal_status'] != 'unstable'),
+                'internal_modes_safe': hybrid_modes['internal_status'] != 'unstable',
                 'rho_0p999_reference_only': bool(rho_hybrid < 0.999),
             }
             cases.append(row)

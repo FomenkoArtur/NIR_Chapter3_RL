@@ -8,6 +8,7 @@ from config import N_PARAMS
 from config_rl import RL
 from rl_core_ode import ActorCritic, PPO
 from tools.stage4_hybrid_stability import (
+    _mode_radii,
     _small_gain_product,
     analyze_hybrid_stability,
     hybrid_closed_loop_matrix,
@@ -84,6 +85,17 @@ def test_zero_initialized_actor_meets_relative_frozen_time_stability_gate():
     assert result['combined_pass']
     assert result['maximum_rho_increase'] == pytest.approx(0.0, abs=1e-12)
     assert result['maximum_small_gain_product'] == 0.0
+    assert all(case['rho_hybrid_internal_status'] != 'unstable'
+               for case in result['cases'])
+
+
+def test_hybrid_stability_separates_hidden_internal_instability_from_output_radius():
+    state = np.diag([0.8, 1.1])
+    output = np.array([[1.0, 0.0]])
+    radii = _mode_radii(state, output)
+    assert radii['output'] == pytest.approx(0.8)
+    assert radii['internal'] == pytest.approx(1.1)
+    assert radii['internal_status'] == 'unstable'
 
 
 def test_training_collector_marks_partial_seed_incomplete(tmp_path):

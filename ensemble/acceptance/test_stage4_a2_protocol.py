@@ -49,3 +49,4 @@ def test_a2_seed_blocks_are_disjoint_and_train_budget_is_predeclared():
     assert a2.A2_PPO_UPDATES == 20
     assert a2.A2_EVALUATION_EVERY == 5
     assert a2.A2_IMITATION_EPOCHS == 20
+    assert a2.A2_VALIDATION_REPLICATES == 40

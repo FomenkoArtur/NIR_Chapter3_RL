@@ -61,8 +61,8 @@ A2_IMITATION_BATCH = 4096
 A2_IMITATION_LR = 1e-3
 A2_PPO_UPDATES = 20
 A2_EVALUATION_EVERY = 5
-A2_VALIDATION_REPLICATES = 20
-A2_VALIDATION_SCREEN = os.path.join(ROOT, 'diagnostics', 'stage4_a2_validation_pid_screen.json')
+A2_VALIDATION_REPLICATES = 40
+A2_VALIDATION_SCREEN = os.path.join(ROOT, 'diagnostics', 'stage4_a2_validation_pid_screen_frozen.json')
 A2_PROTOCOL = os.path.join(ROOT, 'docs', 'PREREGISTRATION_A2.md')
 A2_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_training_result.json')
 A2_HOLDOUT_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a2_control_final.json')
@@ -109,11 +109,14 @@ def _load_frozen_protocol(expected_commit=None):
         protocol = stream.read()
     protocol_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     code_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], cwd=ROOT, text=True).strip()
-    if protocol_commit not in subprocess.check_output(
-            ['git', 'tag', '--points-at', protocol_commit], cwd=ROOT, text=True).splitlines():
-        raise RuntimeError('the frozen A2 protocol commit must be tagged before training')
+    tags = subprocess.check_output(
+        ['git', 'tag', '--points-at', protocol_commit], cwd=ROOT, text=True).splitlines()
+    if 'prereg-A2' not in tags:
+        raise RuntimeError('the frozen A2 protocol commit must carry the prereg-A2 tag before training')
     if f'CODE_COMMIT: {code_commit}' not in protocol:
         raise RuntimeError('A2 protocol must bind to the exact parent code commit before training')
+    if f'VALIDATION_SCREEN_SHA256: {_sha256(A2_VALIDATION_SCREEN)}' not in protocol:
+        raise RuntimeError('A2 protocol must bind to the exact frozen PID-only screen before training')
     if expected_commit and expected_commit != protocol_commit:
         raise RuntimeError(f'expected A2 protocol commit {expected_commit} but current HEAD is {protocol_commit}')
     with open(A2_VALIDATION_SCREEN, encoding='utf-8') as stream:
@@ -122,10 +125,12 @@ def _load_frozen_protocol(expected_commit=None):
         raise ValueError('A2 PID screen must not load or evaluate any CNN checkpoint')
     if screen.get('a2_protocol_variant') != A2_ID:
         raise ValueError('A2 PID screen does not match the frozen A2 protocol')
+    if screen.get('git_commit') != code_commit:
+        raise ValueError('frozen A2 PID screen was not generated from the A2 code commit')
     if int(screen.get('a2_validation_profile_count', 0)) != 16:
         raise ValueError('frozen A2 screen must cover exactly 16 fresh validation profiles')
     if int(screen.get('replicates_per_profile_scenario', 0)) != A2_VALIDATION_REPLICATES:
-        raise ValueError('frozen A2 screen must use exactly 20 paired seeds per profile/scenario')
+        raise ValueError('frozen A2 screen must use exactly 40 paired seeds per profile/scenario')
     return protocol, screen, code_commit, protocol_commit
 
 
@@ -176,6 +181,32 @@ def _frozen_validation_groups(screen):
     for part in parts[1:]:
         combined = _cat_eps(combined, part)
     return combined, groups, baseline, profiles, expected_hashes
+
+
+def preflight_a2_validation_screen():
+    if not os.path.isfile(A2_VALIDATION_SCREEN):
+        raise FileNotFoundError(f'frozen A2 validation screen not found: {A2_VALIDATION_SCREEN}')
+    with open(A2_VALIDATION_SCREEN, encoding='utf-8') as stream:
+        screen = json.load(stream)
+    if screen.get('cnn_weights_loaded') or screen.get('cnn_outcomes_evaluated'):
+        raise ValueError('A2 PID screen must not load or evaluate any CNN checkpoint')
+    if screen.get('a2_protocol_variant') != A2_ID:
+        raise ValueError('A2 PID screen does not match the A2 protocol variant')
+    if screen.get('evaluation_class') != 'PREREGISTERED_BASELINE_SCREEN':
+        raise ValueError('A2 validation reference must meet the predeclared 40-seed minimum')
+    episode, groups, baseline, profiles, fingerprints = _frozen_validation_groups(screen)
+    if len(profiles) != 16 or len(groups) != 16 * len(EVALUATION_SCENARIOS):
+        raise ValueError('A2 preflight expects 16 profile clusters across S1-S4')
+    expected_episodes = 16 * len(EVALUATION_SCENARIOS) * A2_VALIDATION_REPLICATES
+    if episode['D'].shape[0] != expected_episodes:
+        raise ValueError('A2 validation episode count differs from the frozen design')
+    expected_baselines = expected_episodes * 2
+    if len(baseline) != expected_baselines:
+        raise ValueError('A2 screen must contain fixed and retuned PID records for every paired seed')
+    return {'profile_count': len(profiles), 'profile_fingerprints': fingerprints,
+            'groups': len(groups), 'paired_seeds_per_group': A2_VALIDATION_REPLICATES,
+            'validation_episodes': expected_episodes, 'baseline_records': len(baseline),
+            'cnn_weights_loaded': False, 'holdouts_opened': False}
 
 
 def _cluster_closure(groups, scenario, evaluations, baseline, seed):
@@ -557,12 +588,21 @@ def train_a2(expected_commit=None, output_report=A2_REPORT,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--expected-commit', required=True,
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--preflight', action='store_true',
+                      help='validate only the frozen 40-seed PID screen; never train or open holdouts')
+    mode.add_argument('--expected-commit',
                         help='must match the current A2 protocol commit; its parent is the frozen code commit')
     parser.add_argument('--output-report', default=A2_REPORT)
     parser.add_argument('--checkpoint-dir', default=A2_CHECKPOINT_DIR)
     parser.add_argument('--selected-weights', default=A2_SELECTED_WEIGHTS)
     args = parser.parse_args()
+    if args.preflight:
+        result = preflight_a2_validation_screen()
+        print(f"profiles={result['profile_count']}; groups={result['groups']}; "
+              f"episodes={result['validation_episodes']}; baseline_records={result['baseline_records']}; "
+              'cnn_loaded=False; holdouts=False')
+        return 0
     report = train_a2(args.expected_commit, args.output_report,
                       args.checkpoint_dir, args.selected_weights)
     print(f"runs={report['runs_completed']}; validation_H2={report['a2_h2_passed_on_validation']}; "
