@@ -97,7 +97,7 @@ def test_pid_only_screen_is_deterministic_and_does_not_evaluate_cnn():
 
     assert first['cnn_weights_loaded'] is False
     assert first['cnn_outcomes_evaluated'] is False
-    assert len(first['profiles']) == 8
+    assert len(first['profiles']) == 64
     assert [row['profile_sha256'] for row in first['profiles']] == [
         row['profile_sha256'] for row in second['profiles']]
     assert [row['per_scenario']['S1']['fixed_pid_means'] for row in first['profiles']] == [

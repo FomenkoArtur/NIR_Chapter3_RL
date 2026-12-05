@@ -25,7 +25,7 @@ def test_frozen_stage4_registry_has_unique_predeclared_split_profiles():
 
     assert set(first) == {'train', 'validation', 'development', 'final', 'control'}
     assert len(first['train']) == 8
-    assert len(first['validation']) == 16
+    assert len(first['validation']) == 72
     assert len(first['final']) == 24
     assert len(first['control']) == 133
     assert [profile_fingerprint(item) for item in first['final'].values()] == [
@@ -43,7 +43,7 @@ def test_frozen_stage4_registry_has_unique_predeclared_split_profiles():
     assert all(profile['split'] == split for split, profiles in first.items()
                for profile in profiles.values())
     assert sum(profile.get('control_screening_required', False)
-               for profile in first['validation'].values()) == 8
+               for profile in first['validation'].values()) == 64
     assert all(profile['actuator_lag_ticks'] == 0.0 and profile['sensor_model'] is None
                for profile in first['train'].values())
     assert all(profile['actuator_lag_ticks'] == 0.0 and profile['sensor_model'] is None

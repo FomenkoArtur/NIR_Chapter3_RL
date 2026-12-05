@@ -795,6 +795,13 @@ def clustered_paired_comparisons(records, bootstrap_replicates=2000, seed=8_500_
                 fixed, compared = controllers.get('pid_shaft_fixed'), controllers.get(candidate)
                 retuned = controllers.get('pid_profile_retuned')
                 if fixed is not None and compared is not None:
+                    control_case = bool(fixed.get('control_case_eligible'))
+                    control_profile = bool(fixed.get('control_profile_selected'))
+                    if fixed.get('control_screening_required'):
+                        if profile_key[3] in ('S1', 'S3') and not control_case:
+                            continue
+                        if profile_key[3] not in ('S1', 'S3') and not control_profile:
+                            continue
                     matched.append((fixed, compared, retuned))
             if matched:
                 fixed = matched[0][0]
@@ -903,7 +910,7 @@ def clustered_paired_comparisons(records, bootstrap_replicates=2000, seed=8_500_
         noninferiority = None
         if scope in ('control_outcome', 'validation_control') and candidate == 'pid_shaft_cnn_residual':
             margins = {'IAE_ratio': 1.05, 'FA_difference': 0.01, 'static_difference': 0.005}
-            applicable_margins = (margins if scenario in ('S1', 'S2', 'S3')
+            applicable_margins = (margins if scenario in ('S1', 'S3')
                                   else {'FA_difference': margins['FA_difference']})
             if not adequate:
                 decisions = {name: 'INCONCLUSIVE_INSUFFICIENT_CLUSTERS_OR_SEEDS' for name in margins}

@@ -5,9 +5,10 @@ import closed_loop as CL
 import ode_scenarios as Sc
 import plant_equations as O
 from config import N_PARAMS, T_TOTAL
-from hybrid_controller import PIDCNNResidual, RLSAdaptivePID
+from hybrid_controller import PIDCNNResidual, RLSAdaptivePID, zero_initialize_residual_head
 from ode_regulators import DB, PID
 from plant_batch import y_from_n
+from rl_core_ode import ActorCritic, ChannelNet, LightweightResidualCNN, SharedWindowMLP
 from tools.checkpoint_provenance import build_manifest, write_manifest
 from tools.scalability_profiles import stage4_profile_registry
 from tools.stage4_hybrid_benchmark import (
@@ -142,6 +143,56 @@ def test_zero_and_retuned_oracle_residual_reproduce_their_pid_references():
     oracle_iae = np.abs(oracle_env.Y_TRUE[:, 40:]).sum()
     assert abs(fixed_iae - retuned_iae) > 1e-8
     assert (fixed_iae - oracle_iae) / (fixed_iae - retuned_iae) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize('arch, expected_type', [
+    ({'variant': 'channel_cnn', 'c1': 16, 'c2': 16, 'c3': 16,
+      'k1': 3, 'k2': 3, 'k3': 3, 'norm': 'none', 'pool': 4, 'skip': 4, 'fc': 32,
+      'head': 'residual', 'use_u_prev': False}, ChannelNet),
+    ({'variant': 'shared_mlp', 'hidden': 32, 'skip': 4, 'head': 'residual'}, SharedWindowMLP),
+    ({'variant': 'light_residual_cnn', 'channels': 8, 'kernel': 3, 'hidden': 32,
+      'skip': 4, 'head': 'residual'}, LightweightResidualCNN),
+])
+def test_all_residual_architectures_have_zero_output_at_initialization(arch, expected_type):
+    import torch
+
+    actor_critic = ActorCritic(arch, hybrid=True)
+    assert isinstance(actor_critic.actor, expected_type)
+    zero_initialize_residual_head(actor_critic.actor)
+    x = torch.randn(4, N_PARAMS, 32)
+    extra = torch.zeros(4, 0)
+    out = actor_critic.actor(x, extra)
+    assert torch.count_nonzero(out) == 0
+    assert actor_critic.hybrid
+
+
+def test_zero_residual_rlenv_matches_fixed_pid_after_same_slew_limiter():
+    import torch
+
+    import rl_env as E
+
+    P = O.product_params(O.BASE_PRODUCT, 1)
+    D = np.zeros((1, T_TOTAL, N_PARAMS))
+    noise = np.random.default_rng(5501).standard_normal((1, T_TOTAL, N_PARAMS))
+    episode = E.to_device(E._episode(P, D, np.zeros((1, N_PARAMS), bool), noise,
+                                    np.ones(1), ['quiet']), torch.device('cpu'))
+    hybrid_env = E.RLEnv(torch.device('cpu'), reward=False, hybrid=True)
+    fixed_env = E.RLEnv(torch.device('cpu'), reward=False, hybrid=False)
+    hybrid_env.reset(episode)
+    fixed_env.reset(episode)
+    fixed_pid = E.PIDBaseline()
+    fixed_pid.reset(fixed_env)
+
+    for tick in range(24):
+        residual = torch.zeros((1, N_PARAMS), dtype=hybrid_env.dt)
+        hybrid_env.step(residual)
+        target = fixed_pid.act(fixed_env)
+        previous = fixed_env.u_last
+        applied = torch.clamp(previous + torch.clamp(target - previous, -1.0, 1.0), -1.0, 1.0)
+        fixed_env.step(applied)
+        torch.testing.assert_close(hybrid_env.u_last, fixed_env.u_last, rtol=0.0, atol=1e-12)
+        torch.testing.assert_close(hybrid_env.N[:, tick + 1], fixed_env.N[:, tick + 1],
+                                   rtol=0.0, atol=1e-12)
 
 
 def test_cnn_residual_enforces_local_jacobian_and_amplitude_bounds():
@@ -279,12 +330,12 @@ def test_stage4_registry_keeps_train_validation_final_and_control_disjoint():
     assert registry['development']['deadtime_only_final_2']['actuator_delay_ticks'] == 2
     assert all(profile['synthetic'] for profile in registry['final'].values())
     assert len(registry['train']) == 8
-    assert len(registry['validation']) == 16
+    assert len(registry['validation']) == 72
     validation_control = [profile for profile in registry['validation'].values()
                           if profile.get('validation_role') == 'control_candidate']
     validation_extrapolation = [profile for profile in registry['validation'].values()
                                 if profile.get('validation_role') is None]
-    assert len(validation_control) == 8
+    assert len(validation_control) == 64
     assert len(validation_extrapolation) == 8
     assert len(registry['final']) == 24
     assert len(registry['control']) == 133

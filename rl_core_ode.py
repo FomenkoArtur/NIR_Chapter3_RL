@@ -66,20 +66,103 @@ class ChannelNet(nn.Module):
         return out.reshape(b, N_PARAMS)
 
 
+class SharedWindowMLP(nn.Module):
+    """Parameter-shared per-channel MLP over the same fixed observation window."""
+
+    def __init__(self, hp, extra_dim_=0, emb=8):
+        super().__init__()
+        self.skip = max(int(hp.get('skip', 4)), 2)
+        hidden = int(hp.get('hidden', 64))
+        self.emb = nn.Embedding(N_PARAMS, emb)
+        self.fc1 = nn.Linear(WINDOW + emb + extra_dim_, hidden)
+        self.fc_mid = nn.Linear(hidden, hidden)
+        self.fc2 = nn.Linear(hidden, 1)
+        self.lin = nn.Linear(self.skip, 1, bias=False)
+        self.relu = nn.ReLU()
+
+    def forward(self, x, extra, u_prev=None):
+        batch = x.shape[0]
+        rows = x.reshape(batch * N_PARAMS, WINDOW)
+        parts = [rows, self.emb.weight.repeat(batch, 1)]
+        if extra.shape[1]:
+            parts.append(extra.repeat_interleave(N_PARAMS, dim=0))
+        hidden = self.relu(self.fc1(torch.cat(parts, dim=1)))
+        hidden = hidden + self.relu(self.fc_mid(hidden))
+        out = self.fc2(hidden) + self.lin(rows[:, -self.skip:])
+        return out.reshape(batch, N_PARAMS)
+
+
+class LightweightResidualCNN(nn.Module):
+    """Small per-channel CNN with a residual temporal block and linear bypass."""
+
+    def __init__(self, hp, extra_dim_=0, emb=8):
+        super().__init__()
+        channels = int(hp.get('channels', 16))
+        kernel = int(hp.get('kernel', 3))
+        self.skip = max(int(hp.get('skip', 4)), 2)
+        self.conv1 = nn.Conv1d(1, channels, kernel, padding=kernel // 2)
+        self.conv2 = nn.Conv1d(channels, channels, kernel, padding=kernel // 2)
+        self.pool = nn.AdaptiveAvgPool1d(4)
+        self.emb = nn.Embedding(N_PARAMS, emb)
+        self.fc1 = nn.Linear(4 * channels + emb + extra_dim_, int(hp.get('hidden', 64)))
+        self.fc2 = nn.Linear(int(hp.get('hidden', 64)), 1)
+        self.lin = nn.Linear(self.skip, 1, bias=False)
+        self.relu = nn.ReLU()
+
+    def forward(self, x, extra, u_prev=None):
+        batch = x.shape[0]
+        rows = x.reshape(batch * N_PARAMS, 1, WINDOW)
+        first = self.relu(self.conv1(rows))
+        hidden = self.relu(self.conv2(first) + first)
+        pooled = self.pool(hidden).flatten(1)
+        parts = [pooled, self.emb.weight.repeat(batch, 1)]
+        if extra.shape[1]:
+            parts.append(extra.repeat_interleave(N_PARAMS, dim=0))
+        out = self.fc2(self.relu(self.fc1(torch.cat(parts, dim=1))))
+        out = out + self.lin(rows[:, 0, -self.skip:])
+        return out.reshape(batch, N_PARAMS)
+
+
+def _build_channel_network(hp, extra_dim):
+    variant = hp.get('variant', 'channel_cnn')
+    if variant == 'channel_cnn':
+        return ChannelNet(hp, extra_dim, use_u_prev=bool(hp.get('use_u_prev', False)))
+    if variant == 'shared_mlp':
+        return SharedWindowMLP(hp, extra_dim)
+    if variant == 'light_residual_cnn':
+        return LightweightResidualCNN(hp, extra_dim)
+    raise ValueError(f'unknown channel network variant: {variant!r}')
+
+
 class ActorCritic(nn.Module):
     """Channel-wise actor and privileged channel-wise critic."""
 
-    def __init__(self, hp):
+    def __init__(self, hp, hybrid=False):
         super().__init__()
-        self.hp, self.head, self.per_ch = dict(hp), hp['head'], True
+        self.hp, self.head, self.per_ch = dict(hp), hp.get('head', 'delta'), True
+        self.hybrid = bool(hybrid)
         self.use_u_prev = bool(hp.get('use_u_prev', False))
+        actor_hp = dict(hp)
+        if self.hybrid:
+            actor_hp['use_u_prev'] = False
+        critic_hp = dict(hp)
+        critic_hp['use_u_prev'] = False
         self.priv_critic = RL['PPO']['PRIV_CRITIC']
-        self.actor = ChannelNet(hp, 0, use_u_prev=self.use_u_prev)
-        self.critic = ChannelNet(hp, (PRIV_DIM if self.priv_critic else 0) + N_PARAMS)
-        nn.init.zeros_(self.actor.lin.weight)
-        self.log_std = nn.Parameter(torch.full((N_PARAMS,), float(RL['PPO']['LOG_STD_INIT'])))
-        nn.init.orthogonal_(self.actor.fc2.weight, 0.01)
-        nn.init.zeros_(self.actor.fc2.bias)
+        self.actor = _build_channel_network(actor_hp, 0)
+        self.critic = _build_channel_network(
+            critic_hp, (PRIV_DIM if self.priv_critic else 0) + N_PARAMS)
+        self.log_std = nn.Parameter(torch.full(
+            (N_PARAMS,), float(RL['HYBRID']['LOG_STD_INIT'] if self.hybrid
+                               else RL['PPO']['LOG_STD_INIT'])))
+        if self.hybrid:
+            nn.init.zeros_(self.actor.fc2.weight)
+            if self.actor.fc2.bias is not None:
+                nn.init.zeros_(self.actor.fc2.bias)
+            nn.init.zeros_(self.actor.lin.weight)
+        else:
+            nn.init.zeros_(self.actor.lin.weight)
+            nn.init.orthogonal_(self.actor.fc2.weight, 0.01)
+            nn.init.zeros_(self.actor.fc2.bias)
 
     def value(self, x, extra, priv, ul):
         z = torch.cat([priv, ul], dim=1) if self.priv_critic else ul
@@ -144,8 +227,9 @@ class RLPolicy:
     """Deterministic actor wrapper for evaluation on a device."""
     need_pid = False
 
-    def __init__(self, ac, feat=None):
+    def __init__(self, ac, feat=None, hybrid=None):
         self.ac, self.head, self.feat = ac.eval(), ac.head, feat or RL['FEAT']
+        self.hybrid = ac.hybrid if hybrid is None else bool(hybrid)
 
     def reset(self, env):
         pass
@@ -153,6 +237,8 @@ class RLPolicy:
     def act(self, env):
         raw = self.ac.actor(env.window(self.feat), env.extra(),
                             env.u_last.float() if self.ac.use_u_prev else None)
+        if self.hybrid:
+            return RL['HYBRID']['RESIDUAL_MAX'] * torch.tanh(raw.to(env.dt))
         return command(self.head, raw.to(env.dt), env.u_last)
 
 
@@ -238,14 +324,15 @@ def rl_evaluate(policy, ep, dev):
 class PPO:
     """PPO trainer; rollout physics and sensor normalization remain on the selected device."""
 
-    def __init__(self, arch, train_hp, dev, seed, log=print):
+    def __init__(self, arch, train_hp, dev, seed, log=print, hybrid=False):
         self.dev, self.cfg, self.log = dev, RL['PPO'], log
+        self.hybrid = bool(hybrid)
         torch.manual_seed(seed)
         self.rng = np.random.RandomState(seed)
-        self.ac = ActorCritic(arch).to(dev)
+        self.ac = ActorCritic(arch, hybrid=self.hybrid).to(dev)
         self.head, self.feat = arch['head'], RL['FEAT']
         self.n_env = int(self.cfg['N_ENVS'].get(dev.type, 64))
-        self.env = RLEnv(dev, reward=True)
+        self.env = RLEnv(dev, reward=True, hybrid=self.hybrid)
         self.cuda = dev.type == 'cuda'
         lr0 = float(train_hp['LR'])
         self.params = list(self.ac.parameters())
@@ -280,6 +367,8 @@ class PPO:
         self.graph, self.iter, self.vf_warmup = None, 0, 0
 
     def _imitate_teacher(self):
+        if self.hybrid:
+            raise RuntimeError('teacher imitation is not enabled for residual-PID candidates')
         cfg, dev, h = RL['IMIT'], self.dev, RL['HEAD']
         env = RLEnv(dev, reward=False)
         xs, us, ys = [], [], []
@@ -341,7 +430,9 @@ class PPO:
             self.raw[t], self.ulb[t] = raw, ul
             self.logp[t] = gauss_logp(raw, mu, ac.log_std)
             self.val[t] = ac.value(x, e, p, ul)
-            self.rew[t] = env.step(command(self.head, raw.to(env.dt), env.u_last))
+            action = (RL['HYBRID']['RESIDUAL_MAX'] * torch.tanh(raw.to(env.dt))
+                      if self.hybrid else command(self.head, raw.to(env.dt), env.u_last))
+            self.rew[t] = env.step(action)
         last = ac.value(env.window(self.feat), env.extra(), env.priv(), env.u_last.float())
         advantage = torch.zeros_like(self.val[0])
         for t in reversed(range(N_STEPS)):
@@ -367,8 +458,11 @@ class PPO:
         vf = ((self.ac.value(x, e, p, ul) - ret) ** 2).mean()
         ent = (self.ac.log_std + 0.5 * (LOG2PI + 1.0)).sum()
         loss = self.pg_coef * pg + c['VF_COEF'] * vf - c['ENT_COEF'] * ent
-        teacher_prev = ul if self.ac.use_u_prev else None
-        bc = (((RL['HEAD']['DU_MAX'] * torch.tanh(mu) - teacher_du(x, teacher_prev)) / 0.02) ** 2).mean()
+        if self.hybrid:
+            bc = torch.zeros((), device=self.dev)
+        else:
+            teacher_prev = ul if self.ac.use_u_prev else None
+            bc = (((RL['HEAD']['DU_MAX'] * torch.tanh(mu) - teacher_du(x, teacher_prev)) / 0.02) ** 2).mean()
         loss = loss + self.bc_coef * bc
         self.opt.zero_grad(set_to_none=True)
         loss.backward()

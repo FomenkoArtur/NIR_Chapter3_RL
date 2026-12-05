@@ -44,17 +44,24 @@ def _load_actor(path):
         return ctrl.feat, ctrl.ac, 'rl_control.load_controller'
 
 
-def linearize(ac, window):
+def linearize(ac, window, output_scale=None, deadzone=None):
     """Return full-window and previous-command Jacobians for active and point branches."""
-    dtype = next(ac.parameters()).dtype
-    extra = torch.zeros((1, 0), dtype=dtype)
-    x = torch.zeros((1, N, int(window)), dtype=dtype, requires_grad=True)
-    u_prev = (torch.zeros((1, N), dtype=dtype, requires_grad=True)
+    parameter = next(ac.parameters())
+    dtype, device = parameter.dtype, parameter.device
+    output_scale = float(R.RL['HEAD']['DU_MAX'] if output_scale is None else output_scale)
+    deadzone = float(R.RL['HEAD']['DEADZONE_DU'] if deadzone is None else deadzone)
+    if not np.isfinite(output_scale) or output_scale <= 0.0:
+        raise ValueError('output_scale must be finite and positive')
+    if not np.isfinite(deadzone) or deadzone < 0.0:
+        raise ValueError('deadzone must be finite and non-negative')
+    extra = torch.zeros((1, 0), dtype=dtype, device=device)
+    x = torch.zeros((1, N, int(window)), dtype=dtype, device=device, requires_grad=True)
+    u_prev = (torch.zeros((1, N), dtype=dtype, device=device, requires_grad=True)
               if ac.use_u_prev else None)
     ac.eval()
     raw = ac.actor(x, extra, u_prev)
-    du = float(R.RL['HEAD']['DU_MAX']) * torch.tanh(raw)
-    applied_du = R.soft_deadzone(du, float(R.RL['HEAD']['DEADZONE_DU']))
+    du = output_scale * torch.tanh(raw)
+    applied_du = R.soft_deadzone(du, deadzone)
     fir = np.zeros((N, int(window)), dtype=float)
     fir_at_point = np.zeros_like(fir)
     last = np.zeros((N, N), dtype=float)
@@ -76,7 +83,7 @@ def linearize(ac, window):
     arrays = (fir, fir_at_point, last, u_prev_active, u_prev_at_point)
     if not all(np.isfinite(value).all() for value in arrays):
         raise ValueError('Линеаризация сети содержит NaN/Inf')
-    active = (du.detach().abs() > float(R.RL['HEAD']['DEADZONE_DU']))[0].cpu().numpy()
+    active = (du.detach().abs() > deadzone)[0].cpu().numpy()
     base_du = applied_du.detach()[0].cpu().numpy()
     return fir, last, base_du, active, fir_at_point, u_prev_active, u_prev_at_point
 

@@ -87,6 +87,13 @@ RL = {
         'DU_MAX': 1.0,
         'DEADZONE_DU': 0.003,
     },
+    'HYBRID': {
+        'ALPHA': 0.25,
+        'RESIDUAL_MAX': 0.10,
+        'RESIDUAL_PENALTY': 0.1,
+        'ACTUATOR_DU_MAX': 1.0,
+        'LOG_STD_INIT': -2.0,
+    },
     'METRIC': {
         'W_IAE': 1.0, 'W_TS': 3.0, 'W_OS': 5.0, 'W_EN': 0.5, 'W_FA': 2.0,
         'W_ZE': 10.0, 'OS_FROM': 10, 'W_ST': 60.0, 'W_FAC': 40.0, 'ST_TAIL': 20,

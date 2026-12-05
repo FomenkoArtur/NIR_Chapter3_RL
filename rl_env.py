@@ -251,10 +251,12 @@ def make_suites(dev, which=('nominal', 'dr', 'ood', 'critical')):
 class RLEnv:
     """Batched differentiable-device environment for the physical ODE and sensors."""
 
-    def __init__(self, dev, reward=True, **_):
+    def __init__(self, dev, reward=True, hybrid=False, **_):
         self.dev, self.dt, self.reward_on = dev, _dt(dev), reward
+        self.hybrid = bool(hybrid)
         self.nom = {k: torch.as_tensor(v, dtype=self.dt, device=dev)
                     for k, v in O.product_params(O.BASE_PRODUCT, 1).items()}
+        self.base_pid = PIDBaseline() if self.hybrid else None
 
     def reset(self, ep):
         self.ep = ep
@@ -262,6 +264,8 @@ class RLEnv:
                              xp=torch, dev=self.dev, dt=self.dt)
         self.B, self.N = self.pb.B, self.pb.N
         self.u_last = torch.zeros((self.B, N_PARAMS), dtype=self.dt, device=self.dev)
+        if self.base_pid is not None:
+            self.base_pid.reset(self)
 
     @property
     def t(self):
@@ -288,13 +292,28 @@ class RLEnv:
         return (torch.stack(cols, dim=1) * 2.0).float()
 
     def step(self, u):
-        u = u.to(self.dt)
-        du = u - self.u_last
-        self.u_last = u
-        self.pb.step(u)
-        return self._reward_channel(u, du) if self.reward_on else None
+        action = u.to(self.dt)
+        residual = None
+        if self.hybrid:
+            h = RL['HYBRID']
+            residual = torch.clamp(action, -h['RESIDUAL_MAX'], h['RESIDUAL_MAX'])
+            requested = torch.clamp(self.base_pid.act(self) + h['ALPHA'] * residual, -1.0, 1.0)
+            previous = self.u_last
+            applied = torch.clamp(
+                previous + torch.clamp(requested - previous,
+                                       -h['ACTUATOR_DU_MAX'], h['ACTUATOR_DU_MAX']),
+                -1.0, 1.0)
+            du = applied - previous
+            self.u_last = applied
+            self.pb.step(applied)
+        else:
+            applied = action
+            du = applied - self.u_last
+            self.u_last = applied
+            self.pb.step(applied)
+        return self._reward_channel(applied, du, residual) if self.reward_on else None
 
-    def _reward_channel(self, u, du):
+    def _reward_channel(self, u, du, residual=None):
         c, ep, dt = RL['REWARD_CH'], self.ep, self.dt
         true_error = self.pb.Y_TRUE[:, self.pb.t]
         process_error = 0.5 * torch.tanh(true_error / (2.0 * S_MIN))
@@ -311,6 +330,9 @@ class RLEnv:
                   * torch.relu(u.abs() - c['FA_THR']) / 0.05
                   -c['STATIC'] * true_error.abs() * static_tail
                   -c['U'] * u ** 2 - c['DU'] * (du / 0.5) ** 2)
+        if residual is not None:
+            h = RL['HYBRID']
+            reward = reward - h['RESIDUAL_PENALTY'] * (residual / h['RESIDUAL_MAX']) ** 2
         return (reward / c.get('SCALE', 1.0)).float()
 
 
@@ -354,13 +376,20 @@ class PIDBaseline:
 
 
 @torch.no_grad()
-def run_policy(policy, ep, dev):
-    env = RLEnv(dev, reward=False)
+def run_policy(policy, ep, dev, return_true=False):
+    hybrid = bool(getattr(policy, 'hybrid', False))
+    env = RLEnv(dev, reward=False, hybrid=hybrid)
     env.reset(ep)
     policy.reset(env)
     U = torch.zeros((env.B, T_TOTAL, N_PARAMS), dtype=env.dt, device=dev)
-    for t in range(N_STEPS):
-        U[:, t] = policy.act(env)
-        env.step(U[:, t])
-    U[:, -1] = policy.act(env)
-    return env.E, U, env.N
+    if hybrid:
+        for t in range(T_TOTAL):
+            env.step(policy.act(env))
+            U[:, t] = env.u_last
+    else:
+        for t in range(N_STEPS):
+            U[:, t] = policy.act(env)
+            env.step(U[:, t])
+        U[:, -1] = policy.act(env)
+    result = (env.E, U, env.N)
+    return (*result, env.pb.Y_TRUE) if return_true else result

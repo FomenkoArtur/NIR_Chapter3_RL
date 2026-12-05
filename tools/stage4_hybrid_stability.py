@@ -1,0 +1,141 @@
+"""Frozen-time local stability screen for a PID plus bounded residual actor."""
+from __future__ import annotations
+
+import numpy as np
+
+import plant_equations as O
+from config import N_PARAMS, T_TOTAL, WINDOW
+from freq_analysis import FEATURE_PER_Y
+from tools.linearize_network import linearize as linearize_actor
+
+RHO_ALLOWANCE = 0.005
+SMALL_GAIN_LIMIT = 0.5
+FREQUENCY_POINTS = 256
+_FROZEN_CASE_CACHE = {}
+
+
+def hybrid_closed_loop_matrix(A, B, C, taps, kp, ki, kd, residual_scale,
+                              active_pid=True):
+    """Augment plant, PID integrator/derivative memory, and full CNN window state."""
+    A, B, C = (np.asarray(value, dtype=float) for value in (A, B, C))
+    taps = np.asarray(taps, dtype=float)
+    kp, ki, kd = (np.asarray(value, dtype=float).reshape(N_PARAMS) for value in (kp, ki, kd))
+    if (A.ndim != 2 or A.shape[0] != A.shape[1] or B.shape != (A.shape[0], N_PARAMS)
+            or C.shape != (N_PARAMS, A.shape[0]) or taps.shape != (N_PARAMS, WINDOW)
+            or not all(np.isfinite(value).all() for value in (A, B, C, taps, kp, ki, kd))
+            or not np.isfinite(residual_scale) or residual_scale < 0.0):
+        raise ValueError('incompatible/non-finite frozen model or residual FIR')
+    n, m, history = A.shape[0], N_PARAMS, WINDOW - 1
+    index_pid_integral = slice(n, n + m)
+    index_error_previous = slice(n + m, n + 2 * m)
+    index_history = slice(n + 2 * m, n + 2 * m + history * m)
+    state_size = n + 2 * m + history * m
+    matrix = np.zeros((state_size, state_size), dtype=float)
+
+    active_scale = 1.0 if active_pid else 0.0
+    kp_d = kp * active_scale
+    ki_d = ki * active_scale
+    kd_d = kd * active_scale
+    residual_taps = taps * (float(residual_scale) * FEATURE_PER_Y)
+    current_gain = kp_d + kd_d + residual_taps[:, -1]
+    matrix[:n, :n] = A + B @ np.diag(current_gain) @ C
+    matrix[:n, index_pid_integral] = B
+    matrix[:n, index_error_previous] = B @ np.diag(-kd_d)
+    for tap in range(history):
+        history_state = slice(index_history.start + tap * m, index_history.start + (tap + 1) * m)
+        matrix[:n, history_state] = B @ np.diag(residual_taps[:, tap])
+
+    matrix[index_pid_integral, :n] = np.diag(ki_d) @ C
+    matrix[index_pid_integral, index_pid_integral] = np.eye(m)
+    matrix[index_error_previous, :n] = C
+    for tap in range(history - 1):
+        current = slice(index_history.start + tap * m, index_history.start + (tap + 1) * m)
+        following = slice(index_history.start + (tap + 1) * m, index_history.start + (tap + 2) * m)
+        matrix[current, following] = np.eye(m)
+    newest = slice(index_history.start + (history - 1) * m, index_history.stop)
+    matrix[newest, :n] = C
+    return matrix
+
+
+def _small_gain_product(A, B, C, taps, kp, ki, kd, residual_scale):
+    frequencies = np.geomspace(1e-4, np.pi - 1e-4, FREQUENCY_POINTS)
+    z = np.exp(1j * frequencies)
+    z_inverse = 1.0 / z
+    eye = np.eye(A.shape[0])
+    plant = np.empty((frequencies.size, N_PARAMS, N_PARAMS), dtype=complex)
+    for index, value in enumerate(z):
+        plant[index] = C @ np.linalg.solve(value * eye - A, B)
+
+    gains = []
+    for value in z_inverse:
+        controller = np.diag(kp + kd * (1.0 - value) + ki / (1.0 - value))
+        loop = plant[len(gains)] @ controller
+        try:
+            gains.append(np.linalg.solve(np.eye(N_PARAMS) + loop, plant[len(gains)]))
+        except np.linalg.LinAlgError:
+            return float('inf'), float('inf'), float('inf')
+    sensitivity_norm = max(float(np.linalg.svd(value, compute_uv=False)[0]) for value in gains)
+
+    delays = np.arange(WINDOW)
+    taps_delay_order = np.asarray(taps, dtype=float)[:, ::-1]
+    fir = np.exp(-1j * frequencies[:, None] * delays[None, :]) @ taps_delay_order.T
+    residual_norm = max(float(np.linalg.svd(np.diag(row * residual_scale * FEATURE_PER_Y),
+                                             compute_uv=False)[0]) for row in fir)
+    return sensitivity_norm, residual_norm, sensitivity_norm * residual_norm
+
+
+def analyze_hybrid_stability(actor, fixed_pid_gains, products=None, ticks=(40, 70, 85, 100),
+                             alpha=0.25, residual_max=0.10):
+    """Report active/point branch radii and small-gain reserve for frozen nominal plants."""
+    products = tuple(O.PRODUCTS) if products is None else tuple(products)
+    taps, _, _, _, _, _, _ = linearize_actor(
+        actor, WINDOW, output_scale=1.0, deadzone=0.0)
+    kp, ki, kd = (np.asarray(fixed_pid_gains[key], dtype=float) for key in ('kp', 'ki', 'kd'))
+    cache_key = (products, tuple(int(tick) for tick in ticks))
+    if cache_key not in _FROZEN_CASE_CACHE:
+        frozen = []
+        for product in products:
+            params = O.product_params(product, 1)
+            nominal, states = O.nominal_program(params, T_TOTAL, states=True)
+            band = O.band(nominal)
+            for tick in ticks:
+                A, B, C = O.linearize(params, tick, states[0, tick], band[0, tick])
+                frozen.append((product, int(tick), A, B, C))
+        _FROZEN_CASE_CACHE[cache_key] = tuple(frozen)
+    cases = []
+    for product, tick, A, B, C in _FROZEN_CASE_CACHE[cache_key]:
+        branch_rows = []
+        for active, branch in ((True, 'active'), (False, 'point')):
+            base = hybrid_closed_loop_matrix(A, B, C, np.zeros_like(taps), kp, ki, kd,
+                                              alpha * residual_max, active_pid=active)
+            hybrid = hybrid_closed_loop_matrix(A, B, C, taps, kp, ki, kd,
+                                                alpha * residual_max, active_pid=active)
+            rho_base = float(np.max(np.abs(np.linalg.eigvals(base))))
+            rho_hybrid = float(np.max(np.abs(np.linalg.eigvals(hybrid))))
+            row = {
+                'product': product, 'tick': tick, 'branch': branch,
+                'rho_pid': rho_base, 'rho_hybrid': rho_hybrid,
+                'rho_allowance': RHO_ALLOWANCE,
+                'rho_pass': bool(rho_hybrid <= rho_base + RHO_ALLOWANCE),
+                'rho_0p999_reference_only': bool(rho_hybrid < 0.999),
+            }
+            cases.append(row)
+            branch_rows.append(row)
+        sensitivity, residual, product_gain = _small_gain_product(
+            A, B, C, taps, kp, ki, kd, alpha * residual_max)
+        for row in branch_rows:
+            row['small_gain_base_sensitivity_norm'] = sensitivity
+            row['small_gain_residual_norm'] = residual
+            row['small_gain_product'] = product_gain
+            row['small_gain_limit'] = SMALL_GAIN_LIMIT
+            row['small_gain_pass'] = bool(product_gain <= SMALL_GAIN_LIMIT)
+    return {
+        'case_count': len(cases),
+        'rho_margin_pass': all(item['rho_pass'] for item in cases),
+        'small_gain_pass': all(item['small_gain_pass'] for item in cases),
+        'combined_pass': all(item['rho_pass'] and item['small_gain_pass'] for item in cases),
+        'maximum_rho_increase': max(item['rho_hybrid'] - item['rho_pid'] for item in cases),
+        'maximum_small_gain_product': max(item['small_gain_product'] for item in cases),
+        'rho_0p999_is_reference_only': True,
+        'cases': cases,
+    }

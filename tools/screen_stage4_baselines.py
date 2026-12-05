@@ -282,6 +282,12 @@ def _evaluate_profile(profile, profile_index, fixed_gains, replicates,
         for scenario in CONTROL_SELECTION_SCENARIOS
     }
     control_selection_pass = any(control_selected_by_scenario.values())
+    control_profile_selected = bool(profile.get('control_screening_required')
+                                    and control_selection_pass)
+    for row in records:
+        row['control_profile_selected'] = control_profile_selected
+        row['control_case_eligible'] = bool(profile.get('control_screening_required')
+                                            and control_selected_by_scenario.get(row['scenario'], False))
     return {
         'profile': name, 'split': profile['split'], 'profile_sha256': fingerprint,
         'mechanism': profile.get('mechanism'), 'actuator_delay_ticks': int(profile['actuator_delay_ticks']),
@@ -326,7 +332,8 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
                         pid_candidates=RETUNE_CANDIDATES,
                         bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES,
                         seed=SCREEN_SEED, workers=1, profile_names=None,
-                        profile_index_offset=0, retune_seed_base=RETUNE_SEED):
+                        profile_index_offset=0, retune_seed_base=RETUNE_SEED,
+                        include_validation_extrapolation=False):
     """Evaluate fixed/retuned PID only; this function accepts no actor or checkpoint."""
     allowed = {'validation', 'final', 'control'}
     if not splits or any(split not in allowed for split in splits):
@@ -345,7 +352,8 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
             index += 1
             if requested_names is not None and profile['name'] not in requested_names:
                 continue
-            if split == 'validation' and not profile.get('control_screening_required'):
+            if (split == 'validation' and not include_validation_extrapolation
+                    and not profile.get('control_screening_required')):
                 continue
             found_names.add(profile['name'])
             tasks.append((profile, profile_index, fixed_gains, replicates, pid_candidates,
@@ -390,6 +398,7 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
         'retuned_pid_candidates': pid_candidates,
         'workers': workers,
         'retune_seed_base': retune_seed_base,
+        'include_validation_extrapolation': bool(include_validation_extrapolation),
         'profile_index_offset': int(profile_index_offset),
         'selected_profile_names': [task[0]['name'] for task in tasks],
         'bootstrap_replicates': bootstrap_replicates, 'seed_block': seed,
@@ -443,12 +452,18 @@ def reclassify_pid_only_screen(result):
     eligible_control = 0
     control_candidates = 0
     eligible_by_scenario = {scenario: 0 for scenario in CONTROL_SELECTION_SCENARIOS}
+    validation_control_candidates = 0
+    validation_control_eligible = 0
+    validation_control_by_scenario = {scenario: 0 for scenario in CONTROL_SELECTION_SCENARIOS}
     selected_for_fa = set()
     for profile in result.get('profiles', []):
         profile['control_selection_applied'] = False
         if profile.get('split') == 'control' or profile.get('control_screening_required'):
             is_control = profile.get('split') == 'control'
+            is_validation_control = (profile.get('split') == 'validation'
+                                     and profile.get('control_screening_required'))
             control_candidates += int(is_control)
+            validation_control_candidates += int(is_validation_control)
             selection_status = _control_selection_status(profile['per_scenario'])
             selected_by_scenario = {
                 scenario: all(status == 'NONINFERIOR' for status in selection_status[scenario].values())
@@ -479,10 +494,18 @@ def reclassify_pid_only_screen(result):
                 selected_for_fa.add(profile['profile']) if selected else None
                 for scenario, is_eligible in selected_by_scenario.items():
                     eligible_by_scenario[scenario] += int(is_eligible)
+            if is_validation_control:
+                validation_control_eligible += int(selected)
+                for scenario, is_eligible in selected_by_scenario.items():
+                    validation_control_by_scenario[scenario] += int(is_eligible)
     result['control_candidate_profiles'] = control_candidates
     result['control_pid_only_eligible_profiles'] = eligible_control
     result['control_eligible_profiles_by_scenario'] = eligible_by_scenario
     result['control_minimum_met'] = len(selected_for_fa) >= MIN_PROFILE_CLUSTERS
+    result['validation_control_candidate_profiles'] = validation_control_candidates
+    result['validation_control_pid_only_eligible_profiles'] = validation_control_eligible
+    result['validation_control_eligible_by_scenario'] = validation_control_by_scenario
+    result['validation_control_minimum_met'] = validation_control_eligible >= MIN_PROFILE_CLUSTERS
     final_by_mechanism = {}
     for profile in result.get('profiles', []):
         if profile.get('split') != 'final':
@@ -598,6 +621,8 @@ def main():
     parser.add_argument('--profile-index-range', help='zero-based half-open range for control_candidate_NN names, e.g. 48:128')
     parser.add_argument('--profile-index-offset', type=int, default=0)
     parser.add_argument('--retune-seed-base', type=int, default=RETUNE_SEED)
+    parser.add_argument('--include-validation-extrapolation', action='store_true',
+                        help='also score validation extrapolation profiles for baseline gap denominators')
     parser.add_argument('--merge-existing', help='merge a disjoint existing PID-only report with this run')
     parser.add_argument('--output')
     parser.add_argument('--reclassify-existing', help='reclassify an existing PID-only JSON without rerunning simulations')
@@ -629,7 +654,8 @@ def main():
                 and first <= int(profile['name'].rsplit('_', 1)[1]) < stop)
         result = run_pid_only_screen(tuple(item.strip() for item in args.splits.split(',') if item.strip()),
                                      args.replicates, args.pid_candidates, args.bootstrap, args.seed, args.workers,
-                                     profile_names, args.profile_index_offset, args.retune_seed_base)
+                                     profile_names, args.profile_index_offset, args.retune_seed_base,
+                                     args.include_validation_extrapolation)
         if args.merge_existing:
             with open(args.merge_existing, encoding='utf-8') as stream:
                 result = merge_pid_only_screen_reports(json.load(stream), result)
@@ -657,6 +683,8 @@ def main():
                         'FAIL' if precision.get('status') == 'ESTIMATED' else 'UNAVAILABLE')
     print(f"profiles={len(result['profiles'])}; control={result['control_pid_only_eligible_profiles']}/"
           f"{result['control_candidate_profiles']} by-scenario={result.get('control_eligible_profiles_by_scenario', {})}; "
+          f"validation-control={result.get('validation_control_pid_only_eligible_profiles', 0)}/"
+          f"{result.get('validation_control_candidate_profiles', 0)}; "
           f"final-gap={result['final_h2_eligible_profiles_by_scenario']}; "
           f"precision-target={precision_status}; "
           f"clustered-half-width={precision.get('half_width')}")

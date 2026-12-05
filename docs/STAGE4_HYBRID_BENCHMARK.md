@@ -23,7 +23,7 @@
 | Набор | Состав и назначение | Разрешённое использование |
 |---|---|---|
 | `train` | Свежие seed-профили с независимыми коэффициентами в диапазоне `0,4–1,8`; actual training должен семплировать весь DR диапазон | Только обучение после Packages 1–2 по авторской preregistration; registry — не журнал фактических rollout |
-| `validation` | Свежие профили с мягкой экстраполяцией `1,8–2,2` по тем же механизмам и validation-control subset | Только выбор checkpoint/early stopping по авторскому протоколу; не независимый control outcome |
+| `validation` | 8 свежих профилей с мягкой экстраполяцией `1,8–2,2` и 64 `validation_control` candidates, каждый на отдельном PID-only screen | Только выбор checkpoint/early stopping на 9 paired seed; не независимый control outcome |
 | `development` | Все ранее просмотренные stress/hard-product профили и прежние фиксированные train/validation recipes | Разработка и настройка comparator; не использовать как независимые final результаты |
 | `final` | 24 новых детерминированных кластера: 8 на каждый механизм — мёртвое время, сильная связь, высокая actuator authority (`×2–3`) | Locked; финальная оценка один раз после заморозки модели/config и явного разрешения |
 | `control` | 5 известных продуктов и 128 свежих nominal-neighbour профилей — кандидаты | Включать `profile × scenario` только после PID-only IAE/static screen на S1/S3; FA и абсолютные gates — отчётные |
