@@ -1,3 +1,8 @@
+import numpy as np
+
+import plant_equations as O
+from config_rl import RL
+from rl_env import make_params
 from tools.scalability_profiles import stage4_profile_registry
 from tools.tune_stage4_rls import (
     DEVELOPMENT_PROFILE_NAMES,
@@ -25,6 +30,17 @@ def test_rls_search_grid_is_development_only_and_matches_network_budget():
     assert RLS_TRANSITIONS == 540_432
     assert abs(RLS_TRANSITIONS / (3 * NETWORK_RUN_TRANSITIONS) - 1.0) < 0.02
     assert FROZEN_DEVELOPMENT_CONFIG in RLS_CONFIGS
+
+
+def test_training_domain_randomization_covers_the_preregistered_full_parameter_set():
+    ranges = RL['DR']['RANGES']
+    assert set(ranges) == set(O.RANDOMIZED)
+    assert all(bounds == (0.4, 1.8) for bounds in ranges.values())
+    params = make_params(np.random.RandomState(82), 128, 1.0, products=[O.BASE_PRODUCT])
+    for key in O.RANDOMIZED:
+        ratio = params[key] / O.product_params(O.BASE_PRODUCT, 128)[key]
+        assert np.all(ratio >= 0.4)
+        assert np.all(ratio <= 1.8)
 
 
 def test_frozen_rls_config_matches_benchmark_runtime_defaults():

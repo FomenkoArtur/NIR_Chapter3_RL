@@ -169,10 +169,10 @@ def _baseline_gap(fixed, retuned, bootstrap_replicates, seed):
 
 
 def _evaluate_profile(profile, profile_index, fixed_gains, replicates,
-                      pid_candidates, bootstrap_replicates, seed):
+                      pid_candidates, bootstrap_replicates, seed, retune_seed_base):
     name = profile['name']
     fingerprint = profile_fingerprint(profile)
-    retuned_seed = int(RETUNE_SEED + profile_index)
+    retuned_seed = int(retune_seed_base + profile_index)
     retuned_pid = R.tune_pid_for_params(
         profile['P'], n_cand=pid_candidates, seed=retuned_seed,
         actuator_delay=profile['actuator_delay_ticks'],
@@ -326,7 +326,7 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
                         pid_candidates=RETUNE_CANDIDATES,
                         bootstrap_replicates=DEFAULT_BOOTSTRAP_REPLICATES,
                         seed=SCREEN_SEED, workers=1, profile_names=None,
-                        profile_index_offset=0):
+                        profile_index_offset=0, retune_seed_base=RETUNE_SEED):
     """Evaluate fixed/retuned PID only; this function accepts no actor or checkpoint."""
     allowed = {'validation', 'final', 'control'}
     if not splits or any(split not in allowed for split in splits):
@@ -349,7 +349,7 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
                 continue
             found_names.add(profile['name'])
             tasks.append((profile, profile_index, fixed_gains, replicates, pid_candidates,
-                          bootstrap_replicates, seed))
+                          bootstrap_replicates, seed, retune_seed_base))
     if requested_names is not None and found_names != requested_names:
         missing = sorted(requested_names - found_names)
         raise ValueError(f'profile names not found in selected splits: {missing}')
@@ -389,6 +389,7 @@ def run_pid_only_screen(splits=('final', 'control'), replicates=DEFAULT_REPLICAT
         'preregistered_replicate_minimum_met': replicates >= 40,
         'retuned_pid_candidates': pid_candidates,
         'workers': workers,
+        'retune_seed_base': retune_seed_base,
         'profile_index_offset': int(profile_index_offset),
         'selected_profile_names': [task[0]['name'] for task in tasks],
         'bootstrap_replicates': bootstrap_replicates, 'seed_block': seed,
@@ -596,6 +597,7 @@ def main():
     parser.add_argument('--profiles', help='comma-separated profile names to evaluate within the selected splits')
     parser.add_argument('--profile-index-range', help='zero-based half-open range for control_candidate_NN names, e.g. 48:128')
     parser.add_argument('--profile-index-offset', type=int, default=0)
+    parser.add_argument('--retune-seed-base', type=int, default=RETUNE_SEED)
     parser.add_argument('--merge-existing', help='merge a disjoint existing PID-only report with this run')
     parser.add_argument('--output')
     parser.add_argument('--reclassify-existing', help='reclassify an existing PID-only JSON without rerunning simulations')
@@ -627,7 +629,7 @@ def main():
                 and first <= int(profile['name'].rsplit('_', 1)[1]) < stop)
         result = run_pid_only_screen(tuple(item.strip() for item in args.splits.split(',') if item.strip()),
                                      args.replicates, args.pid_candidates, args.bootstrap, args.seed, args.workers,
-                                     profile_names, args.profile_index_offset)
+                                     profile_names, args.profile_index_offset, args.retune_seed_base)
         if args.merge_existing:
             with open(args.merge_existing, encoding='utf-8') as stream:
                 result = merge_pid_only_screen_reports(json.load(stream), result)

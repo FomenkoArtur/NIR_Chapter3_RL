@@ -13,6 +13,7 @@ from teacher import (DEFAULT_ERROR_DEADBAND, DEFAULT_ERROR_RELEASE_SCALE,
                     DEFAULT_RECOVERY_SCALE,
                     DEFAULT_UNWIND_ERROR_MIN, DEFAULT_UNWIND_GAIN,
                     MAX_KI_KP0_RATIO, validate_gains)
+import plant_equations as O
 
 _TUNED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tuned')
 
@@ -61,10 +62,7 @@ RL = {
         'NOISE': (0.5, 3.0),
         # Broader training marginals for zero-shot transfer; the 2.5x
         # strong_slow benchmark remains strictly outside these ranges.
-        'RANGES': {
-            **{key: (0.4, 1.8) for key in ('kx', 'kf', 'kv', 'kh', 'kag')},
-            **{key: (0.5, 1.7) for key in ('Tth', 'Tf', 'TR', 'Tv', 'Tpl', 'Tag')},
-        },
+        'RANGES': {key: (0.4, 1.8) for key in O.RANDOMIZED},
     },
     'OOD': [
         {'name': 'износ x3', 'mult': {'kw': 3.0}},
