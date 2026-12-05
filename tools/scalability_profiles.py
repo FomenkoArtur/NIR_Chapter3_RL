@@ -32,6 +32,11 @@ STAGE4_CONTROL_PROFILE_COUNT = 128
 STAGE4_CONTROL_PROFILE_SEED = 8_150_000
 FINAL_PROFILE_COUNT_PER_MECHANISM = 8
 FINAL_PROFILE_SEED = 8_400_000
+FINAL_MISMATCH_SEED = 8_410_000
+FINAL_ACTUATOR_LAG_RANGE = (0.5, 1.5)
+FINAL_SENSOR_BIAS_RANGE = (-0.02, 0.02)
+FINAL_COLORED_NOISE_RHO_RANGE = (0.55, 0.80)
+FINAL_SENSOR_QUANTIZATION_STEP = 0.02
 
 # Predeclared digital what-if products. These are engineering stress axes,
 # not measured machine specifications and not selected using CNN results.
@@ -124,8 +129,10 @@ def stage4_profile_registry():
     """
     registry = {'train': {}, 'validation': {}, 'development': {}, 'final': {}, 'control': {}}
 
-    def profile(name, split, params, delay, multipliers, rationale, exposure, mechanism=None):
+    def profile(name, split, params, delay, multipliers, rationale, exposure, mechanism=None,
+                actuator_lag_ticks=0.0, sensor_model=None):
         return {'name': name, 'split': split, 'P': params, 'actuator_delay_ticks': int(delay),
+                'actuator_lag_ticks': float(actuator_lag_ticks), 'sensor_model': sensor_model,
                 'multipliers': dict(multipliers), 'rationale': rationale,
                 'synthetic': True, 'calibrated_to_equipment': False,
                 'cnn_training_exposure': exposure, 'mechanism': mechanism}
@@ -205,6 +212,7 @@ def stage4_profile_registry():
             'previously_viewed_development')
 
     rng = np.random.default_rng(FINAL_PROFILE_SEED)
+    mismatch_rng = np.random.default_rng(FINAL_MISMATCH_SEED)
     coupling = ('cw', 'cv', 'cvz', 'cb', 'kpw')
     mechanisms = ('actuator_deadtime', 'strong_cross_coupling', 'high_actuator_authority')
     for mechanism in mechanisms:
@@ -219,7 +227,7 @@ def stage4_profile_registry():
                 multipliers[key] = factor
             delay = 0
             if mechanism == 'actuator_deadtime':
-                delay = int(rng.choice((2, 3)))
+                delay = int(rng.choice((1, 2, 3)))
             elif mechanism == 'strong_cross_coupling':
                 for key in coupling:
                     factor = float(rng.uniform(3.2, 4.2))
@@ -230,10 +238,18 @@ def stage4_profile_registry():
                     factor = float(rng.uniform(2.05, 2.95))
                     params[key] *= factor
                     multipliers[key] = factor
+            actuator_lag = float(mismatch_rng.uniform(*FINAL_ACTUATOR_LAG_RANGE))
+            sensor_model = {
+                'bias': mismatch_rng.uniform(*FINAL_SENSOR_BIAS_RANGE, size=8).tolist(),
+                'colored_noise_rho': float(mismatch_rng.uniform(*FINAL_COLORED_NOISE_RHO_RANGE)),
+                'quantization_step': FINAL_SENSOR_QUANTIZATION_STEP,
+                'units': 'tolerance-normalized measurement error',
+            }
             registry['final'][name] = profile(
                 name, 'final', params, delay, multipliers,
-                f'fresh synthetic holdout profile for mechanism {mechanism}; never use for tuning or checkpoint selection',
-                'final_test_not_for_CNN_training_or_selection', mechanism)
+                f'fresh synthetic holdout for {mechanism}; includes actuator lag and sensor mismatch; never use for CNN selection',
+                'final_test_not_for_CNN_training_or_selection', mechanism,
+                actuator_lag_ticks=actuator_lag, sensor_model=sensor_model)
 
     for key, product in O.PRODUCTS.items():
         name = f'control_{key}'
@@ -242,6 +258,7 @@ def stage4_profile_registry():
         registry['control'][name] = {
             'name': name, 'split': 'control', 'P': O.product_params(key, 1),
             'product': key, 'actuator_delay_ticks': 0, 'multipliers': dict(product),
+            'actuator_lag_ticks': 0.0, 'sensor_model': None,
             'rationale': 'control candidate; must pass a predeclared PID-only fixed-versus-retuned screen before confirmatory use',
             'synthetic': False, 'calibrated_to_equipment': False,
             'cnn_training_exposure': exposure, 'control_screening_required': True,
@@ -262,3 +279,27 @@ def stage4_profile_registry():
             'control_screen_only', 'nominal_neighbour')
         registry['control'][name]['control_screening_required'] = True
     return registry
+
+
+def measurement_noise(profile, seeds, horizon, n_channels):
+    """Generate deterministic white or stationary AR(1) standard-normal sensor noise."""
+    seeds = [int(seed) for seed in seeds]
+    white = np.stack([np.random.default_rng(seed).standard_normal((horizon, n_channels))
+                      for seed in seeds])
+    rho = float((profile.get('sensor_model') or {}).get('colored_noise_rho', 0.0))
+    if not np.isfinite(rho) or abs(rho) >= 1.0:
+        raise ValueError('colored_noise_rho must be finite and strictly between -1 and 1')
+    if rho == 0.0:
+        return white
+    colored = np.empty_like(white)
+    colored[:, 0] = white[:, 0]
+    innovation_scale = np.sqrt(1.0 - rho ** 2)
+    for tick in range(1, horizon):
+        colored[:, tick] = rho * colored[:, tick - 1] + innovation_scale * white[:, tick]
+    return colored
+
+
+def sensor_arguments(profile):
+    model = profile.get('sensor_model') or {}
+    return {'sensor_bias': model.get('bias'),
+            'sensor_quantization': model.get('quantization_step')}

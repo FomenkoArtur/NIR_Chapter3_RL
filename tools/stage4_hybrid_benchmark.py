@@ -31,7 +31,8 @@ from gui.ahp_weights import weighted_k
 from hybrid_controller import (PIDCNNResidual as HybridPID, RLSAdaptivePID,
                                zero_initialize_residual_head)
 from plant_batch import PlantBatch
-from tools.scalability_profiles import stage4_profile_registry
+from tools.scalability_profiles import (measurement_noise, sensor_arguments,
+                                        stage4_profile_registry)
 from tools.spc_shadow import (CONFIDENCE_LEVEL, LAMBDA_GRID, TARGET_FALSE_EPISODE_RATE,
                               PROVISIONAL_DESIGN_LIMIT, calibrate_limit, episode_alarm_recovery,
                               ewma_statistic, select_lambda)
@@ -66,6 +67,7 @@ RLS_ADAPTATION_DEADBAND = 0.12
 RLS_EXCITATION_MIN = 0.02
 RLS_INITIAL_COVARIANCE = 100.0
 RLS_REFERENCE_SEED = 8_250_000
+PID_RETUNE_DESIGN_SEED = 30_000_000
 
 
 def _jsonable(value):
@@ -84,6 +86,8 @@ def profile_fingerprint(profile):
     """Stable fingerprint for the actual ODE parameters and delay in a profile."""
     payload = {'multipliers': profile.get('multipliers', {}),
                'delay': int(profile['actuator_delay_ticks']),
+               'actuator_lag_ticks': float(profile.get('actuator_lag_ticks', 0.0)),
+               'sensor_model': profile.get('sensor_model'),
                'params': {key: np.asarray(value).tolist()
                           for key, value in sorted(profile['P'].items())}}
     encoded = json.dumps(payload, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
@@ -103,18 +107,24 @@ def apply_amplitude_and_slew(command, previous, amplitude_limit=1.0, du_limit=SC
 
 
 class DelayedActuator:
-    """Apply a discrete command delay and identical |u|/|du| hardware limits."""
-    def __init__(self, controller, delay_ticks=0, amplitude_limit=1.0, du_limit=SCHEDULE_LIMIT):
-        if int(delay_ticks) < 0:
-            raise ValueError('delay_ticks must be non-negative')
+    """Apply command delay, first-order actuator lag, and |u|/|du| limits."""
+    def __init__(self, controller, delay_ticks=0, amplitude_limit=1.0, du_limit=SCHEDULE_LIMIT,
+                 lag_ticks=0.0):
+        if int(delay_ticks) < 0 or int(delay_ticks) != delay_ticks:
+            raise ValueError('delay_ticks must be a non-negative integer')
+        if not np.isfinite(lag_ticks) or lag_ticks < 0.0:
+            raise ValueError('lag_ticks must be finite and non-negative')
         self.controller = controller
         self.delay_ticks = int(delay_ticks)
+        self.lag_ticks = float(lag_ticks)
+        self.lag_decay = float(np.exp(-1.0 / self.lag_ticks)) if self.lag_ticks > 0.0 else 0.0
         self.amplitude_limit = float(amplitude_limit)
         self.du_limit = float(du_limit)
 
     def reset(self, batch_size):
         self.controller.reset(batch_size)
         self.queue = [np.zeros((batch_size, N_PARAMS)) for _ in range(self.delay_ticks)]
+        self.lagged = np.zeros((batch_size, N_PARAMS))
         self.applied = np.zeros((batch_size, N_PARAMS))
 
     def act(self, N, t=0):
@@ -125,6 +135,9 @@ class DelayedActuator:
         if self.delay_ticks:
             self.queue.append(requested.copy())
             requested = self.queue.pop(0)
+        if self.lag_ticks > 0.0:
+            self.lagged = self.lag_decay * self.lagged + (1.0 - self.lag_decay) * requested
+            requested = self.lagged
         self.applied = apply_amplitude_and_slew(
             requested, self.applied, self.amplitude_limit, self.du_limit)
         observe_applied = getattr(self.controller, 'observe_applied', None)
@@ -265,8 +278,9 @@ def _open_loop_k(profile, scenario, episodes, seed):
     batch_P = {key: np.broadcast_to(value, (episodes,) + value.shape[1:]).copy()
                for key, value in P.items()}
     D = np.repeat(Sc.scenario(scenario), episodes, axis=0)
-    noise = np.random.default_rng(seed).standard_normal((episodes, T_TOTAL, N_PARAMS))
-    env = PlantBatch(batch_P, D, noise)
+    seeds = [seed + episode for episode in range(episodes)]
+    noise = measurement_noise(profile, seeds, T_TOTAL, N_PARAMS)
+    env = PlantBatch(batch_P, D, noise, **sensor_arguments(profile))
     zero = np.zeros((episodes, N_PARAMS))
     for _ in range(T_TOTAL - 1):
         env.step(zero)
@@ -377,14 +391,16 @@ def _controller_set(profile, fixed_pid, retuned_pid, base_params, cnn_actor,
         import copy
         policies['pid_shaft_cnn_residual'] = HybridPID(
             _pid(fixed_pid), CNNResidual(copy.deepcopy(residual_actor)))
-    return {name: DelayedActuator(policy, profile['actuator_delay_ticks'])
+    return {name: DelayedActuator(policy, profile['actuator_delay_ticks'],
+                                  lag_ticks=profile.get('actuator_lag_ticks', 0.0))
             for name, policy in policies.items()}
 
 
 def _run_episode(profile, disturbance, seed, controller):
-    noise = np.random.default_rng(seed).standard_normal((1, T_TOTAL, N_PARAMS))
+    noise = measurement_noise(profile, [seed], T_TOTAL, N_PARAMS)
     delayed = disturbance
-    env = CL.simulate_batch(O.BASE_PRODUCT, delayed, noise, controller, P=profile['P'])
+    env = CL.simulate_batch(O.BASE_PRODUCT, delayed, noise, controller, P=profile['P'],
+                            **sensor_arguments(profile))
     return env
 
 
@@ -422,7 +438,8 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
                   weights_path=None, calibration_seed=CALIBRATION_SEED,
                   design_seed=DESIGN_SEED, evaluation_seed=EVALUATION_SEED,
                   selected_scenarios=SCENARIOS, residual_actor=None,
-                  allow_final=False, allow_control=False):
+                  allow_final=False, allow_control=False,
+                  pid_design_seed=PID_RETUNE_DESIGN_SEED):
     """Run paired, report-only profile/scenario evaluations; never trains a CNN."""
     if not eval_replicates or eval_replicates < 1 or pid_candidates < 1:
         raise ValueError('replicates and PID candidates must be positive')
@@ -453,13 +470,19 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
     for profile_index, (split, profile) in enumerate(profiles):
         name, P = profile['name'], profile['P']
         profile_key = f'{split}/{name}'
-        design_pid_seed = int(design_seed + profile_index)
+        design_pid_seed = int(pid_design_seed + profile_index)
         retuned_pid = R.tune_pid_for_params(
             P, n_cand=pid_candidates, seed=design_pid_seed,
-            actuator_delay=profile['actuator_delay_ticks'])
+            actuator_delay=profile['actuator_delay_ticks'],
+            actuator_lag_ticks=profile.get('actuator_lag_ticks', 0.0),
+            sensor_bias=(profile.get('sensor_model') or {}).get('bias'),
+            sensor_quantization=(profile.get('sensor_model') or {}).get('quantization_step'),
+            noise_rho=(profile.get('sensor_model') or {}).get('colored_noise_rho', 0.0))
         profile_setups[profile_key] = {
             'split': split, 'profile_sha256': profile_fingerprint(profile),
             'actuator_delay_ticks': int(profile['actuator_delay_ticks']),
+            'actuator_lag_ticks': float(profile.get('actuator_lag_ticks', 0.0)),
+            'sensor_model': profile.get('sensor_model'),
             'control_screening_required': bool(profile.get('control_screening_required', False)),
             'validation_role': profile.get('validation_role'),
             'fixed_pid_source': os.path.relpath(fixed_pid_path, ROOT),
@@ -541,7 +564,8 @@ def run_benchmark(splits=('train', 'validation', 'development', 'control'),
                                                      'static_difference_N': 0.005},
             'noninferiority_status': 'AUTHOR_PREREGISTERED_SUPERVISOR_CONFIRMATION_PENDING',
         },
-        'seed_blocks': {'spc_calibration': int(calibration_seed), 'pid_design': int(design_seed),
+        'seed_blocks': {'spc_calibration': int(calibration_seed), 'ewma_design': int(design_seed),
+                        'pid_retune_design': int(pid_design_seed),
                         'evaluation': int(evaluation_seed), 'rls_reference': RLS_REFERENCE_SEED,
                         'blocks_are_disjoint': True},
         'controllers': list(POLICY_NAMES),
@@ -1025,6 +1049,7 @@ def main(argv=None):
     parser.add_argument('--output-csv', default=DEFAULT_CSV)
     parser.add_argument('--seed-calibration', type=int, default=CALIBRATION_SEED)
     parser.add_argument('--seed-design', type=int, default=DESIGN_SEED)
+    parser.add_argument('--seed-pid-design', type=int, default=PID_RETUNE_DESIGN_SEED)
     parser.add_argument('--seed-evaluation', type=int, default=EVALUATION_SEED)
     args = parser.parse_args(argv)
     try:
@@ -1034,7 +1059,8 @@ def main(argv=None):
             eval_replicates=args.replicates, calibration_episodes=args.calibration_episodes,
             pid_candidates=args.pid_candidates, weights_path=args.weights,
             calibration_seed=args.seed_calibration, design_seed=args.seed_design,
-            evaluation_seed=args.seed_evaluation, allow_final=args.allow_final)
+            evaluation_seed=args.seed_evaluation, allow_final=args.allow_final,
+            pid_design_seed=args.seed_pid_design)
         write_report(report, args.output_json, args.output_csv)
     except (ValueError, RuntimeError, OSError, KeyError) as error:
         parser.error(str(error))

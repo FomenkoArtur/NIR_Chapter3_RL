@@ -125,9 +125,10 @@ def onset(D):
 
 
 def simulate_batch(product, D, noise, regulator=None, P=None, product_switch=None,
-                   regulator_factory=None):
+                   regulator_factory=None, sensor_bias=None, sensor_quantization=None):
     B = D.shape[0]
-    env = PlantBatch(P if P is not None else O.product_params(product, B), D, noise)
+    env = PlantBatch(P if P is not None else O.product_params(product, B), D, noise,
+                     sensor_bias=sensor_bias, sensor_quantization=sensor_quantization)
     if regulator is not None:
         regulator.reset(B)
     if product_switch is not None:

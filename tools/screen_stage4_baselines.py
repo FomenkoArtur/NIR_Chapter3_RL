@@ -21,7 +21,8 @@ import plant_equations as O
 from config import DELTA, G, N_CONS, N_PARAMS, T_OBS, T_START, T_TOTAL
 from gui.ahp_weights import weighted_k
 from plant_batch import S_MIN
-from tools.scalability_profiles import stage4_profile_registry
+from tools.scalability_profiles import (measurement_noise, sensor_arguments,
+                                        stage4_profile_registry)
 from tools.stage4_hybrid_benchmark import (DelayedActuator, _load_base_pid, _pid,
                                            profile_fingerprint)
 from tools.validate_graphs import gate as official_gate
@@ -33,8 +34,8 @@ CONTROL_SELECTION_SCENARIOS = ('S1', 'S3')
 MIN_PROFILE_CLUSTERS = 8
 DEFAULT_REPLICATES = 40
 DEFAULT_BOOTSTRAP_REPLICATES = 5000
-SCREEN_SEED = 9_200_000
-RETUNE_SEED = 9_300_000
+SCREEN_SEED = 10_500_000
+RETUNE_SEED = 30_000_000
 RETUNE_CANDIDATES = 128
 
 
@@ -174,7 +175,11 @@ def _evaluate_profile(profile, profile_index, fixed_gains, replicates,
     retuned_seed = int(RETUNE_SEED + profile_index)
     retuned_pid = R.tune_pid_for_params(
         profile['P'], n_cand=pid_candidates, seed=retuned_seed,
-        actuator_delay=profile['actuator_delay_ticks'])
+        actuator_delay=profile['actuator_delay_ticks'],
+        actuator_lag_ticks=profile.get('actuator_lag_ticks', 0.0),
+        sensor_bias=(profile.get('sensor_model') or {}).get('bias'),
+        sensor_quantization=(profile.get('sensor_model') or {}).get('quantization_step'),
+        noise_rho=(profile.get('sensor_model') or {}).get('colored_noise_rho', 0.0))
     per_scenario = {}
     records = []
     scenario_metrics = {'pid_shaft_fixed': {}, 'pid_profile_retuned': {}}
@@ -185,14 +190,16 @@ def _evaluate_profile(profile, profile_index, fixed_gains, replicates,
         response = _response_mask(profile, disturbance_one)
         seeds = np.asarray([seed + profile_index * 100_000 + scenario_index * 1_000 + rep
                             for rep in range(replicates)], dtype=np.int64)
-        noise = np.stack([np.random.default_rng(int(value)).standard_normal((T_TOTAL, N_PARAMS))
-                          for value in seeds])
+        noise = measurement_noise(profile, seeds, T_TOTAL, N_PARAMS)
         batch_p = _batch_params(profile['P'], replicates)
         by_controller = {}
         for controller_name, gains in (('pid_shaft_fixed', fixed_gains),
                                        ('pid_profile_retuned', retuned_pid)):
-            controller = DelayedActuator(_pid(gains), profile['actuator_delay_ticks'])
-            env = CL.simulate_batch(O.BASE_PRODUCT, disturbance, noise, controller, P=batch_p)
+            controller = DelayedActuator(
+                _pid(gains), profile['actuator_delay_ticks'],
+                lag_ticks=profile.get('actuator_lag_ticks', 0.0))
+            env = CL.simulate_batch(O.BASE_PRODUCT, disturbance, noise, controller,
+                                    P=batch_p, **sensor_arguments(profile))
             metrics = _metrics_batch(profile, scenario, env, response)
             by_controller[controller_name] = metrics
             scenario_metrics[controller_name][scenario] = metrics
@@ -278,6 +285,8 @@ def _evaluate_profile(profile, profile_index, fixed_gains, replicates,
     return {
         'profile': name, 'split': profile['split'], 'profile_sha256': fingerprint,
         'mechanism': profile.get('mechanism'), 'actuator_delay_ticks': int(profile['actuator_delay_ticks']),
+        'actuator_lag_ticks': float(profile.get('actuator_lag_ticks', 0.0)),
+        'sensor_model': profile.get('sensor_model'),
         'control_screening_required': bool(profile.get('control_screening_required', False)),
         'validation_role': profile.get('validation_role'),
         'replicates': replicates, 'retune_seed': retuned_seed,

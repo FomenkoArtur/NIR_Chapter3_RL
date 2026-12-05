@@ -16,6 +16,30 @@ S_MIN = 2.0 / 6.0             # s_min = H / 6 при H = 2 допуска
 NOISE_BAND = 0.04             # СКО шума измерения, доля допуска
 
 
+def _sensor_matrix(value, B, xp, like, name, positive=False):
+    if xp is np:
+        array = np.asarray(value, dtype=float)
+    else:
+        array = (value.to(dtype=like.dtype, device=like.device) if hasattr(value, 'to')
+                 else xp.as_tensor(value, dtype=like.dtype, device=like.device))
+    if tuple(array.shape) == ():
+        array = array.reshape(1, 1).expand(B, N_PARAMS) if xp is not np else np.full((B, N_PARAMS), array.item())
+    elif tuple(array.shape) == (N_PARAMS,):
+        array = (array.unsqueeze(0).expand(B, N_PARAMS) if xp is not np
+                 else np.broadcast_to(array, (B, N_PARAMS)).copy())
+    elif tuple(array.shape) == (1, N_PARAMS):
+        array = (array.expand(B, N_PARAMS) if xp is not np
+                 else np.broadcast_to(array, (B, N_PARAMS)).copy())
+    elif tuple(array.shape) != (B, N_PARAMS):
+        raise ValueError(f'{name} must be scalar, ({N_PARAMS},), or ({B}, {N_PARAMS})')
+    finite = np.isfinite(array).all() if xp is np else xp.isfinite(array).all().item()
+    if not finite:
+        raise ValueError(f'{name} must contain only finite values')
+    if positive and (np.any(array <= 0.0) if xp is np else bool((array <= 0.0).any().item())):
+        raise ValueError(f'{name} must be strictly positive')
+    return array
+
+
 class Normalizer:
     """Fixed nominal-centered sigmoid; a rolling center would erase steady process error."""
 
@@ -35,13 +59,20 @@ class PlantBatch:
     ns (B,) - множитель шума измерения. step(u) подаёт команду u_t в [-1; 1] и переходит к такту t + 1.
     """
 
-    def __init__(self, P, D, noise, ns=None, xp=np, dev=None, dt=None):
+    def __init__(self, P, D, noise, ns=None, xp=np, dev=None, dt=None,
+                 sensor_bias=None, sensor_quantization=None):
         self.xp, self.P, self.D, self.noise = xp, P, D, noise
         self.B = P['kc'].shape[0]
         self.T = D.shape[1]
         self.x_star, self.S_star = O.nominal_program(P, self.T, xp, states=True)
         self.h = O.band(self.x_star, xp)
         self.ns = (np.ones(self.B) if xp is np else xp.ones(self.B, dtype=dt, device=dev)) if ns is None else ns
+        self.sensor_bias = (_sensor_matrix(np.zeros(N_PARAMS), self.B, xp, D, 'sensor_bias')
+                            if sensor_bias is None else
+                            _sensor_matrix(sensor_bias, self.B, xp, D, 'sensor_bias'))
+        self.sensor_quantization = (None if sensor_quantization is None else
+                                    _sensor_matrix(sensor_quantization, self.B, xp, D,
+                                                   'sensor_quantization', positive=True))
         self.norm = Normalizer(self.B, xp, dev, dt)
         self.dev, self.dt = dev, dt
         self.S = O.initial_state(P, xp)
@@ -56,7 +87,9 @@ class PlantBatch:
         t, xp = self.t, self.xp
         x = O.outputs(self.S, self.u, self.D[:, t], float(t), self.P, xp)
         y_true = (x - self.x_star[:, t]) / self.h[:, t]
-        y = y_true + NOISE_BAND * self.ns[:, None] * self.noise[:, t]
+        y = y_true + NOISE_BAND * self.ns[:, None] * self.noise[:, t] + self.sensor_bias
+        if self.sensor_quantization is not None:
+            y = xp.round(y / self.sensor_quantization) * self.sensor_quantization
         self.Y_TRUE[:, t] = y_true
         self.Y[:, t], self.X[:, t] = y, self.x_star[:, t] + y * self.h[:, t]
         self.N[:, t] = self.norm.update(y)
