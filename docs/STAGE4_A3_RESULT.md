@@ -40,10 +40,18 @@ The preregistered H2 requires a positive one-sided lower bound in each family an
 
 The separate local stability screen passed in 40 frozen cases: maximum output-radius increase `0.004515 ≤ 0.005`; maximum small-gain product `0.055996 ≤ 0.5`. Passing those checks does not compensate for H2 failure and is not a global nonlinear stability proof.
 
+## Post-run pipeline audit (no retraining)
+
+- Fixed-PID evaluator reproduced the frozen baseline screen with maximum relative metric error `1.69e-12`; the scale-1 actor reproduced the stored A3 H2 median within `3.15e-9`. The capped command-difference oracle returned validation closure `0.8863`, inside the previously reported family-bootstrap interval `[0.7885,0.9587]` around its earlier point estimate `0.8365`.
+- The actor's offline held-out-window fit was weak (`R²=-0.0398`, RMSE `0.1080`); closed-loop train gap closure was negative for S1/S2/S3 (`−0.152/−0.332/−1.451`). Full-validation output scales `0.1/0.3/1.0` gave `−0.025/−0.174/−0.935`; lower magnitude approaches the fixed-PID zero-residual baseline, while increasing the learned residual worsens closure.
+- A paired sign diagnostic on two frozen seeds/profile found all six scales `±0.1/±0.3/±1.0` failed H2. `−0.1` had a slightly better point estimate than `+0.1` (`0.0446` vs `0.0137`), but the subset is diagnostic only and does not establish a sign-convention defect; larger negative scales performed worse. Details: [`STAGE4_A3_AUDIT.md`](STAGE4_A3_AUDIT.md) and [`STAGE4_A3_SIGN_SWEEP.md`](STAGE4_A3_SIGN_SWEEP.md).
+- The oracle small-gain diagnostic is `391.8759` against the reference limit `0.5`; the cap oracle itself does **not** satisfy that small-gain restriction and cannot certify a CNN residual. These checks do not change A3's valid negative H2 status.
+
 ## Decision and artifacts
 
 - No validation-qualified candidate exists; do not promote or rename any checkpoint as production.
 - Do not run PPO: its preregistered condition (supervised candidate passes validation) was not met.
 - Do not open control/final or repeat A3 attempts; the completed result is a scientific H2-negative, not a technical failure.
 - Preserve the distinct A1/A2/A3 statuses above. Author criteria remain unapproved by the supervisor; no real-equipment readiness is claimed.
-- Machine-readable records: `diagnostics/stage4_a3_training_result.json`, `diagnostics/stage4_a3_attempt_ledger.json`, and `diagnostics/stage4_a3_smoke.json`. Local per-epoch checkpoint/resume files remain ignored under `checkpoints/`.
+- H3 is a separate author-drafted PID gain-scheduler hypothesis. Its local corner screen passes only the narrow `[0.975,1.025]` multiplier box, while `94.5%` of validation proportional-gain targets and `99.2%` of integral-gain targets lie outside it; H3 training is blocked pending a new baseline-only feasible-range study and separate authorization. Protocol: [`PREREGISTRATION_A4_H3.md`](PREREGISTRATION_A4_H3.md), local tag `prereg-A4` points to `8f588ef9850a1a8685864c4617303cd3995ed4cd` and has not been pushed.
+- Machine-readable records: `diagnostics/stage4_a3_training_result.json`, `diagnostics/stage4_a3_attempt_ledger.json`, `diagnostics/stage4_a3_smoke.json`, `diagnostics/stage4_a3_audit.json`, and `diagnostics/stage4_a3_sign_sweep.json`. Local per-epoch checkpoint/resume files remain ignored under `checkpoints/`.

@@ -1,0 +1,885 @@
+{
+  "study": "A3 residual sign diagnostic; frozen validation subset only",
+  "a3_status": "H2_NOT_PASSED",
+  "checkpoint_seed": 9200003,
+  "checkpoint_epoch": 20,
+  "control_final_opened": false,
+  "training_started": false,
+  "subset": {
+    "profiles": 16,
+    "scenario_groups": 64,
+    "replicates_per_profile_scenario": 2,
+    "episodes": 128,
+    "seed_rule": "first fixed seeds of each frozen validation profile/scenario screen",
+    "profile_fingerprints": {
+      "validation_extrapolation_a2_00": "dccb69f92dc44fb06d0c9671ac874a45554b2ccd33434cb842bdc9a099de3eb5",
+      "validation_extrapolation_a2_01": "1a952988f56356f43f93b0bbb8f7279e2aaf04c4d13362ed6118f98b3a47b762",
+      "validation_extrapolation_a2_02": "5895b336ba9da605d5ec30538904a80a21f0fc4721978e631fab14a8b785cb70",
+      "validation_extrapolation_a2_03": "913c38ed8b3bc9e22b8f3a359060a5325abd73fe2b7603ff48fc88b12e654e0f",
+      "validation_extrapolation_a2_04": "2ed4b563c515d20bd893383e64e685a031732aa613494b76e2290a5b428808ed",
+      "validation_extrapolation_a2_05": "a00808a0940c79a1ac0f0cd41769402a7f9b9076ea3a3f4880bf12ffb0ad0ca7",
+      "validation_extrapolation_a2_06": "2eed818c64b42273f11656402736c5631270cef5b9a706706a383d4993fe95fe",
+      "validation_extrapolation_a2_07": "e779a0686e7af428c7c8c47a616ca8cc152533a30d0653f82a1f292871ef5ca5",
+      "validation_extrapolation_a2_08": "30a905803f0b676410a52900a0b41afbffc87c3b2c9ca0a3261dee1ea9e2d607",
+      "validation_extrapolation_a2_09": "7461bcf8cffeb7da6a8a528aaf6b3f070ef0da56c30caa2e3ea918308ae8b0a6",
+      "validation_extrapolation_a2_10": "9c33b9346f7e81f3a1d4fa058aad0a9c734ab9f05a84880b6efb2483ca93b399",
+      "validation_extrapolation_a2_11": "f9212a2db04856f84ad21e9c9d519f0acd7fbf343f3f04c04557f9c08edb3751",
+      "validation_extrapolation_a2_12": "ddefc39f0e8426704f0f876ce2d2e94ab3b9fed890b3f0ef67d2766e77be64db",
+      "validation_extrapolation_a2_13": "de877c56a11a55cdf4dffca80cad28be3cb5f6198fd0e27b46e47a1cd3f70e4d",
+      "validation_extrapolation_a2_14": "40334b6eafe9d4d81a72d14e5b7ef4747abdbe43d5579572993976b88678b746",
+      "validation_extrapolation_a2_15": "9b7a13fc0f37042904242e39527941659824516cc6e9226fde57f84f2170788d"
+    }
+  },
+  "signed_scale_validation_h2": {
+    "-1.0": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.5093957088802991,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.8645106832094415,
+          "ci95": [
+            -2.685561011769667,
+            -0.0571528891983741
+          ],
+          "lower_one_sided_95": -2.284210919881513,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 15,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 24.89964268738784
+        },
+        "S2": {
+          "closure": -0.5093957088802991,
+          "ci95": [
+            -0.7488280763487485,
+            -0.3102700529063427
+          ],
+          "lower_one_sided_95": -0.7105579944328352,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 78.11818462050798
+        },
+        "S3": {
+          "closure": -0.21726017691475757,
+          "ci95": [
+            -1.4297839444285878,
+            0.3577291827300935
+          ],
+          "lower_one_sided_95": -1.1760414815713205,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 11,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 32.72996546309426
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 15,
+        "S2": 16,
+        "S3": 11
+      }
+    },
+    "-0.3": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.20430178953949923,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.27780559497461,
+          "ci95": [
+            -1.3108192701792665,
+            0.27431145127801754
+          ],
+          "lower_one_sided_95": -1.0539940779763275,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 15,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 24.89964268738784
+        },
+        "S2": {
+          "closure": -0.20430178953949923,
+          "ci95": [
+            -0.3558675440209732,
+            -0.06985842033255524
+          ],
+          "lower_one_sided_95": -0.33056779558085003,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 78.11818462050798
+        },
+        "S3": {
+          "closure": 0.07433857657985678,
+          "ci95": [
+            -0.14359365664933815,
+            0.40471095177258704
+          ],
+          "lower_one_sided_95": -0.11876378503322685,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 11,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 32.72996546309426
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 15,
+        "S2": 16,
+        "S3": 11
+      }
+    },
+    "-0.1": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": 0.04462264316704393,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": 0.1303751854496166,
+          "ci95": [
+            -0.07486951921117092,
+            0.4200999459105305
+          ],
+          "lower_one_sided_95": -0.06106232529592448,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 15,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 24.89964268738784
+        },
+        "S2": {
+          "closure": -0.059450881174992636,
+          "ci95": [
+            -0.13117272865573307,
+            0.0022538358311461316
+          ],
+          "lower_one_sided_95": -0.11739371865396525,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 78.11818462050798
+        },
+        "S3": {
+          "closure": 0.04462264316704393,
+          "ci95": [
+            -0.07280706021673423,
+            0.30337891194812605
+          ],
+          "lower_one_sided_95": -0.06086416672003131,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 11,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 32.72996546309426
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 15,
+        "S2": 16,
+        "S3": 11
+      }
+    },
+    "0.1": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": 0.013716506146824247,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.04683305833998895,
+          "ci95": [
+            -0.30835049883951426,
+            0.061633587252368935
+          ],
+          "lower_one_sided_95": -0.24691011710095406,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 15,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 24.89964268738784
+        },
+        "S2": {
+          "closure": 0.06887565555886935,
+          "ci95": [
+            -0.01208551111366572,
+            0.16091413236660976
+          ],
+          "lower_one_sided_95": 0.0013119574754772152,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 78.11818462050798
+        },
+        "S3": {
+          "closure": 0.013716506146824247,
+          "ci95": [
+            -0.051953541298983975,
+            0.06109334655229957
+          ],
+          "lower_one_sided_95": -0.03648321657805727,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 11,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 32.72996546309426
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 15,
+        "S2": 16,
+        "S3": 11
+      }
+    },
+    "0.3": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.0006484853436843724,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.2356981308919942,
+          "ci95": [
+            -0.8691762747155115,
+            0.14078945440113075
+          ],
+          "lower_one_sided_95": -0.7421249683560401,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 15,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 24.89964268738784
+        },
+        "S2": {
+          "closure": 0.13827367567162455,
+          "ci95": [
+            0.05644846344854554,
+            0.23150197470883993
+          ],
+          "lower_one_sided_95": 0.06849247661563115,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 78.11818462050798
+        },
+        "S3": {
+          "closure": -0.0006484853436843724,
+          "ci95": [
+            -0.12940747507740244,
+            0.05116497297153362
+          ],
+          "lower_one_sided_95": -0.09520228975391523,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 11,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 32.72996546309426
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 15,
+        "S2": 16,
+        "S3": 11
+      }
+    },
+    "1.0": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.39898708370063235,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.5832133206269269,
+          "ci95": [
+            -1.8555546526208269,
+            -0.06201868393474285
+          ],
+          "lower_one_sided_95": -1.598954678109958,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 15,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 24.89964268738784
+        },
+        "S2": {
+          "closure": -0.004001560085153607,
+          "ci95": [
+            -0.2077034615148382,
+            0.17445333287944131
+          ],
+          "lower_one_sided_95": -0.1747133187313663,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 78.11818462050798
+        },
+        "S3": {
+          "closure": -0.39898708370063235,
+          "ci95": [
+            -1.6247967585349878,
+            0.06960912418589964
+          ],
+          "lower_one_sided_95": -1.3470870485659476,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 11,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 32.72996546309426
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 15,
+        "S2": 16,
+        "S3": 11
+      }
+    }
+  },
+  "positive_scale_full_validation_h2": {
+    "0.1": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.02517220400778642,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.02517220400778642,
+          "ci95": [
+            -0.10582878360982839,
+            0.049511395742064666
+          ],
+          "lower_one_sided_95": -0.09295306262801342,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 22.62972107519554
+        },
+        "S2": {
+          "closure": 0.04908549928186408,
+          "ci95": [
+            0.03212121936052848,
+            0.06553842456294016
+          ],
+          "lower_one_sided_95": 0.03494382777534471,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 73.7017023277064
+        },
+        "S3": {
+          "closure": -0.05026939448627474,
+          "ci95": [
+            -0.13478106740141907,
+            0.02114644873738114
+          ],
+          "lower_one_sided_95": -0.119651683788848,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 17.354410519267987
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 16,
+        "S2": 16,
+        "S3": 16
+      }
+    },
+    "0.3": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.17390081798141133,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.17390081798141133,
+          "ci95": [
+            -0.3261899437108018,
+            -0.05386239985803582
+          ],
+          "lower_one_sided_95": -0.3007668377747105,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 22.62972107519554
+        },
+        "S2": {
+          "closure": 0.0916576671028197,
+          "ci95": [
+            0.06305228391393715,
+            0.12091238765931009
+          ],
+          "lower_one_sided_95": 0.06821261353959049,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 73.7017023277064
+        },
+        "S3": {
+          "closure": -0.2598951929621258,
+          "ci95": [
+            -0.44125134423834766,
+            -0.12408764236186552
+          ],
+          "lower_one_sided_95": -0.40828785799114703,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 17.354410519267987
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 16,
+        "S2": 16,
+        "S3": 16
+      }
+    },
+    "1.0": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.934823218627699,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.934823218627699,
+          "ci95": [
+            -1.2934574046892424,
+            -0.6550175430797968
+          ],
+          "lower_one_sided_95": -1.2396440048584045,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 22.62972107519554
+        },
+        "S2": {
+          "closure": 0.020879332994869475,
+          "ci95": [
+            -0.02587833209004794,
+            0.06636659734897335
+          ],
+          "lower_one_sided_95": -0.018379720483082243,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 73.7017023277064
+        },
+        "S3": {
+          "closure": -1.452388730177117,
+          "ci95": [
+            -1.99456715041211,
+            -1.0722584934558643
+          ],
+          "lower_one_sided_95": -1.8974479630369023,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 17.354410519267987
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 16,
+        "S2": 16,
+        "S3": 16
+      }
+    }
+  },
+  "elapsed_seconds": 330.3757391999825,
+  "interpretation": "Diagnostic paired subset only: -0.1 has a slightly better point estimate than +0.1 on these two seeds, but every scale fails H2 and the difference is not confirmatory. Larger negative scales are worse. These results do not establish a sign bug or justify checkpoint selection."
+}

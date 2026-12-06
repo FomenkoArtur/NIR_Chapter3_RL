@@ -63,6 +63,10 @@ A2 oracle sizing выбрал `4×` residual cap по output-rho gate; это о
 
 A3 авторский протокол закреплён до запуска тегом `prereg-A3` (согласие руководителя ожидается). Двух-update smoke и один supervised run на 20 эпох завершены; validation H2 **не пройден** (median gap closure `−0.9348`, 95% CI `[−1.2669, −0.6532]`). Stability/small-gain прошли локальный gate, но validation candidate не выбран; PPO не запускался, production weights не менялись, control/final не вскрывались. A2 остаётся «H2 не оценён», что не следует смешивать с валидным отрицательным результатом A1/A3. Подробности и JSON records: [`docs/STAGE4_A3_RESULT.md`](docs/STAGE4_A3_RESULT.md); A3 попытку не повторять.
 
+A3 pipeline audit подтвердил evaluator parity и повторил scale-1 H2 без технического расхождения; offline regression слаба, а знаковый subset на двух seed/profile диагностический и не доказывает ошибку знака. Повторить только этот subset можно командой `python -m tools.audit_stage4_a3 --device cpu --sign-sweep --sign-replicates 2`; подробности: [`docs/STAGE4_A3_AUDIT.md`](docs/STAGE4_A3_AUDIT.md).
+
+H3 gain-scheduler оформлен как авторский DRAFT `prereg-A4`; локальный тег указывает на protocol correction commit `8f588ef9850a1a8685864c4617303cd3995ed4cd` и не pushed. Его узкий диапазон проходит только локальный frozen `rho`-screen, но покрывает лишь небольшую долю matched PID gain targets, поэтому обучение H3 **заблокировано** до новой baseline-only feasibility-проверки и отдельного разрешения. Это не меняет A3 negative H2 и не разрешает открывать control/final.
+
 Оффлайн replay записанных normalized `N[8]` измерений: `python tools\replay_log.py --input .\logs\recorded.csv --output .\logs\replay.csv`. Входной CSV должен существовать, а output path — быть новым; этот скрипт не подключается к оборудованию. См. [`docs/REAL_EQUIPMENT_ROADMAP.md`](docs/REAL_EQUIPMENT_ROADMAP.md); готовность к реальному оборудованию не заявляется.
 
 Сверка технических требований записки с кодом, статусом и проверяемыми доказательствами: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).

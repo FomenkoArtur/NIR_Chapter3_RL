@@ -46,11 +46,13 @@ A3_HOLDOUT_MARKER = os.path.join(ROOT, 'diagnostics', 'stage4_a3_holdout_opened.
 A2_SCREEN = a2.A2_VALIDATION_SCREEN
 AUDIT_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a3_audit.json')
 AUDIT_DOC = os.path.join(ROOT, 'docs', 'STAGE4_A3_AUDIT.md')
+SIGN_REPORT = os.path.join(ROOT, 'diagnostics', 'stage4_a3_sign_sweep.json')
+SIGN_DOC = os.path.join(ROOT, 'docs', 'STAGE4_A3_SIGN_SWEEP.md')
 ORACLE_CAP_REFERENCE = 0.8365
 ORACLE_CAP_CI = (0.7885, 0.9587)
 ORACLE_SMALL_GAIN_REFERENCE = 0.5
 ORACLE_SMALL_GAIN_OBSERVED = 391.8759
-SCALES = (0.1, 0.3, 1.0)
+SCALES = (-1.0, -0.3, -0.1, 0.1, 0.3, 1.0)
 
 
 def _sha256(path):
@@ -136,12 +138,13 @@ def gap_closure(fixed_iae, retuned_iae, candidate_iae):
 
 def scaled_limited_residual(residual, local_norm, output_scale,
                            local_gain_limit, amplitude_limit):
-    if (not np.isfinite(output_scale) or output_scale < 0.0
+    if (not np.isfinite(output_scale)
             or not np.isfinite(local_gain_limit) or local_gain_limit <= 0.0
             or not np.isfinite(amplitude_limit) or amplitude_limit <= 0.0):
-        raise ValueError('output scale must be non-negative and both limits must be positive')
+        raise ValueError('output scale must be finite and both limits must be positive')
     factor = torch.as_tensor(output_scale, dtype=residual.dtype, device=residual.device)
-    gain = torch.clamp(local_gain_limit / (local_norm * factor).clamp_min(1e-12), max=1.0)
+    gain = torch.clamp(local_gain_limit /
+                       (local_norm * factor.abs()).clamp_min(1e-12), max=1.0)
     return torch.clamp(residual * factor * gain[:, None], -amplitude_limit, amplitude_limit)
 
 
@@ -198,8 +201,8 @@ class ScaledActorPolicy:
         self.scales = np.asarray(scales, dtype=float)
         self.holdout_observations = holdout_observations
         self.holdout_prediction = None
-        if self.scales.ndim != 1 or not np.isfinite(self.scales).all() or np.any(self.scales < 0.0):
-            raise ValueError('scales must be a finite non-negative vector')
+        if self.scales.ndim != 1 or not np.isfinite(self.scales).all():
+            raise ValueError('scales must be finite')
 
     def reset(self, env):
         if env.B % len(self.scales):
@@ -369,6 +372,81 @@ def _validation_oracle(episode, groups, retuned_by_profile, fixed_gains, device,
         if (index + 1) % 8 == 0:
             print(f'oracle validation groups: {index + 1}/{len(selected)}', flush=True)
     return evaluations
+
+
+def _validation_seed_subset(episode, groups, baseline, replicates):
+    if not 1 <= replicates <= 40:
+        raise ValueError('sign-sweep replicate count must be between 1 and the frozen 40')
+    parts, subset_groups, subset_baseline = [], [], {}
+    offset = 0
+    for group in groups:
+        part = _slice_episode(episode, int(group['start']), int(group['start']) + replicates)
+        parts.append(part)
+        selected = {**group, 'start': offset, 'stop': offset + replicates,
+                    'seeds': list(group['seeds'][:replicates])}
+        subset_groups.append(selected)
+        for replicate, seed in enumerate(selected['seeds']):
+            for controller in ('pid_shaft_fixed', 'pid_profile_retuned'):
+                subset_baseline[(group['profile']['name'], group['scenario'], replicate,
+                                 int(seed), controller)] = baseline[(
+                                     group['profile']['name'], group['scenario'], replicate,
+                                     int(seed), controller)]
+        offset += replicates
+    combined = parts[0]
+    for part in parts[1:]:
+        combined = _cat_eps(combined, part)
+    return combined, subset_groups, subset_baseline
+
+
+def run_sign_sweep(device, replicates=2):
+    a2._configure_a2()
+    with open(A2_SCREEN, encoding='utf-8') as stream:
+        screen = json.load(stream)
+    episode, groups, baseline, profiles, fingerprints = a2._frozen_validation_groups(screen)
+    if len(groups) != 64 or len(profiles) != 16:
+        raise ValueError('sign diagnostic must use the frozen validation profile/situation design')
+    if os.path.exists(A3_HOLDOUT_MARKER):
+        raise RuntimeError('A3 holdout marker is present; refusing sign diagnostic')
+    actor, checkpoint, report = _load_a3_actor(device)
+    subset, subset_groups, subset_baseline = _validation_seed_subset(
+        episode, groups, baseline, replicates)
+    signed_scales = (-1.0, -0.3, -0.1, 0.1, 0.3, 1.0)
+    evaluations = {scale: {} for scale in signed_scales}
+    start = time.perf_counter()
+    for index, group in enumerate(subset_groups):
+        part = _slice_episode(subset, int(group['start']), int(group['stop']))
+        repeated = _repeat_episode(part, len(evaluations))
+        run = _run_hybrid(repeated, ScaledActorPolicy(actor, tuple(evaluations)), device)
+        batch = int(group['stop']) - int(group['start'])
+        for scale_index, scale in enumerate(evaluations):
+            selected = slice(scale_index * batch, (scale_index + 1) * batch)
+            metrics = _metrics(group, {'Y_TRUE': run['Y_TRUE'][selected], 'U': run['U'][selected]})
+            _store_group_results(evaluations[scale], group, metrics)
+        if (index + 1) % 8 == 0:
+            print(f'signed-scale validation groups: {index + 1}/{len(subset_groups)}', flush=True)
+    summaries = {str(scale): _short_h2(value, subset_groups, subset_baseline,
+                                       64_200_000 + int((scale + 1.0) * 10_000))
+                 for scale, value in evaluations.items()}
+    with open(AUDIT_REPORT, encoding='utf-8') as stream:
+        full_audit = json.load(stream)
+    return {
+        'study': 'A3 residual sign diagnostic; frozen validation subset only',
+        'a3_status': report.get('a3_status'), 'checkpoint_seed': checkpoint['seed'],
+        'checkpoint_epoch': checkpoint['completed_epoch'],
+        'control_final_opened': False, 'training_started': False,
+        'subset': {'profiles': len(profiles), 'scenario_groups': len(subset_groups),
+                   'replicates_per_profile_scenario': replicates,
+                   'episodes': int(subset['D'].shape[0]),
+                   'seed_rule': 'first fixed seeds of each frozen validation profile/scenario screen',
+                   'profile_fingerprints': fingerprints},
+        'signed_scale_validation_h2': summaries,
+        'positive_scale_full_validation_h2': {
+            key: value for key, value in full_audit['actor_scale_sweep_validation'].items()
+            if float(key) > 0.0
+        },
+        'elapsed_seconds': time.perf_counter() - start,
+        'interpretation': 'Diagnostic paired subset only: -0.1 has a slightly better point estimate than +0.1 on these two seeds, but every scale fails H2 and the difference is not confirmatory. Larger negative scales are worse. These results do not establish a sign bug or justify checkpoint selection.',
+    }
 
 
 def _train_suite(train_profiles):
@@ -619,31 +697,74 @@ def _write_markdown(report):
     return '\n'.join(lines)
 
 
+def _write_sign_markdown(report):
+    lines = [
+        '# A3 residual sign diagnostic', '',
+        f"Status: validation-only diagnostic; A3 attempt `{report['checkpoint_seed']}`/epoch `{report['checkpoint_epoch']}`.",
+        f"Subset: {report['subset']['profiles']} profiles × 4 S1–S4 scenarios × {report['subset']['replicates_per_profile_scenario']} fixed seeds; {len(report['signed_scale_validation_h2'])} scales, same paired episodes; control/final unopened.",
+        '', '| Signed residual scale | Median gap closure S1–S3 | H2 point gate |',
+        '|---:|---:|:---:|',
+    ]
+    for scale, values in report['signed_scale_validation_h2'].items():
+        lines.append(f"| {scale} | {values.get('median_gap_closure_S1_S3')} | {values.get('H2_pass')} |")
+    lines.extend(['', 'Все signed-scale значения выше рассчитаны на одинаковом paired subset и остаются диагностическими, не confirmatory H2. Положительные значения ниже — прежние полные 40-seed validation estimates.', '',
+                  '| Positive residual scale | Full-validation median closure | H2 point gate |', '|---:|---:|:---:|'])
+    for scale, values in report['positive_scale_full_validation_h2'].items():
+        lines.append(f"| {scale} | {values.get('median_gap_closure_S1_S3')} | {values.get('H2_pass')} |")
+    lines.extend(['', report['interpretation'], ''])
+    return '\n'.join(lines)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device', choices=('cpu', 'cuda', 'auto'), default='auto')
     parser.add_argument('--smoke', action='store_true', help='small validation-only wiring check; no training/holdouts')
-    parser.add_argument('--output', default=AUDIT_REPORT)
-    parser.add_argument('--markdown', default=AUDIT_DOC)
+    parser.add_argument('--sign-sweep', action='store_true', help='validation subset, reversed residual signs only')
+    parser.add_argument('--sign-replicates', type=int, default=2)
+    parser.add_argument('--render-sign-existing', action='store_true',
+                        help='render Markdown from the saved sign-sweep JSON without rerunning simulations')
+    parser.add_argument('--output')
+    parser.add_argument('--markdown')
     args = parser.parse_args(argv)
     if args.device == 'cuda' and not torch.cuda.is_available():
         parser.error('CUDA requested but unavailable')
     device = torch.device('cuda' if args.device == 'cuda' or
                           (args.device == 'auto' and torch.cuda.is_available()) else 'cpu')
     hw.configure_torch_threads()
+    if args.render_sign_existing:
+        with open(SIGN_REPORT, encoding='utf-8') as stream:
+            result = json.load(stream)
+        markdown = args.markdown or SIGN_DOC
+        with open(markdown, 'w', encoding='utf-8', newline='\n') as stream:
+            stream.write(_write_sign_markdown(result))
+        print(f"rendered={os.path.relpath(markdown, ROOT)}", flush=True)
+        return 0
     if args.smoke:
         result = run_smoke(device)
         print(json.dumps(_jsonable(result), ensure_ascii=False, indent=2))
         return 0 if result['oracle_finite'] else 1
+    if args.sign_sweep:
+        result = run_sign_sweep(device, args.sign_replicates)
+        output = args.output or SIGN_REPORT
+        markdown = args.markdown or SIGN_DOC
+        os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
+        with open(output, 'w', encoding='utf-8', newline='\n') as stream:
+            json.dump(_jsonable(result), stream, ensure_ascii=False, indent=2, allow_nan=False)
+        with open(markdown, 'w', encoding='utf-8', newline='\n') as stream:
+            stream.write(_write_sign_markdown(result))
+        print(f"sign diagnostic saved={os.path.relpath(output, ROOT)}", flush=True)
+        return 0
     result = _run_full(device)
-    os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
-    with open(args.output, 'w', encoding='utf-8', newline='\n') as stream:
+    output = args.output or AUDIT_REPORT
+    markdown = args.markdown or AUDIT_DOC
+    os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
+    with open(output, 'w', encoding='utf-8', newline='\n') as stream:
         json.dump(result, stream, ensure_ascii=False, indent=2, allow_nan=False)
-    with open(args.markdown, 'w', encoding='utf-8', newline='\n') as stream:
+    with open(markdown, 'w', encoding='utf-8', newline='\n') as stream:
         stream.write(_write_markdown(result))
     print(f"audit={result['a3_conclusion']}; oracle_closure="
           f"{result['pipeline_checks']['oracle_4x_closure']}; "
-          f"saved={os.path.relpath(args.output, ROOT)}", flush=True)
+          f"saved={os.path.relpath(output, ROOT)}", flush=True)
     return 0 if result['a3_conclusion'] == 'TECHNICALLY_VALID_H2_NEGATIVE' else 2
 
 

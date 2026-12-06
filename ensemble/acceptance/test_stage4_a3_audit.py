@@ -34,6 +34,8 @@ def test_scaled_residual_obeys_local_gain_and_amplitude_limits():
     torch.testing.assert_close(result, torch.tensor([[0.04, -0.025], [0.02, -0.02]]))
     zero = scaled_limited_residual(residual, local_norm, 0.0, 0.5, 0.04)
     torch.testing.assert_close(zero, torch.zeros_like(residual))
+    reversed_result = scaled_limited_residual(residual, local_norm, -0.1, 0.5, 0.04)
+    torch.testing.assert_close(reversed_result, -result)
 
 
 def test_scaled_residual_rejects_invalid_limits():
