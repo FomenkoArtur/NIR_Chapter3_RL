@@ -1,0 +1,522 @@
+{
+  "study": "A3 oracle residual identifiability; grouped train fit and held-out validation only",
+  "created_at_utc": "2026-12-06T12:53:16.034827+00:00",
+  "training_started": false,
+  "cnn_weights_loaded": false,
+  "control_final_opened": false,
+  "source": {
+    "validation_screen": "diagnostics\\stage4_a2_validation_pid_screen_frozen_v2.json",
+    "validation_screen_sha256": "4cf8f92351c0507ef049a10f8e305ee9b01cf3666e1328dcc7d0be55c335a0c4",
+    "a3_oracle_label_function": "tools.audit_stage4_a3._oracle_labels",
+    "fixed_pid_path": "tuned/pid_ode.json",
+    "fixed_pid_sha256": "088086b5dc65d4fe8005965ea792fb26047b2f5972af0dde14ce86a588e36601"
+  },
+  "design": {
+    "train_profiles": 8,
+    "validation_profiles": 16,
+    "validation_replicates_per_profile_scenario": 40,
+    "sample_ticks": [
+      31,
+      35,
+      39,
+      43,
+      47,
+      51,
+      55,
+      59,
+      63,
+      67,
+      71,
+      75,
+      79,
+      83,
+      87,
+      91,
+      95,
+      99,
+      103,
+      107,
+      111,
+      115,
+      119,
+      123,
+      127,
+      131,
+      135,
+      139
+    ],
+    "samples_per_episode": 28,
+    "features": {
+      "window_n_u": "causal 32-tick N window and prior applied-command window",
+      "window_n_u_fixed_pid_state": "base features plus pre-action fixed PID I, e_prev, u",
+      "window_n_u_both_pid_states": "base features plus pre-action fixed and retuned PID I, e_prev, u"
+    },
+    "target": "A3 bounded PIDDifferenceResidual correction divided by residual alpha, reproduced by the exact A3 label function",
+    "ridge_alpha": 1.0,
+    "profile_cluster_bootstrap_replicates": 2000,
+    "profile_fingerprints_disjoint": true,
+    "train_validation_seed_overlap_count": 0,
+    "train_validation_seed_overlap": []
+  },
+  "fixed_pid_applied_command_replay_max_abs_error": {
+    "train": 4.4587349701252776e-08,
+    "validation": 4.462550262651632e-08,
+    "tolerance": 1e-06
+  },
+  "code_provenance": {
+    "git_commit_at_run": "3998c5102140479726abf9ab02b5cf5bf1a16b8b",
+    "source_sha256": {
+      "tools/identify_stage4_oracle.py": "2b6b16d688ebec8d14a4ab8b081cc47a7a04ff7cf5f6ce19d6dd7b575cdff3dc",
+      "tools/audit_stage4_a3.py": "29286ace58bedcc2b0812f09a1eb2bae147cc1ad8a81eb5f89ec4437811cad41",
+      "tools/train_stage4_residual_a2.py": "7305394e2577eb9e8250f72e4d455b944236e21414b01550c56fa694d8228504",
+      "tools/scalability_profiles.py": "1382ad4f296568167fe3383b5f33128860959369970e175e09dff290f9a2be35",
+      "tools/stage4_hybrid_benchmark.py": "089da5b0c6e30fbc0f246297333bd96d24b4dcd8f2cf35fea5008d96790dbb0a",
+      "tools/screen_stage4_baselines.py": "269cb22b635186c0ef479e661d9a01866793a428c5a4e4b371e00ed0defe3b25"
+    }
+  },
+  "training_metrics_in_sample": {
+    "window_n_u": {
+      "sample_count": 5376,
+      "pooled_r2": 0.39147534330375844,
+      "per_channel_r2": [
+        0.3740395931323265,
+        0.5328846512610736,
+        0.46262961639683475,
+        0.3507976222666096,
+        0.3377949238816802,
+        0.2674812166284314,
+        0.17151830124734502,
+        0.4729922957120817
+      ],
+      "rmse": 0.08741294894146535,
+      "mae": 0.046015255847266665,
+      "rmse_by_channel": [
+        0.1072503212869617,
+        0.06278503616989299,
+        0.06419166460988268,
+        0.044648737635435025,
+        0.08881648244401558,
+        0.1294807400100141,
+        0.017143968782749028,
+        0.12092134686405176
+      ],
+      "mae_by_channel": [
+        0.06842120986233027,
+        0.03463370232688735,
+        0.03402931347596416,
+        0.023078196792048238,
+        0.05105721439364138,
+        0.07691941040006128,
+        0.0074185456036827664,
+        0.07256445392351789
+      ],
+      "target_rms": 0.11266391807138036,
+      "prediction_rms": 0.07029634104465457
+    },
+    "window_n_u_fixed_pid_state": {
+      "sample_count": 5376,
+      "pooled_r2": 0.408318491658889,
+      "per_channel_r2": [
+        0.3800240130661272,
+        0.5704950056581519,
+        0.47631298993019355,
+        0.437819417176072,
+        0.3584113318175476,
+        0.2722571071569765,
+        0.17399971453132612,
+        0.49233495465319377
+      ],
+      "rmse": 0.0861947233367784,
+      "mae": 0.04530633465794369,
+      "rmse_by_channel": [
+        0.10673641308464003,
+        0.06020439396120887,
+        0.06336911983121628,
+        0.04154866311278472,
+        0.08742299055210642,
+        0.12905795420968744,
+        0.017118275291913867,
+        0.11868152675519082
+      ],
+      "mae_by_channel": [
+        0.068422671403755,
+        0.03306885930325942,
+        0.03359980283903571,
+        0.021473033710287796,
+        0.050027525721783345,
+        0.07693808779117521,
+        0.007425310448088175,
+        0.07149538604616487
+      ],
+      "target_rms": 0.11266391807138036,
+      "prediction_rms": 0.07179255696213487
+    },
+    "window_n_u_both_pid_states": {
+      "sample_count": 5376,
+      "pooled_r2": 0.7535393650997311,
+      "per_channel_r2": [
+        0.7527991186841008,
+        0.6569764104797662,
+        0.7477788172955837,
+        0.5849667884228706,
+        0.6270305700900396,
+        0.7178944482236849,
+        0.29469056320214126,
+        0.8932353040513838
+      ],
+      "rmse": 0.05563017974567619,
+      "mae": 0.0304714630158953,
+      "rmse_by_channel": [
+        0.06739849162585017,
+        0.053802948133299694,
+        0.043977704136012985,
+        0.03569937058101963,
+        0.06665518446638168,
+        0.08035290947807865,
+        0.015818298071892355,
+        0.05442623939175858
+      ],
+      "mae_by_channel": [
+        0.042270705708530344,
+        0.030087296557761857,
+        0.02597071550773182,
+        0.01916335421945177,
+        0.03930226993868539,
+        0.04891357009341041,
+        0.006389272179259849,
+        0.03167451992233098
+      ],
+      "target_rms": 0.11266391807138036,
+      "prediction_rms": 0.09783585779456239
+    }
+  },
+  "validation_metrics_held_out": {
+    "window_n_u": {
+      "sample_count": 71680,
+      "pooled_r2": -0.21606105921955732,
+      "per_channel_r2": [
+        -0.28934178315216297,
+        -0.06648463838392438,
+        -0.35368940289908024,
+        -0.4388293439011912,
+        0.21636711002825848,
+        -0.1920170373935941,
+        -0.32928110451967996,
+        -0.6348386844461253
+      ],
+      "rmse": 0.12994903991651952,
+      "mae": 0.06792570950261279,
+      "rmse_by_channel": [
+        0.16695765734115728,
+        0.13471261793378383,
+        0.05532297183150498,
+        0.04863000362219568,
+        0.10889561437274206,
+        0.20183513104190032,
+        0.04222383616608758,
+        0.17107787486674217
+      ],
+      "mae_by_channel": [
+        0.10571223131365752,
+        0.0709160574004263,
+        0.037371756492996185,
+        0.027682286296788573,
+        0.06522211846652581,
+        0.1222977828950793,
+        0.015655943007495378,
+        0.09854750014793319
+      ],
+      "target_rms": 0.11811860108342749,
+      "prediction_rms": 0.10127036129589578
+    },
+    "window_n_u_fixed_pid_state": {
+      "sample_count": 71680,
+      "pooled_r2": -0.26992450250251765,
+      "per_channel_r2": [
+        -0.30920288836313214,
+        -0.01455963690987816,
+        -0.39781385511054035,
+        -0.3820086737147723,
+        0.2693878495775789,
+        -0.3420979705109326,
+        -0.3122766338510681,
+        -0.7536864978210602
+      ],
+      "rmse": 0.13279579882127476,
+      "mae": 0.06859129315378103,
+      "rmse_by_channel": [
+        0.16823865638584862,
+        0.13139225437373747,
+        0.056217387219412794,
+        0.04766011030095409,
+        0.10514715030059811,
+        0.2141645768118195,
+        0.041952898374038095,
+        0.1771872113492892
+      ],
+      "mae_by_channel": [
+        0.10634178257703317,
+        0.06958028954248895,
+        0.037755136024281453,
+        0.026191815900271052,
+        0.063977611772714,
+        0.12871635420630875,
+        0.015711729649659306,
+        0.10045562555749155
+      ],
+      "target_rms": 0.11811860108342749,
+      "prediction_rms": 0.10347880521418597
+    },
+    "window_n_u_both_pid_states": {
+      "sample_count": 71680,
+      "pooled_r2": 0.3411371440912503,
+      "per_channel_r2": [
+        0.16475517065882006,
+        0.20194419390315865,
+        -0.30562996973865064,
+        -0.10005310198174544,
+        0.3601546637832982,
+        0.5076498875802931,
+        -0.26697774523345674,
+        0.5202463420796343
+      ],
+      "rmse": 0.0956517448230419,
+      "mae": 0.04973939232952211,
+      "rmse_by_channel": [
+        0.13437832140195252,
+        0.11653264520191461,
+        0.05433204379352271,
+        0.04252129510845449,
+        0.09839919966239588,
+        0.1297157019853598,
+        0.04122244671516123,
+        0.0926756287896589
+      ],
+      "mae_by_channel": [
+        0.07474283237802913,
+        0.06236868895119142,
+        0.03529244289838465,
+        0.024098571232262445,
+        0.058134961542981624,
+        0.07988284485702873,
+        0.013535432164806984,
+        0.04985936461149187
+      ],
+      "target_rms": 0.11811860108342749,
+      "prediction_rms": 0.12651142045130015
+    }
+  },
+  "validation_profile_cluster_bootstrap": {
+    "window_n_u": {
+      "pooled_r2": {
+        "estimate": -0.2160610593222012,
+        "cluster_bootstrap_ci95": [
+          -0.30561207395154094,
+          -0.14279422439896264
+        ]
+      },
+      "rmse": {
+        "estimate": 0.12994903992198092,
+        "cluster_bootstrap_ci95": [
+          0.12395261122534987,
+          0.13597480572363754
+        ]
+      },
+      "mae": {
+        "estimate": 0.06792570950421209,
+        "cluster_bootstrap_ci95": [
+          0.06527807705998304,
+          0.07065776189931758
+        ]
+      }
+    },
+    "window_n_u_fixed_pid_state": {
+      "pooled_r2": {
+        "estimate": -0.26992450274085344,
+        "cluster_bootstrap_ci95": [
+          -0.3741304922055908,
+          -0.18580520442947057
+        ]
+      },
+      "rmse": {
+        "estimate": 0.13279579883371295,
+        "cluster_bootstrap_ci95": [
+          0.1264684097952106,
+          0.13919511657346145
+        ]
+      },
+      "mae": {
+        "estimate": 0.06859129316135018,
+        "cluster_bootstrap_ci95": [
+          0.06584455044330469,
+          0.0713472150682035
+        ]
+      }
+    },
+    "window_n_u_both_pid_states": {
+      "pooled_r2": {
+        "estimate": 0.34113714363640113,
+        "cluster_bootstrap_ci95": [
+          0.2492368710084522,
+          0.4106877963223746
+        ]
+      },
+      "rmse": {
+        "estimate": 0.09565174485604239,
+        "cluster_bootstrap_ci95": [
+          0.08973342942381292,
+          0.10210414732683433
+        ]
+      },
+      "mae": {
+        "estimate": 0.04973939233681032,
+        "cluster_bootstrap_ci95": [
+          0.04767127147355939,
+          0.05200772728650478
+        ]
+      }
+    }
+  },
+  "paired_r2_differences_vs_measurements_only": {
+    "window_n_u_fixed_pid_state_minus_window_n_u_r2": {
+      "estimate": -0.053863443418652235,
+      "cluster_bootstrap_ci95": [
+        -0.08565439065329701,
+        -0.027645991094034584
+      ]
+    },
+    "window_n_u_both_pid_states_minus_window_n_u_r2": {
+      "estimate": 0.5571982029586023,
+      "cluster_bootstrap_ci95": [
+        0.48788893697749314,
+        0.6314355435983061
+      ]
+    }
+  },
+  "train_profiles": [
+    {
+      "name": "train_dr_00",
+      "sha256": "e62816469f49d5f892bdad7049b003cde1875b8bef3571ecd982d9d2d3c0934d",
+      "sample_count": 672
+    },
+    {
+      "name": "train_dr_01",
+      "sha256": "d8f9326ca9244c61500f43a523f95117b6fe9899ea6a49c743f1fc0637f74c74",
+      "sample_count": 672
+    },
+    {
+      "name": "train_dr_02",
+      "sha256": "466c7aae73c72d86b83eb7a9c345d7dd8a2cfeff5ba3c80658893a0ddbe1336b",
+      "sample_count": 672
+    },
+    {
+      "name": "train_dr_03",
+      "sha256": "df20b00ae556f6920be646645a9d7dbcea9b60d227322ff6dd6311c38840d97b",
+      "sample_count": 672
+    },
+    {
+      "name": "train_dr_04",
+      "sha256": "d0be62c69279a155bb4cbb0e05fe343cce8f36e9420699777156c09627a0ab73",
+      "sample_count": 672
+    },
+    {
+      "name": "train_dr_05",
+      "sha256": "df13406e53ee3e7eda516efa727e605ad085a47cf668623ef6aeaa4b32337a40",
+      "sample_count": 672
+    },
+    {
+      "name": "train_dr_06",
+      "sha256": "640420422c315b52d39e57a3498e7e45cfe6a571e5ef15e50452669501e86864",
+      "sample_count": 672
+    },
+    {
+      "name": "train_dr_07",
+      "sha256": "09665dad136da47e4f94898bf3555dbb50a4f4c411cabf61516d01c04777d258",
+      "sample_count": 672
+    }
+  ],
+  "validation_profiles": [
+    {
+      "name": "validation_extrapolation_a2_00",
+      "sha256": "dccb69f92dc44fb06d0c9671ac874a45554b2ccd33434cb842bdc9a099de3eb5",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_01",
+      "sha256": "1a952988f56356f43f93b0bbb8f7279e2aaf04c4d13362ed6118f98b3a47b762",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_02",
+      "sha256": "5895b336ba9da605d5ec30538904a80a21f0fc4721978e631fab14a8b785cb70",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_03",
+      "sha256": "913c38ed8b3bc9e22b8f3a359060a5325abd73fe2b7603ff48fc88b12e654e0f",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_04",
+      "sha256": "2ed4b563c515d20bd893383e64e685a031732aa613494b76e2290a5b428808ed",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_05",
+      "sha256": "a00808a0940c79a1ac0f0cd41769402a7f9b9076ea3a3f4880bf12ffb0ad0ca7",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_06",
+      "sha256": "2eed818c64b42273f11656402736c5631270cef5b9a706706a383d4993fe95fe",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_07",
+      "sha256": "e779a0686e7af428c7c8c47a616ca8cc152533a30d0653f82a1f292871ef5ca5",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_08",
+      "sha256": "30a905803f0b676410a52900a0b41afbffc87c3b2c9ca0a3261dee1ea9e2d607",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_09",
+      "sha256": "7461bcf8cffeb7da6a8a528aaf6b3f070ef0da56c30caa2e3ea918308ae8b0a6",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_10",
+      "sha256": "9c33b9346f7e81f3a1d4fa058aad0a9c734ab9f05a84880b6efb2483ca93b399",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_11",
+      "sha256": "f9212a2db04856f84ad21e9c9d519f0acd7fbf343f3f04c04557f9c08edb3751",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_12",
+      "sha256": "ddefc39f0e8426704f0f876ce2d2e94ab3b9fed890b3f0ef67d2766e77be64db",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_13",
+      "sha256": "de877c56a11a55cdf4dffca80cad28be3cb5f6198fd0e27b46e47a1cd3f70e4d",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_14",
+      "sha256": "40334b6eafe9d4d81a72d14e5b7ef4747abdbe43d5579572993976b88678b746",
+      "sample_count": 4480
+    },
+    {
+      "name": "validation_extrapolation_a2_15",
+      "sha256": "9b7a13fc0f37042904242e39527941659824516cc6e9226fde57f84f2170788d",
+      "sample_count": 4480
+    }
+  ],
+  "interpretation": "R2 on held-out profiles measures predictive information under this feature construction. Improvement after adding PID state supports state dependence of the oracle target; low R2 for every set does not prove fundamental non-identifiability. The retuned PID state is replayed on the fixed-PID measurement trajectory, matching the A3 oracle label construction; it is not the state from a separate retuned closed-loop rollout.",
+  "elapsed_seconds": 149.9991289000027
+}
