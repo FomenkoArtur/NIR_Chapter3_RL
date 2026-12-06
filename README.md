@@ -2,6 +2,8 @@
 
 Прототип моделирует технологические процессы пакетной ОДУ-моделью и сравнивает свёрточный RL-регулятор с PID/MPC. Это вычислительный прототип, а не откалиброванная модель реального оборудования; текущий checkpoint не проходит приёмочные gates (подробности: [`docs/DEFENSE_READINESS.md`](docs/DEFENSE_READINESS.md)).
 
+Итоговые выводы по H1/H2/H3, отчётным статусам A1/A2/A3, ограничениям и результатам RLS-PID находятся в [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); одностраничная записка руководителю — [`docs/SUPERVISOR_BRIEF.md`](docs/SUPERVISOR_BRIEF.md). Полная сверка требований: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
+
 ## Установка
 
 Из корня проекта в PowerShell:
@@ -65,7 +67,13 @@ A3 авторский протокол закреплён до запуска т
 
 A3 pipeline audit подтвердил evaluator parity и повторил scale-1 H2 без технического расхождения; offline regression слаба, а знаковый subset на двух seed/profile диагностический и не доказывает ошибку знака. Повторить только этот subset можно командой `python -m tools.audit_stage4_a3 --device cpu --sign-sweep --sign-replicates 2`; подробности: [`docs/STAGE4_A3_AUDIT.md`](docs/STAGE4_A3_AUDIT.md).
 
-H3 gain-scheduler оформлен как авторский DRAFT `prereg-A4`; локальный тег указывает на protocol correction commit `8f588ef9850a1a8685864c4617303cd3995ed4cd` и не pushed. Его узкий диапазон проходит только локальный frozen `rho`-screen, но покрывает лишь небольшую долю matched PID gain targets, поэтому обучение H3 **заблокировано** до новой baseline-only feasibility-проверки и отдельного разрешения. Это не меняет A3 negative H2 и не разрешает открывать control/final.
+H3 gain-scheduler оформлен как авторский DRAFT `prereg-A4`; amendment `prereg-A4-amendment` опубликована до feasibility-диагностики, согласие руководителя ожидается. На development проверены 12 профилей × S1–S4 × 6 paired seeds: exact targets провалили ΔFA в 5/48 ячеек; rate-limited schedule — IAE в 1/48 и ΔFA в 10/48; divergence не было. Все 50 axis-corners также провалили FA, поэтому H3 training — **NO-GO для проверенных targets/профилей/ограничений**, а не доказательство невозможности любого planner. Проверка не обучала сеть, не загружала checkpoint и не открывала control/final. Подробности: [`docs/STAGE4_A4_DECISION.md`](docs/STAGE4_A4_DECISION.md), [`docs/STAGE4_A4_REAL_GAIN_TARGET_SAFETY.md`](docs/STAGE4_A4_REAL_GAIN_TARGET_SAFETY.md), `diagnostics/stage4_a4_real_gain_target_safety.json`.
+
+Повторить безопасную H3 development-диагностику (работает только по зафиксированному development registry и отказывается при наличии holdout marker):
+
+```powershell
+python -m tools.audit_h3_real_gain_targets
+```
 
 Оффлайн replay записанных normalized `N[8]` измерений: `python tools\replay_log.py --input .\logs\recorded.csv --output .\logs\replay.csv`. Входной CSV должен существовать, а output path — быть новым; этот скрипт не подключается к оборудованию. См. [`docs/REAL_EQUIPMENT_ROADMAP.md`](docs/REAL_EQUIPMENT_ROADMAP.md); готовность к реальному оборудованию не заявляется.
 
