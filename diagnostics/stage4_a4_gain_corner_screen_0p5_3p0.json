@@ -1,0 +1,90 @@
+{
+  "study": "H3 gain-scheduler frozen-time corner screen; no training",
+  "created_at_utc": "2026-12-06T09:32:44.205836+00:00",
+  "status": "FAIL_COUNTEREXAMPLE_FOUND",
+  "training_started": false,
+  "control_final_opened": false,
+  "base_pid_path": "tuned\\pid_ode.json",
+  "base_pid_gains": {
+    "kp": [
+      4.208250964873552,
+      1.4923757097857209,
+      1.1226298889357194,
+      4.222538973540122,
+      2.4862528173574896,
+      0.23623026923294674,
+      1.31464319506644,
+      0.4407128109697843
+    ],
+    "ki": [
+      0.28512634907544204,
+      0.41597499148427414,
+      0.289796258437288,
+      0.37827323246081995,
+      0.5553286064109503,
+      0.3794782216706037,
+      0.165947290926607,
+      0.2489789335936215
+    ],
+    "kd": [
+      0.6807223705780489,
+      0.3013192501495329,
+      0.0,
+      0.0,
+      0.06255548619605311,
+      0.0,
+      0.048449947289048556,
+      0.0
+    ]
+  },
+  "gain_multiplier_bounds": [
+    0.5,
+    3.0
+  ],
+  "parameterization": {
+    "kp0": "per-channel multiplier of the fixed shaft PID kp; local proportional slope at zero error",
+    "kp1": "per-channel multiplier of the fixed shaft PID kp; nonlinear high-error endpoint; no first-order effect at zero error",
+    "ki": "per-channel multiplier of the fixed shaft PID ki",
+    "kd": "fixed at shaft PID gains",
+    "unique_local_linearization_corner_count": 65536,
+    "reason_kp1_is_not_enumerated": "all 2^24 endpoints collapse to 2^16 unique frozen zero-error Jacobians because kp1 has zero derivative at the nominal point"
+  },
+  "rho_allowance": 0.005,
+  "corner_mode": "complete_2^16",
+  "batch_size": 128,
+  "corners_evaluated_total": 128,
+  "cases": [
+    {
+      "product": "Вал Ø32, сталь 45",
+      "tick": 40,
+      "rho_pid_output": 1.0133263744429224,
+      "rho_h3_output": 1.240542857345001,
+      "rho_allowance": 0.005,
+      "rho_delta": 0.22721648290207863,
+      "rho_internal": 1.0000000002459173,
+      "internal_status": "marginal",
+      "kp0_multiplier_bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ki_multiplier_bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "checked_corners_before_counterexample": 128
+    }
+  ],
+  "overall_pass": false
+}

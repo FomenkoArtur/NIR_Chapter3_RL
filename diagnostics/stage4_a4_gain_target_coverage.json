@@ -1,0 +1,145 @@
+{
+  "study": "H3 validation-only gain-label coverage; no CNN outcomes or holdouts",
+  "bounds": [
+    0.975,
+    1.025
+  ],
+  "split": [
+    "validation"
+  ],
+  "profile_count": 16,
+  "replicates_per_profile": 40,
+  "screen_sha256": "4cf8f92351c0507ef049a10f8e305ee9b01cf3666e1328dcc7d0be55c335a0c4",
+  "base_pid_path": "tuned\\pid_ode.json",
+  "base_pid_sha256": "088086b5dc65d4fe8005965ea792fb26047b2f5972af0dde14ce86a588e36601",
+  "target_definition": "log(retuned PID coefficient / fixed shaft PID coefficient); kp target is duplicated for kp0 and kp1 because the retuned PID has one proportional gain.",
+  "gain_summary": {
+    "kp0": {
+      "target_count": 128,
+      "min_ratio": 0.04084492084603351,
+      "max_ratio": 4.490775214568955,
+      "outside_box_count": 121,
+      "outside_box_fraction": 0.9453125,
+      "mean_abs_log_clipping_error": 0.8910225787512368,
+      "max_abs_log_clipping_error": 3.172654994116689
+    },
+    "kp1": {
+      "target_count": 128,
+      "min_ratio": 0.04084492084603351,
+      "max_ratio": 4.490775214568955,
+      "outside_box_count": 121,
+      "outside_box_fraction": 0.9453125,
+      "mean_abs_log_clipping_error": 0.8910225787512368,
+      "max_abs_log_clipping_error": 3.172654994116689
+    },
+    "ki": {
+      "target_count": 128,
+      "min_ratio": 0.008565851225125865,
+      "max_ratio": 2.8542631890042065,
+      "outside_box_count": 127,
+      "outside_box_fraction": 0.9921875,
+      "mean_abs_log_clipping_error": 1.1930829687823215,
+      "max_abs_log_clipping_error": 4.734653960023921
+    }
+  },
+  "profiles": [
+    {
+      "profile": "validation_extrapolation_a2_00",
+      "kp_outside_count": 7,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_01",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_02",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_03",
+      "kp_outside_count": 7,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_04",
+      "kp_outside_count": 8,
+      "ki_outside_count": 7,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_05",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_06",
+      "kp_outside_count": 6,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_07",
+      "kp_outside_count": 7,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_08",
+      "kp_outside_count": 7,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_09",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_10",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_11",
+      "kp_outside_count": 7,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_12",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_13",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_14",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    },
+    {
+      "profile": "validation_extrapolation_a2_15",
+      "kp_outside_count": 8,
+      "ki_outside_count": 8,
+      "channels": 8
+    }
+  ],
+  "control_final_opened": false,
+  "cnn_weights_loaded": false
+}

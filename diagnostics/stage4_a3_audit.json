@@ -1,0 +1,526 @@
+{
+  "study": "A3 pipeline audit; no training and no holdout access",
+  "created_at_utc": "2026-12-06T10:43:45.356511+00:00",
+  "device": "cpu",
+  "cuda_available": false,
+  "training_started": false,
+  "control_final_opened": false,
+  "validation_design": {
+    "profiles": 16,
+    "groups": 64,
+    "replicates_per_profile_scenario": 40,
+    "episodes": 2560,
+    "profile_fingerprints": {
+      "validation_extrapolation_a2_00": "dccb69f92dc44fb06d0c9671ac874a45554b2ccd33434cb842bdc9a099de3eb5",
+      "validation_extrapolation_a2_01": "1a952988f56356f43f93b0bbb8f7279e2aaf04c4d13362ed6118f98b3a47b762",
+      "validation_extrapolation_a2_02": "5895b336ba9da605d5ec30538904a80a21f0fc4721978e631fab14a8b785cb70",
+      "validation_extrapolation_a2_03": "913c38ed8b3bc9e22b8f3a359060a5325abd73fe2b7603ff48fc88b12e654e0f",
+      "validation_extrapolation_a2_04": "2ed4b563c515d20bd893383e64e685a031732aa613494b76e2290a5b428808ed",
+      "validation_extrapolation_a2_05": "a00808a0940c79a1ac0f0cd41769402a7f9b9076ea3a3f4880bf12ffb0ad0ca7",
+      "validation_extrapolation_a2_06": "2eed818c64b42273f11656402736c5631270cef5b9a706706a383d4993fe95fe",
+      "validation_extrapolation_a2_07": "e779a0686e7af428c7c8c47a616ca8cc152533a30d0653f82a1f292871ef5ca5",
+      "validation_extrapolation_a2_08": "30a905803f0b676410a52900a0b41afbffc87c3b2c9ca0a3261dee1ea9e2d607",
+      "validation_extrapolation_a2_09": "7461bcf8cffeb7da6a8a528aaf6b3f070ef0da56c30caa2e3ea918308ae8b0a6",
+      "validation_extrapolation_a2_10": "9c33b9346f7e81f3a1d4fa058aad0a9c734ab9f05a84880b6efb2483ca93b399",
+      "validation_extrapolation_a2_11": "f9212a2db04856f84ad21e9c9d519f0acd7fbf343f3f04c04557f9c08edb3751",
+      "validation_extrapolation_a2_12": "ddefc39f0e8426704f0f876ce2d2e94ab3b9fed890b3f0ef67d2766e77be64db",
+      "validation_extrapolation_a2_13": "de877c56a11a55cdf4dffca80cad28be3cb5f6198fd0e27b46e47a1cd3f70e4d",
+      "validation_extrapolation_a2_14": "40334b6eafe9d4d81a72d14e5b7ef4747abdbe43d5579572993976b88678b746",
+      "validation_extrapolation_a2_15": "9b7a13fc0f37042904242e39527941659824516cc6e9226fde57f84f2170788d"
+    }
+  },
+  "provenance": {
+    "a3_status": "H2_NOT_PASSED",
+    "a3_attempt": 1,
+    "a3_seed": 9200003,
+    "a3_completed_epoch": 20,
+    "resume_sha256": "b6c2d34a2660ed470a5f281135065b08ad6bd31df351e400499447827225709c",
+    "validation_screen_sha256": "4cf8f92351c0507ef049a10f8e305ee9b01cf3666e1328dcc7d0be55c335a0c4",
+    "fixed_pid_path": "tuned\\pid_ode.json",
+    "fixed_pid_sha256": "088086b5dc65d4fe8005965ea792fb26047b2f5972af0dde14ce86a588e36601"
+  },
+  "pipeline_checks": {
+    "fixed_pid_reproduces_frozen_validation_metrics": true,
+    "fixed_pid_max_relative_metric_error": 1.6863177521031503e-12,
+    "actor_scale_1_reproduces_frozen_a3_h2": true,
+    "actor_scale_1_h2_abs_difference_from_checkpoint": 3.147992422292134e-09,
+    "oracle_4x_closure_within_previous_cap_ci": true,
+    "oracle_4x_closure": 0.886271275924028,
+    "oracle_previous_cap_point_estimate": 0.8365,
+    "oracle_previous_cap_ci95": [
+      0.7885,
+      0.9587
+    ]
+  },
+  "frozen_oracle": {
+    "validation_h2": {
+      "H2_pass": true,
+      "median_gap_closure_S1_S3": 0.886271275924028,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": 0.886271275924028,
+          "ci95": [
+            0.82982570332112,
+            0.9508852029373498
+          ],
+          "lower_one_sided_95": 0.8381122218885207,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 22.62972107519554
+        },
+        "S2": {
+          "closure": 0.8406278428073274,
+          "ci95": [
+            0.8094025852422992,
+            0.8697002423147384
+          ],
+          "lower_one_sided_95": 0.8140904360346252,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 73.7017023277064
+        },
+        "S3": {
+          "closure": 0.9503519541934601,
+          "ci95": [
+            0.888907435806711,
+            1.01930210878169
+          ],
+          "lower_one_sided_95": 0.8979811993440245,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 17.354410519267987
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 16,
+        "S2": 16,
+        "S3": 16
+      }
+    },
+    "small_gain_diagnostic": {
+      "observed": 391.8759,
+      "reference_limit": 0.5,
+      "passes_limit": false,
+      "interpretation": "Stateful PID-difference oracle does not satisfy the predeclared small-gain limit; its cap result is not a CNN stability guarantee."
+    }
+  },
+  "actor_scale_sweep_validation": {
+    "0.1": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.02517220400778642,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.02517220400778642,
+          "ci95": [
+            -0.10582878360982839,
+            0.049511395742064666
+          ],
+          "lower_one_sided_95": -0.09295306262801342,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 22.62972107519554
+        },
+        "S2": {
+          "closure": 0.04908549928186408,
+          "ci95": [
+            0.03212121936052848,
+            0.06553842456294016
+          ],
+          "lower_one_sided_95": 0.03494382777534471,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 73.7017023277064
+        },
+        "S3": {
+          "closure": -0.05026939448627474,
+          "ci95": [
+            -0.13478106740141907,
+            0.02114644873738114
+          ],
+          "lower_one_sided_95": -0.119651683788848,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 17.354410519267987
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 16,
+        "S2": 16,
+        "S3": 16
+      }
+    },
+    "0.3": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.17390081798141133,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.17390081798141133,
+          "ci95": [
+            -0.3261899437108018,
+            -0.05386239985803582
+          ],
+          "lower_one_sided_95": -0.3007668377747105,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 22.62972107519554
+        },
+        "S2": {
+          "closure": 0.0916576671028197,
+          "ci95": [
+            0.06305228391393715,
+            0.12091238765931009
+          ],
+          "lower_one_sided_95": 0.06821261353959049,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 73.7017023277064
+        },
+        "S3": {
+          "closure": -0.2598951929621258,
+          "ci95": [
+            -0.44125134423834766,
+            -0.12408764236186552
+          ],
+          "lower_one_sided_95": -0.40828785799114703,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 17.354410519267987
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 16,
+        "S2": 16,
+        "S3": 16
+      }
+    },
+    "1.0": {
+      "H2_pass": false,
+      "median_gap_closure_S1_S3": -0.934823218627699,
+      "gap_closure_by_family": {
+        "S1": {
+          "closure": -0.934823218627699,
+          "ci95": [
+            -1.2934574046892424,
+            -0.6550175430797968
+          ],
+          "lower_one_sided_95": -1.2396440048584045,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 22.62972107519554
+        },
+        "S2": {
+          "closure": 0.020879332994869475,
+          "ci95": [
+            -0.02587833209004794,
+            0.06636659734897335
+          ],
+          "lower_one_sided_95": -0.018379720483082243,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 73.7017023277064
+        },
+        "S3": {
+          "closure": -1.452388730177117,
+          "ci95": [
+            -1.99456715041211,
+            -1.0722584934558643
+          ],
+          "lower_one_sided_95": -1.8974479630369023,
+          "eligible_profiles": [
+            "validation_extrapolation_a2_00",
+            "validation_extrapolation_a2_01",
+            "validation_extrapolation_a2_02",
+            "validation_extrapolation_a2_03",
+            "validation_extrapolation_a2_04",
+            "validation_extrapolation_a2_05",
+            "validation_extrapolation_a2_06",
+            "validation_extrapolation_a2_07",
+            "validation_extrapolation_a2_08",
+            "validation_extrapolation_a2_09",
+            "validation_extrapolation_a2_10",
+            "validation_extrapolation_a2_11",
+            "validation_extrapolation_a2_12",
+            "validation_extrapolation_a2_13",
+            "validation_extrapolation_a2_14",
+            "validation_extrapolation_a2_15"
+          ],
+          "eligible_profile_count": 16,
+          "valid_bootstrap_fraction": 1.0,
+          "reference_gap": 17.354410519267987
+        }
+      },
+      "eligible_profiles_by_family": {
+        "S1": 16,
+        "S2": 16,
+        "S3": 16
+      }
+    }
+  },
+  "heldout_window_regression": {
+    "sample_count": 358400,
+    "pooled_r2": -0.039837457356164174,
+    "per_channel_r2": [
+      0.010112513010662516,
+      0.009690382609399584,
+      0.07801550199574359,
+      -0.11968110648257801,
+      0.056180759098392485,
+      -0.15831799401956403,
+      -0.13736834167367018,
+      -0.006971730411670762
+    ],
+    "rmse": 0.10802803957171808,
+    "mae": 0.042593426849169114,
+    "rmse_by_channel": [
+      0.13178030617652406,
+      0.11658474700612578,
+      0.0415165726781291,
+      0.0389786476185879,
+      0.10859582574696132,
+      0.17779146770012347,
+      0.035452265534114916,
+      0.12041479590966875
+    ],
+    "mae_by_channel": [
+      0.06700671910328364,
+      0.0463205325797761,
+      0.018028761046347864,
+      0.014477924562696465,
+      0.04414218415871875,
+      0.08605099900248483,
+      0.010947843983235268,
+      0.053772450356869866
+    ],
+    "target_rms": 0.10613652347784128,
+    "prediction_rms": 0.053312223354446735
+  },
+  "closed_loop_train_gap_closure": {
+    "S1": {
+      "episodes": 48,
+      "fixed_iae_mean": 30.339758673197483,
+      "retuned_iae_mean": 14.545846466451877,
+      "candidate_iae_mean": 32.743851932695726,
+      "reference_gap": 15.793912206745606,
+      "closure_ratio_of_means": -0.1522164507455886,
+      "eligible_gap": true
+    },
+    "S2": {
+      "episodes": 48,
+      "fixed_iae_mean": 39.20750079711988,
+      "retuned_iae_mean": 19.223241676525728,
+      "candidate_iae_mean": 45.840879402318365,
+      "reference_gap": 19.98425912059415,
+      "closure_ratio_of_means": -0.331930173901852,
+      "eligible_gap": true
+    },
+    "S3": {
+      "episodes": 48,
+      "fixed_iae_mean": 24.09755325466283,
+      "retuned_iae_mean": 16.583071197113316,
+      "candidate_iae_mean": 34.998820255563686,
+      "reference_gap": 7.514482057549515,
+      "closure_ratio_of_means": -1.4507010486436343,
+      "eligible_gap": true
+    }
+  },
+  "a3_conclusion": "TECHNICALLY_VALID_H2_NEGATIVE",
+  "elapsed_seconds": 3411.469201700005
+}
