@@ -4,7 +4,7 @@
 
 **Дата подготовки:** 2026-12-06
 
-**CODE_COMMIT:** `c8d9092d2bdbac090b011cf7d5a0bc59b6c06c74` (A3 audit tools, test suite and frozen-corner results).
+**CODE_COMMIT:** `c8d9092aa0d4879272275eb48525ea6832e454dc` (A3 audit tools, test suite and frozen-corner results).
 
 **Тег:** `prereg-A4` должен ссылаться на отдельный protocol commit до любого будущего обучения.
 
