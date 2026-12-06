@@ -83,3 +83,11 @@ Development selection score: среднее `log(IAE_RLS / IAE_fixed_PID)` на 
 - PPO return за 20 updates изменился `−26.96→−17.55`, но H2 от этого не прошёл. Post-hoc train-only audit median S1–S3 = `−0.176/−0.226/+0.027/−0.020` по тем же updates (один audit seed/profile-scenario, diagnostics only).
 - A1 не дал validation-qualified candidate. H1/control не открывался, final не открывался, production `controller_rl.pt` не менялся. Все четыре checkpoint остаются локальными ignored `.pt`; ни один не выбирается/не продвигается.
 - Полные таблицы и кривые: [`STAGE4_A1_RESULT.md`](STAGE4_A1_RESULT.md), `diagnostics/stage4_a1_train_validation.json`, `diagnostics/stage4_a1_train_audit.json`. Следующий шаг — не дополнительное обучение, а Package 4 safety API/roadmap; confirmatory control/final остаются locked.
+
+## A3 amendment и supervised validation outcome (06.12.2026)
+
+- `PREREGISTRATION_A3.md` зафиксирована автором до запуска тегом `prereg-A3`; согласие научного руководителя не заявлено. A3 меняет инфраструктурную надёжность и выполняет supervised stage перед PPO; критерии и validation screen не менялись.
+- Двух-epoch smoke завершился и подтвердил атомарное сохранение/resume после первого epoch, второй epoch и validation summary. CUDA отсутствовала; CPU/CUDA equivalence осталась непроверенной.
+- Один A3 supervised attempt (`seed=9200003`, 20 epochs) завершился валидным H2-negative: median gap closure `−0.9348` (family-stratified 95% CI `[−1.2669, −0.6532]`). Stability gate прошёл (`max Δrho=0.004515`, small-gain product `0.055996`), но H2 failed; candidate не выбран, PPO не запускался.
+- A3 не открывал control/final и не менял `controller_rl.pt`. A2 остаётся technical failure / H2 not evaluated; A1 и A3 — валидные отрицательные H2 исходы. Итоговый разбор: [`STAGE4_A3_RESULT.md`](STAGE4_A3_RESULT.md); машинные записи сохранены под `diagnostics/stage4_a3_*.json`.
+- Исследовательский вывод ограничен синтетическим цифровым двойником. Не объявлять benefit residual-CNN, physical-equipment readiness или CUDA validation; новые training attempts не запускать без отдельной preregistration.

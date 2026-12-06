@@ -1,10 +1,19 @@
 # Статус готовности проекта к защите НИР
 
-**Дата проверки:** 05.12.2026
+**Дата проверки:** 06.12.2026
 
-**Итог:** программные тесты и GUI проходят; приемочные критерии для текущего RL-регулятора не пройдены. Проект нельзя представлять как завершенную и проверенную на реальном производстве систему.
+**Итог:** A3 завершён как validation-only supervised run, но H2 не пройден; подходящего residual-кандидата нет. Финальная software-проверка на CPU: `326 passed, 1 xfailed`; offscreen GUI — 11 вкладок, `pip check` чисто. Проект не является проверенной на реальном оборудовании системой.
 
-## Актуальное состояние после A2 execution attempts (05.12.2026)
+## Актуальное состояние после A3 (06.12.2026)
+
+- A3 авторский протокол закреплён до smoke/обучения тегом `prereg-A3`; согласие научного руководителя не заявляется. Два-update smoke проверил сохранение/resume и прошёл; полная attempt 1 (seed `9200003`) завершила 20/20 supervised epochs за `17401.4 s` на CPU (Python `3.13.5`, PyTorch `2.15.0+cpu`, NumPy `2.5.4`, peak RSS `2.79 GB`). CUDA недоступна.
+- A3 H2 — **валидный отрицательный результат**: median gap closure `−0.9348` (family-stratified 95% CI `[−1.2669, −0.6532]`); family point estimates S1 `−0.9348`, S2 `+0.0209`, S3 `−1.4524`, а все односторонние lower bounds не выше нуля. Stability/small-gain passed локальную проверку, но это не заменяет H2.
+- H2 status разделён: A1 — валидный отрицательный; A2 — две технические ошибки и H2 **не оценён**; A3 — валидно оценён и не пройден. Итоговая польза CNN-поправки не доказана. Кандидат не создан, PPO не запускался, `controller_rl.pt` не менялся, control/final не вскрывались.
+- Cap sweep: `4×` проходит output-rho allowance (max `Δrho=5.2367e-7 ≤ 0.005`), но oracle small-gain diagnostic `391.8759` не проходит reference limit `0.5`; это не CNN-сертификат. Полная таблица: [`STAGE4_ORACLE_CAP_SWEEP.md`](STAGE4_ORACLE_CAP_SWEEP.md).
+- Полный отчёт и артефакты A3: [`STAGE4_A3_RESULT.md`](STAGE4_A3_RESULT.md), `diagnostics/stage4_a3_training_result.json`, `diagnostics/stage4_a3_attempt_ledger.json`, `diagnostics/stage4_a3_smoke.json`. Исторические причины A2 и отсутствие телеметрии: [`STAGE4_A2_RESULT.md`](STAGE4_A2_RESULT.md).
+- Физическая модель остаётся синтетическим цифровым прототипом без калибровки по паспорту/измерениям; реальная готовность не заявляется. Raw-K gate и EWMA shadow статус не менялись.
+
+## Предыдущая сводка после A2 execution attempts (05.12.2026)
 
 - Последняя проверка ПО на CPU: `pytest` — `318 passed, 1 xfailed`; offscreen `check_gui.py` — 11 вкладок, включая отдельный классический Mikhailov, сценарий S5/report-only и таблица PID/MPC/RL; `pip check` — чисто. На физическом GPU CUDA не проверялась.
 - Исправлена несогласованность масштаба внешнего residual evaluator: он теперь использует `RESIDUAL_MAX · tanh(actor)` перед `alpha`, как PPO rollout. Предыдущий H2 отчёт с `DU_MAX` масштабом заменён диагностикой с сохранёнными code/checkpoint SHA-256.
