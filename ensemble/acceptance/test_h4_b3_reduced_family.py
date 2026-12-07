@@ -16,10 +16,19 @@ from h4_experts import IncrementalReducedSIMCPIExpert
 from h4_b3_experts import expert_registry_sha256
 from h4_sanity import evaluate, run_level_sanity
 from tools.qualify_b3_reduced_family import (
+    DELAY_GRID_TICKS,
+    QUALIFICATION_RATIO,
     _simulate,
+    _passes_family_qualification,
     qualify,
     sample_identified_profiles,
     simc_incremental_gains,
+)
+from tools.analyze_b3_fixed_pi_stability import (
+    RESERVE_RADIUS,
+    _screen_block,
+    _screen_new_crossings,
+    incremental_pi_closed_loop_matrix,
 )
 
 
@@ -64,6 +73,139 @@ def test_b3_level_one_profiles_respect_identified_coupling_bound():
 
     assert np.allclose(np.diagonal(params["coupling"], axis1=1, axis2=2), 1.0)
     assert np.all(np.abs(offdiag).sum(axis=2) <= R.MAX_COUPLING_ROW_SUM + 1e-10)
+
+
+def test_b3_design_ranges_expand_gain_and_delay_more_than_time_constants():
+    report = _report()
+    _, _, bounds = sample_identified_profiles(
+        report, count=8, seed=64002, level=0, expansion_factor=None,
+        k_expansion_factor=3.0, tau_expansion_factor=1.5, theta_expansion_factor=3.0)
+    summary = report["channel_summary"]
+
+    for channel, row in enumerate(summary):
+        gains = np.asarray(row["K_abs_observed"], dtype=float)
+        assert bounds["K"][channel, 0] == np.min(gains) / 3.0
+        assert bounds["K"][channel, 1] == np.max(gains) * 3.0
+        for key in ("T1", "T2"):
+            observed = np.asarray(row[f"{key}_observed_range"], dtype=float)
+            assert bounds[key][channel, 0] == observed[0] / 1.5
+            assert bounds[key][channel, 1] == observed[1] * 1.5
+        delay = np.asarray(row["theta_observed_range"], dtype=float)
+        assert bounds["theta"][channel, 0] == delay[0] / 3.0
+        expected_theta_high = delay[1] * 3.0 if delay[1] > 0.0 else DELAY_GRID_TICKS * 3.0
+        assert bounds["theta"][channel, 1] == min(R.MAX_DELAY, expected_theta_high)
+
+
+def test_b3_source_relative_ranges_are_limited_around_each_identified_profile():
+    report = _report()
+    params, provenance, _ = sample_identified_profiles(
+        report, count=20, seed=64003, level=0, expansion_factor=None,
+        k_expansion_factor=3.0, tau_expansion_factor=1.5, theta_expansion_factor=3.0,
+        range_mode="source_relative")
+
+    for index, source in enumerate(provenance):
+        base = R.product_params(source["source_product"], B=1, level=0,
+                                identification=report,
+                                regime_tick=source["source_operating_tick"])
+        limits = {key: np.asarray(value, dtype=float)
+                  for key, value in source["parameter_bounds"].items()}
+        for key, factor in (("K", 3.0), ("T1", 1.5), ("T2", 1.5)):
+            center = base[key][0]
+            assert np.allclose(limits[key][:, 0], center / factor)
+            assert np.allclose(limits[key][:, 1], center * factor)
+            assert np.all(params[key][index] >= limits[key][:, 0])
+            assert np.all(params[key][index] <= limits[key][:, 1])
+        center_theta = base["theta"][0]
+        expected_high = np.where(center_theta == 0.0, DELAY_GRID_TICKS * 3.0,
+                                 np.minimum(R.MAX_DELAY, center_theta * 3.0))
+        expected_low = np.where(center_theta == 0.0, 0.0, center_theta / 3.0)
+        assert np.allclose(limits["theta"][:, 0], expected_low)
+        assert np.allclose(limits["theta"][:, 1], expected_high)
+        assert np.all(params["theta"][index] >= limits["theta"][:, 0])
+        assert np.all(params["theta"][index] <= limits["theta"][:, 1])
+
+
+def test_b3_rollout_uses_the_same_source_relative_family_sampler():
+    report = _report()
+    seed = 64004
+    expected, _, _ = sample_identified_profiles(
+        report, count=4, seed=seed, level=0, expansion_factor=None,
+        k_expansion_factor=3.0, tau_expansion_factor=1.5,
+        theta_expansion_factor=3.0, range_mode="source_relative")
+    env = B3ReducedRolloutEnvironment(
+        0, 4, seed, adr_progress=1.0, horizon=40, split="train", identification=report,
+        scenario_names=["S1", "S2", "S3", "S4"], range_mode="source_relative")
+
+    assert env.expansion_factors == {"K": 3.0, "T1_T2": 1.5, "theta": 3.0}
+    for key in ("K", "T1", "T2", "theta"):
+        assert np.array_equal(env.params[key], expected[key])
+
+
+def test_b3_analytic_incremental_pi_matrix_and_profile_screen_are_finite():
+    matrices = [incremental_pi_closed_loop_matrix(
+        K=1.2, T1=2.0, T2=8.0, theta=theta, kp=0.4, ki=0.05)
+        for theta in (1.5, R.MAX_DELAY)]
+    eigenvalues = [np.linalg.eigvals(matrix) for matrix in matrices]
+    summary = _screen_block(np.asarray([[0.98, 0.97], [1.01, 0.98]]), RESERVE_RADIUS)
+
+    assert all(matrix.shape == (2 + R.N_HISTORY + 2, 2 + R.N_HISTORY + 2)
+               for matrix in matrices)
+    assert all(np.isfinite(matrix).all() for matrix in matrices)
+    assert all(np.isfinite(values).all() for values in eigenvalues)
+    assert summary["outside_reserve_profiles"] == 1
+    assert summary["linearly_unstable_profiles"] == 1
+
+
+def test_b3_analytic_screen_distinguishes_new_margin_loss_from_existing_violation():
+    baseline = np.asarray([[1.1, 0.5], [0.5, 0.5]])
+    candidate = np.asarray([[1.2, 1.0], [0.5, 1.0]])
+    summary = _screen_new_crossings(candidate, baseline, RESERVE_RADIUS)
+
+    assert summary["baseline_profiles_with_any_channel_outside_reserve"] == 1
+    assert summary["profiles_with_at_least_one_baseline_stable_channel"] == 2
+    assert summary["profiles_newly_crossing_reserve"] == 2
+    assert summary["new_crossing_fraction_all_profiles"] == 1.0
+
+
+def test_b3_qualification_uses_only_registered_ratio_and_expert_divergence_gates():
+    interval = {"ratio_lower_95_one_sided": QUALIFICATION_RATIO,
+                "gap_ci95": [-100.0, -50.0]}
+
+    assert _passes_family_qualification(interval, expert_divergent_profiles=0)
+    assert not _passes_family_qualification(
+        {**interval, "ratio_lower_95_one_sided": QUALIFICATION_RATIO - 0.001}, 0)
+    assert not _passes_family_qualification(interval, expert_divergent_profiles=1)
+
+
+def test_b3_analytic_pi_matrix_matches_reduced_plant_step():
+    K, T1, T2, theta, kp, ki = 1.2, 2.0, 8.0, 1.5, 0.4, 0.05
+    matrix = incremental_pi_closed_loop_matrix(K, T1, T2, theta, kp, ki)
+    state = np.linspace(-0.2, 0.3, matrix.shape[0])
+    process = R.product_params("nominal", B=1)
+    process["K"][0, 0] = K
+    process["T1"][0, 0] = T1
+    process["T2"][0, 0] = T2
+    process["theta"][0, 0] = theta
+    plant_state = np.zeros((1, R.N_S), dtype=float)
+    plant_state[0, 0] = state[0]
+    plant_state[0, R.N_X] = state[1]
+    history_indices = 2 * R.N_X + np.arange(R.N_HISTORY) * R.N_X
+    plant_state[0, history_indices] = state[2:2 + R.N_HISTORY]
+    measurement = R.outputs(plant_state, np.zeros((1, R.N_X)),
+                            np.zeros((1, R.N_X)), 0.0, process)[0, 0]
+    previous_command = state[2 + R.N_HISTORY]
+    previous_error = state[3 + R.N_HISTORY]
+    requested = previous_command + kp * (measurement - previous_error) + ki * measurement
+    command = np.zeros((1, R.N_X), dtype=float)
+    command[0, 0] = requested
+    next_plant_state = R.advance(plant_state, command, np.zeros_like(command), 0.0, process)
+    expected = np.concatenate((
+        [next_plant_state[0, 0], next_plant_state[0, R.N_X]],
+        next_plant_state[0, 2 * R.N_X:].reshape(R.N_HISTORY, R.N_X)[:, 0],
+        [requested, measurement],
+    ))
+
+    assert np.allclose(matrix @ state, expected, rtol=1e-12, atol=1e-12)
 
 
 def test_b3_reduced_simulation_is_finite_and_uses_incremental_pi_requests():

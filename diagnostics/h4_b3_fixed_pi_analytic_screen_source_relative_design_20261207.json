@@ -1,0 +1,382 @@
+{
+  "schema": "b3-fixed-pi-analytic-stability-screen-v1",
+  "scope": "design-only analytic discrete-time pole calculation; no process rollout",
+  "seed": 64900000,
+  "profiles": 2000,
+  "family_expansion_factors": {
+    "K": 3.0,
+    "T1_T2": 1.5,
+    "theta": 3.0,
+    "theta_zero_boundary_floor_ticks": 0.25,
+    "theta_zero_boundary_floor_is_synthetic": true
+  },
+  "family_range_mode": "source_relative",
+  "fixed_pi_reference": {
+    "product": "Вал Ø32, сталь 45",
+    "regime_tick": 70,
+    "kp": [
+      0.18831427680418447,
+      0.7543659939998103,
+      3.85743174040937,
+      0.27391167675117367,
+      0.3316300704694994,
+      1.2481095555268469,
+      0.9667746128007246,
+      5.773366096135635
+    ],
+    "ki": [
+      0.0018792194134566733,
+      0.14296008597494642,
+      4.550482609333667,
+      0.0027334100762087025,
+      0.2642397064421597,
+      1.3665062988042218,
+      0.09230457509538467,
+      0.4098366183955661
+    ]
+  },
+  "nominal_reference_channel_radii": [
+    0.9896335379105928,
+    0.9205241632626034,
+    7.010770338573229,
+    0.9896335378771547,
+    0.7607116949257661,
+    0.8476882042754171,
+    0.9118851396456618,
+    0.9650130037292877
+  ],
+  "nominal_reference_profile_max_rho": 7.010770338573229,
+  "reserve_definition": {
+    "outside_if_profile_max_rho_greater_than_or_equal": 0.99,
+    "horizon_ticks": 100,
+    "retained_amplitude_at_threshold": 0.3660323412732292,
+    "interpretation": "design diagnostic only; not an official controller acceptance threshold"
+  },
+  "profile_level_rule": "outside if any of the 8 independent level-0 channel radii reaches the reserve threshold",
+  "incremental_exit_rule": "new exit if a channel that was below the reserve in its source product/regime's unexpanded identified fit reaches the reserve after the candidate range expansion; pre-existing baseline violations are reported separately",
+  "incremental_reserve_exit_by_case": {
+    "K_only": {
+      "profile_count": 2000,
+      "baseline_profiles_with_any_channel_outside_reserve": 2000,
+      "profiles_with_at_least_one_baseline_stable_channel": 2000,
+      "profiles_newly_crossing_reserve": 808,
+      "new_crossing_fraction_all_profiles": 0.404,
+      "new_crossing_wilson_95_all_profiles": [
+        0.3826985022887915,
+        0.42566957078920903
+      ],
+      "new_crossing_fraction_conditional": 0.404,
+      "new_crossing_wilson_95_conditional": [
+        0.3826985022887915,
+        0.42566957078920903
+      ],
+      "eligible_baseline_stable_channel_fraction": 0.70625,
+      "eligible_channel_crossing_fraction": 0.08876106194690266
+    },
+    "theta_only": {
+      "profile_count": 2000,
+      "baseline_profiles_with_any_channel_outside_reserve": 2000,
+      "profiles_with_at_least_one_baseline_stable_channel": 2000,
+      "profiles_newly_crossing_reserve": 704,
+      "new_crossing_fraction_all_profiles": 0.352,
+      "new_crossing_wilson_95_all_profiles": [
+        0.33137077687795946,
+        0.3731966691172913
+      ],
+      "new_crossing_fraction_conditional": 0.352,
+      "new_crossing_wilson_95_conditional": [
+        0.33137077687795946,
+        0.3731966691172913
+      ],
+      "eligible_baseline_stable_channel_fraction": 0.70625,
+      "eligible_channel_crossing_fraction": 0.08548672566371682
+    },
+    "K_theta": {
+      "profile_count": 2000,
+      "baseline_profiles_with_any_channel_outside_reserve": 2000,
+      "profiles_with_at_least_one_baseline_stable_channel": 2000,
+      "profiles_newly_crossing_reserve": 928,
+      "new_crossing_fraction_all_profiles": 0.464,
+      "new_crossing_wilson_95_all_profiles": [
+        0.44223367331256824,
+        0.48590435409168187
+      ],
+      "new_crossing_fraction_conditional": 0.464,
+      "new_crossing_wilson_95_conditional": [
+        0.44223367331256824,
+        0.48590435409168187
+      ],
+      "eligible_baseline_stable_channel_fraction": 0.70625,
+      "eligible_channel_crossing_fraction": 0.10893805309734514
+    },
+    "full_family": {
+      "profile_count": 2000,
+      "baseline_profiles_with_any_channel_outside_reserve": 2000,
+      "profiles_with_at_least_one_baseline_stable_channel": 2000,
+      "profiles_newly_crossing_reserve": 1599,
+      "new_crossing_fraction_all_profiles": 0.7995,
+      "new_crossing_wilson_95_all_profiles": [
+        0.7813864072147222,
+        0.8164652814638073
+      ],
+      "new_crossing_fraction_conditional": 0.7995,
+      "new_crossing_wilson_95_conditional": [
+        0.7813864072147222,
+        0.8164652814638073
+      ],
+      "eligible_baseline_stable_channel_fraction": 0.70625,
+      "eligible_channel_crossing_fraction": 0.24672566371681415
+    }
+  },
+  "cases": {
+    "K_only": {
+      "profile_count": 2000,
+      "outside_reserve_profiles": 1919,
+      "outside_reserve_fraction": 0.9595,
+      "outside_reserve_wilson_95": [
+        0.9499431768629318,
+        0.9672950566855967
+      ],
+      "linearly_unstable_profiles": 1815,
+      "linearly_unstable_fraction": 0.9075,
+      "max_radius_quantiles": {
+        "q50": 4.2834482406409,
+        "q90": 16.009095006372863,
+        "q95": 19.94699139089483,
+        "q99": 25.966109021360968
+      },
+      "per_channel_outside_reserve_fraction": [
+        0.0,
+        0.242,
+        0.8175,
+        0.0,
+        0.192,
+        0.37,
+        0.0,
+        0.703
+      ]
+    },
+    "theta_only": {
+      "profile_count": 2000,
+      "outside_reserve_profiles": 1954,
+      "outside_reserve_fraction": 0.977,
+      "outside_reserve_wilson_95": [
+        0.9694587928717646,
+        0.9827123440219199
+      ],
+      "linearly_unstable_profiles": 1890,
+      "linearly_unstable_fraction": 0.945,
+      "max_radius_quantiles": {
+        "q50": 1.9197496695889797,
+        "q90": 7.016922452130599,
+        "q95": 8.606306807828494,
+        "q99": 10.345543038138931
+      },
+      "per_channel_outside_reserve_fraction": [
+        0.0,
+        0.349,
+        0.9125,
+        0.0,
+        0.26,
+        0.414,
+        0.0,
+        0.656
+      ]
+    },
+    "K_theta": {
+      "profile_count": 2000,
+      "outside_reserve_profiles": 1932,
+      "outside_reserve_fraction": 0.966,
+      "outside_reserve_wilson_95": [
+        0.9571215720934327,
+        0.9730917398404393
+      ],
+      "linearly_unstable_profiles": 1859,
+      "linearly_unstable_fraction": 0.9295,
+      "max_radius_quantiles": {
+        "q50": 2.1559439305670116,
+        "q90": 10.235069437058472,
+        "q95": 14.527222715083532,
+        "q99": 21.705328800959787
+      },
+      "per_channel_outside_reserve_fraction": [
+        0.0,
+        0.309,
+        0.8525,
+        0.0,
+        0.2585,
+        0.441,
+        0.0155,
+        0.622
+      ]
+    },
+    "full_family": {
+      "profile_count": 2000,
+      "outside_reserve_profiles": 1975,
+      "outside_reserve_fraction": 0.9875,
+      "outside_reserve_wilson_95": [
+        0.9816119602893495,
+        0.9915189186114289
+      ],
+      "linearly_unstable_profiles": 1843,
+      "linearly_unstable_fraction": 0.9215,
+      "max_radius_quantiles": {
+        "q50": 2.1001608026145524,
+        "q90": 10.369348313669288,
+        "q95": 14.542404100195819,
+        "q99": 22.874815060185668
+      },
+      "per_channel_outside_reserve_fraction": [
+        0.3895,
+        0.309,
+        0.845,
+        0.388,
+        0.261,
+        0.436,
+        0.0175,
+        0.6245
+      ]
+    }
+  },
+  "parameter_bounds": {
+    "K": [
+      [
+        8.85045302141628,
+        79.65407770085086
+      ],
+      [
+        1.1262213277241964,
+        13.786623743620954
+      ],
+      [
+        0.4299391723573567,
+        6.054591822889942
+      ],
+      [
+        6.084686429318228,
+        54.762178346599256
+      ],
+      [
+        0.3822852646840424,
+        9.942239191961537
+      ],
+      [
+        0.4472871327300865,
+        6.76150047425689
+      ],
+      [
+        1.723943153860158,
+        15.667307173400658
+      ],
+      [
+        0.0017210165620376611,
+        1.7622308026603422
+      ]
+    ],
+    "T1": [
+      [
+        3.507312983750639,
+        7.891454757939781
+      ],
+      [
+        1.2262262047606296,
+        4.500613673381798
+      ],
+      [
+        0.1666666666666667,
+        0.8976913599981333
+      ],
+      [
+        3.507312840228293,
+        7.891454644545231
+      ],
+      [
+        0.4181459581174051,
+        4.443488729439315
+      ],
+      [
+        0.1666666666666667,
+        1.4322359746326048
+      ],
+      [
+        0.997678256263283,
+        8.913812845910574
+      ],
+      [
+        1.540443660367911,
+        179.99998633506425
+      ]
+    ],
+    "T2": [
+      [
+        79.99999999999991,
+        179.9999999999998
+      ],
+      [
+        1.2265772921838574,
+        6.065127231836913
+      ],
+      [
+        0.2805717212052779,
+        4.173949577845541
+      ],
+      [
+        79.99999999999991,
+        179.9999999999998
+      ],
+      [
+        0.4185440179014992,
+        6.053182757951303
+      ],
+      [
+        0.27690377795411864,
+        4.162572183318135
+      ],
+      [
+        3.2669962132467796,
+        20.80384170794549
+      ],
+      [
+        1.5410377049358701,
+        179.99999979995647
+      ]
+    ],
+    "theta": [
+      [
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        3.75
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        4.5
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        0.0,
+        0.75
+      ],
+      [
+        4.0,
+        12.0
+      ]
+    ]
+  },
+  "source_profile_count": 2000,
+  "identification_sha256": "708cfdfa8ad9a838a9973db200c972dbdaecfa7cd9a81eba954d9d069ef8c00b",
+  "analyzer_sha256": "6118b3ffb4fa16955798de98899d9361cc14d3ed8691427f1a16502b8093fb6c"
+}

@@ -59,6 +59,10 @@ This seed block was not listed in B3 Amendment 1, so it is an exploratory requal
 
 Focused H4/B3 regressions passed (`55 passed`); the full suite passed (`462 passed, 1 xfailed`). Offscreen `check_gui.py` passed with 11 tabs, `pip check` reported no broken requirements, and `git diff --check` passed. These are software/integration checks, not B3 learner or controller acceptance.
 
+## Subsequent B3 family-design instruction
+
+The later user instruction reassigns this `64,900,000` exploratory block to **design-only** use and permits a bounded baseline-only range-design exercise. This document remains the immutable historical result for the old pooled family; its `FAIL` is not overwritten or pooled with the source-relative design screens. The fresh qualification remains pending until the Amendment-2 source-relative family is frozen and published under `prereg-B3`.
+
 Reproduce the baseline-only diagnostic with a new output path (the CLI refuses to overwrite reports):
 
 ```powershell

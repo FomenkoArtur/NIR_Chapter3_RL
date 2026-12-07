@@ -8,7 +8,12 @@ import numpy as np
 
 import plant_reduced as R
 from h4_b3_experts import BASE_PRODUCT
-from tools.qualify_b3_reduced_family import sample_identified_profiles
+from tools.qualify_b3_reduced_family import (
+    DESIGN_K_EXPANSION_FACTOR,
+    DESIGN_TAU_EXPANSION_FACTOR,
+    DESIGN_THETA_EXPANSION_FACTOR,
+    sample_identified_profiles,
+)
 
 
 SCENARIOS = ("S1", "S2", "S3", "S4", "S5")
@@ -67,7 +72,11 @@ class B3ReducedRolloutEnvironment:
     def __init__(self, level, batch_size, seed, adr_progress=0.0, horizon=140,
                  split="train", profile_seed=None, disturbance_seed=None,
                  sensor_seed=None, scenario_names=None, setpoint_excitation=False,
-                 identification=None, identification_path=None, expansion_factor=2.0):
+                 identification=None, identification_path=None, expansion_factor=2.0,
+                 range_mode="legacy_pooled",
+                 k_expansion_factor=DESIGN_K_EXPANSION_FACTOR,
+                 tau_expansion_factor=DESIGN_TAU_EXPANSION_FACTOR,
+                 theta_expansion_factor=DESIGN_THETA_EXPANSION_FACTOR):
         if level not in (0, 1):
             raise ValueError("B3 reduced rollout supports levels 0 and 1; full ODE is Level 2")
         if int(batch_size) != batch_size or batch_size < 1:
@@ -93,11 +102,32 @@ class B3ReducedRolloutEnvironment:
         self.profile_rng = np.random.default_rng(self.seeds["profile"])
         self.disturbance_rng = np.random.default_rng(self.seeds["disturbance"])
         self.sensor_rng = np.random.default_rng(self.seeds["sensor"])
-        effective_expansion = 1.0 + float(adr_progress) * (float(expansion_factor) - 1.0)
-        self.expansion_factor = effective_expansion
+        if range_mode == "legacy_pooled":
+            effective_expansion = 1.0 + float(adr_progress) * (float(expansion_factor) - 1.0)
+            self.expansion_factor = effective_expansion
+            self.expansion_factors = {"K": effective_expansion, "T1_T2": effective_expansion,
+                                      "theta": effective_expansion}
+            sample_options = {"expansion_factor": effective_expansion,
+                              "range_mode": range_mode}
+        elif range_mode == "source_relative":
+            effective_factors = {
+                "k_expansion_factor": 1.0 + float(adr_progress) * (float(k_expansion_factor) - 1.0),
+                "tau_expansion_factor": 1.0 + float(adr_progress) * (float(tau_expansion_factor) - 1.0),
+                "theta_expansion_factor": 1.0 + float(adr_progress) * (float(theta_expansion_factor) - 1.0),
+                "range_mode": range_mode,
+            }
+            self.expansion_factor = 1.0 + float(adr_progress) * (float(expansion_factor) - 1.0)
+            self.expansion_factors = {
+                "K": effective_factors["k_expansion_factor"],
+                "T1_T2": effective_factors["tau_expansion_factor"],
+                "theta": effective_factors["theta_expansion_factor"],
+            }
+            sample_options = {"expansion_factor": None, **effective_factors}
+        else:
+            raise ValueError("range_mode must be legacy_pooled or source_relative")
         self.params, provenance, self.parameter_bounds = sample_identified_profiles(
             identification, self.batch_size, self.seeds["profile"], self.level,
-            expansion_factor=effective_expansion)
+            **sample_options)
         if scenario_names is None:
             scenario_names = [SCENARIOS[index % len(SCENARIOS)]
                               for index in self.disturbance_rng.permutation(self.batch_size)]
