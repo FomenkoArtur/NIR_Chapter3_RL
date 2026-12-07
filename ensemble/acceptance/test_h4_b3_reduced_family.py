@@ -1,0 +1,155 @@
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+
+import plant_reduced as R
+from h4_b3_experts import (
+    SIMC_CONFIG,
+    b3_expert_builder,
+    b3_policy_factory,
+    initialize_b3_incremental_pi,
+)
+from h4_b3_rollouts import B3ReducedRolloutEnvironment
+from h4_experts import IncrementalReducedSIMCPIExpert
+from tools.qualify_b3_reduced_family import (
+    _simulate,
+    qualify,
+    sample_identified_profiles,
+    simc_incremental_gains,
+)
+
+
+IDENTIFICATION = Path("diagnostics/h4_b3_reduced_model_identification_20261207_run4.json")
+
+
+def _report():
+    return json.loads(IDENTIFICATION.read_text(encoding="utf-8"))
+
+
+def test_b3_family_profiles_are_deterministic_and_inside_fit_derived_bounds():
+    report = _report()
+    first, provenance, bounds = sample_identified_profiles(report, count=8, seed=64001, level=0)
+    second, _, _ = sample_identified_profiles(report, count=8, seed=64001, level=0)
+
+    assert provenance[0]["source_product"] in report["products"]
+    assert np.array_equal(first["K"], second["K"])
+    assert np.array_equal(first["theta"], second["theta"])
+    assert np.all(first["K"] >= bounds["K"][:, 0])
+    assert np.all(first["K"] <= bounds["K"][:, 1])
+    assert np.all(first["T1"] >= bounds["T1"][:, 0])
+    assert np.all(first["T1"] <= bounds["T1"][:, 1])
+    assert np.all(first["T2"] >= bounds["T2"][:, 0])
+    assert np.all(first["T2"] <= bounds["T2"][:, 1])
+    assert np.all(first["theta"] >= bounds["theta"][:, 0])
+    assert np.all(first["theta"] <= bounds["theta"][:, 1])
+    for channel, row in enumerate(report["channel_summary"]):
+        observed_gain = np.asarray(row["K_abs_observed"], dtype=float)
+        assert bounds["K"][channel, 0] == np.min(observed_gain) / 2.0
+        assert bounds["K"][channel, 1] == np.max(observed_gain) * 2.0
+    assert np.allclose(first["coupling"], np.eye(R.N_X)[None, :, :])
+    assert np.all(first["sensor_std"] > 0.0)
+    assert np.all(np.isfinite(simc_incremental_gains(first)[0]))
+    assert np.all(np.isfinite(simc_incremental_gains(first)[1]))
+
+
+def test_b3_level_one_profiles_respect_identified_coupling_bound():
+    params, _, _ = sample_identified_profiles(_report(), count=8, seed=64002, level=1)
+    offdiag = params["coupling"].copy()
+    indices = np.arange(R.N_X)
+    offdiag[:, indices, indices] = 0.0
+
+    assert np.allclose(np.diagonal(params["coupling"], axis1=1, axis2=2), 1.0)
+    assert np.all(np.abs(offdiag).sum(axis=2) <= R.MAX_COUPLING_ROW_SUM + 1e-10)
+
+
+def test_b3_reduced_simulation_is_finite_and_uses_incremental_pi_requests():
+    params, _, _ = sample_identified_profiles(_report(), count=8, seed=64003, level=0)
+    gains = simc_incremental_gains(params)
+    iae, diverged, truth, applied = _simulate(params, {"kp": gains[0], "ki": gains[1]}, "S1", 64004, horizon=64)
+
+    assert iae.shape == (8,)
+    assert truth.shape == (8, 64, R.N_X)
+    assert applied.shape == truth.shape
+    assert np.isfinite(iae).all()
+    assert np.isfinite(truth).all()
+    assert np.isfinite(applied).all()
+    assert not diverged.any()
+    assert np.max(np.abs(applied)) <= 1.0 + 1e-12
+    assert np.max(np.abs(np.diff(applied, axis=1))) <= 0.25 + 1e-12
+
+
+def test_b3_baseline_qualification_is_baseline_only_and_profile_clustered():
+    result = qualify(_report(), profiles_per_scenario=8, noise_replicates=2,
+                     seed=64005, level=0, bootstrap_resamples=1000)
+
+    assert result["network_loaded"] is False
+    assert result["cnn_outcomes_evaluated"] is False
+    assert result["profiles_per_scenario"] == 8
+    assert result["family_expansion_factor"] == 2.0
+    assert len(result["per_profile"]) == 24
+    assert result["uncertainty"]["bootstrap_unit"].startswith("profile clusters")
+    assert result["status"] in {"PASS", "FAIL"}
+
+
+def test_b3_linear_policy_matches_incremental_expert_through_saturation_and_slew():
+    report = _report()
+
+    def environment(seed):
+        env = B3ReducedRolloutEnvironment(
+            0, 1, seed, horizon=80, split="train", profile_seed=64101,
+            disturbance_seed=64102, sensor_seed=64103, scenario_names=["S1"],
+            identification=report, expansion_factor=2.0)
+        env.params["sensor_std"][:] = 0.0
+        env.params["sensor_ar"][:] = 0.0
+        env.params["sensor_bias"][:] = 0.0
+        env.params["sensor_quantization"][:] = 0.0
+        env.disturbances[:] = 0.0
+        env.disturbances[:, 35:, 0] = 5.0
+        env._observe()
+        return env
+
+    expert_env, policy_env = environment(64104), environment(64104)
+    expert = b3_expert_builder(expert_env, "expert")
+    expert.reset(1)
+    model = b3_policy_factory().double()
+    initialize_b3_incremental_pi(model, expert)
+    history = torch.zeros((1, 16, model.window), dtype=torch.float64)
+    requested_history = []
+
+    for tick in range(expert_env.horizon - 1):
+        history = torch.roll(history, shifts=-1, dims=2)
+        history[:, :R.N_X, -1] = torch.as_tensor(expert_env.measurement, dtype=history.dtype)
+        history[:, R.N_X:, -1] = torch.as_tensor(expert_env.previous_applied, dtype=history.dtype)
+        with torch.no_grad():
+            policy_request = model.command(model(history)["mean"],
+                                           torch.as_tensor(policy_env.previous_applied,
+                                                           dtype=history.dtype))
+        policy_request = policy_request.cpu().numpy()
+        expert_request = expert.act(expert_env.measurement, tick,
+                                    previous_command=expert_env.previous_applied)
+        requested_history.append(expert_request.copy())
+        assert np.allclose(policy_request, expert_request, rtol=0.0, atol=1e-6)
+        expert_env.step(expert_request)
+        policy_env.step(policy_request)
+
+    expert_iae = float(np.abs(expert_env.true_history[:, :-1]).sum())
+    policy_iae = float(np.abs(policy_env.true_history[:, :-1]).sum())
+    assert abs(expert_iae - policy_iae) <= 1e-6
+    assert np.allclose(expert_env.applied_history, policy_env.applied_history,
+                       rtol=0.0, atol=1e-12)
+    assert np.max(np.abs(requested_history)) > 1.0
+    assert np.max(np.abs(expert_env.applied_history)) >= 1.0 - 1e-12
+    assert np.max(np.abs(np.diff(expert_env.applied_history, axis=1))) >= 0.25 - 1e-12
+
+
+def test_b3_incremental_expert_does_not_apply_actuator_limits_itself():
+    params, _, _ = sample_identified_profiles(_report(), count=1, seed=64105, level=0)
+    gains = {"kp": np.full((1, R.N_X), 3.0), "ki": np.full((1, R.N_X), 2.0)}
+    expert = IncrementalReducedSIMCPIExpert(params, level=0, config=SIMC_CONFIG,
+                                             fixed_gains=gains)
+    expert.reset(1)
+    request = expert.act(np.ones((1, R.N_X)), 0, previous_command=np.zeros((1, R.N_X)))
+
+    assert np.all(np.abs(request) > 1.0)
