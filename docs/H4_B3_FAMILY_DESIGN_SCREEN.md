@@ -59,8 +59,8 @@ Exact reserved seed roots were checked against existing `.py` and `.json` files 
 ## Provenance
 
 - Identification input: `diagnostics/h4_b3_reduced_model_identification_20261207_run4.json`, SHA-256 `708cfdfa8ad9a838a9973db200c972dbdaecfa7cd9a81eba954d9d069ef8c00b`.
-- Analytic screen: `diagnostics/h4_b3_fixed_pi_analytic_screen_source_relative_design_20261207.json` and source-relative rerun `diagnostics/h4_b3_fixed_pi_analytic_screen_source_relative_tau1_repro_current_20261207.json`.
+- Machine-readable design iterations: `diagnostics/h4_b3_fixed_pi_analytic_screen_source_relative_design_20261207.json` and the final design-only `diagnostics/h4_b3_fixed_pi_analytic_screen_source_relative_task_recheck_20261207.json`.
 - Analytic-screen source SHA-256: `6118b3ffb4fa16955798de98899d9361cc14d3ed8691427f1a16502b8093fb6c` for the analyzer version used by iteration 2.
-- Reproducibility check: current rerun JSON SHA-256 `ba1823c4a621f8d77c60dda9f77243da59cbef172d2a0aab15dfb759de6f7a5d`, identical to the earlier task-recheck JSON.
+- Final design-screen JSON SHA-256: `ba1823c4a621f8d77c60dda9f77243da59cbef172d2a0aab15dfb759de6f7a5d`.
 - Focused validation of the sampler, rollout integration, PI matrix parity, registered qualification rule, and existing B3/H4 interfaces: `62 passed`.
 - Supervisor confirmation is pending; CUDA hardware and real equipment have not been tested.

@@ -57,6 +57,14 @@ For qualification root `65,000,000`, the existing evaluator derives profile samp
 
 - Identification source: `diagnostics/h4_b3_reduced_model_identification_20261207_run4.json`, SHA-256 `708cfdfa8ad9a838a9973db200c972dbdaecfa7cd9a81eba954d9d069ef8c00b`.
 - Candidate range screen: [`H4_B3_FAMILY_DESIGN_SCREEN.md`](H4_B3_FAMILY_DESIGN_SCREEN.md); both machine-readable iterations and the reproducibility rerun are linked there.
-- Frozen source commit and hashes of `plant_reduced.py`, `h4_experts.py`, `h4_b3_rollouts.py`, `tools/qualify_b3_reduced_family.py`, and `tools/analyze_b3_fixed_pi_stability.py` will be filled in the publication record before the qualification command. Tag `prereg-B3` must point to the frozen amendment commit and exist before the qualification seed is consumed.
+- Frozen implementation base commit: `f2fbc23645684c30e8d1c724bf593e8e4f75dfee`.
+- Frozen source SHA-256 values:
+  - `plant_reduced.py`: `AFB1C1DC7599DE2C1A13F9D7E1C3C51E591AF80255D94ED4604296A54D724C3F`
+  - `h4_experts.py`: `91059B65021420BF4314F8752F1E961F6FF12112A61DEFBA75FCA59C5E6FC0EC`
+  - `h4_b3_rollouts.py`: `9D11869CD1C01E16DC3FC2C1795045640BE0427A98C3FF2C470A6E774323300B`
+  - `tools/qualify_b3_reduced_family.py`: `1CDD0BB9DB46EB6AC77C73FE9CABB3495F9B0B977204D226E8AC0323CA68783C`
+  - `tools/analyze_b3_fixed_pi_stability.py`: `6118B3FFB4FA16955798DE98899D9361CC14D3ED8691427F1A16502B8093FB6C`
+  - `ensemble/acceptance/test_h4_b3_reduced_family.py`: `57E0F103C28F3B8253D2D879F257EECED0F1C5DF23BC1F5A8018B26B0BB2C1C6`
+- `prereg-B3` must point to the frozen amendment commit and be pushed before the qualification seed is consumed. The tag target and full commit hash must be recorded with the qualification result.
 - After baseline qualification, report its result and stop before neural sanity/training. A separate user/supervisor decision is required to start level-0 overfit/family/DAgger sanity. Level 1/2, main training, control/final, `N=300`, and production weights remain untouched.
 - Full `plant_equations.py` remains the detailed Level-2 transfer model; B3 robustness evidence, if later obtained, is limited to this declared synthetic reduced family. Real-equipment readiness is not claimed.
