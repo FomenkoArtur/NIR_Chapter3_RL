@@ -102,12 +102,16 @@ def ode_profile_signature(params, mismatch=None):
 class H4CNN(nn.Module):
     """Cross-channel temporal CNN with latent system identification and du head."""
 
-    def __init__(self, window=32, latent_dim=LATENT_DIM, hidden=128, du_max=0.25):
+    def __init__(self, window=32, latent_dim=LATENT_DIM, hidden=128, du_max=0.25,
+                 pi_deadband=0.02, actuator_only=False):
         super().__init__()
-        if window < 2 or latent_dim < 1 or hidden < 8 or not 0.0 < du_max <= 1.0:
+        if (window < 2 or latent_dim < 1 or hidden < 8 or not 0.0 < du_max <= 1.0
+                or not np.isfinite(pi_deadband) or pi_deadband < 0.0):
             raise ValueError("invalid H4 CNN dimensions or command increment limit")
         self.window, self.latent_dim, self.hidden = int(window), int(latent_dim), int(hidden)
         self.du_max = float(du_max)
+        self.pi_deadband = float(pi_deadband)
+        self.actuator_only = bool(actuator_only)
         self.conv1 = nn.Conv1d(2 * OBS_DIM, 48, kernel_size=5, padding=2)
         self.norm1 = nn.GroupNorm(4, 48)
         self.conv2 = nn.Conv1d(48, 64, kernel_size=3, padding=1)
@@ -118,14 +122,17 @@ class H4CNN(nn.Module):
         encoded = 2 * 64 * 4
         self.latent_head = nn.Sequential(nn.Linear(encoded, hidden), nn.GELU(),
                                          nn.Linear(hidden, latent_dim))
-        self.actor = nn.Sequential(nn.Linear(2 * OBS_DIM + latent_dim, hidden), nn.GELU(),
+        policy_features_dim = 3 * OBS_DIM + 2 * latent_dim
+        self.actor = nn.Sequential(nn.Linear(policy_features_dim, hidden), nn.GELU(),
                                    nn.Linear(hidden, hidden), nn.GELU(),
-                                   nn.Linear(hidden, ACTION_DIM))
-        self.critic = nn.Sequential(nn.Linear(2 * OBS_DIM + latent_dim, hidden), nn.GELU(),
+                                    nn.Linear(hidden, ACTION_DIM))
+        self.critic = nn.Sequential(nn.Linear(policy_features_dim, hidden), nn.GELU(),
                                     nn.Linear(hidden, hidden), nn.GELU(), nn.Linear(hidden, 1))
+        self.pi_linear = nn.Linear(2 * OBS_DIM, ACTION_DIM, bias=False)
         self.log_std = nn.Parameter(torch.full((ACTION_DIM,), -1.0))
         nn.init.zeros_(self.actor[-1].weight)
         nn.init.zeros_(self.actor[-1].bias)
+        nn.init.zeros_(self.pi_linear.weight)
 
     def forward(self, history, privileged_z=None):
         if history.ndim != 3 or history.shape[1] != 2 * OBS_DIM or history.shape[2] != self.window:
@@ -134,24 +141,57 @@ class H4CNN(nn.Module):
         hidden = torch.nn.functional.gelu(self.norm2(self.conv2(features) + self.residual(features)))
         encoded = torch.cat((self.pool_avg(hidden).flatten(1), self.pool_max(hidden).flatten(1)), dim=1)
         estimated_z = self.latent_head(encoded)
-        if privileged_z is None:
-            z = estimated_z
-        else:
+        current_y = history[:, :OBS_DIM, -1]
+        previous_y = history[:, :OBS_DIM, -2]
+        previous_u = history[:, OBS_DIM:, -1]
+        privileged_context = torch.zeros_like(estimated_z)
+        if privileged_z is not None:
             if privileged_z.shape != (history.shape[0], self.latent_dim):
                 raise ValueError(f"privileged_z must have shape (B, {self.latent_dim})")
-            z = privileged_z
-        current_y = history[:, :OBS_DIM, -1]
-        previous_u = history[:, OBS_DIM:, -1]
-        policy_features = torch.cat((current_y, previous_u, z), dim=1)
-        return {"mean": self.actor(policy_features), "value": self.critic(policy_features).squeeze(1),
+            privileged_context = privileged_z
+        policy_features = torch.cat((current_y, previous_y, previous_u,
+                                     estimated_z, privileged_context), dim=1)
+        active_current = torch.where(current_y.abs() > self.pi_deadband, current_y,
+                                     torch.zeros_like(current_y))
+        active_previous = torch.where(previous_y.abs() > self.pi_deadband, previous_y,
+                                      torch.zeros_like(previous_y))
+        pi_features = torch.cat((active_current, active_previous), dim=1)
+        mean = self.actor(policy_features) + self.pi_linear(pi_features)
+        return {"mean": mean, "value": self.critic(policy_features).squeeze(1),
                 "estimated_z": estimated_z}
 
     def distribution(self, output):
         return Normal(output["mean"], self.log_std.clamp(-5.0, 1.0).exp().expand_as(output["mean"]))
 
     def command(self, raw, previous_u):
-        delta = self.du_max * torch.tanh(raw)
+        if self.actuator_only:
+            return previous_u + self.du_max * raw
+        delta = self.du_max * torch.clamp(raw, -1.0, 1.0)
         return torch.clamp(previous_u + delta, -1.0, 1.0)
+
+    @torch.no_grad()
+    def initialize_incremental_pi(self, kp, ki, sample_time=1.0):
+        """Set a velocity-form PI mapping; actuator-only mode leaves all limits to the environment."""
+        kp = torch.as_tensor(kp, dtype=self.pi_linear.weight.dtype,
+                             device=self.pi_linear.weight.device)
+        ki = torch.as_tensor(ki, dtype=self.pi_linear.weight.dtype,
+                             device=self.pi_linear.weight.device)
+        if kp.shape != (ACTION_DIM,) or ki.shape != (ACTION_DIM,):
+            raise ValueError(f"PI gains must have shape ({ACTION_DIM},)")
+        if not torch.isfinite(kp).all() or not torch.isfinite(ki).all():
+            raise ValueError("PI gains must be finite")
+        if not np.isfinite(sample_time) or sample_time <= 0.0:
+            raise ValueError("sample_time must be finite and positive")
+        self.actor[-1].weight.zero_()
+        self.actor[-1].bias.zero_()
+        self.pi_linear.weight.zero_()
+        diagonal = torch.arange(ACTION_DIM, device=self.pi_linear.weight.device)
+        if self.actuator_only:
+            self.pi_linear.weight[diagonal, diagonal] = (kp + ki * sample_time) / self.du_max
+            self.pi_linear.weight[diagonal, ACTION_DIM + diagonal] = -kp / self.du_max
+        else:
+            self.pi_linear.weight[diagonal, diagonal] = kp / self.du_max
+            self.pi_linear.weight[diagonal, ACTION_DIM + diagonal] = (ki - kp) / self.du_max
 
 
 class H4PolicyRunner:
@@ -171,26 +211,35 @@ class H4PolicyRunner:
                                       device=self.device, dtype=torch.float32)
 
     @torch.no_grad()
-    def act(self, measured, t=0):
+    def act(self, measured, t=0, previous_applied=None):
         y = torch.as_tensor(np.asarray(measured), dtype=torch.float32, device=self.device)
         if y.ndim != 2 or y.shape[1] != OBS_DIM or y.shape[0] != self.previous_u.shape[0]:
             raise ValueError("measured values must have shape (batch, 8) after reset")
         if not torch.isfinite(y).all():
             raise ValueError("measurements must be finite")
+        if self.model.actuator_only:
+            if previous_applied is None:
+                raise ValueError("actuator-only policy requires the environment's previous applied command")
+            applied = torch.as_tensor(np.asarray(previous_applied), dtype=torch.float32,
+                                      device=self.device)
+            if applied.shape != self.previous_u.shape or not torch.isfinite(applied).all():
+                raise ValueError("previous applied command must be finite with shape (batch, 8)")
+            self.previous_u = applied
         self.history = torch.roll(self.history, shifts=-1, dims=2)
         self.history[:, :OBS_DIM, -1] = torch.clamp(y, -4.0, 4.0)
         self.history[:, OBS_DIM:, -1] = self.previous_u
         output = self.model(self.history)
         raw = output["mean"] if self.deterministic else self.model.distribution(output).sample()
         command = self.model.command(raw, self.previous_u)
-        self.previous_u = command
+        if not self.model.actuator_only:
+            self.previous_u = command
         return command.cpu().numpy().astype(float)
 
 
 def build_h4_runner(checkpoint, device="cpu", deterministic=True):
     """Load a state-dict checkpoint only; never deserialize arbitrary objects."""
     payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
-    if not isinstance(payload, dict) or payload.get("schema") != "h4-autonomous-cnn-v1":
+    if not isinstance(payload, dict) or payload.get("schema") != "h4-autonomous-cnn-v2":
         raise ValueError("checkpoint is not a supported H4 state-dict file")
     model = H4CNN(**payload["model_config"])
     model.load_state_dict(payload["state_dict"], strict=True)

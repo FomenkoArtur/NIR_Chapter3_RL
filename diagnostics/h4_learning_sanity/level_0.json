@@ -1,0 +1,1085 @@
+{
+  "schema": "h4-learning-sanity-v1",
+  "level": 0,
+  "profile_split": "train",
+  "adr_progress": 0.25,
+  "expert_registry_sha256": "0af51d98808de3e21f3de361dc24d786d84bac7ba8bd91c0e5ba6ed8a8111c63",
+  "thresholds": {
+    "single_profile_gap_closure": 0.9,
+    "family_gap_closure": 0.7,
+    "dagger_retained_vs_privileged": 0.9,
+    "family_profiles": [
+      5,
+      10
+    ],
+    "no_divergence": true
+  },
+  "overfit_one_profile": {
+    "value": 1.5487070439172936,
+    "defined": true,
+    "zero_IAE": 24.002011694077048,
+    "expert_IAE": 21.96996872517156,
+    "policy_IAE": 20.85497243459051,
+    "threshold": 0.9,
+    "divergences": 0,
+    "training_loss": {
+      "loss": 0.4553079903125763,
+      "imitation": 0.4553062617778778,
+      "latent": 1.7339038095087744e-05
+    },
+    "collector": {
+      "level": 0,
+      "phase": "privileged",
+      "seed": 64000000,
+      "seed_block": 61000000,
+      "environment_seeds": {
+        "profile": 64000000,
+        "disturbance": 64000101,
+        "sensor": 64000201
+      },
+      "profile_ids": [
+        "275ecdb3b59b9ac0df48d189b111044c19c091a4a1727d70a96275e0ecb433b0"
+      ],
+      "scenarios": [
+        "S1"
+      ],
+      "onset": [
+        40
+      ],
+      "decisions": 139,
+      "episodes": 1,
+      "divergences": 0,
+      "mean_abs_true_error": 0.026138123124837875,
+      "mean_abs_measured_error": 0.030953235924243927,
+      "max_abs_command": 0.5696194767951965,
+      "mean_abs_command_increment": 0.07478641718626022,
+      "mean_return": -3.8641304969787598,
+      "expert_kind": "simc_pi_decoupled",
+      "behavior": "expert",
+      "split": "train"
+    },
+    "status": "PASS"
+  },
+  "family_5_to_10_profiles": {
+    "value": null,
+    "defined": false,
+    "zero_IAE": 10.5039481836634,
+    "expert_IAE": 17.7060758880166,
+    "policy_IAE": 63.22593014656058,
+    "threshold": 0.7,
+    "profiles": 8,
+    "divergences": 0,
+    "training_loss": {
+      "loss": 0.7320021390914917,
+      "imitation": 0.7318259477615356,
+      "latent": 0.001761660329066217
+    },
+    "collector": {
+      "level": 0,
+      "phase": "privileged",
+      "seed": 64000002,
+      "seed_block": 61000000,
+      "environment_seeds": {
+        "profile": 64300000,
+        "disturbance": 64301000,
+        "sensor": 64302000
+      },
+      "profile_ids": [
+        "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+        "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+        "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+        "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+        "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+        "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+        "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+        "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+      ],
+      "scenarios": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "onset": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "decisions": 1112,
+      "episodes": 8,
+      "divergences": 0,
+      "mean_abs_true_error": 0.031009066849946976,
+      "mean_abs_measured_error": 0.038062047213315964,
+      "max_abs_command": 0.8823676705360413,
+      "mean_abs_command_increment": 0.07922840863466263,
+      "mean_return": -4.551623821258545,
+      "expert_kind": "simc_pi_decoupled",
+      "behavior": "expert",
+      "split": "train"
+    },
+    "profile_results": [
+      {
+        "profile_id": "cac153a68bbc8c10d238ad0761c52a1084258428c80312a8d9abf603c0d21cb0",
+        "product": "fopdt",
+        "scenario": "S1",
+        "IAE": 32.48367817625184,
+        "static": 0.04484906923341204,
+        "Ts": 100.0,
+        "FA": 0.8376156217882836,
+        "diverged": false,
+        "K_true_raw_exits": 0,
+        "K_measured_raw_exits": 16
+      },
+      {
+        "profile_id": "ee75415ba996c045e56894e60a2b1f3c97795163a1af21679aa5ebfdb6df1d9a",
+        "product": "fopdt",
+        "scenario": "S2",
+        "IAE": 113.91098483816315,
+        "static": 0.08976886535518393,
+        "Ts": 100.0,
+        "FA": 0.9218910585817061,
+        "diverged": false,
+        "K_true_raw_exits": 86,
+        "K_measured_raw_exits": 82
+      },
+      {
+        "profile_id": "991331d55bacb9f9369d0ca6e6aad2c82cf7e8813f8266d433f68249ec8af806",
+        "product": "fopdt",
+        "scenario": "S3",
+        "IAE": 58.29064993192976,
+        "static": 0.07409945049686362,
+        "Ts": 100.0,
+        "FA": 0.8345323741007195,
+        "diverged": false,
+        "K_true_raw_exits": 131,
+        "K_measured_raw_exits": 131
+      },
+      {
+        "profile_id": "50ded4937d14c00616c5b1a5ded172b82ef84775a12fe869adc67c7533cbceaa",
+        "product": "fopdt",
+        "scenario": "S4",
+        "IAE": 69.78928651651913,
+        "static": 0.08758213647129923,
+        "Ts": 100.0,
+        "FA": 0.9199640287769785,
+        "diverged": false,
+        "K_true_raw_exits": 27,
+        "K_measured_raw_exits": 12
+      },
+      {
+        "profile_id": "832ce9c3b387ffea646e383f8d83c885103851946832e9b8913380d0897e8c05",
+        "product": "fopdt",
+        "scenario": "S1",
+        "IAE": 38.78808139025761,
+        "static": 0.05523018236776057,
+        "Ts": 100.0,
+        "FA": 0.828365878725591,
+        "diverged": false,
+        "K_true_raw_exits": 0,
+        "K_measured_raw_exits": 26
+      },
+      {
+        "profile_id": "5213370e657748335f280b5efc669dbbf091d9914b9ae89bf01e7b0826b65b73",
+        "product": "fopdt",
+        "scenario": "S2",
+        "IAE": 83.57630050301256,
+        "static": 0.10141566658913614,
+        "Ts": 100.0,
+        "FA": 0.9434737923946557,
+        "diverged": false,
+        "K_true_raw_exits": 122,
+        "K_measured_raw_exits": 80
+      },
+      {
+        "profile_id": "f708ab171d51698a825b28374e98d4daec7124ce9e9303bee6df03d245c867fd",
+        "product": "fopdt",
+        "scenario": "S3",
+        "IAE": 67.44672690104446,
+        "static": 0.08489995989503732,
+        "Ts": 100.0,
+        "FA": 0.8335046248715313,
+        "diverged": false,
+        "K_true_raw_exits": 92,
+        "K_measured_raw_exits": 88
+      },
+      {
+        "profile_id": "80cde7ccc4b3f7a4c99c5fa95e4e5fa10f276f0be6ad24981cd5ca56f1c9b5eb",
+        "product": "fopdt",
+        "scenario": "S4",
+        "IAE": 41.521732915306146,
+        "static": 0.05046175260455994,
+        "Ts": 100.0,
+        "FA": 0.7868705035971223,
+        "diverged": false,
+        "K_true_raw_exits": 4,
+        "K_measured_raw_exits": 5
+      }
+    ],
+    "status": "FAIL"
+  },
+  "dagger_vs_privileged": {
+    "retained_improvement_vs_privileged": null,
+    "threshold": 0.9,
+    "privileged_IAE": 63.22593014656058,
+    "adapted_IAE": 28.240658203578736,
+    "zero_IAE": 10.5039481836634,
+    "divergences": 0,
+    "rounds": [
+      {
+        "round": 1,
+        "training": {
+          "loss": 6.977183818817139,
+          "dagger_imitation": 6.974483013153076,
+          "latent": 0.027005884796380997
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500000,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501000,
+            "sensor": 64502000
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.031772516667842865,
+          "mean_abs_measured_error": 0.04494379460811615,
+          "max_abs_command": 0.6872046589851379,
+          "mean_abs_command_increment": 0.09984831511974335,
+          "mean_return": -4.657788276672363,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 2,
+        "training": {
+          "loss": 10.619464874267578,
+          "dagger_imitation": 10.615981101989746,
+          "latent": 0.03483983874320984
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500001,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501001,
+            "sensor": 64502001
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.04475812241435051,
+          "mean_abs_measured_error": 0.053500451147556305,
+          "max_abs_command": 0.7470571994781494,
+          "mean_abs_command_increment": 0.10219582170248032,
+          "mean_return": -6.482874870300293,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 3,
+        "training": {
+          "loss": 9.057637214660645,
+          "dagger_imitation": 9.054656028747559,
+          "latent": 0.029814640060067177
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500002,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501002,
+            "sensor": 64502002
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.04097239300608635,
+          "mean_abs_measured_error": 0.04895908012986183,
+          "max_abs_command": 0.8187834024429321,
+          "mean_abs_command_increment": 0.10004989802837372,
+          "mean_return": -5.946059226989746,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 4,
+        "training": {
+          "loss": 8.398377418518066,
+          "dagger_imitation": 8.395444869995117,
+          "latent": 0.029321717098355293
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500003,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501003,
+            "sensor": 64502003
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.03775943070650101,
+          "mean_abs_measured_error": 0.048556651920080185,
+          "max_abs_command": 0.7608874440193176,
+          "mean_abs_command_increment": 0.1016443744301796,
+          "mean_return": -5.504366874694824,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 5,
+        "training": {
+          "loss": 9.179062843322754,
+          "dagger_imitation": 9.175909042358398,
+          "latent": 0.031534962356090546
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500004,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501004,
+            "sensor": 64502004
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.039905741810798645,
+          "mean_abs_measured_error": 0.04936600476503372,
+          "max_abs_command": 0.8118273615837097,
+          "mean_abs_command_increment": 0.09970362484455109,
+          "mean_return": -5.799592971801758,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 6,
+        "training": {
+          "loss": 9.133517265319824,
+          "dagger_imitation": 9.130358695983887,
+          "latent": 0.03158625587821007
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500005,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501005,
+            "sensor": 64502005
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.03948906064033508,
+          "mean_abs_measured_error": 0.049282822757959366,
+          "max_abs_command": 0.8761758208274841,
+          "mean_abs_command_increment": 0.09820330142974854,
+          "mean_return": -5.737146854400635,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 7,
+        "training": {
+          "loss": 9.676237106323242,
+          "dagger_imitation": 9.67319393157959,
+          "latent": 0.0304358322173357
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500006,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501006,
+            "sensor": 64502006
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.039147354662418365,
+          "mean_abs_measured_error": 0.05001348629593849,
+          "max_abs_command": 0.8877507448196411,
+          "mean_abs_command_increment": 0.09813795238733292,
+          "mean_return": -5.688572406768799,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 8,
+        "training": {
+          "loss": 9.0474271774292,
+          "dagger_imitation": 9.044437408447266,
+          "latent": 0.02989506907761097
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500007,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501007,
+            "sensor": 64502007
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.03730363771319389,
+          "mean_abs_measured_error": 0.04874100908637047,
+          "max_abs_command": 0.8107343912124634,
+          "mean_abs_command_increment": 0.09907441586256027,
+          "mean_return": -5.432548999786377,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 9,
+        "training": {
+          "loss": 8.25180435180664,
+          "dagger_imitation": 8.24860954284668,
+          "latent": 0.03194722905755043
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500008,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501008,
+            "sensor": 64502008
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.03739049658179283,
+          "mean_abs_measured_error": 0.04926484078168869,
+          "max_abs_command": 0.7552152872085571,
+          "mean_abs_command_increment": 0.09777700901031494,
+          "mean_return": -5.439698696136475,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      },
+      {
+        "round": 10,
+        "training": {
+          "loss": 7.663766860961914,
+          "dagger_imitation": 7.659991264343262,
+          "latent": 0.037755198776721954
+        },
+        "rollout": {
+          "level": 0,
+          "phase": "adaptation",
+          "seed": 64500009,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64300000,
+            "disturbance": 64501009,
+            "sensor": 64502009
+          },
+          "profile_ids": [
+            "c40d706ea0c7f8cb182cb9a1f604356d75f511c74847fd5b8cf414c6bc0ea029",
+            "b50eb4c888d1d39280d786b0c03ea550830f1ff35a7a98b8d2fa71151684421c",
+            "eb924e476e8f161c1dc088262121c3af514dddd3ea4a7ccb645c1999915b54d1",
+            "d8fef393857e8e4c55247daf2c026d050e98737138bdaf1454f7fd1d6129800e",
+            "bfddcbd04e73da4ec8c06b231d2141e8ca9b3bd23ee816913575a89465ae0ff0",
+            "f4084ca8d108d044a9eb9ac0ad5b2acac066bfc4d63b5fc978f6538f043f5100",
+            "8055788f926bb44b741aae5ec7f8b156ddac5c7d595dc6e50c8640524770e4b0",
+            "bc4cc0116fb58c25add8a566bbd4bc6e8387105e009d9e459ced74b71d87fd59"
+          ],
+          "scenarios": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "onset": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "decisions": 1112,
+          "episodes": 8,
+          "divergences": 0,
+          "mean_abs_true_error": 0.034558914601802826,
+          "mean_abs_measured_error": 0.046955935657024384,
+          "max_abs_command": 0.7924379110336304,
+          "mean_abs_command_increment": 0.09907813370227814,
+          "mean_return": -5.049164772033691,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "policy",
+          "split": "train"
+        }
+      }
+    ],
+    "profile_results": [
+      {
+        "profile_id": "cac153a68bbc8c10d238ad0761c52a1084258428c80312a8d9abf603c0d21cb0",
+        "product": "fopdt",
+        "scenario": "S1",
+        "IAE": 20.606961162951908,
+        "static": 0.02908222433969527,
+        "Ts": 100.0,
+        "FA": 0.7790339157245632,
+        "diverged": false,
+        "K_true_raw_exits": 0,
+        "K_measured_raw_exits": 14
+      },
+      {
+        "profile_id": "ee75415ba996c045e56894e60a2b1f3c97795163a1af21679aa5ebfdb6df1d9a",
+        "product": "fopdt",
+        "scenario": "S2",
+        "IAE": 87.42963575763613,
+        "static": 0.04428504767396321,
+        "Ts": 100.0,
+        "FA": 0.9023638232271326,
+        "diverged": false,
+        "K_true_raw_exits": 75,
+        "K_measured_raw_exits": 87
+      },
+      {
+        "profile_id": "991331d55bacb9f9369d0ca6e6aad2c82cf7e8813f8266d433f68249ec8af806",
+        "product": "fopdt",
+        "scenario": "S3",
+        "IAE": 21.424796186622174,
+        "static": 0.03179680342759969,
+        "Ts": 100.0,
+        "FA": 0.7225077081192189,
+        "diverged": false,
+        "K_true_raw_exits": 0,
+        "K_measured_raw_exits": 3
+      },
+      {
+        "profile_id": "50ded4937d14c00616c5b1a5ded172b82ef84775a12fe869adc67c7533cbceaa",
+        "product": "fopdt",
+        "scenario": "S4",
+        "IAE": 14.473282874758704,
+        "static": 0.018837331504293245,
+        "Ts": 100.0,
+        "FA": 0.7257194244604317,
+        "diverged": false,
+        "K_true_raw_exits": 4,
+        "K_measured_raw_exits": 9
+      },
+      {
+        "profile_id": "832ce9c3b387ffea646e383f8d83c885103851946832e9b8913380d0897e8c05",
+        "product": "fopdt",
+        "scenario": "S1",
+        "IAE": 23.250155518670994,
+        "static": 0.043745347088664316,
+        "Ts": 100.0,
+        "FA": 0.7523124357656732,
+        "diverged": false,
+        "K_true_raw_exits": 0,
+        "K_measured_raw_exits": 14
+      },
+      {
+        "profile_id": "5213370e657748335f280b5efc669dbbf091d9914b9ae89bf01e7b0826b65b73",
+        "product": "fopdt",
+        "scenario": "S2",
+        "IAE": 16.7665147236101,
+        "static": 0.02338218683268877,
+        "Ts": 100.0,
+        "FA": 0.7009249743062693,
+        "diverged": false,
+        "K_true_raw_exits": 15,
+        "K_measured_raw_exits": 5
+      },
+      {
+        "profile_id": "f708ab171d51698a825b28374e98d4daec7124ce9e9303bee6df03d245c867fd",
+        "product": "fopdt",
+        "scenario": "S3",
+        "IAE": 24.7961325539984,
+        "static": 0.037930060801947524,
+        "Ts": 100.0,
+        "FA": 0.7800616649537513,
+        "diverged": false,
+        "K_true_raw_exits": 0,
+        "K_measured_raw_exits": 10
+      },
+      {
+        "profile_id": "80cde7ccc4b3f7a4c99c5fa95e4e5fa10f276f0be6ad24981cd5ca56f1c9b5eb",
+        "product": "fopdt",
+        "scenario": "S4",
+        "IAE": 17.177786850381477,
+        "static": 0.0174909865494016,
+        "Ts": 100.0,
+        "FA": 0.6600719424460432,
+        "diverged": false,
+        "K_true_raw_exits": 0,
+        "K_measured_raw_exits": 1
+      }
+    ],
+    "status": "FAIL",
+    "identifiability": {
+      "samples": 1112,
+      "overall_mean_r2": -1.0437405109405518,
+      "overall_mean_rmse": 0.37304139137268066,
+      "per_signature_block": {
+        "gain_K": {
+          "mean_r2": -0.3198685348033905,
+          "mean_rmse": 0.5273721218109131,
+          "per_output_r2": [
+            -1.3365254402160645,
+            -0.28685498237609863,
+            0.0021241307258605957,
+            -0.12705004215240479,
+            0.010112226009368896,
+            -0.5197758674621582,
+            -0.22503209114074707,
+            -0.07594633102416992
+          ]
+        },
+        "time_constant_tau": {
+          "mean_r2": -0.413674920797348,
+          "mean_rmse": 0.5036956071853638,
+          "per_output_r2": [
+            -0.017388582229614258,
+            -0.4620976448059082,
+            -0.121620774269104,
+            -0.2596849203109741,
+            -2.045079231262207,
+            -0.26145410537719727,
+            -0.13583195209503174,
+            -0.006242156028747559
+          ]
+        },
+        "dead_time_theta": {
+          "mean_r2": -1.2049438953399658,
+          "mean_rmse": 0.49279943108558655,
+          "per_output_r2": [
+            -0.5878469944000244,
+            -0.4564528465270996,
+            -3.2589869499206543,
+            -0.4237769842147827,
+            -0.593816876411438,
+            -1.0655221939086914,
+            -1.4174354076385498,
+            -1.8357124328613281
+          ]
+        },
+        "actuator_lag": {
+          "mean_r2": -1.8015551567077637,
+          "mean_rmse": 0.36823469400405884,
+          "per_output_r2": [
+            -0.6480203866958618,
+            -0.4436798095703125,
+            -0.5128659009933472,
+            0.056495726108551025,
+            -0.3532472848892212,
+            -2.126070022583008,
+            -0.7369704246520996,
+            -9.648083686828613
+          ]
+        },
+        "coupling_row_sum": {
+          "mean_r2": null,
+          "mean_rmse": 0.12072327733039856,
+          "per_output_r2": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "sensor_signature": {
+          "mean_r2": -1.4786603450775146,
+          "mean_rmse": 0.22542335093021393,
+          "per_output_r2": [
+            0.030358195304870605,
+            -2.5545897483825684,
+            -0.2765846252441406,
+            -1.8622093200683594,
+            -0.3060497045516968,
+            -4.953161716461182,
+            -0.20236515998840332,
+            -1.7046806812286377
+          ]
+        }
+      },
+      "interpretation": "R2 describes normalized latent signatures, not direct physical-parameter certification",
+      "collector": {
+        "level": 0,
+        "phase": "adaptation",
+        "seed": 64600000,
+        "seed_block": 62000000,
+        "environment_seeds": {
+          "profile": 64400000,
+          "disturbance": 64601000,
+          "sensor": 64602000
+        },
+        "profile_ids": [
+          "cac153a68bbc8c10d238ad0761c52a1084258428c80312a8d9abf603c0d21cb0",
+          "ee75415ba996c045e56894e60a2b1f3c97795163a1af21679aa5ebfdb6df1d9a",
+          "991331d55bacb9f9369d0ca6e6aad2c82cf7e8813f8266d433f68249ec8af806",
+          "50ded4937d14c00616c5b1a5ded172b82ef84775a12fe869adc67c7533cbceaa",
+          "832ce9c3b387ffea646e383f8d83c885103851946832e9b8913380d0897e8c05",
+          "5213370e657748335f280b5efc669dbbf091d9914b9ae89bf01e7b0826b65b73",
+          "f708ab171d51698a825b28374e98d4daec7124ce9e9303bee6df03d245c867fd",
+          "80cde7ccc4b3f7a4c99c5fa95e4e5fa10f276f0be6ad24981cd5ca56f1c9b5eb"
+        ],
+        "scenarios": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "onset": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "decisions": 1112,
+        "episodes": 8,
+        "divergences": 0,
+        "mean_abs_true_error": 0.043180953711271286,
+        "mean_abs_measured_error": 0.051326435059309006,
+        "max_abs_command": 0.8880925178527832,
+        "mean_abs_command_increment": 0.09898080676794052,
+        "mean_return": -6.261180400848389,
+        "expert_kind": "simc_pi_decoupled",
+        "behavior": "policy",
+        "split": "validation"
+      }
+    }
+  },
+  "status": "STOP_FAMILY_FAILED",
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu"
+}

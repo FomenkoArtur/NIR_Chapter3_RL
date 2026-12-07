@@ -1,7 +1,7 @@
 # B3 amendment 1 — baseline-only family revision
 
-**Date:** 2026-12-07  
-**Status:** Authored before any B3 policy fitting; confirmation by the research supervisor is pending.  
+**Date:** 2026-12-07
+**Status:** Authored before any B3 policy fitting; confirmation by the research supervisor is pending.
 **Scope:** Baseline-only revision of the synthetic reduced-model family; no CNN outcomes were loaded or inspected.
 
 ## Reason for amendment

@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 
 `hw.py` автоматически выбирает CUDA/XPU или CPU. По умолчанию используется `auto`; можно явно задать `$env:NIR_DEVICE = 'cpu'` или `$env:NIR_DEVICE = 'cuda'`. Для CUDA установите подходящую сборку PyTorch для своей системы до установки зависимостей.
 
-Для точного воспроизведения текущего Windows/CPU тестового окружения (Python 3.13.5, PyTorch 2.15.0+cpu) используйте `python -m pip install -r requirements-lock-cpu.txt`. Этот lock CPU-only и не является CUDA-совместимым; CUDA wheel нужно выбирать отдельно, CUDA runtime в проекте не проверялся.
+`requirements-lock-cpu.txt` — CPU-only lock, зафиксированный для прежнего окружения Python 3.13.5 / PyTorch 2.15.0+cpu; он не является CUDA-совместимым. Текущий PyCharm venv в Windows — Python 3.15 с PySide6 6.12.1; CUDA на GPU в этом окружении не проверялась.
 
 ## Запуск GUI
 
@@ -69,12 +69,54 @@ A3 pipeline audit подтвердил evaluator parity и повторил scal
 
 H3 gain-scheduler оформлен как авторский DRAFT `prereg-A4`; amendment `prereg-A4-amendment` опубликована до feasibility-диагностики, согласие руководителя ожидается. На development проверены 12 профилей × S1–S4 × 6 paired seeds: exact targets провалили ΔFA в 5/48 ячеек; rate-limited schedule — IAE в 1/48 и ΔFA в 10/48; divergence не было. Все 50 axis-corners также провалили FA, поэтому H3 training — **NO-GO для проверенных targets/профилей/ограничений**, а не доказательство невозможности любого planner. Проверка не обучала сеть, не загружала checkpoint и не открывала control/final. Подробности: [`docs/STAGE4_A4_DECISION.md`](docs/STAGE4_A4_DECISION.md), [`docs/STAGE4_A4_REAL_GAIN_TARGET_SAFETY.md`](docs/STAGE4_A4_REAL_GAIN_TARGET_SAFETY.md), `diagnostics/stage4_a4_real_gain_target_safety.json`.
 
-Новая H4-гипотеза автономной CNN оформлена отдельно в [`docs/PREREGISTRATION_B1.md`](docs/PREREGISTRATION_B1.md), статус — авторский DRAFT. Подготовлены FOPDT/полный-ODE baselines, cross-channel CNN, rollout collector и трёхфазная оркестрация с ADR, агрегированным DAgger, атомарными checkpoint/validation summaries и resume. До H4 обучения ещё нужны замороженный экспертный registry, полный validation evaluator и научные sanities (одно изделие, семейство, DAgger-vs-privileged); эти компоненты пока не запущены. Поэтому H4 **не обучалась** на preregistered бюджете, статистический `N=300` сертификат не выполнялся, final/control не генерировались и не открывались. Ограничения реализации и проверок: [`docs/H4_IMPLEMENTATION_STATUS.md`](docs/H4_IMPLEMENTATION_STATUS.md).
+Новая H4-гипотеза автономной CNN оформлена в [`docs/PREREGISTRATION_B1.md`](docs/PREREGISTRATION_B1.md), авторский DRAFT. По свежим B2 seeds baseline-only qualification level 0 прошла (`fixed/expert IAE=48.148/20.413`, ratio lower 95% bound `2.141`), но single-profile overfit gate имеет определённый FAIL (`closure=−1.373`); family/DAgger не запускались, уровни 1–2 заблокированы. Действующая B2-поправка и хеши: [`docs/PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md`](docs/PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md); результаты и исторические запуски разделены в [`docs/H4_SANITY_RESULTS.md`](docs/H4_SANITY_RESULTS.md). Основной H4 budget, `control/final`, `N=300` и production-веса остаются закрыты; согласование научного руководителя ожидается.
+
+**Диагностика Qt в текущем Windows venv:** Python `3.15`, PySide6 `6.12.1`; x64 VC++ runtime установлен, версия registry и `vcruntime140.dll` — `14.51.36247.00`. Тем не менее чистый `import PySide6.QtWidgets` и baseline `final-negative-result` воспроизводят DLL load failure, поэтому первопричина пока неизвестна и её нельзя сводить к отсутствующему VC++ runtime. `gui/__init__.py` — project-entry-point bootstrap workaround (DLL/plugin paths и fallback `__version__`); `check_gui.py` и оба subprocess-порядка Torch/Qt проходят. Для запуска GUI используйте `python run_gui.py`; обход не считать доказанным исправлением чистого импорта.
+
+## H4 baseline qualification и sanity (только development/validation)
+
+Активная процедурная поправка — авторский DRAFT [`docs/PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md`](docs/PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md); базовые критерии и диапазоны указаны в [`docs/PREREGISTRATION_B1_SANITY_AMENDMENT_20261207.md`](docs/PREREGISTRATION_B1_SANITY_AMENDMENT_20261207.md). Sanity v1 результаты сохраняются как исторические; новые b2 runs требуют свежих seeds.
+
+```powershell
+if (-not (Test-Path 'tuned\h4_expert_registry_b1_sanity_20261207.json')) {
+    python -m tools.build_h4_expert_registry --output tuned\h4_expert_registry_b1_sanity_20261207.json
+}
+python -m pytest -q ensemble\acceptance\test_h4_fopdt.py ensemble\acceptance\test_h4_rollouts.py ensemble\acceptance\test_h4_family_qualification.py ensemble\acceptance\test_h4_experts_sanity.py
+python -m tools.identify_fopdt_parameters --level 0 --seed 64550000 --output diagnostics\h4_parameter_identifiability_b1_sanity_20261207b_level_0.json
+python -m tools.qualify_h4_family --level 0 --seed 64350000 --output diagnostics\h4_family_qualification_b1_sanity_20261207b_level_0.json --expected-registry-sha256 9b0a2f65ce3ab9d84047b01b7795e097767881cc5936e7c600163b2d67dece5d
+if ($LASTEXITCODE -eq 0) {
+    python -m tools.run_h4_sanity --level 0 --seed 64750000 --output-dir diagnostics\h4_learning_sanity_b1_20261207b --qualification diagnostics\h4_family_qualification_b1_sanity_20261207b_level_0.json --registry tuned\h4_expert_registry_b1_sanity_20261207.json --expected-registry-sha256 9b0a2f65ce3ab9d84047b01b7795e097767881cc5936e7c600163b2d67dece5d
+}
+if ($LASTEXITCODE -eq 0) {
+    python -m tools.identify_fopdt_parameters --level 1 --seed 64650000 --output diagnostics\h4_parameter_identifiability_b1_sanity_20261207b_level_1.json
+}
+if ($LASTEXITCODE -eq 0) {
+    python -m tools.qualify_h4_family --level 1 --seed 64450000 --level0-result diagnostics\h4_learning_sanity_b1_20261207b\level_0.json --output diagnostics\h4_family_qualification_b1_sanity_20261207b_level_1.json --expected-registry-sha256 9b0a2f65ce3ab9d84047b01b7795e097767881cc5936e7c600163b2d67dece5d
+}
+if ($LASTEXITCODE -eq 0) {
+    python -m tools.run_h4_sanity --level 1 --seed 64850000 --output-dir diagnostics\h4_learning_sanity_b1_20261207b --qualification diagnostics\h4_family_qualification_b1_sanity_20261207b_level_1.json --level0-result diagnostics\h4_learning_sanity_b1_20261207b\level_0.json --registry tuned\h4_expert_registry_b1_sanity_20261207.json --expected-registry-sha256 9b0a2f65ce3ab9d84047b01b7795e097767881cc5936e7c600163b2d67dece5d
+}
+if ($LASTEXITCODE -eq 0) {
+    python -m tools.run_h4_sanity --level 2 --seed 64900000 --output-dir diagnostics\h4_learning_sanity_b1_20261207b --level0-result diagnostics\h4_learning_sanity_b1_20261207b\level_0.json --level1-result diagnostics\h4_learning_sanity_b1_20261207b\level_1.json --registry tuned\h4_expert_registry_b1_sanity_20261207.json --expected-registry-sha256 9b0a2f65ce3ab9d84047b01b7795e097767881cc5936e7c600163b2d67dece5d
+}
+```
+
+Каждый следующий блок выполняется только при exit code `0` предыдущего. Level 1 требует все три PASS-гейта нового level 0 и отдельный PASS qualification; level 2 требует полный PASS level 1. B2 уже выполнен: overfit gate level 0 — defined FAIL, поэтому уровни 1–2 не запускались. Не повторяйте эти команды с теми же seed/output paths; CLI запрещает перезапись диагностических файлов, а новая попытка требует отдельной B3 amendment и свежих seed. Основной H4 budget, production checkpoint, `control/final` и `N=300` этим набором команд не запускаются.
 
 Повторить безопасную H3 development-диагностику (работает только по зафиксированному development registry и отказывается при наличии holdout marker):
 
 ```powershell
 python -m tools.audit_h3_real_gain_targets
+```
+
+## B3: reduced-model study (baseline-only, learning stopped)
+
+B3 is a separate author-DRAFT research line after negative results on the full ODE. `plant_equations.py` remains the detailed Level-2 model; the reduced model is derived from its synthetic step responses and is not evidence about real equipment. The registered 2× family revision passed on seed `64,800,000`, but an additional exploratory baseline block on seed `64,900,000` did not meet the unchanged lower-confidence-bound rule (`1.4136 < 1.5`). These blocks are not pooled; the new family/setup is not frozen for learning. B3 learner sanity gates are **UNDEFINED / NOT RUN**; no `prereg-B3` tag, main budget, Level-2 transfer, control/final or `N=300` was run. See [`docs/H4_B3_BASELINE_REQUALIFICATION.md`](docs/H4_B3_BASELINE_REQUALIFICATION.md) and [`docs/PREREGISTRATION_B3.md`](docs/PREREGISTRATION_B3.md). Supervisor confirmation is pending.
+
+Baseline-only reproduction (writes a new JSON file; it does not train a policy):
+
+```powershell
+python -m tools.qualify_b3_reduced_family --seed 64900000 --output diagnostics\h4_b3_reduced_family_qualification_requal_64900000_reproduction.json
 ```
 
 Оффлайн replay записанных normalized `N[8]` измерений: `python tools\replay_log.py --input .\logs\recorded.csv --output .\logs\replay.csv`. Входной CSV должен существовать, а output path — быть новым; этот скрипт не подключается к оборудованию. См. [`docs/REAL_EQUIPMENT_ROADMAP.md`](docs/REAL_EQUIPMENT_ROADMAP.md); готовность к реальному оборудованию не заявляется.

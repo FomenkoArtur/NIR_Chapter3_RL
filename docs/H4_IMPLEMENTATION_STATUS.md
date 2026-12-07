@@ -2,7 +2,19 @@
 
 **Protocol:** [`PREREGISTRATION_B1.md`](PREREGISTRATION_B1.md), author DRAFT; supervisor confirmation is pending.
 
-**Status:** implementation is partial and no H4 training or confirmatory evaluation has been run. This note does not amend the preregistered criteria, seed blocks, budget, or holdout rules.
+**Current sanity rule:** B2 author-DRAFT [`PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md`](PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md), SHA-256 `4275f73ccddce1cdce13f0e6f4c607a101e2c6e369c76d99ab463909d5daa8d5`, supersedes only same-level diagnostic completion order; all thresholds and family rules remain in [`PREREGISTRATION_B1_SANITY_AMENDMENT_20261207.md`](PREREGISTRATION_B1_SANITY_AMENDMENT_20261207.md). Supervisor confirmation remains pending.
+
+**Status:** implementation is partial. The B2 level-0 family qualification passed, but the fresh overfit gate is a defined FAIL (`closure=−1.373`); B2 stops level 0 before family/DAgger, and levels 1/2 remain blocked. Earlier runs are historical. No main H4 budget or confirmatory evaluation has been run.
+
+## B3 reduced-model study — separate, stopped before learning
+
+B3 is a new author-DRAFT study motivated by the negative H2/H3/H4 results. The detailed full ODE remains Level 2 and is not replaced; the robustness claim, if later evaluated, is limited to the reduced model derived from synthetic full-ODE step responses. The B3 incremental SIMC PI law requests `u_prev + du`; actuator amplitude and slew limits are applied only in the environment. The exact policy/expert parity regression covers saturation and slew.
+
+The original reduced-family qualification (`64,700,000`) failed its one-sided lower-bound rule (`1.4922 < 1.5`); the single registered 2× range revision (`64,800,000`) passed (`lower95=1.6353`, no expert divergence). A further fresh block (`64,900,000`) was run only as an exploratory baseline requalification after the new expert interface was introduced; it did **not** meet the unchanged lower-bound criterion (`ratio=1.5876`, `lower95=1.4136`, divergence `0/60`). This latter block was not specified in Amendment 1 and is not confirmatory. The runs are kept separate, not pooled, and no family/learner conclusion is inferred from selecting a seed block.
+
+Current decision: baseline qualification for the new B3 implementation is **unresolved / not frozen**; learner closure gates are **UNDEFINED**. No overfit/family/DAgger sanity, main budget, `prereg-B3` tag, Level-2 transfer, control/final evaluation, or `N=300` certification was run. See [`H4_B3_BASELINE_REQUALIFICATION.md`](H4_B3_BASELINE_REQUALIFICATION.md), the per-profile record [`../diagnostics/h4_b3_reduced_family_qualification_requal_64900000_20261207.json`](../diagnostics/h4_b3_reduced_family_qualification_requal_64900000_20261207.json), and [`PREREGISTRATION_B3.md`](PREREGISTRATION_B3.md). Supervisor confirmation remains pending; no real-equipment readiness is claimed.
+
+Software verification after the B3 integration: focused H4/B3 suite `55 passed`; full `pytest` `462 passed, 1 xfailed`; offscreen GUI `11` tabs; `pip check` and `git diff --check` clean. These checks do not convert the baseline or controller status into PASS.
 
 ## Literature context
 
@@ -22,12 +34,18 @@ The referenced methods motivate an experiment design; they do not establish robu
 - `h4_training.py` contains three optimization updates: privileged imitation+PPO, encoder-only DAgger/adaptation, and PPO with the encoder frozen. `h4_curriculum.py` implements the B1 three-success ADR expansion condition and level guards.
 - `h4_rollouts.py` now collects deterministic batched rollouts for levels 0/1/2, supplies expert labels and privileged system signatures, includes the preregistered delay/actuator/sensor mismatch on level 2, enforces command and slew limits, and blocks final/control split names.
 - `h4_orchestration.py` implements the fixed B1 budgets, separate expert demonstration reuse, aggregated DAgger labels, the three optimization phases, validation-only ADR, per-update atomic JSON/checkpoints, optimizer/RNG/replay-buffer resume, runtime/memory telemetry, and a clean-source/commit guard. A real run also requires frozen expert-registry and validation-set SHA-256 hashes; it has no final/control data loader.
+- `h4_experts.py` and `tools/build_h4_expert_registry.py` create a versioned v2 registry with both the fixed-base SIMC PI and profile-specific SIMC PI; the previous v1 registry remains an immutable historical artifact.
+- `h4_sanity.py` and `tools/run_h4_sanity.py` enforce B2: baseline-only family qualification; unchanged overfit/family/DAgger thresholds `0.90/0.70/0.90`; an undefined overfit allows the other same-level diagnostics to run, while a defined overfit FAIL stops the pipeline. Any non-PASS gate blocks the next level, and the runner requires hash-matched qualification/result artifacts.
+- FOPDT training rollouts add step-reference excitation to S1–S3 while leaving S4 quiet. `tools/identify_fopdt_parameters.py` reports per-channel held-out recovery of `K`, `tau`, and `theta` from a 32-tick measured `(N,u)` history under a separate PRBS probe; it does not load a CNN.
 - `tools/certify_statistical.py` computes exact Clopper–Pearson bounds and collapses repeated outcomes at profile-cluster level. `tools/worst_case_search.py` searches the declared development-only FOPDT levels and can evaluate a frozen H4 state-dict checkpoint; it is not a statistical certificate.
 
 ## Remaining blockers — do not treat as completed
 
-- The expert-selection pipeline (PID-only/MPC-only development objective followed by a frozen, hashed per-profile expert registry) and the preregistered full `controller × family/profile` validation evaluator are not integrated. A production run cannot start until these are supplied and the corresponding expert/validation provenance is frozen.
-- The required scientific sanities (one-profile expert overfit with gap closure ≥0.9, a 5–10-profile family, and DAgger-vs-privileged comparison) have not been run. A four-update CPU orchestration smoke with an artificial zero-action fixture only checks phase wiring, checkpoint/resume and the validation callback; it is not evidence that H4 learns or controls the plant.
+- **B2 family qualification passed** on fresh baseline-only seeds: fixed PI/expert mean IAE `48.148/20.413`, ratio lower one-sided 95% bound `2.141`, absolute-gap lower bound `23.284`, fixed PI divergence `0/120`. Registry v2 is `tuned/h4_expert_registry_b1_sanity_20261207.json` (SHA-256 `9b0a2f65ce3ab9d84047b01b7795e097767881cc5936e7c600163b2d67dece5d`).
+- The separate B2 level-0 ridge diagnostic did not recover `K/tau/theta` from this 32-tick window: mean held-out R² `−1.27/−1.16/−1.41` respectively, all 24 channel-target R² below zero. This finite-sample linear diagnostic is not a proof of fundamental non-identifiability.
+- The B2 overfit closure is **defined but FAIL** (`−1.373` vs threshold `0.90`); family/DAgger are `NOT_RUN` under the preregistered stop-on-overfit-failure rule. Levels 1/2 remain unrun.
+- The old level-0 overfit (`closure=1.5487`) and old family/level-1 results are historical diagnostics on the prior setup. They must not be interpreted as results on the newly qualified family; see the historical section in [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md).
+- Under the historical family/reference rule, no reported level passed all three gates. The old latent-signature diagnostic (`R²=-1.0437`, RMSE `0.3730`) is historical and is not proof of fundamental parameter non-identifiability.
 - No preregistered H4 training run, candidate selection, `N=300` profile certification, or final/control generation/evaluation has been performed. Existing `controller_rl.pt` and all prior controller weights remain untouched.
 - The level-2 baseline script is a small validation diagnostic. It does not implement a scenario-robust full-ODE MPC, full mismatch ladder on the ODE path, or a certified closed-loop robustness proof. Robust MPC currently exists for FOPDT levels 0–1 only.
 - Real equipment data, CUDA hardware, and industrial readiness remain unverified. The current plant parameters and all H4 profile families are synthetic.
@@ -46,9 +64,9 @@ The certificate command above is a formula smoke only; it is not a result from 3
 
 ## Verification performed in this workspace
 
-- H4 targeted CPU tests: `37 passed`, including a four-update infrastructure-only orchestration smoke with an artificial zero-action fixture. This does not satisfy the unrun expert-overfit/family/DAgger learning sanities.
-- Full CPU test suite after the current code: `396 passed, 4 failed, 1 xfailed`; all four failures are PySide6 `QtCore`/`QtWidgets` DLL-load errors in the configured Python 3.15 SDK, not H4 assertions.
-- `check_gui.py` fails at the same PySide6 DLL import; the previously reported GUI smoke used another environment and was not repeated successfully in the configured SDK.
-- `pip check` found no broken requirements; staged and unstaged `git diff --check` reported no whitespace errors (only Git LF/CRLF notices).
+- Full project test suite after the 2026-12-07 sanity changes: `430 passed, 1 xfailed`; this includes H4 fractional-delay, qualification, identifiability-wrapper, fail-closed ladder and both Torch/Qt import-order tests. The level-0 network sanity is a separate scientific diagnostic and is not part of this software test count.
+- In the current Windows Python 3.15 / PySide6 6.12.1 venv, a clean `import PySide6.QtWidgets` and the `final-negative-result` baseline reproduce the DLL load failure. The x64 VC++ runtime is present (`14.51.36247.00`); the exact missing dependency/root cause remains unknown. `gui/__init__.py` is a project-entry-point bootstrap workaround, not a proven root-cause repair.
+- Current project entry points pass `check_gui.py` (11 GUI components), and subprocess regression checks pass with both Torch→GUI→Qt and GUI→Qt→Torch import order. A bare direct Qt import before the project bootstrap remains unsupported in this environment.
+- Offscreen `check_gui.py` passed with 11 tabs/components. `pip check` found no broken requirements; tracked/staged `git diff --check` reported no whitespace errors (only Git LF/CRLF notices).
 - Level-2 paired S4 smoke: 1 validation profile, 1 paired seed, 6 baseline controllers; completed and saved to [`../diagnostics/h4_ode_mpc_smoke_validation_new.json`](../diagnostics/h4_ode_mpc_smoke_validation_new.json). Measured raw-K exited once for each controller, including the zero-command MPC smoke; this is one noisy diagnostic episode, not an acceptance estimate.
 - Clopper–Pearson formula smoke with `n=300, k=0` returned one-sided 95% upper bound `0.0099361`. No 300-profile controller evaluation was run.

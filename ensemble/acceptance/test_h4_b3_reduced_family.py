@@ -13,6 +13,8 @@ from h4_b3_experts import (
 )
 from h4_b3_rollouts import B3ReducedRolloutEnvironment
 from h4_experts import IncrementalReducedSIMCPIExpert
+from h4_b3_experts import expert_registry_sha256
+from h4_sanity import evaluate, run_level_sanity
 from tools.qualify_b3_reduced_family import (
     _simulate,
     qualify,
@@ -153,3 +155,55 @@ def test_b3_incremental_expert_does_not_apply_actuator_limits_itself():
     request = expert.act(np.ones((1, R.N_X)), 0, previous_command=np.zeros((1, R.N_X)))
 
     assert np.all(np.abs(request) > 1.0)
+
+
+def test_b3_setpoint_excitation_is_reference_only_and_produces_tracking_error():
+    report = _report()
+
+    def environment(seed, excitation):
+        env = B3ReducedRolloutEnvironment(
+            0, 1, seed, horizon=48, split="train", profile_seed=64106,
+            disturbance_seed=64107, sensor_seed=64108, scenario_names=["S1"],
+            setpoint_excitation=excitation, identification=report, expansion_factor=2.0)
+        env.params["sensor_std"][:] = 0.0
+        env.params["sensor_ar"][:] = 0.0
+        env.params["sensor_bias"][:] = 0.0
+        env.disturbances[:] = 0.0
+        env._observe()
+        return env
+
+    excited, nominal = environment(64109, True), environment(64109, False)
+    assert not np.array_equal(excited.x_star[:, 12:36], nominal.x_star[:, 12:36])
+    for tick in range(24):
+        excited.step(np.zeros((1, R.N_X)))
+        nominal.step(np.zeros((1, R.N_X)))
+
+    assert np.allclose(excited.state, nominal.state, rtol=0.0, atol=1e-12)
+    assert np.max(np.abs(excited.true_history[:, 12:36])) > 0.05
+    assert np.allclose(nominal.true_history[:, :24], 0.0, rtol=0.0, atol=1e-12)
+
+
+def test_b3_sanity_evaluator_uses_reduced_incremental_expert_and_fails_closed():
+    report = _report()
+    registry = {"registry_sha256": expert_registry_sha256(report)}
+    rows = evaluate(
+        level=0, registry=registry, seed=64110, batch_size=1,
+        scenario_names=["S1"], profile_seed=64111, disturbance_seed=64112,
+        sensor_seed=64113, horizon=64, controller="expert", split="development",
+        environment_factory=B3ReducedRolloutEnvironment,
+        expert_builder=b3_expert_builder,
+        environment_kwargs={"identification": report, "expansion_factor": 2.0})
+
+    assert len(rows) == 1
+    assert np.isfinite(rows[0]["IAE"])
+    assert rows[0]["scenario"] == "S1"
+
+    stopped = run_level_sanity(
+        level=0, registry=registry, seed=64114,
+        qualification={"status": "FAIL", "level": 0,
+                       "expert_registry_sha256": registry["registry_sha256"]},
+        environment_factory=B3ReducedRolloutEnvironment,
+        expert_builder=b3_expert_builder,
+        environment_kwargs={"identification": report, "expansion_factor": 2.0},
+        model_factory=lambda: (_ for _ in ()).throw(AssertionError("learner must not be constructed")))
+    assert stopped["status"] == "STOP_FAMILY_UNQUALIFIED"

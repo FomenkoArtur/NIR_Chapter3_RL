@@ -1,0 +1,294 @@
+{
+  "schema": "h4-full-ode-baseline-v1",
+  "protocol_status": "development/validation diagnostic; author DRAFT, supervisor approval pending",
+  "level": 2,
+  "plant": "plant_equations.PlantBatch; physical parameters are synthetic and uncalibrated",
+  "seed": 42000,
+  "split_policy": "CMA-ES on declared development product families; fresh randomized validation profiles and paired rollout seeds; no final/holdout API",
+  "budgets": {
+    "development_profiles": 1,
+    "validation_profiles": 1,
+    "replicates_per_profile_scenario": 1,
+    "cma_iterations": 1,
+    "cma_population": 4,
+    "matched_pid_candidates": 4,
+    "mpc_horizon": 5,
+    "mpc_moves": 3
+  },
+  "development_profiles": [
+    {
+      "profile_id": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45:profile-0000",
+      "product": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45",
+      "sha256": "13dd47db8cf094796910ab27fdbcceeacdcbcb39c89e65f8e5c18b5665955aa8"
+    }
+  ],
+  "validation_profiles": [
+    {
+      "profile_id": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45:profile-0000",
+      "product": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45",
+      "sha256": "90e1ab041e9acf9c36699beea8fa93da3e28df0ee5cfda3afaf16fa50efa0f6d"
+    }
+  ],
+  "matched_pid_targets": [
+    {
+      "profile_id": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45:profile-0000",
+      "profile_sha256": "90e1ab041e9acf9c36699beea8fa93da3e28df0ee5cfda3afaf16fa50efa0f6d",
+      "gains": {
+        "kp": [
+          0.6,
+          0.38255219784655664,
+          0.2535756132846191,
+          0.8616789542725696,
+          2.642251960018133,
+          0.5744184032987375,
+          0.8286013384824721,
+          0.6
+        ],
+        "ki": [
+          0.05,
+          0.04578913944552375,
+          0.08722187331633637,
+          0.09296621759700952,
+          0.3237765796517143,
+          0.060720253467703954,
+          0.09800969567266908,
+          0.05
+        ],
+        "kd": [
+          0.0,
+          0.5912301958683697,
+          0.39382486212176593,
+          0.11476696752919444,
+          0.8247208401913164,
+          0.85218351721885,
+          0.03291768556790802,
+          0.0
+        ]
+      }
+    }
+  ],
+  "tuning": {
+    "pid_shaft_fixed": {
+      "kp": [
+        0.7011618001926027,
+        1.1021477724558002,
+        0.2254393202015193,
+        3.7127436544119234,
+        0.8868828594212097,
+        0.41812747274069584,
+        0.7602511703784179,
+        0.8622440821693924
+      ],
+      "ki": [
+        0.03798444035890668,
+        0.2118712105986432,
+        0.2486820392395679,
+        0.40146640385993165,
+        0.20999955907280768,
+        0.31954247212986164,
+        0.2227652370142377,
+        0.4453058177649139
+      ],
+      "kd": [
+        2.523773590680112,
+        0.9618759961154861,
+        0.0,
+        0.0,
+        1.125690826264165,
+        0.02313893047181079,
+        0.41180776347940545,
+        0.0
+      ]
+    },
+    "pid_unified_cmaes": {
+      "kp": [
+        1.4852035364780398,
+        0.7422716954214261,
+        0.515995063900542,
+        1.7388556410610825,
+        0.8213015977784632,
+        0.5837307352240989,
+        0.7493075701899067,
+        0.44386177758607925
+      ],
+      "ki": [
+        0.05497305161225059,
+        0.09386183029485287,
+        0.059232652250795145,
+        0.07137530648360774,
+        0.024006409652732857,
+        0.03028462077910193,
+        0.033250018806742096,
+        0.0353369201875881
+      ],
+      "kd": [
+        0.05353072087098488,
+        0.04546448224930811,
+        0.10547905413402352,
+        0.04737351907247456,
+        0.034543534720794786,
+        0.04739032297950495,
+        0.06825842585236784,
+        0.04331440782635101
+      ],
+      "objective": 18.963364839783303,
+      "evaluations": 4
+    }
+  },
+  "rows": [
+    {
+      "split": "validation",
+      "profile_id": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45:profile-0000",
+      "profile_sha256": "90e1ab041e9acf9c36699beea8fa93da3e28df0ee5cfda3afaf16fa50efa0f6d",
+      "product": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45",
+      "scenario": "S4",
+      "replicate": 0,
+      "seed": 2430950487,
+      "controller": "pid_shaft_fixed",
+      "IAE": 4.7221801957819745,
+      "static": 0.006863083070801595,
+      "Ts": 54.0,
+      "OS": 0.0880641270434186,
+      "FA": 0.11875,
+      "FA_episode": true,
+      "max_abs_u": 0.21498540310786202,
+      "max_abs_du": 0.21498540310786202,
+      "saturation_fraction": 0.0,
+      "K_measured_raw_exit": true,
+      "K_true_raw_exit": true,
+      "diverged": false
+    },
+    {
+      "split": "validation",
+      "profile_id": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45:profile-0000",
+      "profile_sha256": "90e1ab041e9acf9c36699beea8fa93da3e28df0ee5cfda3afaf16fa50efa0f6d",
+      "product": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45",
+      "scenario": "S4",
+      "replicate": 0,
+      "seed": 2430950487,
+      "controller": "pid_unified_cmaes",
+      "IAE": 2.2374296365032125,
+      "static": 0.003803170380340431,
+      "Ts": 6.0,
+      "OS": 0.005473409183684996,
+      "FA": 0.005357142857142857,
+      "FA_episode": true,
+      "max_abs_u": 0.09829707089759798,
+      "max_abs_du": 0.09829707089759798,
+      "saturation_fraction": 0.0,
+      "K_measured_raw_exit": true,
+      "K_true_raw_exit": false,
+      "diverged": false
+    },
+    {
+      "split": "validation",
+      "profile_id": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45:profile-0000",
+      "profile_sha256": "90e1ab041e9acf9c36699beea8fa93da3e28df0ee5cfda3afaf16fa50efa0f6d",
+      "product": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45",
+      "scenario": "S4",
+      "replicate": 0,
+      "seed": 2430950487,
+      "controller": "pid_retuned_matched",
+      "IAE": 2.4712392685111846,
+      "static": 0.0028002037230351958,
+      "Ts": 8.0,
+      "OS": 0.08586151952148845,
+      "FA": 0.008035714285714285,
+      "FA_episode": true,
+      "max_abs_u": 0.20898163541014553,
+      "max_abs_du": 0.20898163541014553,
+      "saturation_fraction": 0.0,
+      "K_measured_raw_exit": true,
+      "K_true_raw_exit": false,
+      "diverged": false
+    },
+    {
+      "split": "validation",
+      "profile_id": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45:profile-0000",
+      "profile_sha256": "90e1ab041e9acf9c36699beea8fa93da3e28df0ee5cfda3afaf16fa50efa0f6d",
+      "product": "\u0412\u0430\u043b \u00d832, \u0441\u0442\u0430\u043b\u044c 45",
+      "scenario": "S4",
+      "replicate": 0,
+      "seed": 2430950487,
+      "controller": "rls_pid",
+      "IAE": 4.7221801957819745,
+      "static": 0.006863083070801595,
+      "Ts": 54.0,
+      "OS": 0.0880641270434186,
+      "FA": 0.11875,
+      "FA_episode": true,
+      "max_abs_u": 0.21498540310786202,
+      "max_abs_du": 0.21498540310786202,
+      "saturation_fraction": 0.0,
+      "K_measured_raw_exit": true,
+      "K_true_raw_exit": true,
+      "diverged": false
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "S4",
+      "controller": "pid_shaft_fixed",
+      "profile_clusters": 1,
+      "episodes": 1,
+      "mean_IAE": 4.7221801957819745,
+      "mean_static": 0.006863083070801595,
+      "mean_Ts": 54.0,
+      "mean_OS": 0.0880641270434186,
+      "mean_FA": 0.11875,
+      "divergences": 0,
+      "raw_K_measured_exit_episodes": 1,
+      "raw_K_true_exit_episodes": 1
+    },
+    {
+      "scenario": "S4",
+      "controller": "pid_unified_cmaes",
+      "profile_clusters": 1,
+      "episodes": 1,
+      "mean_IAE": 2.2374296365032125,
+      "mean_static": 0.003803170380340431,
+      "mean_Ts": 6.0,
+      "mean_OS": 0.005473409183684996,
+      "mean_FA": 0.005357142857142857,
+      "divergences": 0,
+      "raw_K_measured_exit_episodes": 1,
+      "raw_K_true_exit_episodes": 0
+    },
+    {
+      "scenario": "S4",
+      "controller": "pid_retuned_matched",
+      "profile_clusters": 1,
+      "episodes": 1,
+      "mean_IAE": 2.4712392685111846,
+      "mean_static": 0.0028002037230351958,
+      "mean_Ts": 8.0,
+      "mean_OS": 0.08586151952148845,
+      "mean_FA": 0.008035714285714285,
+      "divergences": 0,
+      "raw_K_measured_exit_episodes": 1,
+      "raw_K_true_exit_episodes": 0
+    },
+    {
+      "scenario": "S4",
+      "controller": "rls_pid",
+      "profile_clusters": 1,
+      "episodes": 1,
+      "mean_IAE": 4.7221801957819745,
+      "mean_static": 0.006863083070801595,
+      "mean_Ts": 54.0,
+      "mean_OS": 0.0880641270434186,
+      "mean_FA": 0.11875,
+      "divergences": 0,
+      "raw_K_measured_exit_episodes": 1,
+      "raw_K_true_exit_episodes": 1
+    }
+  ],
+  "limitations": [
+    "This is a small validation diagnostic, not a population certificate; independent units are profile clusters, not rollout seeds.",
+    "The matched PID and matched MPC know the validation model and are oracle references, not deployment candidates.",
+    "The full-ODE MPC comparators are nominal-model and matched-model MPC; robust scenario MPC is evaluated only on FOPDT levels 0/1.",
+    "No CNN candidate is available or loaded; this run evaluates baselines only.",
+    "Raw K excursions are reported without recalibrating the official gate or EWMA shadow protocol.",
+    "No final/control profiles, production checkpoint, or training path is accessed."
+  ]
+}

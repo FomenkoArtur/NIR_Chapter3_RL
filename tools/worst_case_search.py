@@ -26,10 +26,12 @@ def _profile_from_vector(vector, level, seed):
     channel_tau = np.exp(rng.uniform(-0.04, 0.04, F.N_X))
     params = {
         "K": np.clip(F.BASE_GAIN * gain_ratio * channel_gain,
-                     F.BASE_GAIN * 0.4, F.BASE_GAIN * 2.2)[None, :],
+                     F.BASE_GAIN * F.FAMILY_GAIN_RANGE[0],
+                     F.BASE_GAIN * F.FAMILY_GAIN_RANGE[1])[None, :],
         "tau": np.clip(F.BASE_TAU * tau_ratio * channel_tau,
-                       F.BASE_TAU * 0.4, F.BASE_TAU * 2.2)[None, :],
-        "theta": np.full((1, F.N_X), int(np.rint(delay)), dtype=int),
+                       F.BASE_TAU * F.FAMILY_TAU_RANGE[0],
+                       F.BASE_TAU * F.FAMILY_TAU_RANGE[1])[None, :],
+        "theta": np.full((1, F.N_X), float(delay), dtype=float),
         "actuator_tau": np.full((1, F.N_X), actuator_lag),
         "coupling": np.broadcast_to(np.eye(F.N_X), (1, F.N_X, F.N_X)).copy(),
         "sensor_bias": np.sign(rng.standard_normal((1, F.N_X))) * bias_scale,
@@ -113,9 +115,11 @@ def search_worst_case(level=0, seed=64000, max_evaluations=128, population_size=
         (1, horizon, F.N_X)) for index, name in enumerate(SCENARIOS)}
     # Seven optimized profile-level coordinates: gain, tau, delay, actuator
     # lag, coupling magnitude, noise multiplier, and sensor bias magnitude.
-    lower = [np.log(0.4), np.log(0.4), 0.0, 0.0, 0.0, 0.5, 0.0]
-    upper = [np.log(2.2), np.log(2.2), float(F.MAX_DELAY), 1.5, 0.20, 1.5, 0.02]
-    initial = [np.log(1.0), np.log(1.0), 1.0, 0.5, 0.05, 1.0, 0.01]
+    lower = [np.log(F.FAMILY_GAIN_RANGE[0]), np.log(F.FAMILY_TAU_RANGE[0]),
+             F.FAMILY_THETA_RATIO_RANGE[0], 0.0, 0.0, 0.5, 0.0]
+    upper = [np.log(F.FAMILY_GAIN_RANGE[1]), np.log(F.FAMILY_TAU_RANGE[1]),
+             F.FAMILY_THETA_RATIO_RANGE[1], 1.5, 0.20, 1.5, 0.02]
+    initial = [0.0, 0.0, 1.0, 0.5, 0.05, 1.0, 0.01]
     effective_budget = (int(max_evaluations) // int(population_size)) * int(population_size)
     options = {
         "seed": int(seed), "popsize": int(population_size),
@@ -157,8 +161,12 @@ def search_worst_case(level=0, seed=64000, max_evaluations=128, population_size=
         "seed": int(seed), "max_evaluations": int(max_evaluations),
         "evaluation_budget": effective_budget, "evaluations": len(history), "best": best,
         "parameters": _profile_from_vector(best["vector"], level, seed + 2),
-        "search_support": {"K_ratio": [0.4, 2.2], "tau_ratio": [0.4, 2.2],
-                           "theta_ticks": [0, F.MAX_DELAY], "actuator_lag": [0.0, 1.5],
+        "search_support": {"K_ratio": list(F.FAMILY_GAIN_RANGE),
+                           "tau_ratio": list(F.FAMILY_TAU_RANGE),
+                           "theta_ratio": list(F.FAMILY_THETA_RATIO_RANGE),
+                           "theta_ticks": [F.BASE_THETA * F.FAMILY_THETA_RATIO_RANGE[0],
+                                           F.BASE_THETA * F.FAMILY_THETA_RATIO_RANGE[1]],
+                           "actuator_lag": [0.0, 1.5],
                            "coupling_row_sum": [0.0, 0.20], "noise_multiplier": [0.5, 1.5],
                            "sensor_bias": [0.0, 0.02]},
         "history": history,

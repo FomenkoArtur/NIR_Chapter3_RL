@@ -34,6 +34,43 @@ def test_fopdt_dead_time_and_actuator_lag_delay_the_control_response():
     assert np.all(outputs[3] < 0.0)
 
 
+def test_fopdt_fractional_dead_time_interpolates_adjacent_command_samples():
+    params = F.product_params('nominal', B=1)
+    params['theta'][:] = 1.5
+    params['actuator_tau'][:] = 0.0
+    params['tau'][:] = 1.0
+    state = F.initial_state(params)
+    command = np.zeros((1, 8))
+    command[0, 0] = 1.0
+    state = F.advance(state, command, _zero_inputs(1), 0, params)
+    assert F.outputs(state, _zero_inputs(1), _zero_inputs(1), 1, params)[0, 0] == pytest.approx(0.0)
+    state = F.advance(state, _zero_inputs(1), _zero_inputs(1), 1, params)
+    response = F.outputs(state, _zero_inputs(1), _zero_inputs(1), 2, params)[0, 0]
+    assert response == pytest.approx(-0.5 * (1.0 - np.exp(-1.0)), abs=1e-12)
+
+
+def test_fopdt_fractional_delay_numpy_and_torch_paths_match():
+    torch = pytest.importorskip('torch')
+    params_np = F.sample_params(np.random.default_rng(20261208), 2, level=1,
+                                split='family_qualification')
+    params_torch = {key: torch.as_tensor(value, dtype=torch.float64)
+                    for key, value in params_np.items()}
+    state_np = F.initial_state(params_np)
+    state_torch = F.initial_state(params_torch, xp=torch)
+    rng = np.random.default_rng(20261209)
+    for tick in range(8):
+        command = rng.uniform(-0.2, 0.2, size=(2, 8))
+        disturbance = rng.uniform(-0.1, 0.1, size=(2, 8))
+        output_np = F.outputs(state_np, command, disturbance, tick, params_np)
+        output_torch = F.outputs(state_torch, torch.as_tensor(command),
+                                 torch.as_tensor(disturbance), tick, params_torch, xp=torch)
+        assert np.allclose(output_np, output_torch.numpy(), rtol=1e-10, atol=1e-10)
+        state_np = F.advance(state_np, command, disturbance, tick, params_np)
+        state_torch = F.advance(state_torch, torch.as_tensor(command),
+                                torch.as_tensor(disturbance), tick, params_torch, xp=torch)
+        assert np.allclose(state_np, state_torch.numpy(), rtol=1e-10, atol=1e-10)
+
+
 def test_fopdt_coupling_uses_only_declared_off_diagonal_terms():
     params = F.product_params('nominal', B=1)
     params['theta'][:] = 0
@@ -55,11 +92,13 @@ def test_fopdt_parameter_sampling_is_seeded_and_respects_level_envelope():
     second = F.sample_params(np.random.default_rng(20261206), 24, level=1, split='train')
     for key in first:
         assert np.array_equal(first[key], second[key])
-    assert np.all((first['K'] >= 0.4) & (first['K'] <= 1.8))
+    assert np.all((first['K'] >= F.FAMILY_GAIN_RANGE[0]) & (first['K'] <= F.FAMILY_GAIN_RANGE[1]))
     tau_ratio = first['tau'] / F.BASE_TAU
-    assert np.all((tau_ratio >= 0.4) & (tau_ratio <= 1.8))
+    assert np.all((tau_ratio >= F.FAMILY_TAU_RANGE[0]) & (tau_ratio <= F.FAMILY_TAU_RANGE[1]))
     assert not np.array_equal(first['K'] / F.BASE_GAIN, tau_ratio)
-    assert np.all((first['theta'] >= 0) & (first['theta'] <= 3))
+    theta_ratio = first['theta'] / F.BASE_THETA
+    assert np.all((theta_ratio >= F.FAMILY_THETA_RATIO_RANGE[0])
+                  & (theta_ratio <= F.FAMILY_THETA_RATIO_RANGE[1]))
     off_diagonal = first['coupling'].copy()
     diagonal = np.arange(8)
     off_diagonal[:, diagonal, diagonal] = 0.0
@@ -71,17 +110,21 @@ def test_fopdt_adr_and_validation_extrapolation_respect_preregistered_ranges():
     narrow = F.sample_params(rng, 200, level=0, split='train', adr_progress=0.0)
     assert np.all((narrow['K'] >= 0.95) & (narrow['K'] <= 1.05))
     assert np.all((narrow['tau'] / F.BASE_TAU >= 0.95) & (narrow['tau'] / F.BASE_TAU <= 1.05))
-    assert np.max(narrow['theta']) <= 1
+    assert np.all((narrow['theta'] >= 0.95 * F.BASE_THETA)
+                  & (narrow['theta'] <= 1.05 * F.BASE_THETA))
     validation = F.sample_params(rng, 512, level=1, split='validation')
     gain_ratio = validation['K'] / F.BASE_GAIN
     tau_ratio = validation['tau'] / F.BASE_TAU
-    assert np.all((gain_ratio >= 0.4) & (gain_ratio <= 2.2))
-    assert np.all((tau_ratio >= 0.4) & (tau_ratio <= 2.2))
+    assert np.all((gain_ratio >= F.FAMILY_GAIN_RANGE[0]) & (gain_ratio <= F.FAMILY_GAIN_RANGE[1]))
+    assert np.all((tau_ratio >= F.FAMILY_TAU_RANGE[0]) & (tau_ratio <= F.FAMILY_TAU_RANGE[1]))
+    theta_ratio = validation['theta'] / F.BASE_THETA
+    assert np.all((theta_ratio >= F.FAMILY_THETA_RATIO_RANGE[0])
+                  & (theta_ratio <= F.FAMILY_THETA_RATIO_RANGE[1]))
     off_diagonal = validation['coupling'].copy()
     diagonal = np.arange(8)
     off_diagonal[:, diagonal, diagonal] = 0.0
     assert np.all(np.abs(off_diagonal).sum(axis=2) <= F.VALIDATION_MAX_COUPLING_ROW_SUM + 1e-10)
-    with pytest.raises(ValueError, match='only train, validation, and development'):
+    with pytest.raises(ValueError, match='family_qualification'):
         F.sample_params(rng, 1, split='final')
 
 

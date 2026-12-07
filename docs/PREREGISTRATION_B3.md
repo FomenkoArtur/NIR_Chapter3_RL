@@ -1,10 +1,10 @@
 # B3 preregistration — reduced process model and adaptive PI policy
 
-**Version:** B3.0 DRAFT  
-**Date:** 2026-12-07  
-**Status:** Authored before B3 training; supervisor confirmation is pending. This is not supervisor approval, evidence of real-equipment readiness, or authorization for production testing.  
-**Study boundary:** B3 is a new, separately reported study. It is not a continuation or reclassification of the negative H4/B2 results. The transition to a reduced model is motivated by the negative results and interface limitation found on the full-ODE/H4 path; those results remain in their original reports.  
-**Source/code hash and immutable tag:** to be filled after implementation and the baseline/model-family setup are frozen, before the first B3 learning sanity run. The `prereg-B3` tag must point to that frozen pre-training commit.  
+**Version:** B3.0 DRAFT
+**Date:** 2026-12-07
+**Status:** Authored before B3 training; supervisor confirmation is pending. This is not supervisor approval, evidence of real-equipment readiness, or authorization for production testing.
+**Study boundary:** B3 is a new, separately reported study. It is not a continuation or reclassification of the negative H4/B2 results. The transition to a reduced model is motivated by the negative results and interface limitation found on the full-ODE/H4 path; those results remain in their original reports.
+**Source/code hash and immutable tag:** to be filled after implementation and the baseline/model-family setup are frozen, before the first B3 learning sanity run. The `prereg-B3` tag must point to that frozen pre-training commit.
 **Sealed data:** no control/final evaluation, `N=300` certification, or main training budget is authorized in the present task.
 
 ## 1. Research claim and model hierarchy
@@ -13,7 +13,7 @@ B3 asks whether a history-based policy can regulate a declared family of reduced
 
 The full `plant_equations.py` digital twin remains the detailed Level-2 model required by the original technical specification. B3 uses it to identify reduced-model parameters and, only after the reduced-model sanity ladder passes, as a descriptive Level-2 transfer check. The robustness evidence sought in B3 is on the reduced model; any such limitation must be explicit in `REQUIREMENTS_TRACEABILITY.md` and discussed with the supervisor.
 
-The reduced model preserves four process areas and eight measured outputs. Each channel has two stable, aperiodic first-order lags and an output measurement delay. Oscillatory vibration states, irreversible size/wear integrators, and nonlinear furnace/quench laws are intentionally not represented in B3. Weak cross-channel effects are retained and are constrained by the registered bound. A time-varying reference/program, bounded S1–S5 disturbances, nonzero low-level sensor noise, and actuator magnitude and slew limits remain part of the test environment.
+The reduced model preserves four process areas and eight measured outputs. Each channel has two stable, aperiodic first-order lags and an effective output-response delay. The full ODE has no independent sensor-delay state, so `theta` fitted from its command/output step response is only a delay proxy and must not be described as a separately measured sensor delay; boundary fits are weakly identified. Oscillatory vibration states, irreversible size/wear integrators, and nonlinear furnace/quench laws are intentionally not represented in B3. Weak cross-channel effects are retained and are constrained by the registered bound. A time-varying reference/program, bounded S1–S5 disturbances, nonzero low-level sensor noise, and actuator magnitude and slew limits remain part of the test environment.
 
 ## 2. Expert and action interface
 
@@ -21,15 +21,15 @@ The B3 baseline expert is a stateless incremental PI law:
 
 `du_t = kp * (e_t - e_(t-1)) + ki * Ts * e_t`
 
-The requested command is formed as `u_request = clip(u_prev + du_t, -u_max, u_max)`. The expert has no separately accumulated integral state and no controller-side anti-windup branch. Actuator magnitude and slew-rate enforcement belong to the environment/actuator interface and are applied identically to expert and policy requests. The time step `Ts`, error scaling/sign, command units, and limiter order must be explicit in the implementation and covered by deterministic parity tests, including saturation and slew limiting.
+The expert emits the raw request `u_request = u_prev + du_t`; it has no separately accumulated integral state, deadband, command clip, or controller-side anti-windup branch. The environment/actuator interface applies `clip(u_request, -u_max, u_max)` and then the slew-rate limit identically to expert and policy requests. The time step `Ts`, error scaling/sign, command units, and limiter order must be explicit in the implementation and covered by deterministic parity tests, including saturation and slew limiting.
 
 Replacing the prior SIMC expert changes the reference controller. Therefore B2 and earlier qualification outcomes remain historical; the B3 expert and family must be requalified from fresh development profile/seed blocks before any B3 learning run.
 
 ## 3. Identification procedure and model-family freeze
 
-`tools/identify_reduced_model.py` will identify `K`, `T1`, `T2`, and measurement delay `theta` for every measured output, product, and registered process operating regime from step responses of the full ODE. Step experiments, fit windows, fit loss, delay search resolution, parameter bounds, residual diagnostics, and seed blocks must be fixed in the tool/config before inspecting fitted values. The analysis will also estimate the normalized cross-channel response matrix; off-diagonal coupling is retained only when it is supported by the step-response fit and remains within the registered absolute bound `|coupling| <= 0.30` with diagonal dominance.
+`tools/identify_reduced_model.py` estimates `K`, `T1`, `T2`, and effective response delay `theta` for every measured output, product, and registered process operating regime from step responses of the full ODE. Step experiments, fit windows, fit loss, delay search resolution, parameter bounds, residual diagnostics, and seed blocks must be fixed in the tool/config before inspecting fitted values. The analysis will also estimate the normalized cross-channel response matrix; off-diagonal coupling is retained only when it is supported by the step-response fit and remains within the registered absolute bound `|coupling| <= 0.30` with diagonal dominance.
 
-The base family ranges will be derived from the identified product/regime parameter distributions, not invented independently of the full twin. The robust test envelope will expand the identified ranges by a declared factor. Exact fitted ranges and expansion factor are pre-training freeze items: record their source hashes and values here (or in a hash-linked B3 configuration amendment) before any policy fitting. Do not select or narrow ranges using CNN outcomes.
+The base family ranges will be derived from the identified product/regime parameter distributions, not invented independently of the full twin. The robust test envelope will expand the identified ranges by a declared factor. The initial baseline-only family qualification failed its one-sided lower-bound rule (`1.4922 < 1.5`); without loading or evaluating a network, the one allowed family revision is recorded in [`PREREGISTRATION_B3_AMENDMENT_1.md`](PREREGISTRATION_B3_AMENDMENT_1.md). It uses fresh profile/seed blocks and expands fitted positive `K/T1/T2` ranges by `2×`; delay ranges use observed fitted extrema plus two `0.25`-tick grid steps, capped at the identification bound. Exact arrays are recorded in the corresponding B3 qualification JSON and must be frozen before policy fitting. Do not select or narrow ranges using CNN outcomes.
 
 The reduced environment must expose a batched interface compatible with the H4 rollout/evaluation path: time-varying reference, measured normalized outputs and applied commands, bounded S1–S5 perturbations, reproducible noise, product/regime parameters for privileged training labels only, and explicit train/development/validation/final split identifiers. The actor at evaluation must not receive hidden parameters or product identity.
 

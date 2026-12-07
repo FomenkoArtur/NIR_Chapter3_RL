@@ -1,7 +1,7 @@
 # B3 preliminary baseline qualification
 
-**Date:** 2026-12-07  
-**Status:** baseline-only diagnostic PASS on the existing FOPDT family; not the final B3 family qualification.  
+**Date:** 2026-12-07
+**Status:** baseline-only diagnostic PASS on the existing FOPDT family; not the final B3 family qualification.
 **Scope:** no CNN checkpoint was loaded, no network was trained, and no control/final data were accessed.
 
 ## Expert/interface change

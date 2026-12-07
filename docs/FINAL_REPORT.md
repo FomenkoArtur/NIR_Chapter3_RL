@@ -1,6 +1,6 @@
 # Итоговый отчёт НИР: перенос регулирования на цифровом двойнике
 
-**Дата:** 06.12.2026
+**Дата:** 07.12.2026
 
 **Статус протокола:** авторская preregistration/amendments; подтверждение научного руководителя ожидается.
 
@@ -15,6 +15,7 @@
 - Сосредоточенная пакетная модель четырёх процессов — точение, фрезерование, нагрев в печи и закалка — с 17 внутренними состояниями, 8 выходами и меняющимися технологическим заданием и допусками (`plant_equations.py`, `plant_batch.py`). Это физически мотивированный цифровой прототип, не полный и не калиброванный двойник конкретного завода.
 - CNN/RL, PID, MPC, RLS-PID и исследовательский PID+CNN интерфейс; сценарии, выбор и переключение цифровой номенклатуры; динамический `K` с временными весами МАИ и `CI/CR`; GUI с АФХ/Найквистом, Боде, обобщённым MIMO Найквистом, классическим дискретным Михайловым и руководством по чтению графиков.
 - SPC/EWMA shadow-протокол, модальные/Розенброк-анализы, сохранение измеренного и истинного `K`, защитный API, OOD fallback, логирование и offline replay; roadmap R0–R4 приведён в [`REAL_EQUIPMENT_ROADMAP.md`](REAL_EQUIPMENT_ROADMAP.md).
+- Для H4 B1 добавлены FOPDT expert levels 0/1, frozen PID/exact-model MPC registry для уровня 2, paired sanity evaluator и fail-closed sanity runner. Исторический V1 overfit был `UNDEFINED` (`closure=1.5487` с недостижимым reference gap); B2 повторил level-0 на fresh seeds: baseline-family qualification PASS (`fixed/expert IAE=48.148/20.413`, ratio lower 95% bound `2.141`), затем overfit closure дал определённый `FAIL=-1.3726` (numerator `−29.4366`, denominator `21.4456`). Family/DAgger B2 не запускались после определённого overfit failure; уровни 1/2 и основной H4 budget заблокированы. См. [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md).
 
 ## Результаты экспериментов
 
@@ -25,6 +26,8 @@
 | H3: gain-scheduled PID/CNN | Не обучалась. Нелинейные safety gates не пройдены на проверенных development targets/смеси; H3 — NO-GO для этих заранее определённых вариантов, не доказательство невозможности любого планировщика. |
 | SPC для `K` | EWMA report-only, пока не согласована. Raw measured-`K` gate и границы не менялись; шумовые raw-выходы сообщаются отдельно. |
 | Контроллерная приёмка | Ни один CNN checkpoint не квалифицирован; production `controller_rl.pt` не заменён. Software PASS не равен controller PASS. |
+| H4 B1 learning sanity | Авторские amendments V1/B2, supervisor confirmation pending. V1 historical: overfit `UNDEFINED` (`closure=1.5487` with non-positive denominator), family/DAgger references undefined. B2 fresh level-0 family qualification PASS; one-profile overfit is defined but FAIL (`closure=−1.3726`, numerator `−29.4366`, denominator `21.4456`). B2 family/DAgger `NOT_RUN` under stop-on-overfit-failure; levels 1/2 not run, no candidate, no main budget. |
+| B3 reduced-model study | Separate author-DRAFT after the negative full-ODE results; full ODE remains Level 2. Incremental PI expert and reduced-model identification/rollout components are implemented. The original seed `64,700,000` failed (`lower95=1.4922`), the single registered 2× revision at `64,800,000` passed (`lower95=1.6353`), and an additional unregistered exploratory block at `64,900,000` did not (`lower95=1.4136`). Blocks are not pooled. B3 family is not frozen for learning; sanity and Level-2 transfer are `NOT RUN`, closure gates `UNDEFINED`; no `prereg-B3` tag, main budget, control/final, or `N=300`. See [`H4_B3_BASELINE_REQUALIFICATION.md`](H4_B3_BASELINE_REQUALIFICATION.md). |
 
 ### RLS-PID и CNN: доступные сопоставимые результаты
 
@@ -62,12 +65,12 @@
 - Модельные параметры и what-if профили не калиброваны по паспорту или реальным измерениям. Выводы относятся только к реализованному синтетическому двойнику.
 - CUDA runtime на физическом GPU не проверялся. Имеющаяся software-проверка выполнялась на CPU; она не подтверждает GPU-эквивалентность.
 - Научный руководитель не подтверждал авторские протоколы и margins. Официальные пороги S1–S4 и raw-`K` не менялись; EWMA не переводилась в официальный gate.
-- `control/final` CNN outcomes не открывались. Никаких новых обучений в рамках финальной диагностики не было; production-веса не менялись.
+- `control/final` не открывались. Выполнены только малые author-DRAFT learning sanity runs; основной H4 budget/PPO не запускались; production-веса не менялись.
 
 ## Итог и воспроизведение
 
 На текущих данных разумно заключить: RLS-PID уже закрывает часть validation-разрыва без нейросети, но на выбранных жёстких development-профилях его перенос ограничен; residual-CNN не дала положительного H2 на validation; проверенные H3 gain targets не удовлетворили авторским nonlinear safety gates, главным образом по ложным срабатываниям. Следующий класс для жёстких профилей — компенсация задержки и развязка связанных каналов — требует отдельной гипотезы, preregistration и разрешения; обучение не является продолжением этой работы.
 
-Финальная проверка программной части на CPU: `pytest` — `350 passed, 1 xfailed`; offscreen `check_gui.py` — exit code `0`, 11 вкладок и проверенные виджеты; `pip check` — без broken requirements. Это подтверждает software-интеграцию, но не прохождение acceptance регулятора. CUDA GPU не проверялась.
+После B3 интеграции focused H4/B3 suite: `55 passed`; полный `pytest`: `462 passed, 1 xfailed`; offscreen `check_gui.py` завершился с кодом `0` и 11 вкладками; `pip check` и `git diff --check` прошли. В Windows Python 3.15 / PySide6 6.12.1 чистый `import PySide6.QtWidgets` и baseline `final-negative-result` воспроизводят DLL error при установленном x64 VC++ runtime `14.51.36247.00`; project entry points проходят через bootstrap в `gui/__init__.py`. Software PASS не означает прохождение controller gates. CUDA GPU не проверялась.
 
 PowerShell-команды и точные ограничения проверки приведены в [`README.md`](../README.md). Итоговая трассировка требований: [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md).

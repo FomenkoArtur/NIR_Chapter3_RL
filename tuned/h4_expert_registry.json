@@ -1,0 +1,320 @@
+{
+  "schema": "h4-expert-registry-v1",
+  "selection": {
+    "level_0": "SIMC PI with per-channel FOPDT parameters",
+    "level_1": "SIMC PI with exact steady-state coupling decoupler",
+    "level_2_training_teacher": "registered product PID gains",
+    "level_2_reference": "registered exact-product-model MPC",
+    "tuning_split": "development/expert-design only",
+    "holdout_access": false
+  },
+  "fopdt": {
+    "simc": {
+      "tau_c_fraction": 0.2,
+      "dead_time_factor": 1.0,
+      "integral_time_factor": 4.0,
+      "deadband": 0.02,
+      "action_slew": 0.25,
+      "gain_clip": [
+        0.01,
+        12.0
+      ]
+    },
+    "level_1_decoupler": "solve(coupling, measured_output)"
+  },
+  "level_2": {
+    "deadband": 0.12,
+    "action_slew": 0.25,
+    "products": {
+      "Вал Ø32, сталь 45": {
+        "role": "training-family",
+        "plant_sha256": "55f66489682e65046603d05a707a66b4849d477eea80cd9f18526bf2a9b37963",
+        "pid": {
+          "kp": [
+            4.208250964873552,
+            1.4923757097857209,
+            1.1226298889357194,
+            4.222538973540122,
+            2.4862528173574896,
+            0.23623026923294674,
+            1.31464319506644,
+            0.4407128109697843
+          ],
+          "ki": [
+            0.28512634907544204,
+            0.41597499148427414,
+            0.289796258437288,
+            0.37827323246081995,
+            0.5553286064109503,
+            0.3794782216706037,
+            0.165947290926607,
+            0.2489789335936215
+          ],
+          "kd": [
+            0.6807223705780489,
+            0.3013192501495329,
+            0.0,
+            0.0,
+            0.06255548619605311,
+            0.0,
+            0.048449947289048556,
+            0.0
+          ],
+          "source": "tuned/pid_ode.json"
+        },
+        "mpc": {
+          "class": "ode_regulators.MPC",
+          "model": "plant_equations.product_params(product)",
+          "exact_product_model": true,
+          "Np": 30,
+          "M": 8,
+          "r": 0.4,
+          "alpha": 0.6,
+          "integral_mask": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "Фланец Ø80, сталь 40Х": {
+        "role": "training-family",
+        "plant_sha256": "d7d5f41d410c82a91c409937437ae9b92383f01d908fb6064e3ba8a7e4fc0434",
+        "pid": {
+          "kp": [
+            2.657445657808227,
+            2.3833636143690993,
+            1.1226298889357194,
+            2.5808380650686535,
+            1.3533206168735807,
+            0.7637504698732096,
+            1.4615645849787506,
+            0.4219910266839518
+          ],
+          "ki": [
+            0.27049978269361624,
+            0.23936681110833866,
+            0.289796258437288,
+            0.2647955333042182,
+            0.24191350223068045,
+            0.22474932187817104,
+            0.15000618731153031,
+            0.20201087653425548
+          ],
+          "kd": [
+            0.0,
+            0.02102379497105222,
+            0.0,
+            0.03874560556520746,
+            0.0,
+            0.139708428789056,
+            0.0,
+            0.059189477978318986
+          ],
+          "source": "tuned/pid_ode_profiles.json"
+        },
+        "mpc": {
+          "class": "ode_regulators.MPC",
+          "model": "plant_equations.product_params(product)",
+          "exact_product_model": true,
+          "Np": 30,
+          "M": 8,
+          "r": 0.4,
+          "alpha": 0.6,
+          "integral_mask": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "Корпус, сталь 20": {
+        "role": "training-family",
+        "plant_sha256": "83cfbaa3216f466c2dba3ba20287457d39cb119582a7cedf3bdca97b0b08e57f",
+        "pid": {
+          "kp": [
+            3.3991266765246686,
+            2.3833636143690993,
+            1.1226298889357194,
+            3.340566324404136,
+            1.3533206168735807,
+            0.7637504698732096,
+            2.467116855724155,
+            0.4639776364192181
+          ],
+          "ki": [
+            0.15478180022097232,
+            0.23936681110833866,
+            0.289796258437288,
+            0.4408265476502327,
+            0.24191350223068045,
+            0.22474932187817104,
+            0.21680144483288039,
+            0.49601697901183395
+          ],
+          "kd": [
+            0.914678815600269,
+            0.02102379497105222,
+            0.0,
+            0.06354668239499968,
+            0.0,
+            0.139708428789056,
+            0.2301776687752033,
+            0.0
+          ],
+          "source": "tuned/pid_ode_profiles.json"
+        },
+        "mpc": {
+          "class": "ode_regulators.MPC",
+          "model": "plant_equations.product_params(product)",
+          "exact_product_model": true,
+          "Np": 30,
+          "M": 8,
+          "r": 0.4,
+          "alpha": 0.6,
+          "integral_mask": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "Ось Ø60, сталь 45": {
+        "role": "training-family",
+        "plant_sha256": "7d47787569ab3afeee0e52276e01278caf94d634e0f64dac9c21b5744ede2d8f",
+        "pid": {
+          "kp": [
+            3.3991266765246686,
+            2.3833636143690993,
+            1.1226298889357194,
+            3.206696194033204,
+            1.3533206168735807,
+            0.7637504698732096,
+            2.467116855724155,
+            0.4639776364192181
+          ],
+          "ki": [
+            0.15478180022097232,
+            0.23936681110833866,
+            0.289796258437288,
+            0.021924846459316052,
+            0.24191350223068045,
+            0.22474932187817104,
+            0.21680144483288039,
+            0.49601697901183395
+          ],
+          "kd": [
+            0.914678815600269,
+            0.02102379497105222,
+            0.0,
+            1.9324741294306107,
+            0.0,
+            0.139708428789056,
+            0.2301776687752033,
+            0.0
+          ],
+          "source": "tuned/pid_ode_profiles.json"
+        },
+        "mpc": {
+          "class": "ode_regulators.MPC",
+          "model": "plant_equations.product_params(product)",
+          "exact_product_model": true,
+          "Np": 30,
+          "M": 8,
+          "r": 0.4,
+          "alpha": 0.6,
+          "integral_mask": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "Вал Ø40, сталь 40Х (новая)": {
+        "role": "evaluation-only-new-product",
+        "plant_sha256": "7aa95517985984f619a15bf573f35c80ae537e15596140cf72d3eeb679b2daa8",
+        "pid": {
+          "kp": [
+            0.7913861166030405,
+            2.3833636143690993,
+            1.1226298889357194,
+            4.911808570418422,
+            1.3533206168735807,
+            0.7637504698732096,
+            3.379508264472464,
+            0.4639776364192181
+          ],
+          "ki": [
+            0.5664292329169709,
+            0.23936681110833866,
+            0.289796258437288,
+            0.013688704693753929,
+            0.24191350223068045,
+            0.22474932187817104,
+            0.5007407773336513,
+            0.49601697901183395
+          ],
+          "kd": [
+            1.4215575857605782,
+            0.02102379497105222,
+            0.0,
+            0.12941038327685,
+            0.0,
+            0.139708428789056,
+            0.0,
+            0.0
+          ],
+          "source": "tuned/pid_ode_profiles.json"
+        },
+        "mpc": {
+          "class": "ode_regulators.MPC",
+          "model": "plant_equations.product_params(product)",
+          "exact_product_model": true,
+          "Np": 30,
+          "M": 8,
+          "r": 0.4,
+          "alpha": 0.6,
+          "integral_mask": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "sources_sha256": {
+    "plant_equations.py": "78c1b5a0635fac97551151c503e12725913075de90a2a8336d647cffb171b1fc",
+    "plant_fopdt.py": "7bb384a4ac0acf9b34c157dcef81f4e7fed36429a946364c837826423fd0d0b9",
+    "ode_regulators.py": "67d55b170562ddeacff63b7fc70db662a585b12a177d16121be65e7f68c1c662",
+    "tuned/pid_ode_profiles.json": "605b85315033af83cdc46fc6122cd2b415e10957a7ced46b04f9f9df1ad2b9f0",
+    "tuned/pid_ode.json": "088086b5dc65d4fe8005965ea792fb26047b2f5972af0dde14ce86a588e36601"
+  },
+  "status": "frozen-authored-sanity-registry; not a training run",
+  "registry_sha256": "0af51d98808de3e21f3de361dc24d786d84bac7ba8bd91c0e5ba6ed8a8111c63"
+}

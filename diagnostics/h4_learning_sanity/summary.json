@@ -1,0 +1,82 @@
+{
+  "schema": "h4-learning-sanity-sequence-v1",
+  "registry_sha256": "0af51d98808de3e21f3de361dc24d786d84bac7ba8bd91c0e5ba6ed8a8111c63",
+  "device": "cpu",
+  "levels_run": [
+    1
+  ],
+  "sanity_passed_levels": [],
+  "status": "COMPLETED_WITH_FAILED_SANITY",
+  "results": [
+    {
+      "schema": "h4-learning-sanity-v1",
+      "level": 1,
+      "profile_split": "train",
+      "adr_progress": 0.25,
+      "expert_registry_sha256": "0af51d98808de3e21f3de361dc24d786d84bac7ba8bd91c0e5ba6ed8a8111c63",
+      "thresholds": {
+        "single_profile_gap_closure": 0.9,
+        "family_gap_closure": 0.7,
+        "dagger_retained_vs_privileged": 0.9,
+        "family_profiles": [
+          5,
+          10
+        ],
+        "no_divergence": true
+      },
+      "overfit_one_profile": {
+        "value": null,
+        "defined": false,
+        "zero_IAE": 24.33267804316547,
+        "expert_IAE": 27.31591745269456,
+        "policy_IAE": 29.964279541378886,
+        "threshold": 0.9,
+        "divergences": 0,
+        "training_loss": {
+          "loss": 0.23556342720985413,
+          "imitation": 0.23556199669837952,
+          "latent": 1.4267926417232957e-05
+        },
+        "collector": {
+          "level": 1,
+          "phase": "privileged",
+          "seed": 64000001,
+          "seed_block": 61000000,
+          "environment_seeds": {
+            "profile": 64100000,
+            "disturbance": 64100101,
+            "sensor": 64100201
+          },
+          "profile_ids": [
+            "b4f00f5687dfaa39064094a266a4fb418c4ef69fa746a3515d126c50fc758f01"
+          ],
+          "scenarios": [
+            "S1"
+          ],
+          "onset": [
+            40
+          ],
+          "decisions": 139,
+          "episodes": 1,
+          "divergences": 0,
+          "mean_abs_true_error": 0.03174051269888878,
+          "mean_abs_measured_error": 0.03854316473007202,
+          "max_abs_command": 0.6355454325675964,
+          "mean_abs_command_increment": 0.07807482779026031,
+          "mean_return": -4.6164045333862305,
+          "expert_kind": "simc_pi_decoupled",
+          "behavior": "expert",
+          "split": "train"
+        },
+        "status": "FAIL"
+      },
+      "status": "STOP_OVERFIT_FAILED",
+      "family": null,
+      "dagger": null,
+      "device": "cpu",
+      "torch_version": "2.15.0+cpu"
+    }
+  ],
+  "main_training_started": false,
+  "control_final_accessed": false
+}

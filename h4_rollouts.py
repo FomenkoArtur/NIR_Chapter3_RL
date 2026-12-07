@@ -78,14 +78,14 @@ class H4RolloutEnvironment:
 
     def __init__(self, level, batch_size, seed, adr_progress=0.0, horizon=T_TOTAL,
                  split="train", profile_seed=None, disturbance_seed=None,
-                 sensor_seed=None):
+                 sensor_seed=None, scenario_names=None, setpoint_excitation=False):
         if level not in (0, 1, 2):
             raise ValueError("level must be 0, 1, or 2")
         if int(batch_size) != batch_size or batch_size < 1:
             raise ValueError("batch_size must be a positive integer")
         if int(horizon) != horizon or horizon < 2:
             raise ValueError("horizon must be an integer of at least two ticks")
-        if split not in ("train", "validation", "development"):
+        if split not in ("train", "validation", "development", "family_qualification"):
             raise ValueError("final/control splits are not available to the rollout collector")
         if not np.isfinite(adr_progress) or not 0.0 <= adr_progress <= 1.0:
             raise ValueError("adr_progress must be in [0, 1]")
@@ -99,9 +99,33 @@ class H4RolloutEnvironment:
         self.profile_rng = np.random.default_rng(self.seeds["profile"])
         self.disturbance_rng = np.random.default_rng(self.seeds["disturbance"])
         self.sensor_rng = np.random.default_rng(self.seeds["sensor"])
-        self.scenario_names = [SCENARIOS[index % len(SCENARIOS)]
-                               for index in self.disturbance_rng.permutation(self.batch_size)]
+        if scenario_names is None:
+            self.scenario_names = [SCENARIOS[index % len(SCENARIOS)]
+                                   for index in self.disturbance_rng.permutation(self.batch_size)]
+        else:
+            self.scenario_names = list(scenario_names)
+            if len(self.scenario_names) != self.batch_size or any(
+                    name not in SCENARIOS for name in self.scenario_names):
+                raise ValueError("scenario_names must contain one declared scenario per profile")
         self.disturbances, self.onset = _scenario_batch(self.level, self.scenario_names, self.horizon)
+        self.setpoint = np.zeros((self.batch_size, self.horizon, F.N_X), dtype=float)
+        self.setpoint_excitation = bool(setpoint_excitation)
+        if self.setpoint_excitation:
+            if self.level not in (0, 1):
+                raise ValueError("step-reference excitation is defined only for FOPDT levels 0 and 1")
+            signs = self.profile_rng.choice((-1.0, 1.0), size=(self.batch_size, F.N_X))
+            if self.horizon >= 37:
+                start, middle, end = 12, 24, 36
+            else:
+                start = max(1, self.horizon // 3)
+                middle = max(start + 1, 2 * self.horizon // 3)
+                end = self.horizon - 1
+            excited_profiles = np.asarray([name != "S4" for name in self.scenario_names])
+            self.setpoint[:, start:middle] = (0.12 * signs[:, None, :]
+                                               * excited_profiles[:, None, None])
+            self.setpoint[:, middle:end] = (-0.12 * signs[:, None, :]
+                                             * excited_profiles[:, None, None])
+            self.onset = np.where(excited_profiles, np.minimum(self.onset, start), self.onset)
         self.tick = 0
         self.previous_applied = np.zeros((self.batch_size, F.N_X), dtype=float)
         self.applied_history = np.zeros((self.batch_size, self.horizon, F.N_X), dtype=float)
@@ -121,9 +145,12 @@ class H4RolloutEnvironment:
             self.sensor_quantization = self.params.get("sensor_quantization", np.zeros((self.batch_size, F.N_X)))
             self.product_names = ["fopdt"] * self.batch_size
             self.privileged = fopdt_profile_signature(self.params)
-            self.profile_hashes = [_profile_hash({key: value[index:index + 1]
-                                                  for key, value in self.params.items()})
-                                   for index in range(self.batch_size)]
+            self.profile_hashes = []
+            for index in range(self.batch_size):
+                fingerprint = {key: value[index:index + 1] for key, value in self.params.items()}
+                if self.setpoint_excitation:
+                    fingerprint["setpoint_schedule"] = self.setpoint[index:index + 1]
+                self.profile_hashes.append(_profile_hash(fingerprint))
             self._observe_fopdt()
         else:
             names = [name for name in O.PRODUCTS if name != O.NEW_PRODUCT]
@@ -163,7 +190,7 @@ class H4RolloutEnvironment:
 
     def _observe_fopdt(self):
         true = F.outputs(self.state, self.previous_applied, self.disturbances[:, self.tick],
-                         self.tick, self.params)
+                         self.tick, self.params) - self.setpoint[:, self.tick]
         measured = true + self.sensor_bias + 0.04 * self.sensor_multiplier[:, None] * self.sensor_noise[:, self.tick]
         quant = self.sensor_quantization
         measured = np.where(quant > 0.0, np.round(measured / np.maximum(quant, 1e-12)) * quant, measured)
@@ -223,10 +250,9 @@ class H4RolloutEnvironment:
         return self.measurement.copy(), self.true_output.copy(), applied_command.copy()
 
 
-def _raw_expert_target(expert_command, previous_command, du_max):
+def _raw_expert_target(expert_command, previous_command, du_max, actuator_only=False):
     ratio = (np.asarray(expert_command, dtype=float) - np.asarray(previous_command, dtype=float)) / du_max
-    ratio = np.clip(ratio, -0.999, 0.999)
-    return np.arctanh(ratio)
+    return ratio if actuator_only else np.clip(ratio, -1.0, 1.0)
 
 
 class H4RolloutCollector:
@@ -234,7 +260,7 @@ class H4RolloutCollector:
 
     def __init__(self, expert_factory, window=32, gamma=0.98, gae_lambda=0.95,
                  reward_tracking_weight=1.0, reward_effort_weight=0.02,
-                 reward_slew_weight=0.10):
+                 reward_slew_weight=0.10, environment_factory=None):
         if not callable(expert_factory):
             raise TypeError("expert_factory must return a frozen PID/MPC expert controller")
         if int(window) != window or window < 2:
@@ -242,6 +268,7 @@ class H4RolloutCollector:
         if not 0.0 < gamma <= 1.0 or not 0.0 < gae_lambda <= 1.0:
             raise ValueError("gamma and gae_lambda must be in (0, 1]")
         self.expert_factory = expert_factory
+        self.environment_factory = environment_factory or H4RolloutEnvironment
         self.window, self.gamma, self.gae_lambda = int(window), float(gamma), float(gae_lambda)
         self.reward_tracking_weight = float(reward_tracking_weight)
         self.reward_effort_weight = float(reward_effort_weight)
@@ -250,7 +277,8 @@ class H4RolloutCollector:
     @torch.no_grad()
     def collect(self, model: H4CNN, level, batch_size, seed, adr_progress=0.0,
                 phase="privileged", device="cpu", split="train", horizon=T_TOTAL,
-                behavior="policy", seed_streams=None):
+                behavior="policy", seed_streams=None, scenario_names=None,
+                setpoint_excitation=None, environment_kwargs=None):
         if phase not in ("privileged", "adaptation", "policy"):
             raise ValueError("phase must be privileged, adaptation, or policy")
         if behavior not in ("policy", "expert"):
@@ -260,10 +288,21 @@ class H4RolloutCollector:
         unexpected = set(streams).difference({"profile_seed", "disturbance_seed", "sensor_seed"})
         if unexpected:
             raise ValueError(f"unknown environment seed streams: {sorted(unexpected)}")
-        env = H4RolloutEnvironment(level, batch_size, seed, adr_progress, horizon, split, **streams)
+        if setpoint_excitation is None:
+            setpoint_excitation = split == "train" and level in (0, 1)
+        env_options = dict(environment_kwargs or {})
+        duplicate = set(env_options).intersection({"scenario_names", "setpoint_excitation"})
+        if duplicate:
+            raise ValueError(f"environment_kwargs cannot override rollout fields: {sorted(duplicate)}")
+        env = self.environment_factory(level, batch_size, seed, adr_progress, horizon, split,
+                                      scenario_names=scenario_names,
+                                      setpoint_excitation=setpoint_excitation, **streams, **env_options)
         expert = self.expert_factory(env)
         if not hasattr(expert, "reset") or not hasattr(expert, "act"):
             raise TypeError("expert controller must implement reset(batch_size) and act(measurement, tick)")
+        incremental_request = getattr(expert, "action_interface", None) == "incremental_request"
+        if incremental_request and not model.actuator_only:
+            raise ValueError("incremental PI experts require an actuator-only H4 action head")
         expert.reset(env.batch_size)
         model = model.to(device).eval()
         batch, channels = env.batch_size, F.N_X
@@ -283,13 +322,19 @@ class H4RolloutCollector:
             output = model(history, privileged_arg)
             distribution = model.distribution(output)
             already_done = torch.as_tensor(env.diverged, dtype=torch.bool, device=device)
-            expert_command = np.asarray(expert.act(env.measurement, tick), dtype=float)
+            if incremental_request:
+                expert_command = np.asarray(expert.act(
+                    env.measurement, tick, previous_command=env.previous_applied), dtype=float)
+            else:
+                expert_command = np.asarray(expert.act(env.measurement, tick), dtype=float)
             if expert_command.shape != (batch, channels) or not np.isfinite(expert_command).all():
                 raise ValueError("expert action must be finite with shape (batch, 8)")
-            expert_command = env.previous_applied + np.clip(
-                np.clip(expert_command, -1.0, 1.0) - env.previous_applied,
-                -ACTION_SLEW, ACTION_SLEW)
-            expert_raw = _raw_expert_target(expert_command, env.previous_applied, model.du_max)
+            if not incremental_request:
+                expert_command = env.previous_applied + np.clip(
+                    np.clip(expert_command, -1.0, 1.0) - env.previous_applied,
+                    -ACTION_SLEW, ACTION_SLEW)
+            expert_raw = _raw_expert_target(expert_command, env.previous_applied, model.du_max,
+                                             actuator_only=incremental_request)
             expert_raw_t = torch.as_tensor(expert_raw, dtype=torch.float32, device=device)
             raw = expert_raw_t if behavior == "expert" else distribution.sample()
             command = model.command(raw, previous)
@@ -365,7 +410,9 @@ class H4RolloutCollector:
             if len(commands) > 1 else 0.0,
             "mean_return": float(rewards.sum(dim=0).mean().detach().cpu()),
             "expert_kind": getattr(expert, "name", type(expert).__name__),
+            "expert_action_interface": getattr(expert, "action_interface", "bounded_command"),
             "behavior": behavior,
             "split": split,
+            "setpoint_excitation": env.setpoint_excitation,
         }
         return training_batch, telemetry

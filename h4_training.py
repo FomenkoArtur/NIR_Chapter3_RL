@@ -81,7 +81,7 @@ class H4ThreePhaseTrainer:
                 for parameter in module.parameters():
                     parameter.requires_grad_(True)
         if phase in ("privileged", "policy"):
-            for module in (self.model.actor, self.model.critic):
+            for module in (self.model.actor, self.model.critic, self.model.pi_linear):
                 for parameter in module.parameters():
                     parameter.requires_grad_(True)
             self.model.log_std.requires_grad_(True)
@@ -191,9 +191,11 @@ class H4ThreePhaseTrainer:
         destination = Path(path)
         destination.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "schema": "h4-autonomous-cnn-v1",
+            "schema": "h4-autonomous-cnn-v2",
             "model_config": {"window": self.model.window, "latent_dim": self.model.latent_dim,
-                             "hidden": self.model.hidden, "du_max": self.model.du_max},
+                             "hidden": self.model.hidden, "du_max": self.model.du_max,
+                             "pi_deadband": self.model.pi_deadband,
+                             "actuator_only": self.model.actuator_only},
             "state_dict": {key: value.detach().cpu() for key, value in self.model.state_dict().items()},
             "metadata": metadata,
             "training_phase": self.phase,
@@ -218,11 +220,15 @@ class H4ThreePhaseTrainer:
     def load_checkpoint(self, path, expected_config=None):
         """Restore model, phase optimizer, and RNG state from an atomic state-dict file."""
         payload = torch.load(path, map_location=self.device, weights_only=True)
-        if not isinstance(payload, dict) or payload.get("schema") != "h4-autonomous-cnn-v1":
+        if not isinstance(payload, dict) or payload.get("schema") != "h4-autonomous-cnn-v2":
             raise ValueError("checkpoint is not a supported H4 state-dict file")
         config = payload.get("model_config")
         current = {"window": self.model.window, "latent_dim": self.model.latent_dim,
-                   "hidden": self.model.hidden, "du_max": self.model.du_max}
+                   "hidden": self.model.hidden, "du_max": self.model.du_max,
+                   "pi_deadband": self.model.pi_deadband,
+                   "actuator_only": self.model.actuator_only}
+        if "actuator_only" not in config:
+            current.pop("actuator_only")
         if config != current:
             raise ValueError("checkpoint model configuration does not match the trainer")
         if expected_config is not None and payload.get("metadata", {}).get("config_hash") != expected_config:

@@ -3,6 +3,7 @@ import os
 import numpy as np
 os.environ["QT_QPA_PLATFORM"] = "offscreen"  # запускаем без реального окна
 
+import gui
 from PySide6.QtWidgets import QApplication
 from gui.main_window import MainWindow
 from gui.tuning import add_tuning_tabs

@@ -15,9 +15,13 @@ N_HISTORY = MAX_DELAY
 N_S = 2 * N_X + N_HISTORY * N_X
 BASE_GAIN = 1.0
 BASE_TAU = 8.0
+BASE_THETA = 1.0
 LEVELS = (0, 1, 2)
-TRAIN_GAIN_TAU_RANGE = (0.4, 1.8)
-VALIDATION_EXTRAPOLATION_RANGE = (1.8, 2.2)
+FAMILY_GAIN_RANGE = (0.3, 3.0)
+FAMILY_TAU_RANGE = (0.5, 2.0)
+FAMILY_THETA_RATIO_RANGE = (0.5, 3.0)
+TRAIN_GAIN_TAU_RANGE = FAMILY_GAIN_RANGE
+VALIDATION_EXTRAPOLATION_RANGE = (2.0, 3.0)
 TRAIN_MAX_COUPLING_ROW_SUM = 0.10
 VALIDATION_MAX_COUPLING_ROW_SUM = 0.10
 DEVELOPMENT_MAX_COUPLING_ROW_SUM = 0.20
@@ -67,18 +71,18 @@ def product_params(name='nominal', B=1, xp=np, like=None):
     if int(B) != B or B < 1:
         raise ValueError('B must be a positive integer')
     profiles = {
-        'nominal': (1.0, 1.0, 0.0, 0.0),
-        'fast_response': (1.0, 0.5, 0.0, 0.0),
-        'slow_response': (1.0, 1.8, 0.0, 0.5),
+        'nominal': (1.0, 1.0, 1.0, 0.0),
+        'fast_response': (1.0, 0.5, 0.5, 0.0),
+        'slow_response': (1.0, 1.8, 3.0, 0.5),
     }
     if name not in profiles:
         raise KeyError(f'unknown FOPDT profile: {name!r}')
-    gain_ratio, tau_ratio, theta, actuator_lag = profiles[name]
+    gain_ratio, tau_ratio, theta_ratio, actuator_lag = profiles[name]
     shape = (int(B), N_X)
     params = {
         'K': _full(xp, shape, BASE_GAIN * gain_ratio, like),
         'tau': _full(xp, shape, BASE_TAU * tau_ratio, like),
-        'theta': _full(xp, shape, theta, like),
+        'theta': _full(xp, shape, BASE_THETA * theta_ratio, like),
         'actuator_tau': _full(xp, shape, actuator_lag, like),
         'coupling': _eye_batch(xp, int(B), like),
         'sensor_bias': _zeros(xp, shape, like),
@@ -105,8 +109,8 @@ def sample_params(rng, B, level=0, split='train', adr_progress=1.0):
     ``adr_progress`` moves the training envelope from the narrow curriculum
     start to the fixed full training range; it never changes the upper bound.
     """
-    if split not in ('train', 'validation', 'development'):
-        raise ValueError('only train, validation, and development splits may be sampled here')
+    if split not in ('train', 'validation', 'development', 'family_qualification'):
+        raise ValueError('only train, validation, development, and family_qualification splits may be sampled here')
     if int(B) != B or B < 1:
         raise ValueError('B must be a positive integer')
     if level not in (0, 1):
@@ -119,32 +123,44 @@ def sample_params(rng, B, level=0, split='train', adr_progress=1.0):
     B = int(B)
     if split == 'train':
         start = (0.95, 1.05)
-        lo = np.exp((1.0 - adr_progress) * np.log(start[0]) + adr_progress * np.log(0.4))
-        hi = np.exp((1.0 - adr_progress) * np.log(start[1]) + adr_progress * np.log(1.8))
-        gain_ratio = _log_uniform(rng, (B, N_X), (lo, hi))
-        tau_ratio = _log_uniform(rng, (B, N_X), (lo, hi))
-        theta_max = min(MAX_DELAY, 1 + int(np.ceil(2 * adr_progress)))
+        gain_bounds = (np.exp((1.0 - adr_progress) * np.log(start[0])
+                              + adr_progress * np.log(FAMILY_GAIN_RANGE[0])),
+                       np.exp((1.0 - adr_progress) * np.log(start[1])
+                              + adr_progress * np.log(FAMILY_GAIN_RANGE[1])))
+        tau_bounds = (np.exp((1.0 - adr_progress) * np.log(start[0])
+                             + adr_progress * np.log(FAMILY_TAU_RANGE[0])),
+                      np.exp((1.0 - adr_progress) * np.log(start[1])
+                             + adr_progress * np.log(FAMILY_TAU_RANGE[1])))
+        theta_bounds = (np.exp((1.0 - adr_progress) * np.log(start[0])
+                               + adr_progress * np.log(FAMILY_THETA_RATIO_RANGE[0])),
+                        np.exp((1.0 - adr_progress) * np.log(start[1])
+                               + adr_progress * np.log(FAMILY_THETA_RATIO_RANGE[1])))
+        gain_ratio = _log_uniform(rng, (B, N_X), gain_bounds)
+        tau_ratio = _log_uniform(rng, (B, N_X), tau_bounds)
+        theta_ratio = _log_uniform(rng, (B, N_X), theta_bounds)
         lag_max = 0.5 + adr_progress * (TRAIN_MAX_ACTUATOR_LAG - 0.5)
         coupling_max = 0.05 + adr_progress * (TRAIN_MAX_COUPLING_ROW_SUM - 0.05)
     elif split == 'validation':
-        gain_inside = _log_uniform(rng, (B, N_X), TRAIN_GAIN_TAU_RANGE)
-        gain_outside = _log_uniform(rng, (B, N_X), VALIDATION_EXTRAPOLATION_RANGE)
-        tau_inside = _log_uniform(rng, (B, N_X), TRAIN_GAIN_TAU_RANGE)
-        tau_outside = _log_uniform(rng, (B, N_X), VALIDATION_EXTRAPOLATION_RANGE)
-        gain_ratio = np.where(rng.random((B, N_X)) < 0.25, gain_outside, gain_inside)
-        tau_ratio = np.where(rng.random((B, N_X)) < 0.25, tau_outside, tau_inside)
-        theta_max = MAX_DELAY
+        gain_ratio = _log_uniform(rng, (B, N_X), FAMILY_GAIN_RANGE)
+        tau_ratio = _log_uniform(rng, (B, N_X), FAMILY_TAU_RANGE)
+        theta_ratio = _log_uniform(rng, (B, N_X), FAMILY_THETA_RATIO_RANGE)
+        lag_max = TRAIN_MAX_ACTUATOR_LAG
+        coupling_max = VALIDATION_MAX_COUPLING_ROW_SUM
+    elif split == 'family_qualification':
+        gain_ratio = _log_uniform(rng, (B, N_X), FAMILY_GAIN_RANGE)
+        tau_ratio = _log_uniform(rng, (B, N_X), FAMILY_TAU_RANGE)
+        theta_ratio = _log_uniform(rng, (B, N_X), FAMILY_THETA_RATIO_RANGE)
         lag_max = TRAIN_MAX_ACTUATOR_LAG
         coupling_max = VALIDATION_MAX_COUPLING_ROW_SUM
     else:
-        gain_ratio = _log_uniform(rng, (B, N_X), (0.4, 2.2))
-        tau_ratio = _log_uniform(rng, (B, N_X), (0.4, 2.2))
-        theta_max = MAX_DELAY
+        gain_ratio = _log_uniform(rng, (B, N_X), FAMILY_GAIN_RANGE)
+        tau_ratio = _log_uniform(rng, (B, N_X), FAMILY_TAU_RANGE)
+        theta_ratio = _log_uniform(rng, (B, N_X), FAMILY_THETA_RATIO_RANGE)
         lag_max = 1.5
         coupling_max = DEVELOPMENT_MAX_COUPLING_ROW_SUM
 
     # Gain and time constant are sampled independently per output channel.
-    theta = rng.integers(0, theta_max + 1, size=(B, N_X))
+    theta = BASE_THETA * theta_ratio
     actuator_tau = rng.uniform(0.0, lag_max, size=(B, N_X))
     coupling = np.broadcast_to(np.eye(N_X), (B, N_X, N_X)).copy()
     if level == 1:
@@ -214,8 +230,8 @@ def validate_params(P):
         raise ValueError('K must be strictly positive')
     if np.any(tau <= 0.0):
         raise ValueError('tau must be strictly positive')
-    if np.any(theta < 0) or np.any(theta > MAX_DELAY) or not np.equal(theta, np.rint(theta)).all():
-        raise ValueError(f'theta must be an integer number of ticks in [0, {MAX_DELAY}]')
+    if np.any(theta < 0.0) or np.any(theta > MAX_DELAY):
+        raise ValueError(f'theta must be a finite delay in [0, {MAX_DELAY}] ticks')
     if np.any(actuator_tau < 0.0):
         raise ValueError('actuator_tau must be nonnegative')
     if 'sensor_ar' in arrays and np.any(np.abs(arrays['sensor_ar']) >= 1.0):
@@ -276,8 +292,9 @@ def advance(S, u, d, t, P, xp=np):
     """Advance one sample using exact first-order coefficients and delayed input.
 
     ``d`` is an additive normalized process disturbance in equivalent input
-    units. Command transport delay is integer-valued (0–3 samples); actuator
-    lag is the exact discrete equivalent of a first-order actuator.
+    units. Command transport delay supports fractional values in the declared
+    range through linear interpolation between adjacent command samples;
+    actuator lag is the exact discrete equivalent of a first-order actuator.
     """
     if S.ndim != 2 or S.shape[1] != N_S:
         raise ValueError(f'S must have shape (B, {N_S})')
@@ -292,16 +309,26 @@ def advance(S, u, d, t, P, xp=np):
     command = u
     delayed_candidates = _concatenate(xp, [command[:, None, :], history], axis=1)
     if xp is np:
-        theta = np.asarray(P['theta'], dtype=np.int64)
-        delayed = np.take_along_axis(delayed_candidates, theta[:, None, :], axis=1)[:, 0, :]
+        theta = np.asarray(P['theta'], dtype=float)
+        lower = np.floor(theta).astype(np.int64)
+        upper = np.minimum(lower + 1, MAX_DELAY)
+        fraction = theta - lower
+        delayed_lower = np.take_along_axis(delayed_candidates, lower[:, None, :], axis=1)[:, 0, :]
+        delayed_upper = np.take_along_axis(delayed_candidates, upper[:, None, :], axis=1)[:, 0, :]
+        delayed = (1.0 - fraction) * delayed_lower + fraction * delayed_upper
         safe_lag = np.maximum(P['actuator_tau'], 1e-12)
         actuator_fraction = np.where(P['actuator_tau'] > 0.0,
                                      1.0 - np.exp(-1.0 / safe_lag), 1.0)
         plant_fraction = 1.0 - np.exp(-1.0 / P['tau'])
         coupling = P['coupling']
     else:
-        theta = P['theta'].to(dtype=xp.long)
-        delayed = xp.gather(delayed_candidates, 1, theta.unsqueeze(1)).squeeze(1)
+        theta = P['theta']
+        lower = xp.floor(theta).to(dtype=xp.long)
+        upper = xp.clamp(lower + 1, max=MAX_DELAY)
+        fraction = theta - lower.to(dtype=theta.dtype)
+        delayed_lower = xp.gather(delayed_candidates, 1, lower.unsqueeze(1)).squeeze(1)
+        delayed_upper = xp.gather(delayed_candidates, 1, upper.unsqueeze(1)).squeeze(1)
+        delayed = (1.0 - fraction) * delayed_lower + fraction * delayed_upper
         safe_lag = xp.clamp(P['actuator_tau'], min=1e-12)
         actuator_fraction = xp.where(P['actuator_tau'] > 0.0,
                                      1.0 - xp.exp(-1.0 / safe_lag), xp.ones_like(safe_lag))

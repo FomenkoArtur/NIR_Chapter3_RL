@@ -283,18 +283,23 @@ def band(x_star, xp=np):
     return xp.ones_like(x_star)
 
 
-def nominal_program(P, T, xp=np, states=False):
+def nominal_program(P, T, xp=np, states=False, reference_offsets=None):
     """Simulate the changing nominal reference; optionally return states by tick."""
     if int(T) != T or T < 1:
         raise ValueError("T must be a positive integer")
     state = initial_state(P, xp)
+    if reference_offsets is not None and tuple(reference_offsets.shape) != (state.shape[0], int(T), N_X):
+        raise ValueError(f"reference_offsets must have shape ({state.shape[0]}, {int(T)}, {N_X})")
     if xp is np:
         zero = np.zeros((state.shape[0], N_X), dtype=float)
     else:
         zero = xp.zeros((state.shape[0], N_X), dtype=P["K"].dtype, device=P["K"].device)
     outputs_by_tick, states_by_tick = [], []
     for tick in range(int(T)):
-        outputs_by_tick.append(outputs(state, zero, zero, float(tick), P, xp))
+        value = outputs(state, zero, zero, float(tick), P, xp)
+        if reference_offsets is not None:
+            value = value + reference_offsets[:, tick]
+        outputs_by_tick.append(value)
         states_by_tick.append(state)
         state = advance(state, zero, zero, float(tick), P, xp)
     x_star = _stack(xp, outputs_by_tick, 1)

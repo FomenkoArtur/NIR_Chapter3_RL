@@ -1,0 +1,3072 @@
+{
+  "schema": "h4-fopdt-family-qualification-v2",
+  "level": 0,
+  "status": "PASS",
+  "defined": true,
+  "network_loaded": false,
+  "cnn_outcomes_evaluated": false,
+  "expert_registry_sha256": "9b0a2f65ce3ab9d84047b01b7795e097767881cc5936e7c600163b2d67dece5d",
+  "expert_action_interface": "incremental_request",
+  "previous_level_result_sha256": null,
+  "profile_split": "family_qualification; baseline-only; not train/validation/control/final",
+  "family_ranges": {
+    "K_over_K0": [
+      0.3,
+      3.0
+    ],
+    "tau_over_tau0": [
+      0.5,
+      2.0
+    ],
+    "theta_over_theta0": [
+      0.5,
+      3.0
+    ],
+    "theta0_ticks": 1.0
+  },
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "profiles_per_scenario": 40,
+  "profile_clusters": 120,
+  "noise_replicates": 4,
+  "profile_seed": 64400000,
+  "disturbance_seed": 64410000,
+  "sensor_seeds": [
+    64420000,
+    64420001,
+    64420002,
+    64420003
+  ],
+  "fixed_PI_mean_IAE": 39.44529632362274,
+  "expert_mean_IAE": 23.010471529354707,
+  "absolute_gap_fixed_minus_expert": 16.434824794268035,
+  "ratio_fixed_over_expert": 1.7142324212392586,
+  "qualification_rule": {
+    "difference_lower_95_one_sided_gt_zero": true,
+    "ratio_lower_95_one_sided_at_least": 1.5,
+    "computed_from_baselines_only": true
+  },
+  "uncertainty": {
+    "difference_ci95": [
+      13.60058964108784,
+      19.418230737970905
+    ],
+    "difference_lower_95_one_sided": 14.065090686829059,
+    "ratio_ci95": [
+      1.5864454276052447,
+      1.851119880507258
+    ],
+    "ratio_lower_95_one_sided": 1.6058534788503767,
+    "bootstrap_resamples": 10000,
+    "bootstrap_unit": "profile cluster, stratified by S1/S2/S3; seeds averaged within profile"
+  },
+  "fixed_PI_divergent_profiles": 0,
+  "fixed_PI_divergent_profile_fraction": 0.0,
+  "expert_divergent_profiles": 0,
+  "expert_divergent_profile_fraction": 0.0,
+  "per_profile": [
+    {
+      "profile_id": "00af7e21b80be24ab3d811fdd749ea92f3f2bae5c0789b7540601926d208bacb",
+      "scenario": "S3",
+      "IAE_fixed_PI": 54.63044537290298,
+      "IAE_expert": 26.150400332297036,
+      "absolute_gap_fixed_minus_expert": 28.480045040605948,
+      "ratio_fixed_over_expert": 2.089086387921629,
+      "uncertainty": {
+        "gap_ci95": [
+          26.960295357656367,
+          29.928534540165735
+        ],
+        "ratio_ci95": [
+          1.9764111476914807,
+          2.2209179130892545
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "02caee200855d4b3bb6153f226d56c1e5788106f69d854435e3a11c8d2180660",
+      "scenario": "S3",
+      "IAE_fixed_PI": 40.793738461639634,
+      "IAE_expert": 18.607560854324063,
+      "absolute_gap_fixed_minus_expert": 22.18617760731557,
+      "ratio_fixed_over_expert": 2.192320572320466,
+      "uncertainty": {
+        "gap_ci95": [
+          21.47177854497061,
+          22.91760744558168
+        ],
+        "ratio_ci95": [
+          2.0858068701868233,
+          2.2980408825372267
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "030ec1f91aa6e9d11aac581f0d8323dcfa86e52883846dc72ac05323948c3101",
+      "scenario": "S2",
+      "IAE_fixed_PI": 31.756368196736133,
+      "IAE_expert": 25.81043902288692,
+      "absolute_gap_fixed_minus_expert": 5.945929173849212,
+      "ratio_fixed_over_expert": 1.2303691606553755,
+      "uncertainty": {
+        "gap_ci95": [
+          3.712753157980906,
+          8.301141455718547
+        ],
+        "ratio_ci95": [
+          1.1372262674754774,
+          1.3329553005959571
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "05f931e8c68da0ee11032ec0ab8f1e09b036349f8102e8c7496afd4ce9480d46",
+      "scenario": "S2",
+      "IAE_fixed_PI": 22.35819774951294,
+      "IAE_expert": 26.541295403925975,
+      "absolute_gap_fixed_minus_expert": -4.183097654413036,
+      "ratio_fixed_over_expert": 0.8423928602296377,
+      "uncertainty": {
+        "gap_ci95": [
+          -4.7102702856868035,
+          -3.655925023139261
+        ],
+        "ratio_ci95": [
+          0.8145147746680714,
+          0.8679612598095282
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "08f83f0b5eff7f6052469469f4888b6a663350dceb008d51b3451636517b20a3",
+      "scenario": "S1",
+      "IAE_fixed_PI": 27.525752482386935,
+      "IAE_expert": 22.41645539316991,
+      "absolute_gap_fixed_minus_expert": 5.109297089217023,
+      "ratio_fixed_over_expert": 1.2279261818875156,
+      "uncertainty": {
+        "gap_ci95": [
+          3.1540130017769883,
+          7.06458117665705
+        ],
+        "ratio_ci95": [
+          1.1388451103558037,
+          1.319733133318756
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "0c88fa75c78b16e1182d4caf3391b27b267d3af7eb663f9af821894c4ef5eebe",
+      "scenario": "S3",
+      "IAE_fixed_PI": 27.802548307844887,
+      "IAE_expert": 29.20340521875655,
+      "absolute_gap_fixed_minus_expert": -1.4008569109116635,
+      "ratio_fixed_over_expert": 0.9520310422562663,
+      "uncertainty": {
+        "gap_ci95": [
+          -2.495975315603893,
+          -0.16454853862805044
+        ],
+        "ratio_ci95": [
+          0.9211087215986915,
+          0.9938573932317333
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "0c993f48a93bed84ee20995dd85da1fe9507a55fb52113c77038940f88d07437",
+      "scenario": "S2",
+      "IAE_fixed_PI": 37.716567488961196,
+      "IAE_expert": 26.81844605689062,
+      "absolute_gap_fixed_minus_expert": 10.898121432070575,
+      "ratio_fixed_over_expert": 1.406366625752742,
+      "uncertainty": {
+        "gap_ci95": [
+          10.662695772381952,
+          11.13354709175919
+        ],
+        "ratio_ci95": [
+          1.391194238795052,
+          1.431604295442176
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "0e6109455de403fa8327c705ff12ad610a75b6be7437fb59243456defe3e8079",
+      "scenario": "S1",
+      "IAE_fixed_PI": 14.86093062331091,
+      "IAE_expert": 14.532686291704966,
+      "absolute_gap_fixed_minus_expert": 0.32824433160594424,
+      "ratio_fixed_over_expert": 1.0225866247311277,
+      "uncertainty": {
+        "gap_ci95": [
+          0.1220710830556957,
+          0.5093378137722198
+        ],
+        "ratio_ci95": [
+          1.0086825334149032,
+          1.032153529927271
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "0fdd00f5a58b7b9dec82d8f6eece383f50e06e4e40862594f77b1838400d3163",
+      "scenario": "S1",
+      "IAE_fixed_PI": 40.16767906292037,
+      "IAE_expert": 14.663783910380802,
+      "absolute_gap_fixed_minus_expert": 25.50389515253957,
+      "ratio_fixed_over_expert": 2.739243793308003,
+      "uncertainty": {
+        "gap_ci95": [
+          24.428706808691498,
+          26.75316327694639
+        ],
+        "ratio_ci95": [
+          2.5356962476265155,
+          2.8960784281199494
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "1260b91519de433b51c5d14a6869b95087b7ddad7a84cf460a8fb9756a8b33f3",
+      "scenario": "S1",
+      "IAE_fixed_PI": 34.046635656361005,
+      "IAE_expert": 29.815942812413425,
+      "absolute_gap_fixed_minus_expert": 4.23069284394758,
+      "ratio_fixed_over_expert": 1.1418936463141522,
+      "uncertainty": {
+        "gap_ci95": [
+          3.078386351342001,
+          4.924992093480633
+        ],
+        "ratio_ci95": [
+          1.1043227750021027,
+          1.167762652266314
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "1375134394f249434329883c04a51fb57a62710cb9bdff64124b9c213539e9cd",
+      "scenario": "S2",
+      "IAE_fixed_PI": 34.218505634202295,
+      "IAE_expert": 19.842653119356648,
+      "absolute_gap_fixed_minus_expert": 14.375852514845647,
+      "ratio_fixed_over_expert": 1.7244924571514029,
+      "uncertainty": {
+        "gap_ci95": [
+          13.211402732690125,
+          16.39553902460987
+        ],
+        "ratio_ci95": [
+          1.6736165485153995,
+          1.8061398233515038
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "158613320bf3bc090c386eddcaa04003a24d60776b01971df84856e67f149600",
+      "scenario": "S3",
+      "IAE_fixed_PI": 71.01388267505163,
+      "IAE_expert": 22.647381166643783,
+      "absolute_gap_fixed_minus_expert": 48.36650150840785,
+      "ratio_fixed_over_expert": 3.135633305790097,
+      "uncertainty": {
+        "gap_ci95": [
+          47.59124536284567,
+          49.41613880667825
+        ],
+        "ratio_ci95": [
+          3.0767741085641838,
+          3.1872855721844005
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "15f2a75f790c40965b6d26712865b2bcbb7517cb136bf356d37f65a042a8f549",
+      "scenario": "S3",
+      "IAE_fixed_PI": 35.24789273985223,
+      "IAE_expert": 33.18375557059882,
+      "absolute_gap_fixed_minus_expert": 2.0641371692534136,
+      "ratio_fixed_over_expert": 1.0622032417295848,
+      "uncertainty": {
+        "gap_ci95": [
+          -1.5560822048633156,
+          4.539539754861217
+        ],
+        "ratio_ci95": [
+          0.9570585991947667,
+          1.1466686045082377
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "164f598116e18b061d3f433e1a8b692c20de4c42f72713da9a8a8909280a1d4f",
+      "scenario": "S1",
+      "IAE_fixed_PI": 25.22114068833109,
+      "IAE_expert": 25.105848762442825,
+      "absolute_gap_fixed_minus_expert": 0.11529192588826476,
+      "ratio_fixed_over_expert": 1.0045922337451796,
+      "uncertainty": {
+        "gap_ci95": [
+          -0.2855399511852781,
+          0.5161238029618218
+        ],
+        "ratio_ci95": [
+          0.9878655225200395,
+          1.0193446771906427
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "1d32a28d3cdeefd680a7803ad27ae3f575310467d3d0d296821a0a9886014bac",
+      "scenario": "S2",
+      "IAE_fixed_PI": 37.94706117857941,
+      "IAE_expert": 19.620190597084147,
+      "absolute_gap_fixed_minus_expert": 18.326870581495264,
+      "ratio_fixed_over_expert": 1.9340821889986588,
+      "uncertainty": {
+        "gap_ci95": [
+          15.975590284366167,
+          20.5540468905152
+        ],
+        "ratio_ci95": [
+          1.745121294181651,
+          2.122184399048268
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "1eadc91583757dd402f3c05af161961ea984d75749597ed5a934fe3f32584ef6",
+      "scenario": "S3",
+      "IAE_fixed_PI": 54.225433149175075,
+      "IAE_expert": 30.340941402919363,
+      "absolute_gap_fixed_minus_expert": 23.884491746255712,
+      "ratio_fixed_over_expert": 1.7872033840043466,
+      "uncertainty": {
+        "gap_ci95": [
+          17.570483799176436,
+          27.25386230647652
+        ],
+        "ratio_ci95": [
+          1.5605455946273141,
+          1.9668904819672104
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "2023cbf614c1b3158e3a9b5167b87d8e7a889d27568e7d5f6829d771ef469a1a",
+      "scenario": "S1",
+      "IAE_fixed_PI": 44.099784296813674,
+      "IAE_expert": 27.10958651360661,
+      "absolute_gap_fixed_minus_expert": 16.990197783207062,
+      "ratio_fixed_over_expert": 1.6267228670079306,
+      "uncertainty": {
+        "gap_ci95": [
+          16.007516607063103,
+          17.97287895935103
+        ],
+        "ratio_ci95": [
+          1.5988704936854747,
+          1.6503371228867385
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "20a6d4015100833935acdb1aaef5cf9565873e52900196e993ff107c2335a870",
+      "scenario": "S2",
+      "IAE_fixed_PI": 34.049665378512934,
+      "IAE_expert": 30.094812803397865,
+      "absolute_gap_fixed_minus_expert": 3.954852575115069,
+      "ratio_fixed_over_expert": 1.1314130976973062,
+      "uncertainty": {
+        "gap_ci95": [
+          2.727595726057249,
+          5.575741294839062
+        ],
+        "ratio_ci95": [
+          1.0932317922104395,
+          1.1853143907737766
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "22afd0cee8e03521a74797a655019bf496e976d4f14ae7c1e080ed9b8cfb5d46",
+      "scenario": "S3",
+      "IAE_fixed_PI": 29.552509957967118,
+      "IAE_expert": 28.897944859224463,
+      "absolute_gap_fixed_minus_expert": 0.6545650987426548,
+      "ratio_fixed_over_expert": 1.0226509221306688,
+      "uncertainty": {
+        "gap_ci95": [
+          -0.14140902372551167,
+          1.309999999860235
+        ],
+        "ratio_ci95": [
+          0.9949861679880111,
+          1.046579782603166
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "2322bde2261fc8d01c40522530443f1e48241eb3278f388495eee589a7b1f4a2",
+      "scenario": "S2",
+      "IAE_fixed_PI": 26.80906164713344,
+      "IAE_expert": 24.39040498432137,
+      "absolute_gap_fixed_minus_expert": 2.4186566628120687,
+      "ratio_fixed_over_expert": 1.0991642682590481,
+      "uncertainty": {
+        "gap_ci95": [
+          1.1803191838636025,
+          3.7311447268495286
+        ],
+        "ratio_ci95": [
+          1.0485139127762046,
+          1.157635629839843
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "274a330349a1f52e08bda3bde80fd086914b33d1b890817e711771d6a969819d",
+      "scenario": "S3",
+      "IAE_fixed_PI": 61.3446924792209,
+      "IAE_expert": 35.72318382067697,
+      "absolute_gap_fixed_minus_expert": 25.62150865854393,
+      "ratio_fixed_over_expert": 1.7172235483589209,
+      "uncertainty": {
+        "gap_ci95": [
+          19.098238788590194,
+          35.381883153133685
+        ],
+        "ratio_ci95": [
+          1.4920482093180572,
+          2.048018394019597
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "2a5d0d50f901e49b701f71451605ca13f5463d8869de07ca8c6eb177f81fdb42",
+      "scenario": "S1",
+      "IAE_fixed_PI": 86.68544889791916,
+      "IAE_expert": 28.726983852482185,
+      "absolute_gap_fixed_minus_expert": 57.958465045436974,
+      "ratio_fixed_over_expert": 3.0175617928795897,
+      "uncertainty": {
+        "gap_ci95": [
+          57.09799285171666,
+          58.861663323338675
+        ],
+        "ratio_ci95": [
+          2.927504713513032,
+          3.192369322525015
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "2ad090d5b4ef0c6668000d4519962c5755694beeb016f14b344570b4bcae6997",
+      "scenario": "S1",
+      "IAE_fixed_PI": 42.40190450376032,
+      "IAE_expert": 26.282091207361354,
+      "absolute_gap_fixed_minus_expert": 16.119813296398966,
+      "ratio_fixed_over_expert": 1.613338305891122,
+      "uncertainty": {
+        "gap_ci95": [
+          14.92713601684445,
+          17.312490575953472
+        ],
+        "ratio_ci95": [
+          1.5684354756556091,
+          1.6581658366525522
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "2aec58160cfd75cceb0efbc41c83355ded6b913261248e27daea0efaccebcae4",
+      "scenario": "S2",
+      "IAE_fixed_PI": 62.21743607244463,
+      "IAE_expert": 18.676046846538174,
+      "absolute_gap_fixed_minus_expert": 43.54138922590646,
+      "ratio_fixed_over_expert": 3.3314028704087004,
+      "uncertainty": {
+        "gap_ci95": [
+          42.59900736790656,
+          44.483771083906355
+        ],
+        "ratio_ci95": [
+          3.157472580179531,
+          3.4505904076909544
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "2dfccec41fe9c37a9c779e54bbfc5ffb16b757088260ab5bd2daea71c9a28bb7",
+      "scenario": "S2",
+      "IAE_fixed_PI": 59.72987735612011,
+      "IAE_expert": 20.153441119937796,
+      "absolute_gap_fixed_minus_expert": 39.57643623618232,
+      "ratio_fixed_over_expert": 2.963755767595905,
+      "uncertainty": {
+        "gap_ci95": [
+          38.62196977514928,
+          41.0303634887311
+        ],
+        "ratio_ci95": [
+          2.840411331656347,
+          3.2104449969256432
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "3008189f198fda09cc1f8d82629376bb14062fe6392bd6956c83ec1ebb4bc4b6",
+      "scenario": "S1",
+      "IAE_fixed_PI": 35.66028870730084,
+      "IAE_expert": 34.57588059321331,
+      "absolute_gap_fixed_minus_expert": 1.0844081140875304,
+      "ratio_fixed_over_expert": 1.0313631379875943,
+      "uncertainty": {
+        "gap_ci95": [
+          -1.0333282924178278,
+          3.2021445205928813
+        ],
+        "ratio_ci95": [
+          0.9726077467965157,
+          1.1018870233337017
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "3051c30b8b9b7087b23dc9c500e18a93ce74d06fdcc8ccb32c4c69bd45e23cdb",
+      "scenario": "S2",
+      "IAE_fixed_PI": 49.18370978068563,
+      "IAE_expert": 23.147101958447447,
+      "absolute_gap_fixed_minus_expert": 26.036607822238185,
+      "ratio_fixed_over_expert": 2.1248322951606573,
+      "uncertainty": {
+        "gap_ci95": [
+          21.421473895293158,
+          28.66677058037317
+        ],
+        "ratio_ci95": [
+          1.8707237248109105,
+          2.31750834777793
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "31f151a621719dbf9c7c98199dc659311051f64b811a62f14f3d16324a24573a",
+      "scenario": "S1",
+      "IAE_fixed_PI": 37.589746361102875,
+      "IAE_expert": 19.2164521363624,
+      "absolute_gap_fixed_minus_expert": 18.373294224740476,
+      "ratio_fixed_over_expert": 1.956123122747177,
+      "uncertainty": {
+        "gap_ci95": [
+          17.553905315527146,
+          19.782992693773846
+        ],
+        "ratio_ci95": [
+          1.9109352655570189,
+          2.0016481374268715
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "3367787201f700c9c87daa24ebf05b84e76661d3a07ed58babd565f74317abf7",
+      "scenario": "S3",
+      "IAE_fixed_PI": 58.89578053438443,
+      "IAE_expert": 24.93850937628694,
+      "absolute_gap_fixed_minus_expert": 33.957271158097484,
+      "ratio_fixed_over_expert": 2.3616399699649304,
+      "uncertainty": {
+        "gap_ci95": [
+          32.14153638152771,
+          36.04606539213982
+        ],
+        "ratio_ci95": [
+          2.3079407586518763,
+          2.413792664953228
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "38d2ec5d32f915039762fe4ed5d8e8e7c9dc53974d5db635374eec6d2c3ce02a",
+      "scenario": "S2",
+      "IAE_fixed_PI": 15.328771908639734,
+      "IAE_expert": 14.681655934083972,
+      "absolute_gap_fixed_minus_expert": 0.6471159745557618,
+      "ratio_fixed_over_expert": 1.0440764977371155,
+      "uncertainty": {
+        "gap_ci95": [
+          0.3586534676474109,
+          0.95045212973689
+        ],
+        "ratio_ci95": [
+          1.0242025141252797,
+          1.0700727628933857
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "399d09a14ee16966cebfa7ad0d423c723c2e763cb957c1c2ee1ebf273a31c90a",
+      "scenario": "S2",
+      "IAE_fixed_PI": 69.83448377442971,
+      "IAE_expert": 21.8131403369908,
+      "absolute_gap_fixed_minus_expert": 48.021343437438915,
+      "ratio_fixed_over_expert": 3.2014869338187015,
+      "uncertainty": {
+        "gap_ci95": [
+          45.33423703641627,
+          50.89585288668647
+        ],
+        "ratio_ci95": [
+          3.0570214845702184,
+          3.3441815602705347
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "3b173a71202abb7b8cbc3f5d020fb1160c0911c6c4cf63eb1b9590861d74e8c7",
+      "scenario": "S3",
+      "IAE_fixed_PI": 61.22896694670387,
+      "IAE_expert": 25.71895104213596,
+      "absolute_gap_fixed_minus_expert": 35.51001590456791,
+      "ratio_fixed_over_expert": 2.380694564346385,
+      "uncertainty": {
+        "gap_ci95": [
+          33.371161155351984,
+          37.18797631473221
+        ],
+        "ratio_ci95": [
+          2.257234788678096,
+          2.4748272382883036
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "3ba342c3d742c1948f1dad8e6e06bcc0d105ed5311370e4cad786e6fd56d1e61",
+      "scenario": "S2",
+      "IAE_fixed_PI": 31.894159193058037,
+      "IAE_expert": 28.542173012183465,
+      "absolute_gap_fixed_minus_expert": 3.3519861808745723,
+      "ratio_fixed_over_expert": 1.1174397681439234,
+      "uncertainty": {
+        "gap_ci95": [
+          2.0732825615429284,
+          4.338552591219379
+        ],
+        "ratio_ci95": [
+          1.0681803549009192,
+          1.1667303412187182
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "3edd1539f0b2746db563725c667f6b008ff388df772537ef9beea751b618783a",
+      "scenario": "S2",
+      "IAE_fixed_PI": 26.3682956879765,
+      "IAE_expert": 19.722924384964664,
+      "absolute_gap_fixed_minus_expert": 6.645371303011835,
+      "ratio_fixed_over_expert": 1.3369364082781652,
+      "uncertainty": {
+        "gap_ci95": [
+          5.301196774072537,
+          7.989545831951137
+        ],
+        "ratio_ci95": [
+          1.267703484250854,
+          1.3902649993485365
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "3f0910ffffd3a7a94688fb53a5cf1bab7044275911816db1f85561f9a1917d3e",
+      "scenario": "S1",
+      "IAE_fixed_PI": 24.796194111878176,
+      "IAE_expert": 22.939602488178295,
+      "absolute_gap_fixed_minus_expert": 1.856591623699881,
+      "ratio_fixed_over_expert": 1.0809339056619076,
+      "uncertainty": {
+        "gap_ci95": [
+          1.1927391097758857,
+          2.5204441376238726
+        ],
+        "ratio_ci95": [
+          1.0507046329751812,
+          1.1127416452026042
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "4016ffe164a0f4d1e64311a72d6196ececc301d3d088065423ddfe602956f41d",
+      "scenario": "S2",
+      "IAE_fixed_PI": 35.329978851050214,
+      "IAE_expert": 26.104272605146306,
+      "absolute_gap_fixed_minus_expert": 9.225706245903908,
+      "ratio_fixed_over_expert": 1.3534174801746865,
+      "uncertainty": {
+        "gap_ci95": [
+          8.528410910103666,
+          9.92300158170416
+        ],
+        "ratio_ci95": [
+          1.3239266410477737,
+          1.3816573774699108
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "40d711495304eb6ad4926a385f9683bd8920bb1e00e47b9021430a27e566ffc2",
+      "scenario": "S3",
+      "IAE_fixed_PI": 36.622236375323325,
+      "IAE_expert": 25.408019827955798,
+      "absolute_gap_fixed_minus_expert": 11.214216547367528,
+      "ratio_fixed_over_expert": 1.4413652312656342,
+      "uncertainty": {
+        "gap_ci95": [
+          10.537154948591606,
+          12.055906275876055
+        ],
+        "ratio_ci95": [
+          1.4021001627183265,
+          1.4931368246513093
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "41cb9728ffb149f7c74e3d6cad903e33a12752836d65fb0a3c6701189a7ff03a",
+      "scenario": "S3",
+      "IAE_fixed_PI": 47.16716706007849,
+      "IAE_expert": 21.66328353795209,
+      "absolute_gap_fixed_minus_expert": 25.5038835221264,
+      "ratio_fixed_over_expert": 2.1772861430468717,
+      "uncertainty": {
+        "gap_ci95": [
+          23.833528112770097,
+          27.174238931482726
+        ],
+        "ratio_ci95": [
+          2.1149782187120665,
+          2.2726767754857193
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "4331360cbc5f6f11c28952ccf771d308240eecb630fca4b0e84ecd4f11241a31",
+      "scenario": "S1",
+      "IAE_fixed_PI": 50.00418209794472,
+      "IAE_expert": 13.743147966450497,
+      "absolute_gap_fixed_minus_expert": 36.26103413149423,
+      "ratio_fixed_over_expert": 3.6384809521089307,
+      "uncertainty": {
+        "gap_ci95": [
+          35.23915375886479,
+          37.28291450412365
+        ],
+        "ratio_ci95": [
+          3.4769213171226534,
+          3.823563470991249
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "48178155be5641e8758967ed91b94cdb8c5776520b33241a928a694ccf480b2b",
+      "scenario": "S2",
+      "IAE_fixed_PI": 14.314115808255462,
+      "IAE_expert": 14.09391695442719,
+      "absolute_gap_fixed_minus_expert": 0.22019885382827198,
+      "ratio_fixed_over_expert": 1.0156236803821312,
+      "uncertainty": {
+        "gap_ci95": [
+          -0.5261624997483825,
+          0.9595741826012016
+        ],
+        "ratio_ci95": [
+          0.9641015069991828,
+          1.0700858147945032
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "48832a50b4d91ec6d084a367c69f18b3977aa859d087633f4605e6e231a794f1",
+      "scenario": "S2",
+      "IAE_fixed_PI": 15.477445714229164,
+      "IAE_expert": 14.725249766222223,
+      "absolute_gap_fixed_minus_expert": 0.7521959480069409,
+      "ratio_fixed_over_expert": 1.0510820502163827,
+      "uncertainty": {
+        "gap_ci95": [
+          0.2640479443120345,
+          1.3009273467940456
+        ],
+        "ratio_ci95": [
+          1.0172755341494921,
+          1.0882955459327142
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "49d0070eff5ecebc48f7dd0e173c80cacc15dba673a4dc4ca969fbd13e2e210c",
+      "scenario": "S3",
+      "IAE_fixed_PI": 40.6031759710266,
+      "IAE_expert": 28.814093774567265,
+      "absolute_gap_fixed_minus_expert": 11.789082196459336,
+      "ratio_fixed_over_expert": 1.4091429107121516,
+      "uncertainty": {
+        "gap_ci95": [
+          11.025379564167572,
+          12.474244276492513
+        ],
+        "ratio_ci95": [
+          1.3780631794665816,
+          1.4361619750128065
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "49f9fbf92d37514062004a37c82d1271ec439b363b21efeb03f7424360844b50",
+      "scenario": "S2",
+      "IAE_fixed_PI": 39.77349666696425,
+      "IAE_expert": 12.010070783422222,
+      "absolute_gap_fixed_minus_expert": 27.763425883542027,
+      "ratio_fixed_over_expert": 3.311678788926417,
+      "uncertainty": {
+        "gap_ci95": [
+          27.002603121798927,
+          28.399254707511837
+        ],
+        "ratio_ci95": [
+          3.0962295136575833,
+          3.462954464204739
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "4c455a76df1528c2a9754828b998572d251567aba0b22bd83a406ef3caad3295",
+      "scenario": "S2",
+      "IAE_fixed_PI": 30.987435719856638,
+      "IAE_expert": 18.53249513300667,
+      "absolute_gap_fixed_minus_expert": 12.454940586849968,
+      "ratio_fixed_over_expert": 1.6720595633486783,
+      "uncertainty": {
+        "gap_ci95": [
+          10.914164144758946,
+          14.520943228391445
+        ],
+        "ratio_ci95": [
+          1.577662904058346,
+          1.7667428733228239
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "4c502f5055069538518cda595433f10d26b2bd52524f5abe9107f92561fc8555",
+      "scenario": "S1",
+      "IAE_fixed_PI": 48.813870139132334,
+      "IAE_expert": 25.827654479151125,
+      "absolute_gap_fixed_minus_expert": 22.98621565998121,
+      "ratio_fixed_over_expert": 1.88998463559811,
+      "uncertainty": {
+        "gap_ci95": [
+          20.786983292245342,
+          24.561852892460795
+        ],
+        "ratio_ci95": [
+          1.7396509104488618,
+          2.062130027182326
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "4f9820684ff7f7f7cd94dd78bee06d81b9ba342aca0decdeea1b52fe2f555690",
+      "scenario": "S1",
+      "IAE_fixed_PI": 82.70567210684513,
+      "IAE_expert": 15.974318137537093,
+      "absolute_gap_fixed_minus_expert": 66.73135396930803,
+      "ratio_fixed_over_expert": 5.177414860199887,
+      "uncertainty": {
+        "gap_ci95": [
+          65.51488912608889,
+          68.27180173693944
+        ],
+        "ratio_ci95": [
+          4.762011216125064,
+          5.734661746762851
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "5279235693d881b2fe420f6dcefe5bc3cbe7129f79185312cc130e44d8ed7da1",
+      "scenario": "S1",
+      "IAE_fixed_PI": 38.14525695553898,
+      "IAE_expert": 23.508575592129034,
+      "absolute_gap_fixed_minus_expert": 14.636681363409949,
+      "ratio_fixed_over_expert": 1.6226103026127408,
+      "uncertainty": {
+        "gap_ci95": [
+          12.512806515377143,
+          16.76055621144276
+        ],
+        "ratio_ci95": [
+          1.5551122942702518,
+          1.6984749522553777
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "5619ade486a5a509b03d3fd277fdba1a877cb7c49e51373461ad86586a675df5",
+      "scenario": "S1",
+      "IAE_fixed_PI": 14.218740699932386,
+      "IAE_expert": 13.074108170642194,
+      "absolute_gap_fixed_minus_expert": 1.1446325292901918,
+      "ratio_fixed_over_expert": 1.0875495685327474,
+      "uncertainty": {
+        "gap_ci95": [
+          0.7729946973345285,
+          1.487190340576758
+        ],
+        "ratio_ci95": [
+          1.059216629151381,
+          1.1120595783539868
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "56c9081a3fc92ef6828e91a750e45be303f995446c6b9ebcfc5d845b836598d5",
+      "scenario": "S2",
+      "IAE_fixed_PI": 46.30783856400143,
+      "IAE_expert": 14.70765549249491,
+      "absolute_gap_fixed_minus_expert": 31.60018307150652,
+      "ratio_fixed_over_expert": 3.148553390282469,
+      "uncertainty": {
+        "gap_ci95": [
+          31.259964640762632,
+          32.044833882186225
+        ],
+        "ratio_ci95": [
+          3.010374696426735,
+          3.310104931555314
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "571cc88702fe16fbda8838bc06001705171565e82d7c15ee8e6019ce3467e42a",
+      "scenario": "S1",
+      "IAE_fixed_PI": 29.504816874986943,
+      "IAE_expert": 23.482803731027253,
+      "absolute_gap_fixed_minus_expert": 6.02201314395969,
+      "ratio_fixed_over_expert": 1.2564435325924455,
+      "uncertainty": {
+        "gap_ci95": [
+          5.62046952162175,
+          6.463717401487301
+        ],
+        "ratio_ci95": [
+          1.2343375352113148,
+          1.2834714800378828
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "5d0dbb0bc3f212d5044603f52822642e66fbdf8dba29b5143131c94e56eeb3d5",
+      "scenario": "S2",
+      "IAE_fixed_PI": 51.794634390500065,
+      "IAE_expert": 29.627818214448723,
+      "absolute_gap_fixed_minus_expert": 22.16681617605134,
+      "ratio_fixed_over_expert": 1.7481757858646898,
+      "uncertainty": {
+        "gap_ci95": [
+          21.06680031525133,
+          23.062853609218305
+        ],
+        "ratio_ci95": [
+          1.6988325637346395,
+          1.8010688232143333
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "5e21becaadbec219857596edf1118189d8d9ee9b008f935647fde3755455e667",
+      "scenario": "S3",
+      "IAE_fixed_PI": 85.45815861011222,
+      "IAE_expert": 21.3518713964324,
+      "absolute_gap_fixed_minus_expert": 64.10628721367982,
+      "ratio_fixed_over_expert": 4.002373235743218,
+      "uncertainty": {
+        "gap_ci95": [
+          61.477520432487594,
+          66.23574007423443
+        ],
+        "ratio_ci95": [
+          3.85758961379098,
+          4.130954108584356
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "5efa7c2212903440df326aa2f028e67913d04366892aebc6f1eb019877ce797b",
+      "scenario": "S3",
+      "IAE_fixed_PI": 28.63002134210964,
+      "IAE_expert": 25.207299752333796,
+      "absolute_gap_fixed_minus_expert": 3.4227215897758434,
+      "ratio_fixed_over_expert": 1.1357829526924619,
+      "uncertainty": {
+        "gap_ci95": [
+          1.913627074868689,
+          5.443244476153382
+        ],
+        "ratio_ci95": [
+          1.073183716030557,
+          1.2161866446485459
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "61e0b387af2632fef08fbca86ad68fe32dad1a841f5085e8597f510b47728dad",
+      "scenario": "S2",
+      "IAE_fixed_PI": 54.116840306125034,
+      "IAE_expert": 25.10148985722362,
+      "absolute_gap_fixed_minus_expert": 29.015350448901415,
+      "ratio_fixed_over_expert": 2.155921445855991,
+      "uncertainty": {
+        "gap_ci95": [
+          27.287983230493694,
+          30.875220368494666
+        ],
+        "ratio_ci95": [
+          1.9881639471384502,
+          2.361011119313393
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "63ad3fe955678d770e3abcc542c8877ea1e4316f246aa1f0f138c822d4ec6e3e",
+      "scenario": "S1",
+      "IAE_fixed_PI": 25.820245357946362,
+      "IAE_expert": 20.554886307019764,
+      "absolute_gap_fixed_minus_expert": 5.265359050926598,
+      "ratio_fixed_over_expert": 1.2561609425749247,
+      "uncertainty": {
+        "gap_ci95": [
+          4.125686038752285,
+          6.405032063100904
+        ],
+        "ratio_ci95": [
+          1.203890263848786,
+          1.3068288140523818
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "656f18e00a6fa7e43cfcc9a3eaba356b6cef6396c740ab0c589b0a168aa2dad8",
+      "scenario": "S3",
+      "IAE_fixed_PI": 29.52440094946078,
+      "IAE_expert": 26.04400469496325,
+      "absolute_gap_fixed_minus_expert": 3.4803962544975313,
+      "ratio_fixed_over_expert": 1.133635218364502,
+      "uncertainty": {
+        "gap_ci95": [
+          1.9825498566193076,
+          4.673419338289005
+        ],
+        "ratio_ci95": [
+          1.0704975038998545,
+          1.190238989561641
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "65baa6bec9e45440bc377935a4523701488247bcb6469dea596f10adafab28df",
+      "scenario": "S2",
+      "IAE_fixed_PI": 65.072878220772,
+      "IAE_expert": 28.0541733808889,
+      "absolute_gap_fixed_minus_expert": 37.0187048398831,
+      "ratio_fixed_over_expert": 2.319543596501083,
+      "uncertainty": {
+        "gap_ci95": [
+          34.201030378478464,
+          39.58658559843458
+        ],
+        "ratio_ci95": [
+          2.199062783781635,
+          2.4389728714686933
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "67847ee9424ff90ec3cabb395e2ebce67f6c550831db1f6e41b057d47c380342",
+      "scenario": "S3",
+      "IAE_fixed_PI": 47.70477166575823,
+      "IAE_expert": 29.664410341570843,
+      "absolute_gap_fixed_minus_expert": 18.040361324187387,
+      "ratio_fixed_over_expert": 1.6081483203765607,
+      "uncertainty": {
+        "gap_ci95": [
+          16.395691027873582,
+          19.685031620501217
+        ],
+        "ratio_ci95": [
+          1.5361033008358536,
+          1.684798244530385
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "6ac37b240f495090ed529c3ca15589faec02885f2724a742c81b2687483af525",
+      "scenario": "S3",
+      "IAE_fixed_PI": 47.92770512715731,
+      "IAE_expert": 37.26683750724654,
+      "absolute_gap_fixed_minus_expert": 10.660867619910768,
+      "ratio_fixed_over_expert": 1.2860684816047985,
+      "uncertainty": {
+        "gap_ci95": [
+          8.750384061189578,
+          13.391926936757152
+        ],
+        "ratio_ci95": [
+          1.2308562013953295,
+          1.3953298091010204
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "6c29406638dc244919e890aee1d615be4895aae10244142659a3956f501c53d2",
+      "scenario": "S2",
+      "IAE_fixed_PI": 51.90181770772476,
+      "IAE_expert": 14.387165715239922,
+      "absolute_gap_fixed_minus_expert": 37.514651992484836,
+      "ratio_fixed_over_expert": 3.607508159355294,
+      "uncertainty": {
+        "gap_ci95": [
+          36.67269641890081,
+          38.356607566068845
+        ],
+        "ratio_ci95": [
+          3.4279249230458126,
+          3.8059401052124433
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "6d3a44dc2c62c501653731a22311f909df4fe327e0d122ed3de70a62f5938c69",
+      "scenario": "S1",
+      "IAE_fixed_PI": 28.89642605173968,
+      "IAE_expert": 13.51451142113293,
+      "absolute_gap_fixed_minus_expert": 15.381914630606751,
+      "ratio_fixed_over_expert": 2.13817763375106,
+      "uncertainty": {
+        "gap_ci95": [
+          14.745133488385953,
+          16.285402129273635
+        ],
+        "ratio_ci95": [
+          2.1053132240300347,
+          2.1778315623260256
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "718b7a6d7de93945b7419f6762a702d25453500620af526cc2dfa1ec1863c73a",
+      "scenario": "S3",
+      "IAE_fixed_PI": 42.38981176514969,
+      "IAE_expert": 32.54880717485824,
+      "absolute_gap_fixed_minus_expert": 9.841004590291448,
+      "ratio_fixed_over_expert": 1.302346090209197,
+      "uncertainty": {
+        "gap_ci95": [
+          7.879855524171553,
+          11.785815805704402
+        ],
+        "ratio_ci95": [
+          1.2415233756750947,
+          1.367061038009972
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "780660f044017805d7e69a724f45035883135355f095d07d6837e64237af903f",
+      "scenario": "S2",
+      "IAE_fixed_PI": 15.276161992400638,
+      "IAE_expert": 13.32537969850879,
+      "absolute_gap_fixed_minus_expert": 1.950782293891848,
+      "ratio_fixed_over_expert": 1.1463960005665095,
+      "uncertainty": {
+        "gap_ci95": [
+          1.5180122387375938,
+          2.429507038777313
+        ],
+        "ratio_ci95": [
+          1.1150631145455923,
+          1.1849647401102896
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "7baeda9a04992647913dc17916dbc5ef984a032d9f968ddf455ec81e6d102c00",
+      "scenario": "S2",
+      "IAE_fixed_PI": 66.23927038576406,
+      "IAE_expert": 23.85365738116807,
+      "absolute_gap_fixed_minus_expert": 42.38561300459599,
+      "ratio_fixed_over_expert": 2.776902062744411,
+      "uncertainty": {
+        "gap_ci95": [
+          40.99072062441943,
+          43.97543519517003
+        ],
+        "ratio_ci95": [
+          2.626538026281243,
+          2.9733088111008263
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "7c59f9cb94c132611ce53c547bb7b69301a6adc7506a024c015217de048f8c51",
+      "scenario": "S3",
+      "IAE_fixed_PI": 52.57965825654797,
+      "IAE_expert": 23.852740277633757,
+      "absolute_gap_fixed_minus_expert": 28.726917978914216,
+      "ratio_fixed_over_expert": 2.204344559348214,
+      "uncertainty": {
+        "gap_ci95": [
+          27.814697299846735,
+          29.63587446525961
+        ],
+        "ratio_ci95": [
+          2.1791383141042173,
+          2.2298756211342132
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "7cdbda3cebe910419e08f852a42bddbff821f71f12b6b424140d9655bf676073",
+      "scenario": "S2",
+      "IAE_fixed_PI": 44.39173609178387,
+      "IAE_expert": 15.932818897767188,
+      "absolute_gap_fixed_minus_expert": 28.45891719401668,
+      "ratio_fixed_over_expert": 2.7861821801040425,
+      "uncertainty": {
+        "gap_ci95": [
+          27.94896299754048,
+          29.007694029864147
+        ],
+        "ratio_ci95": [
+          2.7388330199971325,
+          2.8364781305927167
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "7da256234cbf7979fad037f80531497a121a8abd58ea50b84769447521f72609",
+      "scenario": "S1",
+      "IAE_fixed_PI": 62.63595310102714,
+      "IAE_expert": 24.494148802287363,
+      "absolute_gap_fixed_minus_expert": 38.14180429873978,
+      "ratio_fixed_over_expert": 2.5571802313529646,
+      "uncertainty": {
+        "gap_ci95": [
+          37.3245520373513,
+          39.516322493747
+        ],
+        "ratio_ci95": [
+          2.4585329796201174,
+          2.6433280273725748
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "836880304c3664fa77e8c0e2e87d8970d2a89b5c44aaa94a5004257ca1bfd2fb",
+      "scenario": "S2",
+      "IAE_fixed_PI": 25.76479064272136,
+      "IAE_expert": 25.8844070032388,
+      "absolute_gap_fixed_minus_expert": -0.11961636051744051,
+      "ratio_fixed_over_expert": 0.9953788255414747,
+      "uncertainty": {
+        "gap_ci95": [
+          -1.3812174101311179,
+          0.8498966099693668
+        ],
+        "ratio_ci95": [
+          0.9487757228146181,
+          1.035306916577364
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "8739d5c4ddcf49032b2418d151ac7aa8abdca79e027ca97a53b2a0466a5e4125",
+      "scenario": "S2",
+      "IAE_fixed_PI": 30.996233986400792,
+      "IAE_expert": 15.985535854012152,
+      "absolute_gap_fixed_minus_expert": 15.01069813238864,
+      "ratio_fixed_over_expert": 1.9390175136744734,
+      "uncertainty": {
+        "gap_ci95": [
+          14.329755735614,
+          15.952491387452774
+        ],
+        "ratio_ci95": [
+          1.846265514232298,
+          2.043456172551223
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "8cbc95466e7ac992098fbf4b869f86696017133e3320d92ba9f4b17824848335",
+      "scenario": "S3",
+      "IAE_fixed_PI": 34.300973931857264,
+      "IAE_expert": 14.672146442519423,
+      "absolute_gap_fixed_minus_expert": 19.62882748933784,
+      "ratio_fixed_over_expert": 2.3378293057690667,
+      "uncertainty": {
+        "gap_ci95": [
+          17.06150041611572,
+          22.196154562559965
+        ],
+        "ratio_ci95": [
+          2.147877870330302,
+          2.560190921373887
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "8e50ed5ef8e816ec03b197fc3179c0c3a307ca9c0a7d4826fda7047ca62957fd",
+      "scenario": "S3",
+      "IAE_fixed_PI": 40.002192388009426,
+      "IAE_expert": 17.120550889781377,
+      "absolute_gap_fixed_minus_expert": 22.88164149822805,
+      "ratio_fixed_over_expert": 2.336501473903229,
+      "uncertainty": {
+        "gap_ci95": [
+          22.26524321542071,
+          23.498039781035388
+        ],
+        "ratio_ci95": [
+          2.2838662616082086,
+          2.3922466744905004
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "8f68ac5178958b736f0686ea1d5c373f421b5ca2c9b49273a80bbdb093c589ec",
+      "scenario": "S3",
+      "IAE_fixed_PI": 17.382152664052633,
+      "IAE_expert": 15.739840664168952,
+      "absolute_gap_fixed_minus_expert": 1.642311999883681,
+      "ratio_fixed_over_expert": 1.1043410816490875,
+      "uncertainty": {
+        "gap_ci95": [
+          1.093339028890501,
+          2.1912849708768682
+        ],
+        "ratio_ci95": [
+          1.070433109108174,
+          1.1373278304548033
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "9212f57ecdd59ebf4a1abf9ba8123b996a2169e826ff36da3fc2f0ed0ec0a2e6",
+      "scenario": "S1",
+      "IAE_fixed_PI": 23.044704647651486,
+      "IAE_expert": 16.396581470402655,
+      "absolute_gap_fixed_minus_expert": 6.648123177248831,
+      "ratio_fixed_over_expert": 1.405457880915562,
+      "uncertainty": {
+        "gap_ci95": [
+          5.371643331211722,
+          8.466541663445845
+        ],
+        "ratio_ci95": [
+          1.3273478698001515,
+          1.4983091637881027
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "92ebf09c23c56a1a6db44d030b5ffd8a4b801d0ec430610b556d42ba330827fd",
+      "scenario": "S1",
+      "IAE_fixed_PI": 19.161440832410225,
+      "IAE_expert": 18.77674711773831,
+      "absolute_gap_fixed_minus_expert": 0.38469371467191493,
+      "ratio_fixed_over_expert": 1.0204877720437795,
+      "uncertainty": {
+        "gap_ci95": [
+          -1.0421508384942193,
+          1.8602921671193897
+        ],
+        "ratio_ci95": [
+          0.9490281834348895,
+          1.1070251519655983
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "962324b74a6eb3957ee8ec0a551b31bf64c987764381ab445c3bc1abdd6ee110",
+      "scenario": "S1",
+      "IAE_fixed_PI": 40.755387369181285,
+      "IAE_expert": 29.52371711865421,
+      "absolute_gap_fixed_minus_expert": 11.231670250527074,
+      "ratio_fixed_over_expert": 1.380428731429298,
+      "uncertainty": {
+        "gap_ci95": [
+          7.601644915874232,
+          14.861695585179913
+        ],
+        "ratio_ci95": [
+          1.2329196434085359,
+          1.5627065669322935
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "96eeec573f29711a0548f5db22b841a4d83e3080fd161a314c80369b95c14d38",
+      "scenario": "S1",
+      "IAE_fixed_PI": 38.37555784799242,
+      "IAE_expert": 26.48628730624594,
+      "absolute_gap_fixed_minus_expert": 11.889270541746477,
+      "ratio_fixed_over_expert": 1.4488839981337351,
+      "uncertainty": {
+        "gap_ci95": [
+          10.126236349797438,
+          13.652304733695516
+        ],
+        "ratio_ci95": [
+          1.3847727438380515,
+          1.512183059401258
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "99a275d0e9109d12c028598328f1269c501347791dd0c514545b6709bcb26119",
+      "scenario": "S3",
+      "IAE_fixed_PI": 17.14674125100781,
+      "IAE_expert": 17.21383033539798,
+      "absolute_gap_fixed_minus_expert": -0.06708908439016881,
+      "ratio_fixed_over_expert": 0.9961026056907155,
+      "uncertainty": {
+        "gap_ci95": [
+          -0.8938464897492757,
+          0.6655243554483405
+        ],
+        "ratio_ci95": [
+          0.9495678058865837,
+          1.0404443135011725
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "9b611ec28d8b5c6d3729f035cae418cb4ec414ae6ec24b2c8fa40c97309222f3",
+      "scenario": "S1",
+      "IAE_fixed_PI": 43.46003495910152,
+      "IAE_expert": 19.04850369325743,
+      "absolute_gap_fixed_minus_expert": 24.41153126584409,
+      "ratio_fixed_over_expert": 2.2815458714736216,
+      "uncertainty": {
+        "gap_ci95": [
+          23.832595173388732,
+          25.059671679969057
+        ],
+        "ratio_ci95": [
+          2.188849943778623,
+          2.3905960737712175
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "9c1f5f051d374cfad2ea9b100439a749a087bca7a17fa79dfc9073843a214cf7",
+      "scenario": "S2",
+      "IAE_fixed_PI": 42.00629029776166,
+      "IAE_expert": 29.680058138177284,
+      "absolute_gap_fixed_minus_expert": 12.326232159584375,
+      "ratio_fixed_over_expert": 1.4153035045348923,
+      "uncertainty": {
+        "gap_ci95": [
+          10.706844263416794,
+          14.125827179933594
+        ],
+        "ratio_ci95": [
+          1.3514601729363804,
+          1.4858873010023825
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a135c24a6813736d9b43473c8dcb738ba53d8c138a9635d2b219c651dce471bd",
+      "scenario": "S1",
+      "IAE_fixed_PI": 29.132770485319533,
+      "IAE_expert": 21.980891028875007,
+      "absolute_gap_fixed_minus_expert": 7.151879456444526,
+      "ratio_fixed_over_expert": 1.3253680411339797,
+      "uncertainty": {
+        "gap_ci95": [
+          5.720135323019967,
+          8.600110283258534
+        ],
+        "ratio_ci95": [
+          1.268383044262992,
+          1.3818102151949243
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a149078388cde3c37163dd2ef3d9d36c12d7ba94aee2bc0c5698334a5595591c",
+      "scenario": "S2",
+      "IAE_fixed_PI": 23.17999176952103,
+      "IAE_expert": 22.67417585566185,
+      "absolute_gap_fixed_minus_expert": 0.5058159138591805,
+      "ratio_fixed_over_expert": 1.0223080175914254,
+      "uncertainty": {
+        "gap_ci95": [
+          -0.2930421087855706,
+          1.3046739365039386
+        ],
+        "ratio_ci95": [
+          0.9873985527880137,
+          1.0596404249097562
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a3d0d4d51fb604bd529323af3a4e7d735e1f58cabe80d880c8de4cb1ef2710c7",
+      "scenario": "S3",
+      "IAE_fixed_PI": 36.347141731932034,
+      "IAE_expert": 24.351926843977026,
+      "absolute_gap_fixed_minus_expert": 11.995214887955008,
+      "ratio_fixed_over_expert": 1.4925776495966188,
+      "uncertainty": {
+        "gap_ci95": [
+          11.452689107119497,
+          12.750348742237584
+        ],
+        "ratio_ci95": [
+          1.44588238443173,
+          1.5479647054420533
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a4b47809b7a0a1b5504d3dce4747abecad29735578606254cc01c44b59c8fe6b",
+      "scenario": "S3",
+      "IAE_fixed_PI": 72.41692650633138,
+      "IAE_expert": 29.664182482683167,
+      "absolute_gap_fixed_minus_expert": 42.75274402364821,
+      "ratio_fixed_over_expert": 2.4412244142782513,
+      "uncertainty": {
+        "gap_ci95": [
+          41.840564055232164,
+          44.331065306219756
+        ],
+        "ratio_ci95": [
+          2.302637699953206,
+          2.606939770659011
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a4cf1eeed3debac0f557e168b4b964d6c5606430b95a6d69f0afda115cd8d9a2",
+      "scenario": "S3",
+      "IAE_fixed_PI": 37.39130516572547,
+      "IAE_expert": 17.892586966321943,
+      "absolute_gap_fixed_minus_expert": 19.498718199403527,
+      "ratio_fixed_over_expert": 2.0897651768357868,
+      "uncertainty": {
+        "gap_ci95": [
+          19.099697562935052,
+          20.209405931113526
+        ],
+        "ratio_ci95": [
+          2.0189919974211863,
+          2.2008990395493266
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a5966591febbe5627044bf68328b6f8960da42a238f1292b2f3b33516bc86c6b",
+      "scenario": "S1",
+      "IAE_fixed_PI": 53.55992452583013,
+      "IAE_expert": 25.342289943463477,
+      "absolute_gap_fixed_minus_expert": 28.21763458236665,
+      "ratio_fixed_over_expert": 2.1134603323266297,
+      "uncertainty": {
+        "gap_ci95": [
+          26.666231013337416,
+          29.769038151395876
+        ],
+        "ratio_ci95": [
+          2.0737215020641897,
+          2.1447820000260553
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a5980b5c31da0a956231d7657003ea383c7414d34206aa29ed3d0cf9cecfe257",
+      "scenario": "S1",
+      "IAE_fixed_PI": 31.514692101367945,
+      "IAE_expert": 25.809022400753836,
+      "absolute_gap_fixed_minus_expert": 5.705669700614109,
+      "ratio_fixed_over_expert": 1.2210726780742946,
+      "uncertainty": {
+        "gap_ci95": [
+          4.888619435170668,
+          6.487992239007852
+        ],
+        "ratio_ci95": [
+          1.1957108576291255,
+          1.2588823330026317
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a5ca0915b7a55150b3c2eaebe372ad52f12e43a0963b5d25eeb3398255429b34",
+      "scenario": "S1",
+      "IAE_fixed_PI": 18.296694402237343,
+      "IAE_expert": 20.289581786808597,
+      "absolute_gap_fixed_minus_expert": -1.9928873845712545,
+      "ratio_fixed_over_expert": 0.9017777987978568,
+      "uncertainty": {
+        "gap_ci95": [
+          -2.521463584446966,
+          -1.464544078429718
+        ],
+        "ratio_ci95": [
+          0.8721373213023802,
+          0.9284346163424501
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a6b25d983650284db49c79687b8a41b58c01073663992b2a56cdab8a69f16687",
+      "scenario": "S3",
+      "IAE_fixed_PI": 35.864317190361184,
+      "IAE_expert": 14.698023912705718,
+      "absolute_gap_fixed_minus_expert": 21.166293277655466,
+      "ratio_fixed_over_expert": 2.4400774827531917,
+      "uncertainty": {
+        "gap_ci95": [
+          20.539394940391453,
+          21.746866500201754
+        ],
+        "ratio_ci95": [
+          2.353600435792143,
+          2.5286295719396583
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "a8e7b08611a18ccfd9c02e99c51b2569e1ab868e89b31a1d75c93c3d51c7927a",
+      "scenario": "S1",
+      "IAE_fixed_PI": 31.912036466953055,
+      "IAE_expert": 23.4721812089116,
+      "absolute_gap_fixed_minus_expert": 8.439855258041455,
+      "ratio_fixed_over_expert": 1.3595684262541874,
+      "uncertainty": {
+        "gap_ci95": [
+          6.962243841646828,
+          9.678568624551602
+        ],
+        "ratio_ci95": [
+          1.321518143477655,
+          1.414425894376269
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "b366a85324376586bfa68cf33a9d2fd72451a7367dc85356aec49b05a55f79ff",
+      "scenario": "S3",
+      "IAE_fixed_PI": 75.70731657693753,
+      "IAE_expert": 27.090184429626603,
+      "absolute_gap_fixed_minus_expert": 48.617132147310926,
+      "ratio_fixed_over_expert": 2.7946401315061493,
+      "uncertainty": {
+        "gap_ci95": [
+          47.61619626199364,
+          49.63680036051309
+        ],
+        "ratio_ci95": [
+          2.6834715338904407,
+          2.9467302611110937
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "b38677eec50beecab1336b6378435a67a397ff9db53619660c921f27c3885f53",
+      "scenario": "S3",
+      "IAE_fixed_PI": 34.57648024240538,
+      "IAE_expert": 28.52035617433541,
+      "absolute_gap_fixed_minus_expert": 6.05612406806997,
+      "ratio_fixed_over_expert": 1.2123439143273984,
+      "uncertainty": {
+        "gap_ci95": [
+          5.238697053863067,
+          6.91243541445299
+        ],
+        "ratio_ci95": [
+          1.1827473387123726,
+          1.2430138448982335
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "b4280cb5a4af0e721c01fb3b8af9388dbc944b9d17158030ede3d8d2b58e7566",
+      "scenario": "S3",
+      "IAE_fixed_PI": 42.354367166156834,
+      "IAE_expert": 28.568690881029575,
+      "absolute_gap_fixed_minus_expert": 13.78567628512726,
+      "ratio_fixed_over_expert": 1.482544907029021,
+      "uncertainty": {
+        "gap_ci95": [
+          12.027808939568981,
+          15.342628705443587
+        ],
+        "ratio_ci95": [
+          1.3946270952600797,
+          1.5410722397821437
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "ba1090bdfb934433290f9c533914eb63b4b9e97990d8511ae8c69b13eb217030",
+      "scenario": "S2",
+      "IAE_fixed_PI": 50.049243958817826,
+      "IAE_expert": 30.863475344747705,
+      "absolute_gap_fixed_minus_expert": 19.18576861407012,
+      "ratio_fixed_over_expert": 1.6216334485913662,
+      "uncertainty": {
+        "gap_ci95": [
+          17.20109831664879,
+          21.409647786411043
+        ],
+        "ratio_ci95": [
+          1.5270200633205706,
+          1.7550289447852145
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "bb87bdca51f8d79e27690634b9b485d7f8ce6e46fb2667577f22a3decd7c79e9",
+      "scenario": "S2",
+      "IAE_fixed_PI": 59.75935943039062,
+      "IAE_expert": 14.929034285574186,
+      "absolute_gap_fixed_minus_expert": 44.83032514481643,
+      "ratio_fixed_over_expert": 4.002895183122169,
+      "uncertainty": {
+        "gap_ci95": [
+          42.75628829792007,
+          46.40308980128643
+        ],
+        "ratio_ci95": [
+          3.835935509715853,
+          4.183073462724991
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "be9b67d8a24e3be24e6738f996b185f6c1169940e1b09e2d3f2e88fcafd35639",
+      "scenario": "S3",
+      "IAE_fixed_PI": 36.95421773900745,
+      "IAE_expert": 20.28415015320851,
+      "absolute_gap_fixed_minus_expert": 16.670067585798936,
+      "ratio_fixed_over_expert": 1.8218272621671603,
+      "uncertainty": {
+        "gap_ci95": [
+          14.962559624243628,
+          18.211358263111475
+        ],
+        "ratio_ci95": [
+          1.7433404846812748,
+          1.903125689224724
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "c46881edf1fbb31158138f2b3b8c1760f8a2ed9a1a4789f290a5182b623ea71d",
+      "scenario": "S1",
+      "IAE_fixed_PI": 23.03359886248799,
+      "IAE_expert": 22.79576601986677,
+      "absolute_gap_fixed_minus_expert": 0.23783284262121995,
+      "ratio_fixed_over_expert": 1.0104332024821603,
+      "uncertainty": {
+        "gap_ci95": [
+          -1.3378076184643746,
+          1.5730765447314603
+        ],
+        "ratio_ci95": [
+          0.942467054639683,
+          1.068803343618012
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "c88f822ac3c4bc4f699754771c327dd29f522cb9f93164f539799cbd3017e2d3",
+      "scenario": "S2",
+      "IAE_fixed_PI": 45.98480475871111,
+      "IAE_expert": 23.45929400687408,
+      "absolute_gap_fixed_minus_expert": 22.525510751837025,
+      "ratio_fixed_over_expert": 1.960195594344679,
+      "uncertainty": {
+        "gap_ci95": [
+          20.94821206113694,
+          24.61366250225374
+        ],
+        "ratio_ci95": [
+          1.8282065374570329,
+          2.052009696101166
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "c8a08a0633018d916b163553a2ea27fd5f8c712101906db6c81a07817582f102",
+      "scenario": "S3",
+      "IAE_fixed_PI": 59.648406326855444,
+      "IAE_expert": 28.3262274975272,
+      "absolute_gap_fixed_minus_expert": 31.322178829328244,
+      "ratio_fixed_over_expert": 2.10576598426538,
+      "uncertainty": {
+        "gap_ci95": [
+          29.46140539029531,
+          33.18295226836118
+        ],
+        "ratio_ci95": [
+          2.0686347150011164,
+          2.1589447371643384
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "c8be21979d3c52ae83a20c61567e8b08330ce92d4e0c37262ee701a44cfd77ff",
+      "scenario": "S1",
+      "IAE_fixed_PI": 37.99509506841826,
+      "IAE_expert": 28.792017851838516,
+      "absolute_gap_fixed_minus_expert": 9.203077216579743,
+      "ratio_fixed_over_expert": 1.3196398829681915,
+      "uncertainty": {
+        "gap_ci95": [
+          8.174729224303078,
+          10.01480276405109
+        ],
+        "ratio_ci95": [
+          1.2879591027913853,
+          1.3523310844800143
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "c96485291fedf61eea5991701de88a639365260a796f6e103e1b2500f83aecaf",
+      "scenario": "S3",
+      "IAE_fixed_PI": 40.22435191781628,
+      "IAE_expert": 18.462690699165478,
+      "absolute_gap_fixed_minus_expert": 21.7616612186508,
+      "ratio_fixed_over_expert": 2.1786830843477456,
+      "uncertainty": {
+        "gap_ci95": [
+          19.83918945147918,
+          23.86143277255583
+        ],
+        "ratio_ci95": [
+          2.093549752625146,
+          2.3524018127133193
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "ca36445fc8c0e782e64912cc4fc82a190e57b214efacbb70a03a21eb2a767a99",
+      "scenario": "S2",
+      "IAE_fixed_PI": 25.20856686700389,
+      "IAE_expert": 20.916930766895717,
+      "absolute_gap_fixed_minus_expert": 4.291636100108171,
+      "ratio_fixed_over_expert": 1.2051752309139134,
+      "uncertainty": {
+        "gap_ci95": [
+          3.1190195701153165,
+          5.464252630101029
+        ],
+        "ratio_ci95": [
+          1.1442067438043344,
+          1.27043986116841
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "cca99ff80257c1ee02e00185dda081f5c7a606fd077e1ed50879f8f2f2e09453",
+      "scenario": "S2",
+      "IAE_fixed_PI": 39.44952052392663,
+      "IAE_expert": 31.587374870887196,
+      "absolute_gap_fixed_minus_expert": 7.862145653039434,
+      "ratio_fixed_over_expert": 1.2489015211037893,
+      "uncertainty": {
+        "gap_ci95": [
+          5.881139487715551,
+          10.494922958272682
+        ],
+        "ratio_ci95": [
+          1.1818602865666943,
+          1.3432520244752153
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "d9ca04bf8c74580ac60355bfa08a9c121f3aba105f4261b7d7fff3f9753669d2",
+      "scenario": "S3",
+      "IAE_fixed_PI": 34.96030680600566,
+      "IAE_expert": 33.16508046688881,
+      "absolute_gap_fixed_minus_expert": 1.7952263391168515,
+      "ratio_fixed_over_expert": 1.0541300160845128,
+      "uncertainty": {
+        "gap_ci95": [
+          0.476461732574343,
+          2.911455898310969
+        ],
+        "ratio_ci95": [
+          1.0146233033959138,
+          1.0867695725910995
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "da21105ec4e86ca140533e867b1702765139f40c954da09589c8f38ff0f92e0b",
+      "scenario": "S2",
+      "IAE_fixed_PI": 23.576909099082894,
+      "IAE_expert": 12.291724909704971,
+      "absolute_gap_fixed_minus_expert": 11.285184189377922,
+      "ratio_fixed_over_expert": 1.9181123294150253,
+      "uncertainty": {
+        "gap_ci95": [
+          10.728064401849377,
+          11.847445215154789
+        ],
+        "ratio_ci95": [
+          1.9025034015873876,
+          1.9376242082986317
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "dcd935c2241068fcb8cc1742aacc046318d002c57da331fe177060f6cdb71959",
+      "scenario": "S1",
+      "IAE_fixed_PI": 16.282786272846316,
+      "IAE_expert": 12.973099581588377,
+      "absolute_gap_fixed_minus_expert": 3.309686691257939,
+      "ratio_fixed_over_expert": 1.255119192637286,
+      "uncertainty": {
+        "gap_ci95": [
+          2.938924587924827,
+          3.6804487945910545
+        ],
+        "ratio_ci95": [
+          1.209131698570904,
+          1.3094578717016043
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "dcf8fafdfd6f9b3a9120f63eae8f14d0cea41b8c9484d63125aee059c61babfa",
+      "scenario": "S1",
+      "IAE_fixed_PI": 21.81265976017516,
+      "IAE_expert": 18.639416709966454,
+      "absolute_gap_fixed_minus_expert": 3.173243050208704,
+      "ratio_fixed_over_expert": 1.170243688393531,
+      "uncertainty": {
+        "gap_ci95": [
+          1.8153456892501403,
+          4.108728251722692
+        ],
+        "ratio_ci95": [
+          1.0899630528043507,
+          1.227844147970641
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "e2013a8da39405bab43aac58197c59b528bbe8a76dc28c58dbe1d26632479f0b",
+      "scenario": "S2",
+      "IAE_fixed_PI": 35.8120987073407,
+      "IAE_expert": 28.46340767990891,
+      "absolute_gap_fixed_minus_expert": 7.348691027431791,
+      "ratio_fixed_over_expert": 1.2581802962622397,
+      "uncertainty": {
+        "gap_ci95": [
+          6.179372307431649,
+          8.176268460354976
+        ],
+        "ratio_ci95": [
+          1.2058060929434748,
+          1.3011925028249833
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "e7da374c0eb88710ede44fa8216a46581f08dfa97f229ce84a861e1dd82a0a3f",
+      "scenario": "S1",
+      "IAE_fixed_PI": 29.713545639602735,
+      "IAE_expert": 31.448020341761616,
+      "absolute_gap_fixed_minus_expert": -1.7344747021588809,
+      "ratio_fixed_over_expert": 0.9448462992802261,
+      "uncertainty": {
+        "gap_ci95": [
+          -3.0494101363157213,
+          -0.5134149230009015
+        ],
+        "ratio_ci95": [
+          0.9112626659066255,
+          0.9826487406063246
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "ec84fda6027f851a689539f4c36369e143216c79da663e9941228fb2b2c43343",
+      "scenario": "S3",
+      "IAE_fixed_PI": 37.677548327459235,
+      "IAE_expert": 36.9687948640781,
+      "absolute_gap_fixed_minus_expert": 0.7087534633811359,
+      "ratio_fixed_over_expert": 1.019171668051041,
+      "uncertainty": {
+        "gap_ci95": [
+          -1.1345518793993392,
+          2.5495605614491623
+        ],
+        "ratio_ci95": [
+          0.9700796719099974,
+          1.075329824380051
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "ee6f65f4198d010f64c8741176d38f3f918deb98614bcb9ed1fef4a882472b35",
+      "scenario": "S3",
+      "IAE_fixed_PI": 24.186453735354977,
+      "IAE_expert": 20.255884347381855,
+      "absolute_gap_fixed_minus_expert": 3.9305693879731223,
+      "ratio_fixed_over_expert": 1.1940458051875262,
+      "uncertainty": {
+        "gap_ci95": [
+          3.3347381941408223,
+          4.50056082747998
+        ],
+        "ratio_ci95": [
+          1.1648134684826372,
+          1.2239627763364962
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f0ab353cc25476325e5f57e60ae72f071a79cda46e680caa4f3c5682374fd5a1",
+      "scenario": "S1",
+      "IAE_fixed_PI": 61.22581439636387,
+      "IAE_expert": 28.763682481829896,
+      "absolute_gap_fixed_minus_expert": 32.46213191453398,
+      "ratio_fixed_over_expert": 2.1285805263300484,
+      "uncertainty": {
+        "gap_ci95": [
+          30.922446080020208,
+          34.001817749047724
+        ],
+        "ratio_ci95": [
+          2.076070698096223,
+          2.16531890121741
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f0fdd2125af6aa28efba6866598cacb66ce4a5fda5e2a73a0dd50cf37fcf3228",
+      "scenario": "S2",
+      "IAE_fixed_PI": 23.820727886957023,
+      "IAE_expert": 21.559796906338455,
+      "absolute_gap_fixed_minus_expert": 2.260930980618568,
+      "ratio_fixed_over_expert": 1.104867916448409,
+      "uncertainty": {
+        "gap_ci95": [
+          2.099867883782288,
+          2.4143707962674448
+        ],
+        "ratio_ci95": [
+          1.0900056725411578,
+          1.1225288973800331
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f2f9bbc85c3c04c495cdd042781021bd0f700ac678953a90e07f63385a393739",
+      "scenario": "S2",
+      "IAE_fixed_PI": 24.26878887316095,
+      "IAE_expert": 21.36657470463635,
+      "absolute_gap_fixed_minus_expert": 2.9022141685246012,
+      "ratio_fixed_over_expert": 1.1358296408593207,
+      "uncertainty": {
+        "gap_ci95": [
+          2.293925268514446,
+          3.420337830052283
+        ],
+        "ratio_ci95": [
+          1.1042418482200242,
+          1.1722017484277565
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f4fb19a9a51bf22bfac232ea1d46650783853d715d324a2629bd2430084909bb",
+      "scenario": "S1",
+      "IAE_fixed_PI": 23.76674432745252,
+      "IAE_expert": 23.16415060842808,
+      "absolute_gap_fixed_minus_expert": 0.6025937190244406,
+      "ratio_fixed_over_expert": 1.0260140649752636,
+      "uncertainty": {
+        "gap_ci95": [
+          -0.5520605892124877,
+          1.741552840900141
+        ],
+        "ratio_ci95": [
+          0.9756200109277018,
+          1.075789085556587
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f5eb779bb7199094973c64adac0c4d5b871525972e54cbdf12fbf59c1d42b0de",
+      "scenario": "S1",
+      "IAE_fixed_PI": 42.23519096834336,
+      "IAE_expert": 25.873353814220042,
+      "absolute_gap_fixed_minus_expert": 16.361837154123318,
+      "ratio_fixed_over_expert": 1.6323817651011607,
+      "uncertainty": {
+        "gap_ci95": [
+          13.848554890887897,
+          17.860202989781836
+        ],
+        "ratio_ci95": [
+          1.4840241420705063,
+          1.7518101557906263
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f878b9f8980fb3f2b6ca93bae4d09ceea122bd5b0cace7023e48a7c9bb5e43d1",
+      "scenario": "S3",
+      "IAE_fixed_PI": 12.996252963692264,
+      "IAE_expert": 13.344364534863452,
+      "absolute_gap_fixed_minus_expert": -0.34811157117118796,
+      "ratio_fixed_over_expert": 0.973913214806017,
+      "uncertainty": {
+        "gap_ci95": [
+          -0.5417112747632462,
+          -0.10789818767840131
+        ],
+        "ratio_ci95": [
+          0.9610389766393843,
+          0.9912512613591161
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f90e9af88a4fb081832541d7eec8dee06844e7a1482b57a7f811550ff485deb2",
+      "scenario": "S3",
+      "IAE_fixed_PI": 14.417504433627645,
+      "IAE_expert": 13.474527805702806,
+      "absolute_gap_fixed_minus_expert": 0.942976627924839,
+      "ratio_fixed_over_expert": 1.0699821649798922,
+      "uncertainty": {
+        "gap_ci95": [
+          0.6230229699410366,
+          1.2629302859086415
+        ],
+        "ratio_ci95": [
+          1.0433144346876027,
+          1.1005091268693679
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "f967968015808c155c4ea294330f297c30bda4908cb7d18f5e89e1a3b77a4e64",
+      "scenario": "S1",
+      "IAE_fixed_PI": 43.15108343207396,
+      "IAE_expert": 25.949650925713577,
+      "absolute_gap_fixed_minus_expert": 17.201432506360383,
+      "ratio_fixed_over_expert": 1.662877221570462,
+      "uncertainty": {
+        "gap_ci95": [
+          14.406510318410248,
+          19.996354694310533
+        ],
+        "ratio_ci95": [
+          1.5521860696042415,
+          1.7747718555779752
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "fe23038673e0b2df3ce2582e0552df340bb8de7aa1f94914a171098632157171",
+      "scenario": "S1",
+      "IAE_fixed_PI": 86.42128639484292,
+      "IAE_expert": 19.888385317666163,
+      "absolute_gap_fixed_minus_expert": 66.53290107717676,
+      "ratio_fixed_over_expert": 4.345314363860292,
+      "uncertainty": {
+        "gap_ci95": [
+          63.8480401946497,
+          69.21776195970381
+        ],
+        "ratio_ci95": [
+          4.078072381299797,
+          4.595349647664569
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    },
+    {
+      "profile_id": "fe56204be445a9b19934c80969a973b04a99cda4f6f94def1662762de6f843e9",
+      "scenario": "S3",
+      "IAE_fixed_PI": 46.61274821661799,
+      "IAE_expert": 19.263646117507257,
+      "absolute_gap_fixed_minus_expert": 27.34910209911073,
+      "ratio_fixed_over_expert": 2.41972614801386,
+      "uncertainty": {
+        "gap_ci95": [
+          25.15627226566123,
+          29.82066207857563
+        ],
+        "ratio_ci95": [
+          2.3087074852007237,
+          2.5370308354992606
+        ],
+        "bootstrap_resamples": 2000,
+        "bootstrap_unit": "paired sensor-noise seed within one physical profile"
+      },
+      "fixed_PI_diverged": false,
+      "fixed_PI_divergence_fraction": 0.0,
+      "expert_diverged": false,
+      "expert_divergence_fraction": 0.0,
+      "noise_replicates": 4
+    }
+  ]
+}
