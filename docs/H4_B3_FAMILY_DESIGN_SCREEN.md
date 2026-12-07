@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07
 
-**Status:** design-only, author DRAFT; supervisor confirmation is pending. This is not a family qualification, learner result, or real-equipment claim.
+**Status:** range screens are design-only, author DRAFT; supervisor confirmation is pending. The separate one-use baseline-family qualification passed; this screen is not a learner result or real-equipment claim.
 
 ## Decision and scope
 
@@ -44,17 +44,21 @@ The union of per-source bounds in the 2,000-profile design sample is shown below
 
 ## Qualification rule and data separation
 
-Before the one-use qualification, the candidate family, evaluator, and seed blocks will be hash-bound by the author-DRAFT amendment and published under tag `prereg-B3`. The rule is unchanged: 20 profiles per scenario for `S1/S2/S3`, four paired sensor-noise replicates per profile, ratio of the means `IAE_fixed_PI / IAE_expert`, profile-cluster bootstrap, one-sided 95% lower confidence bound `>=1.5`, and zero expert-divergent profiles. Earlier baseline blocks will not be pooled.
+Before the one-use qualification, the candidate family, evaluator, and seed blocks were hash-bound by the author-DRAFT amendment and published under tag `prereg-B3`. The rule is unchanged: 20 profiles per scenario for `S1/S2/S3`, four paired sensor-noise replicates per profile, ratio of the means `IAE_fixed_PI / IAE_expert`, profile-cluster bootstrap, one-sided 95% lower confidence bound `>=1.5`, and zero expert-divergent profiles. Earlier baseline blocks were not pooled.
 
 | Use | Root seed block | Status |
 |---|---:|---|
 | Design | `64,900,000` | Used for design only; not qualification. |
-| One-use family qualification | `65,000,000` | Reserved; not run yet. |
+| One-use family qualification | `65,000,000` | Consumed once; baseline family PASS. |
 | Train | `65,100,000–65,199,999` | Reserved; not run. |
 | Validation | `65,200,000–65,299,999` | Reserved; not run. |
 | Final | `65,300,000–65,399,999` | Sealed and not accessed. |
 
-Exact reserved seed roots were checked against existing `.py` and `.json` files before recording this manifest; no prior run used them. The qualification command must write to a new output file. A PASS authorizes only the later level-0 sanity decision; no neural sanity/training, Level 1/2, control/final evaluation, `N=300` certification, or production-weight update is authorized in this task.
+Exact seed roots were checked against existing `.py` and `.json` files before recording this manifest. Qualification root `65,000,000` is now consumed; do not rerun it. PASS authorizes only a separate decision about level-0 neural sanity; no neural sanity/training, Level 1/2, control/final evaluation, `N=300` certification, or production-weight update is authorized in this task.
+
+## Baseline qualification outcome
+
+The one-use source-relative baseline qualification **PASSED**: mean `IAE_fixed_PI=135.7394`, mean `IAE_expert=56.4708`, ratio of means `2.4037`, one-sided profile-clustered lower 95% bound `1.8889`, and zero divergence for both controllers. This qualifies the synthetic baseline family only; no learner was loaded and no network gate was evaluated. Full results are in [`H4_B3_FAMILY_QUALIFICATION_RESULT.md`](H4_B3_FAMILY_QUALIFICATION_RESULT.md) and [`../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json`](../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json).
 
 ## Provenance
 
@@ -62,5 +66,6 @@ Exact reserved seed roots were checked against existing `.py` and `.json` files 
 - Machine-readable design iterations: `diagnostics/h4_b3_fixed_pi_analytic_screen_source_relative_design_20261207.json` and the final design-only `diagnostics/h4_b3_fixed_pi_analytic_screen_source_relative_task_recheck_20261207.json`.
 - Analytic-screen source SHA-256: `6118b3ffb4fa16955798de98899d9361cc14d3ed8691427f1a16502b8093fb6c` for the analyzer version used by iteration 2.
 - Final design-screen JSON SHA-256: `ba1823c4a621f8d77c60dda9f77243da59cbef172d2a0aab15dfb759de6f7a5d`.
+- Fresh qualification JSON SHA-256: `B3BB3226DE73BFBC4875153037760222A47DD37449FF0CD06A039BFA799EA76C`.
 - Focused validation of the sampler, rollout integration, PI matrix parity, registered qualification rule, and existing B3/H4 interfaces: `62 passed`.
 - Supervisor confirmation is pending; CUDA hardware and real equipment have not been tested.

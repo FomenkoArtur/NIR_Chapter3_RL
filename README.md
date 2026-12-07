@@ -109,22 +109,15 @@ if ($LASTEXITCODE -eq 0) {
 python -m tools.audit_h3_real_gain_targets
 ```
 
-## B3: reduced-model study (baseline-only; qualification pending)
+## B3: reduced-model study (baseline family qualified; learner not evaluated)
 
 B3 is a separate author-DRAFT research line after negative results on the full ODE. `plant_equations.py` remains the detailed Level-2 model; the reduced model is derived from synthetic full-ODE step responses and does not establish real-equipment performance. The original seed `64,700,000` failed the lower-bound rule, the registered 2× revision at `64,800,000` passed, and the exploratory `64,900,000` block failed (`lower95=1.4136`); these blocks are kept separate. Per the current design amendment, `64,900,000` is **design-only** and must not be reused as a qualification block.
 
 Two design-only analytic screens selected a source-relative candidate family: `K×3`, `theta×3`, and no additional `T1/T2` expansion. The joint `K+theta` change newly crosses the diagnostic local reserve in `46.4%` of sampled profiles (Wilson 95% interval `[44.2%, 48.6%]`); however, all source profiles already have at least one baseline mode outside the provisional `rho=0.99` reserve. That radius is a design diagnostic only, excludes actuator nonlinearities, and is not an acceptance criterion. Zero-boundary `theta` fits use an explicitly synthetic `0.25`-tick resolution floor before 3× expansion. Full results and per-channel ranges: [`docs/H4_B3_FAMILY_DESIGN_SCREEN.md`](docs/H4_B3_FAMILY_DESIGN_SCREEN.md).
 
-The fresh source-relative family qualification is **not yet run**. Author-DRAFT Amendment 2 fixes the rule (`ratio of mean IAE_fixed_PI / IAE_expert`, profile-cluster bootstrap, lower one-sided 95% bound `≥1.5`, zero expert divergence), fresh qualification root `65,000,000`, and disjoint train/validation/final blocks. Supervisor confirmation is pending. Publish the frozen amendment and `prereg-B3` tag before consuming the qualification block; a PASS does not authorize learning in this task. See [`docs/PREREGISTRATION_B3_AMENDMENT_2.md`](docs/PREREGISTRATION_B3_AMENDMENT_2.md), [`docs/PREREGISTRATION_B3.md`](docs/PREREGISTRATION_B3.md), and [`docs/H4_B3_BASELINE_REQUALIFICATION.md`](docs/H4_B3_BASELINE_REQUALIFICATION.md).
+The one-use source-relative baseline qualification **passed** on root seed `65,000,000`: ratio of mean `IAE_fixed_PI / IAE_expert` `2.4037`, one-sided profile-clustered lower 95% bound `1.8889`, expert divergence `0/60`. The tag `prereg-B3` and author-DRAFT Amendment 2 were published before the seed was consumed; supervisor confirmation is still pending. This qualifies only the synthetic baseline family, not the CNN. The qualification seed must not be rerun. See [`docs/H4_B3_FAMILY_QUALIFICATION_RESULT.md`](docs/H4_B3_FAMILY_QUALIFICATION_RESULT.md), [`docs/PREREGISTRATION_B3_AMENDMENT_2.md`](docs/PREREGISTRATION_B3_AMENDMENT_2.md), and [`diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json`](diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json).
 
-After the `prereg-B3` tag exists, the following performs **baseline-only qualification** and writes to a new file; do not run it before publication:
-
-```powershell
-if (-not (git tag --list 'prereg-B3')) { throw 'Publish prereg-B3 before consuming this seed block.' }
-python -m tools.qualify_b3_reduced_family --range-mode source_relative --k-expansion-factor 3 --tau-expansion-factor 1 --theta-expansion-factor 3 --seed 65000000 --output diagnostics\h4_b3_reduced_family_qualification_B3_20261207_run1.json
-```
-
-No learner overfit/family/DAgger sanity, Level 1/2 transfer, main training, control/final, `N=300`, or production-weight update is authorized here. If qualification passes, stop before learning and obtain a separate decision.
+No learner overfit/family/DAgger sanity, Level 1/2 transfer, main training, control/final, `N=300`, or production-weight update is authorized here. The next step requires a separate decision and a new authorization; the qualification result alone does not permit neural training.
 
 Оффлайн replay записанных normalized `N[8]` измерений: `python tools\replay_log.py --input .\logs\recorded.csv --output .\logs\replay.csv`. Входной CSV должен существовать, а output path — быть новым; этот скрипт не подключается к оборудованию. См. [`docs/REAL_EQUIPMENT_ROADMAP.md`](docs/REAL_EQUIPMENT_ROADMAP.md); готовность к реальному оборудованию не заявляется.
 

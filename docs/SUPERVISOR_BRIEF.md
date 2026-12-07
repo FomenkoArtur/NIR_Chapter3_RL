@@ -15,6 +15,7 @@
 - Validation RLS-PID закрыл `0.395–0.449` IAE-разрыва по S1–S3, выше предложенного `q_min=0.30`; на жёстких development-профилях closure лишь `0.024–0.096`. CNN A3 на validation дала семейные closure `−0.9348 / +0.0209 / −1.4524`; H2 валидно не пройден.
 - Для H3 проверены реальные profile-specific retuned gains и convex blends на 12 development-профилях, S1–S4 и шести парных seeds. Ни один tested-вариант не прошёл IAE/FA/divergence в совокупности: divergence `0`, но точные H3 targets провалили FA в `5/48` ячеек; rate-limited schedule — IAE в `1/48`, FA в `10/48`. Все 50 исходных углов также провалили FA, поэтому результат не объясняется только экстремальностью corners.
 - **H4 B2 sanity:** baseline-only family qualification level 0 прошла на fresh seeds (`fixed/expert IAE=48.148/20.413`, ratio lower 95% bound `2.141`, divergence `0/120`). Privileged single-profile overfit на 20 новых sensor seeds дал closure `−1.373` (`numerator=−29.437`, `denominator=21.446`), defined `FAIL`; family/DAgger не запускались по stop rule. Level 1/2, main training, control/final и `N=300` закрыты.
+- **Отдельная B3 reduced-family baseline qualification:** прошла после публикации author-DRAFT тега `prereg-B3`; на 60 профилях фиксированный PI/expert IAE `135.739/56.471`, отношение `2.404`, lower one-sided 95% bound `1.889`, divergence `0/60`. Это подтверждает лишь выбранное синтетическое семейство; CNN не оценивалась, learner sanity/training не запускались.
 
 ## Статусы и ограничения
 
