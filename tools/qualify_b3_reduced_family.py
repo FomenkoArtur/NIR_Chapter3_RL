@@ -28,6 +28,9 @@ FAMILY_EXPANSION_FACTOR = 2.0
 DESIGN_K_EXPANSION_FACTOR = 3.0
 DESIGN_TAU_EXPANSION_FACTOR = 1.5
 DESIGN_THETA_EXPANSION_FACTOR = 3.0
+FROZEN_FAMILY_K_EXPANSION_FACTOR = 3.0
+FROZEN_FAMILY_TAU_EXPANSION_FACTOR = 1.0
+FROZEN_FAMILY_THETA_EXPANSION_FACTOR = 3.0
 MAX_IDENTIFIED_DELAY = 12.0
 DELAY_GRID_TICKS = 0.25
 
@@ -60,7 +63,8 @@ def _fit_source_rows(report):
 
 def _global_bounds(report, expansion_factor=FAMILY_EXPANSION_FACTOR, *,
                    k_expansion_factor=None, tau_expansion_factor=None,
-                   theta_expansion_factor=None):
+                   theta_expansion_factor=None,
+                   theta_zero_floor_ticks=DELAY_GRID_TICKS):
     factors = (k_expansion_factor, tau_expansion_factor, theta_expansion_factor)
     separated_ranges = any(value is not None for value in factors)
     legacy_factor = FAMILY_EXPANSION_FACTOR if expansion_factor is None else float(expansion_factor)
@@ -70,6 +74,9 @@ def _global_bounds(report, expansion_factor=FAMILY_EXPANSION_FACTOR, *,
     if any(not np.isfinite(value) or value < 1.0
            for value in (k_factor, tau_factor, theta_factor)):
         raise ValueError("family expansion factors must be finite and >= 1")
+    theta_zero_floor_ticks = float(theta_zero_floor_ticks)
+    if not np.isfinite(theta_zero_floor_ticks) or theta_zero_floor_ticks < 0.0:
+        raise ValueError("theta zero-boundary floor must be finite and non-negative")
     summary = report.get("channel_summary")
     if not isinstance(summary, list) or len(summary) != R.N_X:
         raise ValueError("identification report must contain eight channel summaries")
@@ -101,7 +108,7 @@ def _global_bounds(report, expansion_factor=FAMILY_EXPANSION_FACTOR, *,
     if separated_ranges:
         theta_high = delay_ranges[:, 1] * theta_factor
         boundary_zero = delay_ranges[:, 1] == 0.0
-        theta_high = np.where(boundary_zero, DELAY_GRID_TICKS * theta_factor, theta_high)
+        theta_high = np.where(boundary_zero, theta_zero_floor_ticks * theta_factor, theta_high)
         bounds["theta"] = np.column_stack((
             np.maximum(0.0, delay_ranges[:, 0] / theta_factor),
             np.minimum(MAX_IDENTIFIED_DELAY, theta_high),
@@ -116,7 +123,8 @@ def _global_bounds(report, expansion_factor=FAMILY_EXPANSION_FACTOR, *,
     return bounds
 
 
-def _source_relative_bounds(report, product, tick, level, k_factor, tau_factor, theta_factor):
+def _source_relative_bounds(report, product, tick, level, k_factor, tau_factor, theta_factor,
+                            theta_zero_floor_ticks=DELAY_GRID_TICKS):
     base = R.product_params(product, B=1, level=level,
                             identification=report, regime_tick=tick)
     bounds = {}
@@ -127,7 +135,7 @@ def _source_relative_bounds(report, product, tick, level, k_factor, tau_factor, 
     center_theta = np.asarray(base["theta"], dtype=float)[0]
     zero_boundary = center_theta == 0.0
     theta_low = np.where(zero_boundary, 0.0, center_theta / theta_factor)
-    theta_high = np.where(zero_boundary, DELAY_GRID_TICKS * theta_factor,
+    theta_high = np.where(zero_boundary, theta_zero_floor_ticks * theta_factor,
                           np.minimum(MAX_IDENTIFIED_DELAY, center_theta * theta_factor))
     bounds["theta"] = np.column_stack((theta_low, theta_high))
     return bounds
@@ -137,7 +145,8 @@ def sample_identified_profiles(report, count=PROFILE_COUNT, seed=64_700_000, lev
                                expansion_factor=FAMILY_EXPANSION_FACTOR, *,
                                k_expansion_factor=None, tau_expansion_factor=None,
                                theta_expansion_factor=None,
-                               range_mode="legacy_pooled"):
+                               range_mode="legacy_pooled",
+                               theta_zero_floor_ticks=DELAY_GRID_TICKS):
     """Draw independent profiles within fit-derived, predeclared expanded bounds."""
     if int(count) != count or count < 1:
         raise ValueError("count must be a positive integer")
@@ -145,13 +154,17 @@ def sample_identified_profiles(report, count=PROFILE_COUNT, seed=64_700_000, lev
         raise ValueError("reduced family level must be 0 or 1")
     if range_mode not in ("legacy_pooled", "source_relative"):
         raise ValueError("range_mode must be legacy_pooled or source_relative")
+    theta_zero_floor_ticks = float(theta_zero_floor_ticks)
+    if not np.isfinite(theta_zero_floor_ticks) or theta_zero_floor_ticks < 0.0:
+        raise ValueError("theta zero-boundary floor must be finite and non-negative")
     rng = np.random.default_rng(seed)
     source_rows = _fit_source_rows(report)
     if range_mode == "legacy_pooled":
         bounds = _global_bounds(
             report, expansion_factor, k_expansion_factor=k_expansion_factor,
             tau_expansion_factor=tau_expansion_factor,
-            theta_expansion_factor=theta_expansion_factor)
+            theta_expansion_factor=theta_expansion_factor,
+            theta_zero_floor_ticks=theta_zero_floor_ticks)
     else:
         legacy_factor = FAMILY_EXPANSION_FACTOR if expansion_factor is None else float(expansion_factor)
         k_factor = legacy_factor if k_expansion_factor is None else float(k_expansion_factor)
@@ -160,6 +173,8 @@ def sample_identified_profiles(report, count=PROFILE_COUNT, seed=64_700_000, lev
         if any(not np.isfinite(value) or value < 1.0
                for value in (k_factor, tau_factor, theta_factor)):
             raise ValueError("family expansion factors must be finite and >= 1")
+        if not np.isfinite(theta_zero_floor_ticks) or theta_zero_floor_ticks < 0.0:
+            raise ValueError("theta zero-boundary floor must be finite and non-negative")
         bounds = {key: np.column_stack((np.full(R.N_X, np.inf), np.full(R.N_X, -np.inf)))
                   for key in ("K", "T1", "T2", "theta")}
     output = {key: [] for key in ("K", "T1", "T2", "theta", "control_polarity", "coupling",
@@ -170,7 +185,8 @@ def sample_identified_profiles(report, count=PROFILE_COUNT, seed=64_700_000, lev
         base = R.product_params(product, B=1, level=level, identification=report, regime_tick=tick)
         profile_bounds = (bounds if range_mode == "legacy_pooled" else
                           _source_relative_bounds(report, product, tick, level,
-                                                  k_factor, tau_factor, theta_factor))
+                                                  k_factor, tau_factor, theta_factor,
+                                                  theta_zero_floor_ticks))
         sampled = {}
         for key in ("K", "T1", "T2"):
             low, high = profile_bounds[key][:, 0], profile_bounds[key][:, 1]
@@ -286,7 +302,8 @@ def qualify(report, profiles_per_scenario=PROFILE_COUNT, noise_replicates=NOISE_
             seed=64_700_000, level=0, bootstrap_resamples=BOOTSTRAP_RESAMPLES,
             expansion_factor=FAMILY_EXPANSION_FACTOR, *,
             k_expansion_factor=None, tau_expansion_factor=None,
-            theta_expansion_factor=None, range_mode="legacy_pooled"):
+            theta_expansion_factor=None, range_mode="legacy_pooled",
+            theta_zero_floor_ticks=DELAY_GRID_TICKS):
     if profiles_per_scenario < 8 or noise_replicates < 2 or bootstrap_resamples < 1000:
         raise ValueError("qualification requires >=8 profiles/scenario, >=2 noise replicates, >=1000 bootstrap draws")
     expansion_factor = FAMILY_EXPANSION_FACTOR if expansion_factor is None else float(expansion_factor)
@@ -300,7 +317,8 @@ def qualify(report, profiles_per_scenario=PROFILE_COUNT, noise_replicates=NOISE_
             k_expansion_factor=k_expansion_factor,
             tau_expansion_factor=tau_expansion_factor,
             theta_expansion_factor=theta_expansion_factor,
-            range_mode=range_mode)
+            range_mode=range_mode,
+            theta_zero_floor_ticks=theta_zero_floor_ticks)
         expert_kp, expert_ki = simc_incremental_gains(params)
         expert_gains = {"kp": expert_kp, "ki": expert_ki}
         fixed_batch_gains = {key: np.broadcast_to(value, (profiles_per_scenario, R.N_X)).copy()
@@ -355,8 +373,8 @@ def qualify(report, profiles_per_scenario=PROFILE_COUNT, noise_replicates=NOISE_
              "theta is sampled uniformly within the pooled fit-derived expanded range"
              if range_mode == "legacy_pooled" else
              "per-profile K/T1/T2 bounds are multiplicative around that profile's identified source product/regime; "
-             "theta is multiplicative around its source fit, except a zero-boundary fit uses the 0.25-tick grid floor; "
-             "source product/regime is cycled across profiles")),
+             f"theta is multiplicative around its source fit, except a zero-boundary fit uses the "
+             f"{theta_zero_floor_ticks:g}-tick synthetic grid floor; source product/regime is cycled across profiles")),
         "family_range_mode": range_mode,
         "family_expansion_factor": (None if expansion_factor is None else float(expansion_factor)),
         "family_expansion_factors": {
@@ -367,6 +385,8 @@ def qualify(report, profiles_per_scenario=PROFILE_COUNT, noise_replicates=NOISE_
                 "multiplicative around each identified source fit; zero-boundary source uses grid floor"
                 if range_mode == "source_relative" else
                 "multiplicative observed extrema when separated factors are supplied; legacy additive grid padding otherwise"),
+            "theta_zero_boundary_floor_ticks": (
+                float(theta_zero_floor_ticks) if range_mode == "source_relative" else None),
         },
         "family_level": int(level),
         "profiles_per_scenario": int(profiles_per_scenario),
@@ -398,6 +418,7 @@ def main(argv=None):
     parser.add_argument("--k-expansion-factor", type=float)
     parser.add_argument("--tau-expansion-factor", type=float)
     parser.add_argument("--theta-expansion-factor", type=float)
+    parser.add_argument("--theta-zero-floor-ticks", type=float, default=DELAY_GRID_TICKS)
     parser.add_argument("--range-mode", choices=("legacy_pooled", "source_relative"), default="legacy_pooled")
     args = parser.parse_args(argv)
     identification_path = Path(args.identification)
@@ -407,6 +428,7 @@ def main(argv=None):
                      k_expansion_factor=args.k_expansion_factor,
                      tau_expansion_factor=args.tau_expansion_factor,
                      theta_expansion_factor=args.theta_expansion_factor,
+                     theta_zero_floor_ticks=args.theta_zero_floor_ticks,
                      range_mode=args.range_mode)
     result["identification_sha256"] = _sha256(identification_path)
     result["qualifier_sha256"] = _sha256(Path(__file__))

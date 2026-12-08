@@ -20,6 +20,8 @@ from tools.qualify_b3_reduced_family import (
     QUALIFICATION_RATIO,
     _simulate,
     _passes_family_qualification,
+    _fit_source_rows,
+    _source_relative_bounds,
     qualify,
     sample_identified_profiles,
     simc_incremental_gains,
@@ -125,18 +127,106 @@ def test_b3_source_relative_ranges_are_limited_around_each_identified_profile():
         assert np.all(params["theta"][index] <= limits["theta"][:, 1])
 
 
+def test_b3_zero_delay_floor_sensitivity_is_applied_only_at_zero_boundary():
+    report = _report()
+    observed_zero_boundary = False
+    for floor in (0.0, 0.25, 0.5):
+        _, provenance, _ = sample_identified_profiles(
+            report, count=8, seed=640031, level=0, expansion_factor=None,
+            k_expansion_factor=3.0, tau_expansion_factor=1.0,
+            theta_expansion_factor=3.0, range_mode="source_relative",
+            theta_zero_floor_ticks=floor)
+        for source in provenance:
+            base = R.product_params(source["source_product"], B=1, level=0,
+                                    identification=report,
+                                    regime_tick=source["source_operating_tick"])
+            center = np.asarray(base["theta"], dtype=float)[0]
+            limits = np.asarray(source["parameter_bounds"]["theta"], dtype=float)
+            zero = center == 0.0
+            if zero.any():
+                observed_zero_boundary = True
+                assert np.allclose(limits[zero, 0], 0.0)
+                assert np.allclose(limits[zero, 1], floor * 3.0)
+            assert np.allclose(limits[~zero, 0], center[~zero] / 3.0)
+            assert np.allclose(limits[~zero, 1],
+                               np.minimum(R.MAX_DELAY, center[~zero] * 3.0))
+
+    assert observed_zero_boundary
+
+
+def test_b3_source_relative_zero_delay_floor_is_explicit_and_sensitivity_is_monotone():
+    report = _report()
+    source = None
+    for product, tick, _ in _fit_source_rows(report):
+        candidate = R.product_params(product, B=1, level=0,
+                                     identification=report, regime_tick=tick)
+        if np.any(np.asarray(candidate["theta"])[0] == 0.0):
+            source = (product, tick, np.asarray(candidate["theta"])[0] == 0.0)
+            break
+    assert source is not None
+    product, tick, zero_mask = source
+    assert zero_mask.any()
+
+    limits = []
+    for floor in (0.0, 0.25, 0.5):
+        bounds = _source_relative_bounds(
+            report, product, tick, 0, k_factor=3.0, tau_factor=1.0,
+            theta_factor=3.0, theta_zero_floor_ticks=floor)
+        limits.append(bounds["theta"])
+
+    assert np.all(limits[0][zero_mask, 1] == 0.0)
+    assert np.allclose(limits[1][zero_mask, 1], 0.75)
+    assert np.allclose(limits[2][zero_mask, 1], 1.5)
+    assert np.all(limits[0][zero_mask, 1] <= limits[1][zero_mask, 1])
+    assert np.all(limits[1][zero_mask, 1] <= limits[2][zero_mask, 1])
+
+
+def test_b3_source_relative_zero_delay_floor_is_configurable_before_expansion():
+    report = _report()
+    samples = {}
+    for floor in (0.0, 0.25, 0.5):
+        _, provenance, _ = sample_identified_profiles(
+            report, count=100, seed=64900000, level=0, expansion_factor=None,
+            k_expansion_factor=3.0, tau_expansion_factor=1.0,
+            theta_expansion_factor=3.0, range_mode="source_relative",
+            theta_zero_floor_ticks=floor)
+        samples[floor] = provenance
+
+    zero_fit_cases = []
+    for item in samples[0.25]:
+        base = R.product_params(item["source_product"], B=1, level=0,
+                                identification=report,
+                                regime_tick=item["source_operating_tick"])
+        zero_channels = np.flatnonzero(np.asarray(base["theta"])[0] == 0.0)
+        if zero_channels.size:
+            zero_fit_cases.append((item, zero_channels))
+
+    assert zero_fit_cases
+    by_source = {
+        floor: {(item["source_product"], item["source_operating_tick"]): item
+                for item in provenance}
+        for floor, provenance in samples.items()
+    }
+    for source, channels in zero_fit_cases:
+        key = (source["source_product"], source["source_operating_tick"])
+        for floor, expanded_upper in ((0.0, 0.0), (0.25, 0.75), (0.5, 1.5)):
+            bounds = np.asarray(by_source[floor][key]["parameter_bounds"]["theta"])
+            assert np.all(bounds[channels, 0] == 0.0)
+            assert np.allclose(bounds[channels, 1], expanded_upper)
+
+
 def test_b3_rollout_uses_the_same_source_relative_family_sampler():
     report = _report()
     seed = 64004
     expected, _, _ = sample_identified_profiles(
         report, count=4, seed=seed, level=0, expansion_factor=None,
-        k_expansion_factor=3.0, tau_expansion_factor=1.5,
+        k_expansion_factor=3.0, tau_expansion_factor=1.0,
         theta_expansion_factor=3.0, range_mode="source_relative")
     env = B3ReducedRolloutEnvironment(
         0, 4, seed, adr_progress=1.0, horizon=40, split="train", identification=report,
         scenario_names=["S1", "S2", "S3", "S4"], range_mode="source_relative")
 
-    assert env.expansion_factors == {"K": 3.0, "T1_T2": 1.5, "theta": 3.0}
+    assert env.expansion_factors == {"K": 3.0, "T1_T2": 1.0, "theta": 3.0}
     for key in ("K", "T1", "T2", "theta"):
         assert np.array_equal(env.params[key], expected[key])
 
@@ -244,7 +334,9 @@ def test_b3_linear_policy_matches_incremental_expert_through_saturation_and_slew
         env = B3ReducedRolloutEnvironment(
             0, 1, seed, horizon=80, split="train", profile_seed=64101,
             disturbance_seed=64102, sensor_seed=64103, scenario_names=["S1"],
-            identification=report, expansion_factor=2.0)
+            identification=report, range_mode="source_relative",
+            k_expansion_factor=3.0, tau_expansion_factor=1.0,
+            theta_expansion_factor=3.0, theta_zero_floor_ticks=0.25)
         env.params["sensor_std"][:] = 0.0
         env.params["sensor_ar"][:] = 0.0
         env.params["sensor_bias"][:] = 0.0

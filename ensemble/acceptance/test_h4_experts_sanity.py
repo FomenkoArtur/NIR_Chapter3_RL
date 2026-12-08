@@ -12,7 +12,8 @@ from h4_rollouts import H4RolloutEnvironment
 from h4_sanity import evaluate
 from h4_policy import H4CNN
 from h4_training import H4ThreePhaseTrainer
-from h4_sanity import _overfit_pipeline_failed, run_level_sanity
+from h4_sanity import (_overfit_pipeline_failed, _sanity_setpoint_excitation,
+                       run_level_sanity)
 from tools.run_h4_sanity import _stop_sanity_ladder
 
 
@@ -161,7 +162,13 @@ def test_sanity_ladder_checks_each_individual_gate_even_if_top_status_says_pass(
     assert _stop_sanity_ladder(result)
 
 
-def test_undefined_overfit_does_not_hide_other_same_level_diagnostics():
-    assert not _overfit_pipeline_failed({"status": "UNDEFINED"})
+def test_undefined_overfit_stops_sanity_ladder_before_family_gate():
+    assert _overfit_pipeline_failed({"status": "UNDEFINED"})
     assert not _overfit_pipeline_failed({"status": "PASS"})
     assert _overfit_pipeline_failed({"status": "FAIL"})
+
+
+def test_sanity_train_and_validation_use_registered_setpoint_excitation_levels():
+    assert _sanity_setpoint_excitation(0)
+    assert _sanity_setpoint_excitation(1)
+    assert not _sanity_setpoint_excitation(2)

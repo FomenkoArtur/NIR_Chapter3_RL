@@ -1,0 +1,101 @@
+{
+  "schema": "b3-delay-floor-sensitivity-design-v1",
+  "scope": "baseline-only design sensitivity; not a new qualification and not learner evaluation",
+  "seed_block": "design-only; disjoint from qualification 65,000,000, train 65,100,000-65,199,999, validation 65,200,000-65,299,999, and sealed final 65,300,000-65,399,999",
+  "design_seed": 64900001,
+  "paired_profiles_and_noise": true,
+  "family_expansion_factors": {
+    "K": 3.0,
+    "T1_T2": 1.5,
+    "theta": 3.0
+  },
+  "reserve_radius": 0.99,
+  "reserve_radius_is_diagnostic_only": true,
+  "analytic_profile_count_per_floor": 2000,
+  "qualification_profiles_per_scenario": 20,
+  "qualification_noise_replicates": 4,
+  "bootstrap_resamples": 10000,
+  "sensitivity": [
+    {
+      "theta_zero_boundary_floor_ticks": 0.0,
+      "floor_is_synthetic": true,
+      "baseline_design": {
+        "status_is_descriptive_not_fresh_qualification": "PASS",
+        "fixed_PI_mean_IAE": 126.7919416729381,
+        "expert_mean_IAE": 62.954554844192096,
+        "ratio_of_mean_IAE_fixed_over_expert": 2.0140233218507992,
+        "ratio_lower_one_sided_95": 1.6543773974130795,
+        "profile_count": 60,
+        "noise_replicates_per_profile": 4,
+        "fixed_divergent_profiles": 0,
+        "expert_divergent_profiles": 0
+      },
+      "reserve_crossing": {
+        "case": "K_theta changes only; pre-existing source-profile reserve violations excluded from new-crossing numerator",
+        "profile_count": 2000,
+        "new_crossing_profiles": 856,
+        "fraction": 0.428,
+        "wilson_95": [
+          0.4064737042260029,
+          0.44980235058249746
+        ],
+        "conditional_fraction": 0.428
+      }
+    },
+    {
+      "theta_zero_boundary_floor_ticks": 0.25,
+      "floor_is_synthetic": true,
+      "baseline_design": {
+        "status_is_descriptive_not_fresh_qualification": "PASS",
+        "fixed_PI_mean_IAE": 131.3447604349305,
+        "expert_mean_IAE": 58.91328253712014,
+        "ratio_of_mean_IAE_fixed_over_expert": 2.2294592115483067,
+        "ratio_lower_one_sided_95": 1.834529503120193,
+        "profile_count": 60,
+        "noise_replicates_per_profile": 4,
+        "fixed_divergent_profiles": 0,
+        "expert_divergent_profiles": 0
+      },
+      "reserve_crossing": {
+        "case": "K_theta changes only; pre-existing source-profile reserve violations excluded from new-crossing numerator",
+        "profile_count": 2000,
+        "new_crossing_profiles": 961,
+        "fraction": 0.4805,
+        "wilson_95": [
+          0.45866195647115976,
+          0.502412808372809
+        ],
+        "conditional_fraction": 0.4805
+      }
+    },
+    {
+      "theta_zero_boundary_floor_ticks": 0.5,
+      "floor_is_synthetic": true,
+      "baseline_design": {
+        "status_is_descriptive_not_fresh_qualification": "PASS",
+        "fixed_PI_mean_IAE": 149.96167673083883,
+        "expert_mean_IAE": 59.131852750948674,
+        "ratio_of_mean_IAE_fixed_over_expert": 2.5360557762742,
+        "ratio_lower_one_sided_95": 2.116942190688789,
+        "profile_count": 60,
+        "noise_replicates_per_profile": 4,
+        "fixed_divergent_profiles": 0,
+        "expert_divergent_profiles": 0
+      },
+      "reserve_crossing": {
+        "case": "K_theta changes only; pre-existing source-profile reserve violations excluded from new-crossing numerator",
+        "profile_count": 2000,
+        "new_crossing_profiles": 1387,
+        "fraction": 0.6935,
+        "wilson_95": [
+          0.6729394287779119,
+          0.7133186739242431
+        ],
+        "conditional_fraction": 0.6935
+      }
+    }
+  ],
+  "identification_sha256": "708cfdfa8ad9a838a9973db200c972dbdaecfa7cd9a81eba954d9d069ef8c00b",
+  "qualifier_sha256": "3ed11c1ca31ffffbc36042eb19d9c808f131dbd1edaf6d8ed6c6415920169b35",
+  "stability_analyzer_sha256": "4124dfa56afa5bfd3993454b8bf7d699e3d059c3ee3b13701634844e66ab15c0"
+}

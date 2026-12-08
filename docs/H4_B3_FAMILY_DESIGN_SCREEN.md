@@ -1,6 +1,6 @@
 # B3 reduced-family design screen
 
-**Date:** 2026-12-07
+**Date:** 2026-12-08
 
 **Status:** range screens are design-only, author DRAFT; supervisor confirmation is pending. The separate one-use baseline-family qualification passed; this screen is not a learner result or real-equipment claim.
 
@@ -29,6 +29,18 @@ The candidate sampler is `source_relative`: for every identified source product/
 
 The `theta` fit is only an effective command-to-output response-delay proxy, not a separately identified sensor delay. The full ODE has no sensor-delay state; `x8` delay is pinned at the `12`-tick search boundary and has poor held-out fit, while some `T2` fits for `x1/x4` are censored at the `120`-tick search limit. The envelope is therefore a synthetic robust-test family derived from the twin, not a calibrated factory distribution. The full ODE remains Level 2 descriptive transfer only.
 
+### Synthetic zero-delay floor sensitivity (design-only)
+
+The zero-boundary `theta` floor is an explicit synthetic assumption. To show its effect, a separate paired design block (`64,900,001`, 60 baseline profiles with four noise replicates and 2,000 analytic reserve-screen profiles per floor) was evaluated at floors `0`, `0.25`, and `0.5` ticks. The displayed IAE ratio is descriptive and is **not** a fresh qualification; the qualification block `65,000,000` remains the sole registered family qualification. `rho=0.99` remains a design diagnostic only.
+
+| Synthetic zero-delay floor (ticks) | Ratio of mean `IAE_fixed_PI / IAE_expert` (design-only) | New `K+theta` reserve-crossing profiles | Wilson 95% interval |
+|---:|---:|---:|---:|
+| `0` | `2.014` | `42.80%` | `[40.65%, 44.98%]` |
+| `0.25` | `2.229` | `48.05%` | `[45.87%, 50.24%]` |
+| `0.5` | `2.536` | `69.35%` | `[67.29%, 71.33%]` |
+
+The previously reported `46.4%` at floor `0.25` came from the earlier design seed `64,900,000`; it is preserved as historical design evidence and is not pooled with this sensitivity block. The sensitivity shows that the 30–50% reserve-crossing target depends on the chosen synthetic floor: it is within range at `0` and near the upper edge at `0.25`, but is exceeded at `0.5`. This is a limitation of the synthetic family definition, not grounds to revise the one-use qualification after seeing learner results. Machine-readable values and provenance are in [`../diagnostics/h4_b3_delay_floor_sensitivity_design_20261208.json`](../diagnostics/h4_b3_delay_floor_sensitivity_design_20261208.json).
+
 The union of per-source bounds in the 2,000-profile design sample is shown below for traceability. Qualification uses the per-source formulas above, not these pooled unions.
 
 | Channel | `K` union | `T1` union (ticks) | `T2` union (ticks) | `theta` union (ticks) |
@@ -54,11 +66,11 @@ Before the one-use qualification, the candidate family, evaluator, and seed bloc
 | Validation | `65,200,000–65,299,999` | Reserved; not run. |
 | Final | `65,300,000–65,399,999` | Sealed and not accessed. |
 
-Exact seed roots were checked against existing `.py` and `.json` files before recording this manifest. Qualification root `65,000,000` is now consumed; do not rerun it. PASS authorizes only a separate decision about level-0 neural sanity; no neural sanity/training, Level 1/2, control/final evaluation, `N=300` certification, or production-weight update is authorized in this task.
+Exact seed roots were checked against existing `.py` and `.json` files before recording this manifest. Qualification root `65,000,000` is consumed and must not be rerun. At the time this qualification report was frozen, the PASS only permitted a separate decision about learner sanity. The later author-DRAFT [`PREREGISTRATION_B3_AMENDMENT_3_SANITY.md`](PREREGISTRATION_B3_AMENDMENT_3_SANITY.md) authorized only the ordered level-0 sanity sequence; its overfit gate is now a defined **FAIL**, so family/DAgger, Level 1/2, main training, control/final, `N=300`, full-ODE transfer, and production-weight updates remain blocked/not run. See [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md) for the frozen thresholds, hashes, seeds, and outcome.
 
 ## Baseline qualification outcome
 
-The one-use source-relative baseline qualification **PASSED**: mean `IAE_fixed_PI=135.7394`, mean `IAE_expert=56.4708`, ratio of means `2.4037`, one-sided profile-clustered lower 95% bound `1.8889`, and zero divergence for both controllers. This qualifies the synthetic baseline family only; no learner was loaded and no network gate was evaluated. Full results are in [`H4_B3_FAMILY_QUALIFICATION_RESULT.md`](H4_B3_FAMILY_QUALIFICATION_RESULT.md) and [`../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json`](../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json).
+The one-use source-relative baseline qualification **PASSED**: mean `IAE_fixed_PI=135.7394`, mean `IAE_expert=56.4708`, ratio of means `2.4037`, one-sided profile-clustered lower 95% bound `1.8889`, and zero divergence for both controllers. This qualifies the synthetic baseline family only; at qualification time no learner was loaded and no network gate was evaluated. The subsequent Amendment-3 overfit is a separate learner result and is a defined **FAIL**; it does not change this baseline qualification. Full qualification details are in [`H4_B3_FAMILY_QUALIFICATION_RESULT.md`](H4_B3_FAMILY_QUALIFICATION_RESULT.md) and [`../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json`](../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json); learner outcomes are in [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md).
 
 ## Provenance
 

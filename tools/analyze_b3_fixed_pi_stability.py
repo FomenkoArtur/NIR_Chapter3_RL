@@ -16,6 +16,7 @@ from tools.qualify_b3_reduced_family import (
     DESIGN_K_EXPANSION_FACTOR,
     DESIGN_TAU_EXPANSION_FACTOR,
     DESIGN_THETA_EXPANSION_FACTOR,
+    DELAY_GRID_TICKS,
     sample_identified_profiles,
 )
 
@@ -151,7 +152,8 @@ def _screen_new_crossings(radii, baseline_radii, threshold=RESERVE_RADIUS):
 def analyze(report, profiles=2000, seed=64_900_000, reserve_radius=RESERVE_RADIUS,
             k_expansion=DESIGN_K_EXPANSION_FACTOR,
             tau_expansion=DESIGN_TAU_EXPANSION_FACTOR,
-            theta_expansion=DESIGN_THETA_EXPANSION_FACTOR):
+            theta_expansion=DESIGN_THETA_EXPANSION_FACTOR,
+            theta_zero_floor_ticks=DELAY_GRID_TICKS):
     if int(profiles) != profiles or profiles < 100:
         raise ValueError("analytic design screen requires at least 100 sampled profiles")
     if not 0.0 < reserve_radius < 1.0:
@@ -160,7 +162,8 @@ def analyze(report, profiles=2000, seed=64_900_000, reserve_radius=RESERVE_RADIU
     params, provenance, bounds = sample_identified_profiles(
         report, count=int(profiles), seed=seed, level=0, expansion_factor=None,
         k_expansion_factor=k_expansion, tau_expansion_factor=tau_expansion,
-        theta_expansion_factor=theta_expansion, range_mode="source_relative")
+        theta_expansion_factor=theta_expansion, range_mode="source_relative",
+        theta_zero_floor_ticks=theta_zero_floor_ticks)
     base = R.product_params(BASE_PRODUCT, B=1, level=0, identification=report, regime_tick=70)
     fixed_kp, fixed_ki = reduced_simc_incremental_gains(base)
     fixed_kp, fixed_ki = fixed_kp[0], fixed_ki[0]
@@ -206,7 +209,7 @@ def analyze(report, profiles=2000, seed=64_900_000, reserve_radius=RESERVE_RADIU
         "profiles": int(profiles),
         "family_expansion_factors": {"K": float(k_expansion), "T1_T2": float(tau_expansion),
                                      "theta": float(theta_expansion),
-                                     "theta_zero_boundary_floor_ticks": 0.25,
+                                     "theta_zero_boundary_floor_ticks": float(theta_zero_floor_ticks),
                                      "theta_zero_boundary_floor_is_synthetic": True},
         "family_range_mode": "source_relative",
         "fixed_pi_reference": {"product": BASE_PRODUCT, "regime_tick": 70,
@@ -243,12 +246,14 @@ def main(argv=None):
     parser.add_argument("--k-expansion", type=float, default=DESIGN_K_EXPANSION_FACTOR)
     parser.add_argument("--tau-expansion", type=float, default=DESIGN_TAU_EXPANSION_FACTOR)
     parser.add_argument("--theta-expansion", type=float, default=DESIGN_THETA_EXPANSION_FACTOR)
+    parser.add_argument("--theta-zero-floor-ticks", type=float, default=DELAY_GRID_TICKS)
     args = parser.parse_args(argv)
 
     identification_path = Path(args.identification)
     report = json.loads(identification_path.read_text(encoding="utf-8"))
     result = analyze(report, args.profiles, args.seed, args.reserve_radius,
-                     args.k_expansion, args.tau_expansion, args.theta_expansion)
+                     args.k_expansion, args.tau_expansion, args.theta_expansion,
+                     args.theta_zero_floor_ticks)
     result["identification_sha256"] = _sha256(identification_path)
     result["analyzer_sha256"] = _sha256(Path(__file__))
     output = Path(args.output)

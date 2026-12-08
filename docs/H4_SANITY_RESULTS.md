@@ -10,7 +10,49 @@
 
 B3 preserves the full ODE as Level 2 and uses a reduced model derived from its synthetic step responses. The incremental PI expert has no hidden integral accumulator; the environment applies the same magnitude and slew limits to both expert and policy requests. Deterministic parity tests cover both command requests and applied outputs under saturation.
 
-The initial B3 range at seed `64,700,000` failed the registered ratio lower-bound criterion (`1.4922`); its single registered 2× expansion at seed `64,800,000` passed (`1.6353`, no expert divergence). A later seed block `64,900,000` was an exploratory requalification diagnostic: fixed/expert mean IAE `92.5107/58.2694`, point ratio `1.5876`, one-sided lower 95% bound `1.4136`, expert divergence `0/60`. These results remain separate; `64,900,000` is design-only. After the source-relative family and Amendment 2 were frozen and tag `prereg-B3` was pushed, the one-use baseline qualification on fresh seed `65,000,000` **PASSED**: fixed/expert mean IAE `135.7394/56.4708`, ratio `2.4037`, one-sided lower 95% bound `1.8889`, divergence `0/60` for both. The machine-readable result is [`../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json`](../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json); details are in [`H4_B3_FAMILY_QUALIFICATION_RESULT.md`](H4_B3_FAMILY_QUALIFICATION_RESULT.md). This qualifies only the synthetic baseline family, not a CNN. No B3 overfit/family/DAgger learning sanity has run; learner closure gates remain **UNDEFINED**. No main budget, Level-2 transfer, control/final, or `N=300` was run. Supervisor confirmation is pending.
+The initial B3 range at seed `64,700,000` failed the registered ratio lower-bound criterion (`1.4922`); its single registered 2× expansion at seed `64,800,000` passed (`1.6353`, no expert divergence). A later seed block `64,900,000` was an exploratory requalification diagnostic: fixed/expert mean IAE `92.5107/58.2694`, point ratio `1.5876`, one-sided lower 95% bound `1.4136`, expert divergence `0/60`. These results remain separate; `64,900,000` is design-only. After the source-relative family and Amendment 2 were frozen and tag `prereg-B3` was pushed, the one-use baseline qualification on fresh seed `65,000,000` **PASSED**: fixed/expert mean IAE `135.7394/56.4708`, ratio `2.4037`, one-sided lower 95% bound `1.8889`, divergence `0/60` for both. The machine-readable result is [`../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json`](../diagnostics/h4_b3_reduced_family_qualification_B3_20261207_run1.json); details are in [`H4_B3_FAMILY_QUALIFICATION_RESULT.md`](H4_B3_FAMILY_QUALIFICATION_RESULT.md). This qualifies only the synthetic baseline family. The subsequent level-0 learner sanity stopped at a defined privileged-overfit **FAIL**; family and DAgger were **NOT RUN** under the frozen stop rule. No main budget, Level-2 transfer, control/final, or `N=300` was run. Supervisor confirmation is pending.
+
+### B3 level-0 sanity — amendment and result
+
+- Protocol amendment: [`PREREGISTRATION_B3_AMENDMENT_3_SANITY.md`](PREREGISTRATION_B3_AMENDMENT_3_SANITY.md), authored `2026-12-08`, supervisor confirmation pending; SHA-256 `9AF562B4EA042BD35BE814B55DE500081EC034A594F7646DA8F0641EF1E4A56F`. It froze the unchanged thresholds (`0.90/0.70/0.90`), one-run budgets (`160/100/10` epochs/rounds), exact stop rule, source hashes and disjoint seed streams before parity and learner fitting. The family protocol tag `prereg-B3` resolves to `6880c56c4fd0c4874f4beac01e323cd3f052a2a4`; the pre-run source base was `7da85f1b9fbd02b6e84b3e6d946006699fe68193`. Qualification input SHA-256 remains `B3BB3226DE73BFBC4875153037760222A47DD37449FF0CD06A039BFA799EA76C`.
+- **Publication timing:** Amendment 3 and the first learner run are being published after the run. The amendment SHA-256 above was recorded locally before parity/learner execution, but its first public Git publication is post-run; it is not represented as a publicly timestamped pre-run registration.
+- Delay-floor sensitivity is documented separately in [`H4_B3_FAMILY_DESIGN_SCREEN.md`](H4_B3_FAMILY_DESIGN_SCREEN.md): at synthetic floors `0/0.25/0.5` ticks, design-only IAE ratios were `2.014/2.229/2.536` and new reserve-crossing fractions were `42.80%/48.05%/69.35%`. Thus the chosen `0.25` floor is consequential to the 30–50% design target; it remains explicitly synthetic. `rho=0.99` is diagnostic only, never an acceptance gate.
+- Exact expert-parity and setpoint-excitation regressions: **PASS before learner fitting**, as recorded before the run. The deterministic PI interface matched requests and IAE within `1e-6`, applied commands within `1e-12` with amplitude/slew limits active. Recheck after the run: **3 passed in 1.56 s** for exact parity and excitation regressions.
+- The single-profile privileged overfit used one `S1` training profile with setpoint excitation, 160 epochs, training profile/disturbance/sensor seeds `66,000,000 / 66,000,101 / 66,000,201`, and model seed `66,000,010`. Evaluation reused only that profile/disturbance by design and used 20 disjoint sensor seeds `66,710,000–66,710,019`; all root seeds are outside the qualification/train/validation/final blocks. The thresholded closure is defined but **FAIL**:
+
+| Metric | Level-0 privileged overfit |
+|---|---:|
+| `IAE_zero` | `287.0370` |
+| `IAE_fixed_PI` | `197.2524` |
+| `IAE_expert` | `149.6297` |
+| `IAE_policy` | `1174.1192` |
+| Closure numerator `IAE_zero − IAE_policy` | `−887.0822` |
+| Closure denominator `IAE_zero − IAE_expert` | `+137.4073` |
+| Closure / gate (`≥0.90`) | `−6.4559` / **FAIL** |
+| Policy divergence | `0/20` |
+
+The policy's IAE was worse than both zero action and the expert, despite no divergence. The result is a defined failure of this one preregistered overfit run, not a failure of family transfer or DAgger, which were not reached. No retry is authorized by Amendment 3.
+
+#### Parameter identifiability — privileged-policy validation only
+
+The history-based signature estimates were evaluated on 8 validation profiles (`S1`–`S5`, with the registered repeats), 1,112 correlated transitions, using separate profile/disturbance/sensor seeds `66,800,000 / 66,801,000 / 66,802,000`. They are descriptive and have no independent-transition confidence intervals.
+
+| Target | Pooled R² | Pooled RMSE | Channel-wise R² (`x1`…`x8`) |
+|---|---:|---:|---|
+| `K` | `0.012` | `9.761` | `−0.657, −1.497, −0.920, −2.243, −0.075, −3.066, −0.448, −0.041` |
+| `T1` | `0.365` | `3.622` | `undefined, −2.562, −1.045, undefined, −0.320, −1.592, −0.885, −0.923` |
+| `T2` | `0.971` | `8.515` | `undefined, −1.476, −1.024, undefined, −0.593, −0.732, −1.755, −0.813` |
+| `theta` | `0.242` | `2.385` | `−370.210, −5.407, −112.076, −47.438, −1.192, −3055.120, −68.783, −0.175` |
+
+For `T1/T2`, channel-wise R² is undefined on `x1/x4` because validation targets have no variation there (the `T2` target is at the identification boundary); pooled R² therefore must not be interpreted as successful per-channel recovery. The finite-sample result suggests weak history-based recovery in this diagnostic, especially for `theta`, but does not prove structural non-identifiability.
+
+| Subsequent gate / model role | Status |
+|---|---|
+| Privileged family (`8` validation profiles, threshold `≥0.70`) | **NOT RUN** — stopped after defined overfit FAIL |
+| Adapted/DAgger policy (`10` rounds, retention `≥0.90`) | **NOT RUN** — no adapted policy exists; adapted-policy parameter recovery is unavailable |
+| Level 1/2, main training, full-ODE transfer, control/final, `N=300` | **NOT RUN / BLOCKED** |
+
+Machine-readable run and full provenance: [`../diagnostics/h4_b3_learning_sanity_20261208_level_0.json`](../diagnostics/h4_b3_learning_sanity_20261208_level_0.json), SHA-256 `848754C36BFDEABF65B5D728E5617FFC38C46B1729D82F5BCAD152C29F1E8004`. Production weights were not changed; `controller_rl.pt` SHA-256 remains `DC5992A20417295576046E8B46DAEB4A3261279C508B8403A2BA00628560DFC2`.
 
 ## V1 baseline and sanity results (historical before B2 rerun)
 

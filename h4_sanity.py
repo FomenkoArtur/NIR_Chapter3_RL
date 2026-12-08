@@ -22,6 +22,12 @@ OVERFIT_EPOCHS = 160
 FAMILY_EPOCHS = 100
 DAGGER_ROUNDS = 10
 _WINDOW = 32
+
+
+def _sanity_setpoint_excitation(level):
+    return level in (0, 1)
+
+
 _FOPDT_SIGNATURE_BLOCKS = (
     "gain_K", "time_constant_tau", "dead_time_theta",
     "actuator_lag", "coupling_row_sum", "sensor_signature",
@@ -214,7 +220,7 @@ def _gap_closure_from_reference(reference_rows, expert_rows, policy_rows, refere
 
 
 def _overfit_pipeline_failed(overfit):
-    return overfit.get("status") == "FAIL"
+    return overfit.get("status") != "PASS"
 
 
 def _paired_profile_gap(reference_rows, expert_rows, seed, resamples=2000):
@@ -257,7 +263,7 @@ def _train_privileged(model, batch, epochs, seed, device):
 def run_level_sanity(level, registry, seed=None, device="cpu", qualification=None,
                      environment_factory=None, expert_builder=None,
                      environment_kwargs=None, model_factory=None,
-                     scenario_names=None):
+                     scenario_names=None, identifiability_reporter=None):
     """Run overfit, family, and DAgger checks in order; stop on the first failed gate."""
     if level not in (0, 1, 2):
         raise ValueError("level must be 0, 1, or 2")
@@ -294,14 +300,43 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
                                  for name in scenario_names):
         raise ValueError("scenario_names must contain supported sanity scenarios")
     one_scenario = [scenario_names[0]]
+    family_count = SANITY_PROFILES
+    family_scenarios = [scenario_names[index % len(scenario_names)]
+                        for index in range(family_count)]
     one_train = {"profile_seed": one_profile_seed,
                  "disturbance_seed": seed + 101 + level * 100_000,
                  "sensor_seed": seed + 201 + level * 100_000}
+
+    def collect_parameter_identifiability(model, phase, role):
+        if identifiability_reporter is None:
+            return None
+        diagnostic_seed = seed + 800_000 + level * 100_000
+        diagnostic_streams = {
+            "profile_seed": diagnostic_seed,
+            "disturbance_seed": diagnostic_seed + 1_000,
+            "sensor_seed": diagnostic_seed + 2_000,
+        }
+        diagnostic_batch, telemetry = collector.collect(
+            model, level, family_count, diagnostic_seed,
+            adr_progress=SANITY_ADR_PROGRESS, phase=phase, device=device,
+            split="validation", horizon=horizon, behavior="policy",
+            seed_streams=diagnostic_streams, scenario_names=family_scenarios,
+            setpoint_excitation=_sanity_setpoint_excitation(level),
+            environment_kwargs=environment_kwargs)
+        metrics = identifiability_reporter(
+            model, diagnostic_batch, level, device=device,
+            identification=(environment_kwargs or {}).get("identification"))
+        metrics.update({"status": "REPORTED", "policy_role": role,
+                        "split": "validation", "seed_streams": diagnostic_streams,
+                        "collector": telemetry})
+        return metrics
+
     overfit_model = create_model()
     overfit_batch, overfit_telemetry = collector.collect(
         overfit_model, level, 1, seed + level, adr_progress=SANITY_ADR_PROGRESS,
         phase="privileged", device=device, split="train", horizon=horizon,
         behavior="expert", seed_streams=one_train, scenario_names=one_scenario,
+        setpoint_excitation=_sanity_setpoint_excitation(level),
         environment_kwargs=environment_kwargs)
     _, overfit_loss = _train_privileged(overfit_model, overfit_batch, OVERFIT_EPOCHS,
                                         seed + 10 + level, device)
@@ -314,7 +349,8 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
         paired_one = dict(profile_seed=one_profile_seed,
                           disturbance_seed=one_train["disturbance_seed"],
                           sensor_seed=sensor_seed)
-        common = dict(horizon=horizon, split="train", setpoint_excitation=level in (0, 1))
+        common = dict(horizon=horizon, split="train",
+                      setpoint_excitation=_sanity_setpoint_excitation(level))
         zero_rows = evaluate_controller(level, registry, seed + 1, 1, one_scenario, **paired_one,
                              controller="zero", **common)
         overfit_zero.extend(zero_rows)
@@ -355,6 +391,10 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
     overfit["divergences"] = sum(row["diverged"] for row in overfit_policy)
     overfit["training_loss"] = overfit_loss
     overfit["collector"] = overfit_telemetry
+    overfit_identifiability = collect_parameter_identifiability(
+        overfit_model, "privileged", "single_profile_privileged_policy")
+    if overfit_identifiability is not None:
+        overfit["parameter_identifiability"] = overfit_identifiability
     overfit["status"] = ("UNDEFINED" if not overfit["defined"] else
                           "PASS" if overfit["value"] >= 0.90 and overfit["divergences"] == 0
                           else "FAIL")
@@ -367,17 +407,21 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
                              "dagger_retained_vs_privileged": 0.90,
                              "family_profiles": [5, 10],
                              "no_divergence": True},
-              "overfit_one_profile": overfit}
+              "overfit_one_profile": overfit,
+              "parameter_identifiability": {
+                  "privileged_overfit": overfit_identifiability or {"status": "NOT_RUN"},
+                  "privileged_family": {"status": "NOT_RUN"},
+                  "adapted_dagger": {"status": "NOT_RUN"},
+              }}
     if _overfit_pipeline_failed(overfit):
-        result.update(status="STOP_OVERFIT_FAIL",
-                      family={"status": "NOT_RUN"}, dagger={"status": "NOT_RUN"})
+        result.update(status="STOP_OVERFIT_" + overfit["status"],
+                      family_5_to_10_profiles={"status": "NOT_RUN"},
+                      dagger_vs_privileged={"status": "NOT_RUN"})
         return result
 
-    family_count = SANITY_PROFILES
     family_profiles_seed = seed + 300_000 + level * 100_000
     family_disturbance_seed = seed + 301_000 + level * 100_000
     family_sensor_seed = seed + 302_000 + level * 100_000
-    family_scenarios = [scenario_names[index % len(scenario_names)] for index in range(family_count)]
     family_streams = {"profile_seed": family_profiles_seed,
                       "disturbance_seed": family_disturbance_seed,
                       "sensor_seed": family_sensor_seed}
@@ -387,6 +431,7 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
         adr_progress=SANITY_ADR_PROGRESS, phase="privileged", device=device,
         split="train", horizon=horizon, behavior="expert",
         seed_streams=family_streams, scenario_names=family_scenarios,
+        setpoint_excitation=_sanity_setpoint_excitation(level),
         environment_kwargs=environment_kwargs)
     _, family_loss = _train_privileged(family_model, family_batch, FAMILY_EPOCHS,
                                        seed + 20 + level, device)
@@ -402,7 +447,8 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
                 family_scenarios, **family_eval,
                 sensor_seed=seed + 402_000 + level * 100_000 + replicate,
                 horizon=horizon, controller=controller, model=model, phase=phase,
-                device=device, split="validation", setpoint_excitation=level in (0, 1)))
+                device=device, split="validation",
+                setpoint_excitation=_sanity_setpoint_excitation(level)))
         return rows
 
     family_zero = evaluate_family("zero", 30)
@@ -465,7 +511,17 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
     family_closure["status"] = ("UNDEFINED" if not family_closure["defined"] else
                                  "PASS" if family_closure["value"] >= 0.70 and family_divergences == 0
                                  else "FAIL")
+    family_identifiability = collect_parameter_identifiability(
+        family_model, "privileged", "family_privileged_policy")
+    if family_identifiability is not None:
+        family_closure["parameter_identifiability"] = family_identifiability
     result["family_5_to_10_profiles"] = family_closure
+    if family_identifiability is not None:
+        result["parameter_identifiability"]["privileged_family"] = family_identifiability
+    if family_closure["status"] != "PASS":
+        result.update(status="STOP_FAMILY_" + family_closure["status"],
+                      dagger_vs_privileged={"status": "NOT_RUN"})
+        return result
     if level == 2:
         mpc_rows = evaluate(level, registry, seed + 30, family_count, family_scenarios,
                             **family_eval, horizon=horizon, controller="mpc",
@@ -492,7 +548,9 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
             seed_streams={"profile_seed": family_profiles_seed,
                           "disturbance_seed": round_seed + 1_000,
                           "sensor_seed": round_seed + 2_000},
-            scenario_names=family_scenarios, environment_kwargs=environment_kwargs)
+            scenario_names=family_scenarios,
+            setpoint_excitation=_sanity_setpoint_excitation(level),
+            environment_kwargs=environment_kwargs)
         metrics = dagger_trainer.adaptation_update(dagger_batch)
         dagger_rounds.append({"round": round_index + 1, "training": metrics,
                               "rollout": telemetry})
@@ -517,6 +575,11 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
     dagger["status"] = ("UNDEFINED" if retained is None else
                         "PASS" if retained >= 0.90 and dagger_divergences == 0
                         else "FAIL")
+    dagger_identifiability = collect_parameter_identifiability(
+        dagger_model, "adaptation", "adapted_dagger_policy")
+    if dagger_identifiability is not None:
+        dagger["parameter_identifiability"] = dagger_identifiability
+        result["parameter_identifiability"]["adapted_dagger"] = dagger_identifiability
     if dagger["status"] != "PASS":
         diagnostic_seed = seed + 600_000 + level * 100_000
         diagnostic_batch, diagnostic_telemetry = collector.collect(
@@ -526,10 +589,14 @@ def run_level_sanity(level, registry, seed=None, device="cpu", qualification=Non
             seed_streams={"profile_seed": family_eval_profile_seed,
                           "disturbance_seed": diagnostic_seed + 1_000,
                           "sensor_seed": diagnostic_seed + 2_000},
-            scenario_names=family_scenarios, setpoint_excitation=level in (0, 1),
+            scenario_names=family_scenarios,
+            setpoint_excitation=_sanity_setpoint_excitation(level),
             environment_kwargs=environment_kwargs)
-        dagger["identifiability"] = latent_recovery_metrics(
-            dagger_model, diagnostic_batch, level, device=device)
+        dagger["identifiability"] = (identifiability_reporter(
+            dagger_model, diagnostic_batch, level, device=device,
+            identification=(environment_kwargs or {}).get("identification"))
+            if identifiability_reporter else latent_recovery_metrics(
+                dagger_model, diagnostic_batch, level, device=device))
         dagger["identifiability"]["collector"] = diagnostic_telemetry
     result["dagger_vs_privileged"] = dagger
     if overfit["status"] != "PASS":

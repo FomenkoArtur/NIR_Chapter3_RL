@@ -9,9 +9,10 @@ import numpy as np
 import plant_reduced as R
 from h4_b3_experts import BASE_PRODUCT
 from tools.qualify_b3_reduced_family import (
-    DESIGN_K_EXPANSION_FACTOR,
-    DESIGN_TAU_EXPANSION_FACTOR,
-    DESIGN_THETA_EXPANSION_FACTOR,
+    DELAY_GRID_TICKS,
+    FROZEN_FAMILY_K_EXPANSION_FACTOR,
+    FROZEN_FAMILY_TAU_EXPANSION_FACTOR,
+    FROZEN_FAMILY_THETA_EXPANSION_FACTOR,
     sample_identified_profiles,
 )
 
@@ -74,9 +75,10 @@ class B3ReducedRolloutEnvironment:
                  sensor_seed=None, scenario_names=None, setpoint_excitation=False,
                  identification=None, identification_path=None, expansion_factor=2.0,
                  range_mode="legacy_pooled",
-                 k_expansion_factor=DESIGN_K_EXPANSION_FACTOR,
-                 tau_expansion_factor=DESIGN_TAU_EXPANSION_FACTOR,
-                 theta_expansion_factor=DESIGN_THETA_EXPANSION_FACTOR):
+                 k_expansion_factor=FROZEN_FAMILY_K_EXPANSION_FACTOR,
+                 tau_expansion_factor=FROZEN_FAMILY_TAU_EXPANSION_FACTOR,
+                 theta_expansion_factor=FROZEN_FAMILY_THETA_EXPANSION_FACTOR,
+                 theta_zero_floor_ticks=DELAY_GRID_TICKS):
         if level not in (0, 1):
             raise ValueError("B3 reduced rollout supports levels 0 and 1; full ODE is Level 2")
         if int(batch_size) != batch_size or batch_size < 1:
@@ -108,13 +110,15 @@ class B3ReducedRolloutEnvironment:
             self.expansion_factors = {"K": effective_expansion, "T1_T2": effective_expansion,
                                       "theta": effective_expansion}
             sample_options = {"expansion_factor": effective_expansion,
-                              "range_mode": range_mode}
+                              "range_mode": range_mode,
+                              "theta_zero_floor_ticks": theta_zero_floor_ticks}
         elif range_mode == "source_relative":
             effective_factors = {
                 "k_expansion_factor": 1.0 + float(adr_progress) * (float(k_expansion_factor) - 1.0),
                 "tau_expansion_factor": 1.0 + float(adr_progress) * (float(tau_expansion_factor) - 1.0),
                 "theta_expansion_factor": 1.0 + float(adr_progress) * (float(theta_expansion_factor) - 1.0),
                 "range_mode": range_mode,
+                "theta_zero_floor_ticks": theta_zero_floor_ticks,
             }
             self.expansion_factor = 1.0 + float(adr_progress) * (float(expansion_factor) - 1.0)
             self.expansion_factors = {
