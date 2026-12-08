@@ -2,7 +2,7 @@
 
 **НИР: масштабирование регулятора при смене цифровой номенклатуры**
 
-**Состояние на 07.12.2026 — авторский отчёт; согласование руководителя ожидается.**
+**Состояние на 08.12.2026 — авторский отчёт; согласование руководителя ожидается.**
 
 ## Цель
 
@@ -15,13 +15,14 @@
 - Validation RLS-PID закрыл `0.395–0.449` IAE-разрыва по S1–S3, выше предложенного `q_min=0.30`; на жёстких development-профилях closure лишь `0.024–0.096`. CNN A3 на validation дала семейные closure `−0.9348 / +0.0209 / −1.4524`; H2 валидно не пройден.
 - Для H3 проверены реальные profile-specific retuned gains и convex blends на 12 development-профилях, S1–S4 и шести парных seeds. Ни один tested-вариант не прошёл IAE/FA/divergence в совокупности: divergence `0`, но точные H3 targets провалили FA в `5/48` ячеек; rate-limited schedule — IAE в `1/48`, FA в `10/48`. Все 50 исходных углов также провалили FA, поэтому результат не объясняется только экстремальностью corners.
 - **H4 B2 sanity:** baseline-only family qualification level 0 прошла на fresh seeds (`fixed/expert IAE=48.148/20.413`, ratio lower 95% bound `2.141`, divergence `0/120`). Privileged single-profile overfit на 20 новых sensor seeds дал closure `−1.373` (`numerator=−29.437`, `denominator=21.446`), defined `FAIL`; family/DAgger не запускались по stop rule. Level 1/2, main training, control/final и `N=300` закрыты.
-- **Отдельная B3 reduced-family baseline qualification:** прошла после публикации author-DRAFT тега `prereg-B3`; на 60 профилях фиксированный PI/expert IAE `135.739/56.471`, отношение `2.404`, lower one-sided 95% bound `1.889`, divergence `0/60`. Это подтверждает лишь выбранное синтетическое семейство; CNN не оценивалась, learner sanity/training не запускались.
+- **Отдельная B3 reduced-family qualification:** baseline-only qualification прошла после публикации тега `prereg-B3` (`IAE_fixed/expert=135.739/56.471`, ratio `2.404`, lower one-sided 95% bound `1.889`, divergence `0/60`), но это подтверждает только выбранное синтетическое семейство.
+- **B3 learner sanity:** attempt 1 — defined FAIL (`closure=−6.4559`; детерминированная BC-only оценка, PPO не запускался). До единственного retry опубликована авторская DRAFT A4 (`prereg-B3-A4-overfit`, supervisor approval pending): applied-action imitation, PPO disabled, fresh seed blocks. Attempt 2 также defined FAIL (`closure=−0.6586`; `IAE_zero/expert/policy=287.037/149.670/377.510`, divergence `0/20`); лучший validation checkpoint — update `470`. Обученный learner не воспроизвёл эксперта, несмотря на правильную проводку.
 
 ## Статусы и ограничения
 
-- **A1:** валидный отрицательный H2. **A2:** технические ошибки, H2 не оценён. **A3:** валидный отрицательный H2. **H3:** обучение не запускалось; NO-GO для проверенных development target-вариантов, не доказательство невозможности любого planner.
+- **A1:** валидный отрицательный H2. **A2:** технические ошибки, H2 не оценён. **A3:** валидный отрицательный H2. **H3:** обучение не запускалось; NO-GO для проверенных development target-вариантов. **B3:** две определённые overfit FAIL, лимит попыток исчерпан; family/DAgger не запускались.
 - `controller_rl.pt` не менялся; candidate для independent confirmation отсутствует; control/final не вскрывались.
 - Модель и профили синтетические, не откалиброваны по производственным данным. CUDA GPU не проверялась. Готовность к реальному оборудованию не заявляется. SPC/EWMA остаётся draft/shadow, raw gate не менялся.
-- Подробности и таблицы: [`FINAL_REPORT.md`](FINAL_REPORT.md), [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md), [`PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md`](PREREGISTRATION_B1_SANITY_AMENDMENT_20261207B.md), [`STAGE4_A4_REAL_GAIN_TARGET_SAFETY.md`](STAGE4_A4_REAL_GAIN_TARGET_SAFETY.md), [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md), roadmap [`REAL_EQUIPMENT_ROADMAP.md`](REAL_EQUIPMENT_ROADMAP.md).
+- Подробности и таблицы: [`FINAL_REPORT.md`](FINAL_REPORT.md), [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md), [`H4_B3_OVERFIT_DIAGNOSIS.md`](H4_B3_OVERFIT_DIAGNOSIS.md), [`PREREGISTRATION_B3_AMENDMENT_4_OVERFIT.md`](PREREGISTRATION_B3_AMENDMENT_4_OVERFIT.md), [`REQUIREMENTS_TRACEABILITY.md`](REQUIREMENTS_TRACEABILITY.md), roadmap [`REAL_EQUIPMENT_ROADMAP.md`](REAL_EQUIPMENT_ROADMAP.md).
 
-**Вывод для обсуждения:** в наблюдаемом validation-домене часть gap уже закрывает RLS-PID, а в жёстких синтетических условиях и RLS, и CNN требуют другого класса компенсации (например, задержки/межканальных связей). Результат — честно ограниченное исследование на цифровом двойнике, а не рекомендация к промышленному внедрению.
+**Вывод для обсуждения:** в наблюдаемом validation-домене часть gap уже закрывает RLS-PID; B3 baseline family действительно создаёт задачу перенастройки, но обе обученные level-0 попытки CNN не воспроизвели даже одного эксперта. Результат — честно ограниченное отрицательное исследование на цифровом двойнике, а не рекомендация к промышленному внедрению; третья попытка по текущему протоколу не допускается.

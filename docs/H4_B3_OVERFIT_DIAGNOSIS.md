@@ -1,4 +1,4 @@
-# B3 level-0 overfit attempt-1 diagnosis
+# B3 level-0 overfit attempts: attempt-1 diagnosis and A4 result
 
 ## Scope and status
 
@@ -45,7 +45,22 @@ The diagnostic stochastic policy had `log_std=−1` and `std=0.3679` per output;
 
 The wiring/parity check passed, and PPO is ruled out as the cause of the attempt-1 result. The evidence instead points to a supervised-fit/procedure problem: CNN imitation remains materially below a simple linear estimator on held-out noise trajectories, training has no demonstrated plateau, and the deterministic policy performs poorly in closed loop. The original attempt-1 `FAIL` remains unchanged; no family or DAgger inference is made.
 
-Attempt 2 requires a separately hash-bound A4 amendment **published before the run**. A4 may improve the supervised-only fit, define feasible post-slew labels, use fresh train/validation/evaluation noise seeds on the same single level-0 profile, and select a checkpoint using only its predeclared validation set. It must keep the original family and `0.90` overfit threshold, score deterministically, and run no PPO; no attempt-2 training is authorized by this diagnostic itself. Attempt 1 plus the one permitted retry are the complete two-attempt budget; a second defined FAIL closes this learner line.
+## A4 attempt-2 result
+
+The author-DRAFT [`PREREGISTRATION_B3_AMENDMENT_4_OVERFIT.md`](PREREGISTRATION_B3_AMENDMENT_4_OVERFIT.md) (SHA-256 `8C3667407875D40FDEB4C2233DD3FBB3B1D7DE10DDFF4342CA28990CFA584F5E`) was published before retry attempt 2 under `prereg-B3-A4-overfit` at commit `dbf0fae06432db3cff081f5a8f6da2015210b42a`. It kept the one-profile task and `0.90` gate, disabled PPO, trained against the environment-applied incremental command, and used separate train, validation, and evaluation sensor seeds.
+
+| Metric | A4 attempt 2 |
+|---|---:|
+| `IAE_zero` | `287.0370` |
+| `IAE_expert` | `149.6702` |
+| `IAE_policy` | `377.5099` |
+| Closure numerator | `−90.4729` |
+| Closure denominator | `+137.3668` |
+| Closure / gate (`≥0.90`) | `−0.6586` / **FAIL** |
+| Divergence | `0/20` |
+| Best validation applied-action MSE | `0.005620` at update `470` |
+
+Training stopped after update `570` and ten stale validation checks. Attempt 2 is the sole retry; together with attempt 1 it completes the two-attempt budget. The policy's IAE was worse than zero action and the expert, despite no divergence. **Stop this B3 learner line; no third attempt.** Family/DAgger, Level 1/2, main training, full-ODE transfer, control/final, and `N=300` remain not run/blocked. The attempt-2 record is [`../diagnostics/h4_b3_overfit_attempt2_20261208.json`](../diagnostics/h4_b3_overfit_attempt2_20261208.json), SHA-256 `87624CFD01AEFFDC1BEE073189AC49F7FC3B4285BD31F25D87C6226762E1A580`. The resulting `.pt` checkpoint remains local and is not included in Git.
 
 ## Provenance
 

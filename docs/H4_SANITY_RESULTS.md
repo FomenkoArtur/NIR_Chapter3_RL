@@ -31,11 +31,28 @@ The initial B3 range at seed `64,700,000` failed the registered ratio lower-boun
 | Closure / gate (`≥0.90`) | `−6.4559` / **FAIL** |
 | Policy divergence | `0/20` |
 
-The policy's IAE was worse than both zero action and the expert, despite no divergence. The result is a defined failure of this one preregistered overfit run, not a failure of family transfer or DAgger, which were not reached. No retry is authorized by Amendment 3.
+The policy's IAE was worse than both zero action and the expert, despite no divergence. The result is a defined failure of this preregistered overfit run, not a failure of family transfer or DAgger, which were not reached. Amendment 3 itself authorized no retry; the later A4 author-DRAFT explicitly authorized one bounded retry, reported below.
 
 ### Attempt-1 procedure diagnosis (non-confirmatory)
 
-The separate [`H4_B3_OVERFIT_DIAGNOSIS.md`](H4_B3_OVERFIT_DIAGNOSIS.md) and [`diagnostic JSON`](../diagnostics/h4_b3_overfit_diagnostic_20261208_replay.json) compare ridge and BC-only CNN fit on the same one-profile expert data. Ridge reached held-out noise-trajectory `R²=0.97998`, while the 160-update CNN reached `R²=0.74848`; its deterministic IAE was `1249.87` versus expert `149.63`, and one stochastic sample per evaluation seed yielded `1799.61`. The replay confirms attempt 1 had no PPO phase and used deterministic scoring. It reuses attempt-1 sensor seeds, is diagnostic only, and does not change the recorded `closure=−6.4559` FAIL or authorize family/DAgger, another level, or a retry. The A4 amendment must be published before the single permitted attempt-2 retry.
+The separate [`H4_B3_OVERFIT_DIAGNOSIS.md`](H4_B3_OVERFIT_DIAGNOSIS.md) and [`diagnostic JSON`](../diagnostics/h4_b3_overfit_diagnostic_20261208_replay.json) compare ridge and BC-only CNN fit on the same one-profile expert data. Ridge reached held-out noise-trajectory `R²=0.97998`, while the 160-update CNN reached `R²=0.74848`; its deterministic IAE was `1249.87` versus expert `149.63`, and one stochastic sample per evaluation seed yielded `1799.61`. The replay confirms attempt 1 had no PPO phase and used deterministic scoring. It reuses attempt-1 sensor seeds, is diagnostic only, and does not change the recorded `closure=−6.4559` FAIL or the unchanged family/gates.
+
+### A4: single attempt-2 retry — defined FAIL
+
+The author-DRAFT [`PREREGISTRATION_B3_AMENDMENT_4_OVERFIT.md`](PREREGISTRATION_B3_AMENDMENT_4_OVERFIT.md) (SHA-256 `8C3667407875D40FDEB4C2233DD3FBB3B1D7DE10DDFF4342CA28990CFA584F5E`) was published before the retry under tag `prereg-B3-A4-overfit`, commit `dbf0fae06432db3cff081f5a8f6da2015210b42a`. It preserved the one-profile level-0 task and `0.90` closure gate, disabled PPO, trained against environment-applied incremental actions, and froze train/validation/evaluation sensor-seed blocks. The selected checkpoint was the validation minimum at update `470`; training stopped after `570` updates and ten stale validation checks.
+
+| Metric | A4 attempt 2 |
+|---|---:|
+| `IAE_zero` (20 paired evaluation seeds) | `287.0370` |
+| `IAE_expert` | `149.6702` |
+| `IAE_policy` (deterministic mean) | `377.5099` |
+| Closure numerator `IAE_zero − IAE_policy` | `−90.4729` |
+| Closure denominator `IAE_zero − IAE_expert` | `+137.3668` |
+| Closure / gate (`≥0.90`) | `−0.6586` / **FAIL** |
+| Policy divergence / `FA` | `0/20` / `0` |
+| Best validation applied-action MSE | `0.005620` at update `470` |
+
+This is the single authorized retry and the second defined overfit FAIL; the closure numerator is negative, so the policy was worse than zero action as well as the expert. **Stop this B3 learner line; no third attempt.** Family/DAgger, Level 1/2, main training, full-ODE transfer, control/final, and `N=300` remain **NOT RUN / BLOCKED**. The production `controller_rl.pt` SHA-256 remained `DC5992A20417295576046E8B46DAEB4A3261279C508B8403A2BA00628560DFC2`; the attempt-2 `.pt` checkpoint remains local and is not included in Git. Machine-readable result: [`../diagnostics/h4_b3_overfit_attempt2_20261208.json`](../diagnostics/h4_b3_overfit_attempt2_20261208.json), SHA-256 `87624CFD01AEFFDC1BEE073189AC49F7FC3B4285BD31F25D87C6226762E1A580`.
 
 #### Parameter identifiability — privileged-policy validation only
 
