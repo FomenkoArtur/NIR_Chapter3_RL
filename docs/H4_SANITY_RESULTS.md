@@ -33,6 +33,10 @@ The initial B3 range at seed `64,700,000` failed the registered ratio lower-boun
 
 The policy's IAE was worse than both zero action and the expert, despite no divergence. The result is a defined failure of this one preregistered overfit run, not a failure of family transfer or DAgger, which were not reached. No retry is authorized by Amendment 3.
 
+### Attempt-1 procedure diagnosis (non-confirmatory)
+
+The separate [`H4_B3_OVERFIT_DIAGNOSIS.md`](H4_B3_OVERFIT_DIAGNOSIS.md) and [`diagnostic JSON`](../diagnostics/h4_b3_overfit_diagnostic_20261208_replay.json) compare ridge and BC-only CNN fit on the same one-profile expert data. Ridge reached held-out noise-trajectory `R²=0.97998`, while the 160-update CNN reached `R²=0.74848`; its deterministic IAE was `1249.87` versus expert `149.63`, and one stochastic sample per evaluation seed yielded `1799.61`. The replay confirms attempt 1 had no PPO phase and used deterministic scoring. It reuses attempt-1 sensor seeds, is diagnostic only, and does not change the recorded `closure=−6.4559` FAIL or authorize family/DAgger, another level, or a retry. The A4 amendment must be published before the single permitted attempt-2 retry.
+
 #### Parameter identifiability — privileged-policy validation only
 
 The history-based signature estimates were evaluated on 8 validation profiles (`S1`–`S5`, with the registered repeats), 1,112 correlated transitions, using separate profile/disturbance/sensor seeds `66,800,000 / 66,801,000 / 66,802,000`. They are descriptive and have no independent-transition confidence intervals.
