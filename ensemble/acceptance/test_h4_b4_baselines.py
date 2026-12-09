@@ -112,7 +112,7 @@ def test_false_action_uses_true_tracking_error_relative_to_setpoint():
     env.true_history[0, 30:, :] = 0.15
     env.setpoint[0, 30:, :] = 0.15
     env.true_error_history[0, 30:, :] = 0.0
-    env.reference_stable[0, 30:, :] = True
+    env.reference_stable[0, 30:] = True
     env.applied_history[0, 30:, :] = 0.2
     row = env.episode_rows()[0]
     assert row["FA"] == pytest.approx(1.0)
