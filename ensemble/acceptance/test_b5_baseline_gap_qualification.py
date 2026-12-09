@@ -12,6 +12,7 @@ from tools.qualify_b5_baseline_gap import (
     _robust_optimizer_seed,
     _tuning_rollout_budget,
     _validate_log_population,
+    _assert_disjoint_profiles,
     _validate_manifest_entries,
     FROZEN_INPUT_PATHS,
     seed_ledger,
@@ -32,6 +33,14 @@ def test_b5_seed_ledger_rejects_overlap():
     ledger["bootstrap"] = ledger["design_profiles"]
     with pytest.raises(ValueError, match="overlap"):
         validate_seed_ledger(ledger)
+
+
+def test_b5_disjoint_profile_guard_compares_design_and_qualification_profiles():
+    design = {"K": np.asarray([[1.0, 2.0], [3.0, 4.0]])}
+    qualification = {"K": np.asarray([[5.0, 6.0]])}
+    assert _assert_disjoint_profiles(design, qualification) is None
+    with pytest.raises(RuntimeError, match="fingerprints overlap"):
+        _assert_disjoint_profiles(design, {"K": design["K"].copy()})
 
 
 def test_b5_manifest_must_freeze_every_qualification_input_once():

@@ -1,0 +1,40 @@
+{
+  "schema": "b5-one-use-qualification-lock-v1",
+  "created_at_local": "2026-12-09T17:04:48+0300",
+  "status": "ATTEMPT_STARTED",
+  "seed_ledger": {
+    "design_profiles": [
+      94000000,
+      94000039
+    ],
+    "design_sensor_noise": [
+      94100000,
+      94100199
+    ],
+    "robust_optimizer": [
+      94200000,
+      94200004
+    ],
+    "qualification_profiles": [
+      95000000,
+      95000039
+    ],
+    "individual_tuning_noise": [
+      95100000,
+      95100199
+    ],
+    "held_out_evaluation_noise": [
+      95200000,
+      95200799
+    ],
+    "individual_optimizer": [
+      95300000,
+      95300399
+    ],
+    "bootstrap": [
+      95400001,
+      95400064
+    ]
+  },
+  "warning": "This create-only marker consumes the single B5-C qualification attempt, including if execution fails."
+}

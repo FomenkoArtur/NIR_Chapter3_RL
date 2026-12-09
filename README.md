@@ -4,6 +4,8 @@
 
 Итоговые выводы по H1/H2/H3 и B1–B4 находятся в [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); одностраничная записка руководителю — [`docs/SUPERVISOR_BRIEF.md`](docs/SUPERVISOR_BRIEF.md). B4 прошла baseline-only structural design и post-hoc Path-2 qualification, но обе завершились `FAIL`; CNN sanity и обучение не запускались: [`docs/H4_B4_PATH2_QUALIFICATION_RESULT.md`](docs/H4_B4_PATH2_QUALIFICATION_RESULT.md). Полная сверка требований: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
 
+B5-C baseline qualification остановилась до оптимизации из-за ошибки preflight; статус — `NOT EVALUATED / TECHNICAL FAILURE`, а one-use seed block считается израсходованным по lock-правилу. Новая qualification требует отдельного amendment и fresh seed block; результаты и запрет повтора описаны в [`docs/H4_B5_QUALIFICATION_ATTEMPT_1.md`](docs/H4_B5_QUALIFICATION_ATTEMPT_1.md).
+
 ## Установка
 
 Из корня проекта в PowerShell:

@@ -692,9 +692,7 @@ def run_qualification():
 
     design_profiles = _profiles(DESIGN_PROFILE_SEED_START)
     qualification_profiles = _profiles(QUALIFICATION_PROFILE_SEED_START)
-    if any(_profile_id(d, i) == _profile_id(qualification_profiles, j)
-           for i in range(PROFILE_COUNT) for j in range(PROFILE_COUNT)):
-        raise RuntimeError("design and qualification profile fingerprints overlap")
+    _assert_disjoint_profiles(design_profiles, qualification_profiles)
     registry = build_expert_registry()
     profile_ids = [_profile_id(qualification_profiles, index) for index in range(PROFILE_COUNT)]
 
@@ -880,6 +878,14 @@ def _profile_id(params, index):
         digest.update(np.asarray(value.shape, dtype=np.int64).tobytes())
         digest.update(value.tobytes())
     return digest.hexdigest()
+
+
+def _assert_disjoint_profiles(design_profiles, qualification_profiles):
+    design_count = int(np.asarray(design_profiles["K"]).shape[0])
+    qualification_count = int(np.asarray(qualification_profiles["K"]).shape[0])
+    if any(_profile_id(design_profiles, i) == _profile_id(qualification_profiles, j)
+           for i in range(design_count) for j in range(qualification_count)):
+        raise RuntimeError("design and qualification profile fingerprints overlap")
 
 
 def main(argv=None):

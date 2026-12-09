@@ -61,23 +61,30 @@ Unified robust PID использует **один общий scalar triplet** �
 | B4 robust PID design tuning | reused 24 iteration-3 profiles from `88,600,000+100j`; sensor start `88,900,000`; optimizer seed `88,950,001` | consumed for tuning/design; common gains selected here |
 | B4 Path-2 one-use qualification | family `89,000,000–89,000,059`; sensor `89,010,000–89,010,299`; cross profile roots `89,100,000+100j`, sensors `89,200,000+10,000j`; bootstrap `89,240,001`, `89,240,002`, `89,240,011–89,240,026` | consumed once; robust fallback FAIL; no redraw/requalification |
 | B4 final | registered sealed final block | NOT OPENED; N=300 NOT RUN |
+| B5-C one-use baseline qualification | design profiles `94,000,000–94,000,039`; qualification profiles `95,000,000–95,000,039`; evaluation noise `95,200,000–95,200,799` | lock created; stopped at fingerprint preflight before CMA-ES/metric evaluation; attempt/block consumed; no result estimate |
 
-This ledger covers B3/B4 seed allocations documented in the frozen amendments and result artifacts; the original documents remain authoritative. Existing historical B1/B2 records are linked in `docs/H4_SANITY_RESULTS.md` and are not pooled with B3/B4.
+This ledger covers B3/B4 allocations documented in frozen amendments and B5-C's lock record; the original documents remain authoritative. Existing historical B1/B2 records are linked in `docs/H4_SANITY_RESULTS.md` and are not pooled with B3/B4/B5.
 
-## Decision and next baseline-only check
+## Decision and stopped qualification status
 
 1. **C selected as author-DRAFT:** on 40 fresh Level-0 profiles compare one fixed channel-wise robust PID with PID retuned separately per object. Require one-sided 95% profile-cluster bootstrap LCB for `IAE_robust/IAE_individual >= 1.15`; the value remains a proposal pending supervisor approval.
 2. **A is the registered fallback:** if the lower bound is below `1.15`, stop this CNN line and package the negative boundary result; no new family iterations or qualification are allowed without supervisor agreement.
 3. **B is stress-only:** `×6/×10` ranges remain synthetic stress outside known nomenclature and cannot support the primary B5 claim.
 4. The CNN claim is `CNN closes >= X%` of the robust-to-individual PID IAE gap. `X` is deliberately unset until the supervisor decides it; even a baseline-gap PASS does not authorize training.
 
-The DRAFT specifies equal simulation budgets: 3 CMA-ES restarts × 1,000 evaluations for the primary comparison, with 500/2,000-evaluation sensitivity, common random numbers during optimization, separate tuning/evaluation noise, and 40 independent profile clusters. Individual per-profile retuning uses that profile's known model parameters and tuning-noise seeds; quality is measured on separate held-out noise seeds. The qualification result will preserve an individual CMA-ES PID teacher registry per profile, including gains, profile fingerprint, class IDs, seeds, evaluation budget, objective and configuration SHA-256; SIMC remains a reference baseline, not the imitation teacher. Fixed PID, SIMC, RLS-PID and frozen class specialists are secondary rows. The full seed/budget ledger and stop rules are in `docs/PREREGISTRATION_B5.md`.
+The DRAFT specifies equal simulation budgets: 3 CMA-ES restarts × 1,000 evaluations for the primary comparison, with 500/2,000-evaluation sensitivity, common random numbers during optimization, separate tuning/evaluation noise, and 40 independent profile clusters. Individual per-profile retuning uses that profile's known model parameters and tuning-noise seeds; quality is measured on separate held-out noise seeds. The preregistered qualification was intended to preserve an individual CMA-ES PID teacher registry per profile, including gains, profile fingerprint, class IDs, seeds, evaluation budget, objective and configuration SHA-256; no registry was produced because the attempt stopped before optimization. SIMC remains a reference baseline, not the imitation teacher. Fixed PID, SIMC, RLS-PID and frozen class specialists are secondary rows. The full seed/budget ledger and stop rules are in `docs/PREREGISTRATION_B5.md`.
 
 Full protocol and stop rules: `docs/PREREGISTRATION_B5.md`. Path C is selected by the author for one baseline-only qualification; no supervisor approval is claimed.
+
+## Исход одноразовой B5-C qualification
+
+Единственная qualification остановилась до expert registry и CMA-ES на `NameError` в preflight-сравнении profile fingerprints (`d` не определена). Create-only lock создан; по опубликованному правилу попытка и зарезервированный qualification block считаются израсходованными. Метрик baseline gap нет, поэтому исход — `NOT EVALUATED / TECHNICAL FAILURE`, а не научный `PASS` или `FAIL`. Подробный seed ledger и traceback: `docs/H4_B5_QUALIFICATION_ATTEMPT_1.md`.
+
+Preflight исправлен после запуска и покрыт regression tests, но manifest/tag `prereg-B5` не переписывались. Повторная qualification запрещена на прежних seeds; для нового запуска потребуются отдельная amendment, fresh block и разрешение. Ни CNN, ни закрытые наборы не открывались.
 
 ## Integrity, current limits, and requested decision
 
 - Path-2 qualification and the B3/B4 amendments are immutable history. One historical amendment/source hash inconsistency is already disclosed in the B4 report; no old file was rewritten to conceal it.
-- `tools/create_hash_manifest.py` plus `ensemble/acceptance/test_b5_hash_manifest.py` provide a create-only SHA-256 manifest procedure for the pre-run freeze. The new qualification seed block is reserved in the author-DRAFT protocol, but remains unconsumed until the tagged commit is pushed.
-- Requested supervisor decisions: approve/replace the `1.15` baseline-gap proposal; set `X` and H1/H2 safety margins before training; confirm the scope and DRAFT status. If the baseline LCB is `<1.15`, follow A without requalification.
+- `tools/create_hash_manifest.py` plus `ensemble/acceptance/test_b5_hash_manifest.py` provide a create-only SHA-256 manifest procedure for the pre-run freeze. The published B5-C attempt consumed its one-use lock before the evaluator preflight failed; the block must not be reused.
+- Requested supervisor decisions: approve/replace the `1.15` baseline-gap proposal; set `X` and H1/H2 safety margins before any training; confirm the scope and DRAFT status. A valid future LCB below `1.15` would select A, but the current technical failure supplies no LCB and selects no scientific outcome. Any replacement qualification requires a new amendment, fresh seeds and permission.
 - No CNN sanity/training, Level 1/2, control/final, or `N=300` has been run or authorized. CUDA GPU and real equipment remain unverified.
