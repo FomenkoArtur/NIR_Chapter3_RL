@@ -1,0 +1,63 @@
+{
+  "schema": "b5-c-attempt-2-lock-v1",
+  "attempt_id": "B5-C-attempt-2-20261209",
+  "created_at_local": "2026-12-09T18:22:41+0300",
+  "status": "TECHNICAL_FAILURE",
+  "seed_ledger": {
+    "design_profiles": [
+      96000000,
+      96000039
+    ],
+    "design_sensor_noise": [
+      96100000,
+      96100199
+    ],
+    "dry_run_optimizer": [
+      96220000,
+      96220003
+    ],
+    "robust_optimizer": [
+      96300000,
+      96300004
+    ],
+    "qualification_profiles": [
+      97000000,
+      97000039
+    ],
+    "individual_tuning_noise": [
+      97100000,
+      97100199
+    ],
+    "held_out_evaluation_noise": [
+      97200000,
+      97200799
+    ],
+    "individual_optimizer": [
+      97300000,
+      97300399
+    ],
+    "bootstrap": [
+      97400001,
+      97400064
+    ]
+  },
+  "consumption_rule": "consumed after the first held-out evaluation metric is computed and atomically recorded",
+  "retry_rule": "this is the sole technical retry after B5-C attempt 1; any technical failure stops the line",
+  "failed_at_local": "2026-12-09T19:22:41+0300",
+  "qualification_gate_status": "NOT EVALUATED",
+  "failure": {
+    "error_type": "Timeout",
+    "failure_class": "EXTERNAL_COMMAND_TIMEOUT",
+    "execution_timeout_seconds": 3600,
+    "held_out_metric_observed": true,
+    "partial_metric_only": true,
+    "first_held_out_metric": {
+      "controller": "robust_pid",
+      "mean_IAE": 118.72174545753168,
+      "profile_count": 40,
+      "evaluation_seed_range": [97200000, 97200799],
+      "metric_computed_at_local": "2026-12-09T18:39:56+0300"
+    },
+    "final_gate_computed": false
+  }
+}

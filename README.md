@@ -4,7 +4,7 @@
 
 Итоговые выводы по H1/H2/H3 и B1–B4 находятся в [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); одностраничная записка руководителю — [`docs/SUPERVISOR_BRIEF.md`](docs/SUPERVISOR_BRIEF.md). B4 прошла baseline-only structural design и post-hoc Path-2 qualification, но обе завершились `FAIL`; CNN sanity и обучение не запускались: [`docs/H4_B4_PATH2_QUALIFICATION_RESULT.md`](docs/H4_B4_PATH2_QUALIFICATION_RESULT.md). Полная сверка требований: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
 
-B5-C baseline qualification остановилась до оптимизации из-за ошибки preflight; статус — `NOT EVALUATED / TECHNICAL FAILURE`, а one-use seed block считается израсходованным по lock-правилу. Новая qualification требует отдельного amendment и fresh seed block; результаты и запрет повтора описаны в [`docs/H4_B5_QUALIFICATION_ATTEMPT_1.md`](docs/H4_B5_QUALIFICATION_ATTEMPT_1.md).
+B5-C attempt 1 остановилась до метрик из-за fingerprint preflight. Единственная разрешённая новая attempt 2 завершилась timeout после частичной held-out метрики `robust_pid mean IAE=118.7217`; aggregate ratio/LCB и scientific gate не получены (`NOT EVALUATED / TECHNICAL FAILURE`). Оба seed block израсходованы, третьей попытки нет. Подробности: [`docs/H4_B5_QUALIFICATION_ATTEMPT_1.md`](docs/H4_B5_QUALIFICATION_ATTEMPT_1.md), [`docs/H4_B5_QUALIFICATION_ATTEMPT_2_REVISION2.md`](docs/H4_B5_QUALIFICATION_ATTEMPT_2_REVISION2.md).
 
 ## Установка
 

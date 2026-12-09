@@ -3,7 +3,7 @@
   "attempt_id": "B5-C-attempt-2-20261209",
   "created_at_local": "2026-12-09T18:14:38+0300",
   "protocol_sha256": "7f7e7a7c97170c19623ff96f1ea924be8a325067ed8a7b5b83231ffa91330844",
-  "seed_block_status": "reserved",
+  "seed_block_status": "consumed",
   "seed_ledger": {
     "design_profiles": [
       96000000,
@@ -84,8 +84,8 @@
       ]
     }
   },
-  "attempt_status": "NOT_STARTED",
-  "attempt_count": 0,
+  "attempt_status": "TECHNICAL_FAILURE",
+  "attempt_count": 1,
   "dry_runs": [
     {
       "dry_run_id": "run4-imported-design-evidence",
@@ -113,7 +113,27 @@
       "held_out_metrics_computed": false
     }
   ],
-  "consumed_at_local": null,
-  "first_held_out_metric": null,
-  "failure": null
+  "consumed_at_local": "2026-12-09T18:39:56+0300",
+  "first_held_out_metric": {
+    "controller": "robust_pid",
+    "mean_IAE": 118.72174545753168,
+    "profile_count": 40,
+    "evaluation_seed_range": [
+      97200000,
+      97200799
+    ],
+    "metric_computed_at_local": "2026-12-09T18:39:56+0300"
+  },
+  "attempt_started_at_local": "2026-12-09T18:22:41+0300",
+  "failed_at_local": "2026-12-09T19:22:41+0300",
+  "qualification_gate_status": "NOT EVALUATED",
+  "failure": {
+    "error_type": "Timeout",
+    "failure_class": "EXTERNAL_COMMAND_TIMEOUT",
+    "execution_timeout_seconds": 3600,
+    "held_out_metric_observed": true,
+    "partial_metric_only": true,
+    "final_gate_computed": false,
+    "note": "External runner forcibly terminated the qualification process at the configured timeout. The first held-out robust-PID metric is preserved above; no aggregate ratio, bootstrap interval, or scientific gate result was produced. No retry is permitted."
+  }
 }

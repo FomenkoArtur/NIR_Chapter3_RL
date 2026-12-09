@@ -1,0 +1,35 @@
+{
+  "schema": "b5-c-qualification-technical-failure-v1",
+  "attempt_id": "B5-C-attempt-2-20261209",
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "pre_run_commit": "52a8184e2ef376c3ab42cd841f9e88e501a0915e",
+  "pre_run_tag": "prereg-B5-C-A2-20261209-r2",
+  "protocol_sha256": "7f7e7a7c97170c19623ff96f1ea924be8a325067ed8a7b5b83231ffa91330844",
+  "manifest_sha256": "1de362614fe5361f23ca8a9f611c56cb7f7580613eeddd632a8454329f060606",
+  "error": {
+    "type": "Timeout",
+    "class": "EXTERNAL_COMMAND_TIMEOUT",
+    "timeout_seconds": 3600,
+    "process_output": "empty; process forcibly terminated by execution environment"
+  },
+  "first_held_out_metric": {
+    "controller": "robust_pid",
+    "mean_IAE": 118.72174545753168,
+    "profile_count": 40,
+    "evaluation_noise_seed_range": [97200000, 97200799],
+    "computed_at_local": "2026-12-09T18:39:56+0300"
+  },
+  "qualification": {
+    "seed_block_status": "consumed",
+    "attempt_status": "TECHNICAL_FAILURE",
+    "gate_status": "NOT EVALUATED",
+    "robust_vs_individual_ratio": null,
+    "profile_cluster_lcb95": null,
+    "aggregate_result_json_created": false,
+    "failure_record_was_written_by_runner": false,
+    "note": "The first held-out metric was atomically recorded, so the one-use block is consumed. The process did not produce the complete robust-vs-individual ratio or bootstrap LCB required by the scientific gate. This partial mean is not a PASS or FAIL."
+  },
+  "retry_allowed": false,
+  "cnn_or_holdout_opened": false,
+  "production_weights_changed": false
+}
