@@ -14,7 +14,7 @@ import numpy as np
 N_X = 8
 CLASS_NAMES = ("A_lag", "B_delay", "C_two_lag", "D_oscillatory")
 CLASS_BY_OUTPUT = (1, 2, 3, 1, 2, 3, 0, 0)
-MAX_DELAY = 18.0
+MAX_DELAY = 128.0
 N_HISTORY = int(MAX_DELAY)
 N_S = 2 * N_X + N_HISTORY * N_X
 MAX_COUPLING_ROW_SUM = 0.30

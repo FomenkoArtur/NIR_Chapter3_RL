@@ -68,6 +68,38 @@ def test_fractional_delay_interpolates_newest_first_history():
     assert actual[0, 0] == pytest.approx(3.0)
 
 
+def test_extended_delay_buffer_supports_fractional_delay_at_128_ticks():
+    assert B4.MAX_DELAY == 128.0
+    assert B4.N_HISTORY == 128
+    params = B4.product_params()
+    params["theta"][:] = 0.0
+    params["theta"][0, 0] = 127.5
+    state = B4.initial_state(params)
+    history = state[:, 2 * B4.N_X:].reshape(1, B4.N_HISTORY, B4.N_X)
+    history[0, 126, 0] = 3.0
+    history[0, 127, 0] = 7.0
+    actual = B4.outputs(state, np.zeros((1, B4.N_X)), np.zeros((1, B4.N_X)), 0, params)
+    assert actual[0, 0] == pytest.approx(5.0)
+
+    params["theta"][0, 0] = 128.0
+    assert B4.validate_params(params)
+    params["theta"][0, 1] = 128.25
+    with pytest.raises(ValueError, match="theta must be in"):
+        B4.validate_params(params)
+
+
+@pytest.mark.parametrize("theta", [0.0, 1.5, 6.0, 18.0])
+def test_legacy_delay_range_remains_valid_with_extended_buffer(theta):
+    params = B4.product_params()
+    params["theta"][:] = theta
+    state = B4.initial_state(params)
+    zero = np.zeros((1, B4.N_X))
+    for tick in range(4):
+        state = B4.advance(state, zero, zero, tick, params)
+        output = B4.outputs(state, zero, zero, tick + 1, params)
+        assert np.isfinite(output).all()
+
+
 def test_time_varying_reference_scenarios_and_actuator_limits():
     reference = B4.setpoint_profile(120)
     assert reference[19, 0] == 0.0
