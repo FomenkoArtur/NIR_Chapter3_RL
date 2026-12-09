@@ -20,3 +20,4 @@
 - The first direct-file launcher invocation failed at import before profile generation (`ModuleNotFoundError: h4_b4_experts`); no profile/optimizer seed was consumed. The successful tagged invocation used the module entry point. Both launch outcomes are recorded in `diagnostics/h4_b4_baseline_tuning_attempts_20261209.json`.
 - Learner sanity/training, control/final, Level-2 transfer, and `N=300` remain `NOT RUN` after the defined baseline FAIL. No production checkpoint is modified.
 - Before any run, the current code/config/protocol commit must be pushed and tagged with a unique `prereg-B4-*` tag; generated registry/qualification JSON records exact source and protocol hashes.
+- Software verification on the hash-restored tree: `pytest 508 passed, 1 xfailed`; offscreen `check_gui.py` passed with 11 tabs/components; `pip check` reported no broken requirements. These results validate software only and do not override the baseline qualification FAIL.
