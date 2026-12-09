@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 import plant_reduced_b4 as B4
+from tools.audit_b4_cross_tuning import _rankdata, audit as audit_historical_cross_tuning, spearman_r
 from h4_b4_structural_design import (
     DESIGN_ITERATIONS,
     _ratio_bootstrap,
@@ -85,3 +86,15 @@ def test_profile_cluster_ratio_bootstrap_and_undefined_denominator():
     assert result["lower_one_sided_95"] == pytest.approx(2.0)
     undefined = _ratio_bootstrap([1.0, 2.0], [0.0, 0.0], seed=77, replicates=20)
     assert undefined["status"] == "UNDEFINED"
+
+
+def test_historical_cross_tuning_audit_reconstructs_used_profile_block():
+    result = audit_historical_cross_tuning()
+    assert result["profile_fingerprints_reconstructed_exactly"] is True
+    failed = {f"{source}->{target}"
+              for target, row in result["matrix"].items()
+              for source, cell in row.items() if cell["status"] == "FAIL"}
+    assert failed == {"D_oscillatory->A_lag", "B_delay->C_two_lag",
+                      "B_delay->D_oscillatory", "C_two_lag->D_oscillatory"}
+    assert spearman_r([1, 2, 3, 4], [3, 1, 4, 2]) == 0.0
+    np.testing.assert_array_equal(_rankdata([10, 20, 20, 40]), [1.0, 2.5, 2.5, 4.0])
