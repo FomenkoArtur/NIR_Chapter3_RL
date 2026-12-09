@@ -1,7 +1,7 @@
 # H4 B4 expert and baseline implementation status
 
 **Protocol:** B4.0 with Amendments 1–5; author DRAFT, supervisor approval pending.
-**Status:** implementation is prepared; design-only CMA tuning and the one-use baseline qualification are `NOT RUN`.
+**Status:** expert/rollout implementation is tested; design-only robust-PID tuning is complete; one-use baseline qualification is `NOT RUN`.
 
 ## Implemented baseline path
 
@@ -14,5 +14,8 @@
 
 - The one-use baseline family gate is the lower one-sided 95% profile-cluster-bootstrap bound of `mean(IAE_fixed)/mean(IAE_retuned)>=1.5`, with zero matched-expert divergence and all 12 off-diagonal class cross-tuning lower bounds `>=1.5`.
 - B is explicitly synthetic. A defined B-involved cross-tuning failure excludes B and stops the registered four-class learner gate; an undefined estimate remains `UNDEFINED`, not PASS.
-- Robust-PID tuning, expert-registry generation, baseline qualification, learner sanity/training, control/final, Level-2 transfer, and `N=300` are all `NOT RUN` at this status snapshot. No production checkpoint is modified.
+- Robust-PID design tuning used 24 profiles × S1–S5 and the full 1,000-evaluation CMA-ES budget. The selected common triplet is `kp=0.3719395746`, `ki=0.04300220035`, `kd=0.1236569095`; design mean IAE was `101.7855192`, divergence `0/120` scenario episodes. This is a comparator selected only on design data, not evidence that B4 qualifies.
+- Frozen registry SHA-256: `46d2ce8b18e060e5a57a9055fee678d09470a46097a2fd6b2a27dda6650c0573`; machine-readable tuning result: `diagnostics/h4_b4_baseline_tuning_design_20261209.json`.
+- The first direct-file launcher invocation failed at import before profile generation (`ModuleNotFoundError: h4_b4_experts`); no profile/optimizer seed was consumed. The successful tagged invocation used the module entry point. Both launch outcomes are recorded in `diagnostics/h4_b4_baseline_tuning_attempts_20261209.json`.
+- Baseline qualification, learner sanity/training, control/final, Level-2 transfer, and `N=300` remain `NOT RUN`. No production checkpoint is modified.
 - Before any run, the current code/config/protocol commit must be pushed and tagged with a unique `prereg-B4-*` tag; generated registry/qualification JSON records exact source and protocol hashes.

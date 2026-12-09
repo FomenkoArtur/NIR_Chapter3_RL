@@ -1,0 +1,41 @@
+{
+  "schema": "h4-b4-baseline-tuning-attempt-log-v1",
+  "protocol_sha256": "e18f48ffd42921012a88eae1588389171082c17f818f94ea338eb2ebd41e87da",
+  "attempts": [
+    {
+      "attempt": 1,
+      "pre_run_tag": "prereg-B4-20261209-robust-pid-tune",
+      "source_commit": "d92ca4a",
+      "status": "TECHNICAL_LAUNCH_FAILURE",
+      "invocation": "python tools/tune_b4_baselines.py",
+      "error": "ModuleNotFoundError: No module named 'h4_b4_experts'",
+      "profile_generation_started": false,
+      "cma_evaluations": 0,
+      "scientific_seed_block_consumed": false
+    },
+    {
+      "attempt": 2,
+      "pre_run_tag": "prereg-B4-20261209-robust-pid-tune-retry1",
+      "source_commit": "d92ca4a",
+      "status": "COMPLETE_DEVELOPMENT_ONLY",
+      "invocation": "python -m tools.tune_b4_baselines",
+      "design_profiles": 24,
+      "scenarios_per_profile": 5,
+      "cma_evaluations": 1000,
+      "robust_gains": {
+        "kp": 0.37193957455048987,
+        "ki": 0.04300220034824499,
+        "kd": 0.12365690949218812
+      },
+      "mean_IAE": 101.78551915639248,
+      "divergence_episodes": 0,
+      "registry_sha256": "46d2ce8b18e060e5a57a9055fee678d09470a46097a2fd6b2a27dda6650c0573",
+      "report": "diagnostics/h4_b4_baseline_tuning_design_20261209.json",
+      "registry": "diagnostics/h4_b4_expert_registry.json"
+    }
+  ],
+  "notes": [
+    "The first failure happened before profile generation and before any CMA evaluation; the second run is the only completed design tuning run.",
+    "No qualification, learner, validation selection, control/final, Level-2 transfer, or N=300 evaluation occurred."
+  ]
+}
