@@ -1,0 +1,193 @@
+{
+  "schema": "h4-b4-path2-qualification-summary-v1",
+  "status": "FAIL",
+  "protocol_sha256": "5f2d8d278f58631d3672a0d7774f6e6dd7f5a1c636eb62ac765f423d6618c3e4",
+  "qualification_artifact": "E:/PycharmProjects/NIR_RL_Open/diagnostics/h4_b4_structural_path2_qualification_20261209.json",
+  "robust_tuning_artifact": "E:/PycharmProjects/NIR_RL_Open/diagnostics/h4_b4_structural_robust_pid_tuning_20261209.json",
+  "robust_tuning_sha256": "0328b91522ff4bc75e62a024f34121aa154342bba0ed3a7875e55caabd1e28dd",
+  "robust_gains": {
+    "kp": 0.16889494854263565,
+    "ki": 0.05339453555089951,
+    "kd": 0.10809141587418927
+  },
+  "tuning_evaluations": 1000,
+  "family_gate": {
+    "fixed_pid_vs_expert": {
+      "status": "ESTIMATED",
+      "mean_ratio": 1.6451064072140715,
+      "lower_one_sided_95": 1.5337720212889487,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 89240001,
+      "profiles": 60,
+      "formula": "ratio of paired profile-cluster mean IAE; not mean of ratios"
+    },
+    "unified_robust_pid_vs_expert": {
+      "status": "ESTIMATED",
+      "mean_ratio": 0.8161461980500888,
+      "lower_one_sided_95": 0.7763047271854344,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 89240002,
+      "profiles": 60,
+      "formula": "ratio of paired profile-cluster mean IAE; not mean of ratios"
+    },
+    "fixed_pid_mean_IAE": 228.9892142197015,
+    "robust_pid_mean_IAE": 113.60278931523703,
+    "retuned_expert_mean_IAE": 139.19416593087524,
+    "fixed_pid_divergences": 0,
+    "robust_pid_divergences": 0,
+    "expert_divergences": 0,
+    "fixed_pid_pass": true,
+    "robust_pid_pass": false,
+    "expert_zero_divergence_pass": true,
+    "fallback_baseline_qualification_pass": false
+  },
+  "descriptive_matrix": {
+    "A_lag": {
+      "A_lag": {
+        "mean_ratio": 1.0085835054300023,
+        "lower_one_sided_95": 0.9895045777976066,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "B_delay": {
+        "mean_ratio": 1.6847971351323474,
+        "lower_one_sided_95": 1.6368406388254813,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "C_two_lag": {
+        "mean_ratio": 1.8040564969779198,
+        "lower_one_sided_95": 1.702897384950434,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "D_oscillatory": {
+        "mean_ratio": 1.5353978881833843,
+        "lower_one_sided_95": 1.4696992041488974,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      }
+    },
+    "B_delay": {
+      "A_lag": {
+        "mean_ratio": 5.718711084924599,
+        "lower_one_sided_95": 5.3215452400584216,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "B_delay": {
+        "mean_ratio": 1.1711030405693508,
+        "lower_one_sided_95": 1.1379599709029578,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "C_two_lag": {
+        "mean_ratio": 4.483051994273895,
+        "lower_one_sided_95": 4.077887710923994,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "D_oscillatory": {
+        "mean_ratio": 4.244890784617842,
+        "lower_one_sided_95": 3.847599380046593,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      }
+    },
+    "C_two_lag": {
+      "A_lag": {
+        "mean_ratio": 0.9948809112654828,
+        "lower_one_sided_95": 0.9535911570530303,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "B_delay": {
+        "mean_ratio": 1.1448906334438196,
+        "lower_one_sided_95": 1.1162145667746473,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "C_two_lag": {
+        "mean_ratio": 1.0030684753836332,
+        "lower_one_sided_95": 0.9946011534109817,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "D_oscillatory": {
+        "mean_ratio": 0.9105351534062873,
+        "lower_one_sided_95": 0.8963007451202007,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      }
+    },
+    "D_oscillatory": {
+      "A_lag": {
+        "mean_ratio": 2.6097101712625874,
+        "lower_one_sided_95": 2.401789455288219,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "B_delay": {
+        "mean_ratio": 0.4634586961538973,
+        "lower_one_sided_95": 0.3617255418840645,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "C_two_lag": {
+        "mean_ratio": 1.2640229369423273,
+        "lower_one_sided_95": 1.2063815890946001,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      },
+      "D_oscillatory": {
+        "mean_ratio": 1.0470838533691562,
+        "lower_one_sided_95": 1.0050713184539344,
+        "status": "DESCRIPTIVE_ONLY",
+        "source_controller_divergences": 0,
+        "target_expert_divergences": 0
+      }
+    }
+  },
+  "seeds_consumed_once": {
+    "family_profiles": [
+      89000000,
+      89000059
+    ],
+    "family_sensor_start": 89010000,
+    "cross_profiles_per_target_class": 40,
+    "cross_profile_seed_start": 89100000,
+    "cross_sensor_seed_start": 89200000,
+    "bootstrap_family": 89240001,
+    "bootstrap_cross_start": 89240011,
+    "profile_count_family": 60,
+    "scenarios": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ]
+  },
+  "holdout_access": {
+    "learner": false,
+    "control": false,
+    "final": false,
+    "level_1_or_2": false,
+    "n300": false
+  }
+}

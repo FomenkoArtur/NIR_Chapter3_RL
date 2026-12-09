@@ -1,6 +1,6 @@
 # B4 structural family design screens
 
-**Status:** three baseline-only design iterations completed; all failed the 12-cell off-diagonal gate. The one-use qualification block remains sealed.
+**Status:** three baseline-only design iterations completed; all failed the 12-cell off-diagonal gate. The class-specific one-use cross-tuning qualification was not opened. A separate post-hoc Path-2 baseline qualification was later completed once and failed; its outcome is reported separately below and in [`H4_B4_PATH2_QUALIFICATION_RESULT.md`](H4_B4_PATH2_QUALIFICATION_RESULT.md).
 
 The original B4 cross-tuning FAIL remains historical. This report does not inspect learner, control/final, Level-1/2 transfer, or N=300 outcomes.
 
@@ -104,5 +104,7 @@ A/C/D submatrix:
 
 - The predeclared structural criterion did not pass in any iteration; do not open the original cross-tuning qualification as a PASS candidate.
 - This does not show that a CNN fails; no CNN result was used or evaluated.
-- Per Amendment 6, the next permitted action is a separate post-hoc Amendment 7. It changes the claim to a descriptive cross-tuning matrix plus two baseline-only family gates: fixed PID / retuned expert and unified CMA-ES robust PID / retuned expert, each with a one-sided 95% lower ratio-of-means bound `>=1.5` and zero expert divergence.
-- The robust PID must be tuned only on development profiles, with a maximum of 1,000 CMA-ES objective evaluations. Publish and hash Amendment 7 before tuning or opening the reserved qualification seed block.
+- After these design screens, post-hoc Amendment 7 changed the claim to a descriptive cross-tuning matrix plus two baseline-only family gates: fixed PID / retuned expert and unified CMA-ES robust PID / retuned expert, each with a one-sided 95% lower ratio-of-means bound `>=1.5` and zero expert divergence. The amendment was published before robust tuning and qualification.
+- The one-use Path-2 result was `FAIL`: fixed PID / expert lower bound `1.5338` passed, but unified robust PID / expert lower bound `0.7763` failed. The qualification seed block is consumed; no repeats, CNN, holdout, or N=300 follow from this result.
+- After the runs, additional regression tests were added in separate acceptance files. These do not modify the hash-bound plant, expert, rollout, or design evaluator code recorded in the machine-readable design outcomes; the preregistered source-test hashes refer to the pre-run test versions.
+- **Provenance erratum:** Amendment 6's listed test-file SHA-256 `C6F729F7…` does not match the test file in the published design tag: current worktree SHA-256 is `48E1D75739A2CD68BF6818730B11EE6B323A2D2F616A4355707FE6BA097C9DD2`; reconstructed LF Git blob digest is `E27E79C31B787E94119D60D212ECD169905C7EA8D8A1E0E447CD52A42AA850E0`. This is a test-artifact metadata mismatch, not a plant/evaluator source mismatch; the runtime hashes in each design result JSON are the provenance used for interpretation. Amendments/tags remain immutable.

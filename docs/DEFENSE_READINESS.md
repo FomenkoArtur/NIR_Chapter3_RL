@@ -1,10 +1,13 @@
 # Статус готовности проекта к защите НИР
 
-**Дата проверки:** 08.12.2026
+**Дата проверки:** 09.12.2026
 
-**Итог:** A3 остаётся валидным отрицательным H2 результатом; независимая B3 линия на reduced-модели квалифицировала семейство, но обе level-0 overfit попытки закончились FAIL (`−6.4559`, `−0.6586`), поэтому B3 learner-ветка остановлена без третьей попытки. H2/H3 ограничения и отсутствие готового CNN-кандидата сохраняются. Текущая software-проверка на CPU: `479 passed, 1 xfailed`; offscreen GUI — 11 вкладок, `pip check` чисто. Проект не является проверенной на реальном оборудовании системой. См. [`FINAL_REPORT.md`](FINAL_REPORT.md), [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md) и [`SUPERVISOR_BRIEF.md`](SUPERVISOR_BRIEF.md).
+**Итог:** A3 остаётся валидным отрицательным H2 результатом; две B3 level-0 overfit попытки закончились FAIL (`−6.4559`, `−0.6586`). B4 остановлена после трёх baseline-only design FAIL и post-hoc Path-2 baseline qualification FAIL: fixed PID gap gate прошёл, unified robust PID degradation gate — нет. Learner/holdout не запускались. Текущая software-проверка на CPU: `522 passed, 1 xfailed`; offscreen GUI — 11 вкладок, `pip check` чисто. CUDA GPU и реальное оборудование не проверялись. См. [`FINAL_REPORT.md`](FINAL_REPORT.md), [`H4_B4_PATH2_QUALIFICATION_RESULT.md`](H4_B4_PATH2_QUALIFICATION_RESULT.md), [`H4_SANITY_RESULTS.md`](H4_SANITY_RESULTS.md) и [`SUPERVISOR_BRIEF.md`](SUPERVISOR_BRIEF.md).
 
-## Актуальное состояние после A3 и B3 overfit retry (08.12.2026)
+## Актуальное состояние после A3, B3 и B4 baseline screens (09.12.2026)
+
+- B4 historical cross-tuning audit reconstructs qualification profile fingerprints exactly and finds that the consumed family ranges differed materially from the initial priors (A `theta/T` up to `52.71`, C `T2/T1` up to `1.928`). Amendment 6's three design-only structural iterations passed `7/12`, `7/12`, `6/12` off-diagonal cells; A/C/D still failed. The post-hoc Amendment 7 Path-2 one-use qualification had fixed PID/expert ratio LCB95 `1.5338` (**PASS**), unified robust PID/expert ratio LCB95 `0.7763` (**FAIL**), and zero expert divergence; composite baseline result is **FAIL**. Its seed block is consumed. Full outcomes: [`H4_B4_CROSS_TUNING_DIAGNOSIS.md`](H4_B4_CROSS_TUNING_DIAGNOSIS.md), [`H4_B4_STRUCTURAL_DESIGN_RESULTS.md`](H4_B4_STRUCTURAL_DESIGN_RESULTS.md), [`H4_B4_PATH2_QUALIFICATION_RESULT.md`](H4_B4_PATH2_QUALIFICATION_RESULT.md).
+- B4 CNN sanity/training, Level 1/2, control/final and `N=300` remain **NOT RUN / STOPPED**. No finding establishes a CNN advantage or necessity on this synthetic family; protocol status remains author DRAFT pending supervisor confirmation.
 
 - A3 авторский протокол закреплён до smoke/обучения тегом `prereg-A3`; согласие научного руководителя не заявляется. Два-update smoke проверил сохранение/resume и прошёл; полная attempt 1 (seed `9200003`) завершила 20/20 supervised epochs за `17401.4 s` на CPU (Python `3.13.5`, PyTorch `2.15.0+cpu`, NumPy `2.5.4`, peak RSS `2.79 GB`). CUDA недоступна.
 - A3 H2 — **валидный отрицательный результат**: median gap closure `−0.9348` (family-stratified 95% CI `[−1.2669, −0.6532]`); family point estimates S1 `−0.9348`, S2 `+0.0209`, S3 `−1.4524`, а все односторонние lower bounds не выше нуля. Stability/small-gain passed локальную проверку, но это не заменяет H2.

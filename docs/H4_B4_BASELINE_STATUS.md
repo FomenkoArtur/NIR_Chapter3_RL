@@ -1,7 +1,7 @@
 # H4 B4 expert and baseline implementation status
 
-**Protocol:** B4.0 with Amendments 1–5; author DRAFT, supervisor approval pending.
-**Status:** expert/rollout implementation and design-only robust-PID tuning are complete; the registered one-use baseline qualification is `FAIL`, so learner sanity and later stages are stopped.
+**Protocol:** B4.0 and Amendments 1–7; author DRAFT, supervisor approval pending.
+**Status:** original class cross-tuning gate `FAIL`; all three Amendment 6 baseline-only design iterations failed. The post-hoc Path-2 one-use qualification also `FAIL` because the unified robust PID did not meet its degradation-to-expert lower-bound criterion. Learner sanity and later stages are stopped.
 
 ## Implemented baseline path
 
@@ -16,8 +16,13 @@
 - B is explicitly synthetic. A defined B-involved cross-tuning failure excludes B and stops the registered four-class learner gate; an undefined estimate remains `UNDEFINED`, not PASS.
 - The one-use qualification's aggregate ratio passed (`fixed/expert mean IAE=206.7002/99.4244`, LCB95 `1.9582`, expert divergence `0/60`), but 4/12 off-diagonal cross-tuning cells failed. B is excluded by the registered rule; the A/C/D diagnostic submatrix also has two failures. Full matrix and exact intervals: [`H4_B4_BASELINE_QUALIFICATION_RESULT.md`](H4_B4_BASELINE_QUALIFICATION_RESULT.md).
 - Robust-PID design tuning used 24 profiles × S1–S5 and the full 1,000-evaluation CMA-ES budget. The selected common triplet is `kp=0.3719395746`, `ki=0.04300220035`, `kd=0.1236569095`; design mean IAE was `101.7855192`, divergence `0/120` scenario episodes. This is a comparator selected only on design data, not evidence that B4 qualifies.
+- The historical cross-tuning audit reconstructs the original profile fingerprints exactly. It shows the old qualification ranges did not match the initial priors (A `theta/T` up to `52.71`, C `T2/T1` up to `1.928`); the failed cells were `D→A`, `B→C`, `B→D`, `C→D`. See [`H4_B4_CROSS_TUNING_DIAGNOSIS.md`](H4_B4_CROSS_TUNING_DIAGNOSIS.md).
+- Amendment 6 structural design screens: iterations 1/2/3 passed `7/12`, `7/12`, `6/12` off-diagonal cells, with no expert divergence. The A/C/D submatrix still failed in iteration 3; the class-specific cross-tuning claim is therefore abandoned for this design.
+- The explicit post-hoc Path-2 result is `FAIL`: fixed PID / retuned expert mean ratio `1.6451`, lower 95% bound `1.5338` (**PASS**); unified robust PID / retuned expert mean ratio `0.8161`, lower bound `0.7763` (**FAIL**). Mean IAE was `228.9892 / 113.6028 / 139.1942` for fixed / robust / retuned controllers; divergences `0/0/0`. The robust PID had lower observed mean IAE than the class-specific expert on this one-use synthetic family; this point estimate is not a separately preregistered superiority test. The class matrix in this qualification is descriptive only. Full result: [`H4_B4_PATH2_QUALIFICATION_RESULT.md`](H4_B4_PATH2_QUALIFICATION_RESULT.md).
+- Amendment 6 SHA/tag was published before its design screens; post-hoc Amendment 7 SHA `5f2d8d27…6618c3e4` was tagged `prereg-B4-path2-20261209` at commit `87aeef1f8d7054223ce577fd2999c81cfd90ecd8` before robust-PID tuning and the one-use qualification.
+- Provenance erratum: the test-file hashes recorded in Amendments 6/7 do not match the tagged test blobs; the exact worktree/Git-blob digests and scope are documented in the structural-design and Path-2 result reports. Operational model/controller/evaluator hashes do match the run JSON. The immutable amendments were not rewritten.
 - Frozen registry SHA-256: `46d2ce8b18e060e5a57a9055fee678d09470a46097a2fd6b2a27dda6650c0573`; machine-readable tuning result: `diagnostics/h4_b4_baseline_tuning_design_20261209.json`.
 - The first direct-file launcher invocation failed at import before profile generation (`ModuleNotFoundError: h4_b4_experts`); no profile/optimizer seed was consumed. The successful tagged invocation used the module entry point. Both launch outcomes are recorded in `diagnostics/h4_b4_baseline_tuning_attempts_20261209.json`.
-- Learner sanity/training, control/final, Level-2 transfer, and `N=300` remain `NOT RUN` after the defined baseline FAIL. No production checkpoint is modified.
-- Before any run, the current code/config/protocol commit must be pushed and tagged with a unique `prereg-B4-*` tag; generated registry/qualification JSON records exact source and protocol hashes.
-- Software verification on the hash-restored tree: `pytest 508 passed, 1 xfailed`; offscreen `check_gui.py` passed with 11 tabs/components; `pip check` reported no broken requirements. These results validate software only and do not override the baseline qualification FAIL.
+- Learner sanity/training, control/final, Level-2 transfer, and `N=300` remain `NOT RUN` after the defined Path-2 baseline FAIL. No production checkpoint is modified; the one-use qualification block is consumed.
+- Amendment 6/path-2 commits and tags were pushed before the path-2 scientific runs; tuning/qualification JSON records source/protocol hashes and disjoint seed blocks.
+- Software verification after the Path-2 report/tests: `pytest 522 passed, 1 xfailed`; offscreen `check_gui.py` passed with 11 tabs/components; `pip check` reported no broken requirements. These results validate software only and do not override the baseline qualification FAIL.

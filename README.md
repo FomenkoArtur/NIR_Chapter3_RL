@@ -2,7 +2,7 @@
 
 Прототип моделирует технологические процессы пакетной ОДУ-моделью и сравнивает свёрточный RL-регулятор с PID/MPC. Это вычислительный прототип, а не откалиброванная модель реального оборудования; текущий checkpoint не проходит приёмочные gates (подробности: [`docs/DEFENSE_READINESS.md`](docs/DEFENSE_READINESS.md)).
 
-Итоговые выводы по H1/H2/H3 и B1–B4 находятся в [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); одностраничная записка руководителю — [`docs/SUPERVISOR_BRIEF.md`](docs/SUPERVISOR_BRIEF.md). Новая B4-ветка остановлена до learner sanity из-за baseline cross-tuning FAIL: [`docs/H4_B4_BASELINE_QUALIFICATION_RESULT.md`](docs/H4_B4_BASELINE_QUALIFICATION_RESULT.md). Полная сверка требований: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
+Итоговые выводы по H1/H2/H3 и B1–B4 находятся в [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); одностраничная записка руководителю — [`docs/SUPERVISOR_BRIEF.md`](docs/SUPERVISOR_BRIEF.md). B4 прошла baseline-only structural design и post-hoc Path-2 qualification, но обе завершились `FAIL`; CNN sanity и обучение не запускались: [`docs/H4_B4_PATH2_QUALIFICATION_RESULT.md`](docs/H4_B4_PATH2_QUALIFICATION_RESULT.md). Полная сверка требований: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
 
 ## Установка
 
@@ -120,5 +120,9 @@ The one-use source-relative baseline qualification **passed** on root seed `65,0
 No learner overfit/family/DAgger sanity, Level 1/2 transfer, main training, control/final, `N=300`, or production-weight update is authorized here. The next step requires a separate decision and a new authorization; the qualification result alone does not permit neural training.
 
 Оффлайн replay записанных normalized `N[8]` измерений: `python tools\replay_log.py --input .\logs\recorded.csv --output .\logs\replay.csv`. Входной CSV должен существовать, а output path — быть новым; этот скрипт не подключается к оборудованию. См. [`docs/REAL_EQUIPMENT_ROADMAP.md`](docs/REAL_EQUIPMENT_ROADMAP.md); готовность к реальному оборудованию не заявляется.
+
+## B4 baseline-only итог
+
+Три amendment-6 design итерации не прошли class cross-tuning (`7/12`, `7/12`, `6/12`). В post-hoc Path-2 qualification фиксированный PID/retuned expert прошёл ratio lower-bound gate (`1.5338`), но единый CMA-ES robust PID gate провалился (`0.7763`); composite result `FAIL`. One-use qualification seeds уже израсходованы: не повторяйте `tools\tune_b4_structural_robust_pid.py` или `tools\qualify_b4_structural_fallback.py` на этих блоках. Итоговые raw profile outcomes и provenance: [`diagnostics/h4_b4_structural_path2_qualification_20261209.json`](diagnostics/h4_b4_structural_path2_qualification_20261209.json) и [`diagnostics/h4_b4_structural_robust_pid_tuning_20261209.json`](diagnostics/h4_b4_structural_robust_pid_tuning_20261209.json). Для проверки уже сохранённого summary используйте тесты `ensemble\acceptance\test_h4_b4_structural_design.py` и `ensemble\acceptance\test_h4_b4_structural_fallback.py`; новую qualification они не запускают.
 
 Сверка технических требований записки с кодом, статусом и проверяемыми доказательствами: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
