@@ -7,7 +7,6 @@ import plant_reduced_b4 as B4
 
 def test_b4_namespaced_api_does_not_replace_b3_state_schema():
     assert B3.N_S == 2 * B3.N_X + 12 * B3.N_X
-    assert B3.B4_N_S == B4.N_S
     assert B3.advance is not B4.advance
     np.testing.assert_array_equal(B4.CLASS_BY_OUTPUT, [1, 2, 3, 1, 2, 3, 0, 0])
 

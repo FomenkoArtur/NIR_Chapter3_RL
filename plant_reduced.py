@@ -370,30 +370,3 @@ def linearize(P, t, S_star=None, h_t=None, eps=1e-6):
         Bm[:, index] = ((advance(base, zero + delta, zero, t, P) -
                          advance(base, zero - delta, zero, t, P))[0] / (2.0 * eps))
     return A, Bm, C
-
-
-# B4 is a separately preregistered family; keep the B3 API and parameter schema intact.
-from plant_reduced_b4 import (  # noqa: E402
-    CLASS_BY_OUTPUT as B4_CLASS_BY_OUTPUT,
-    CLASS_NAMES as B4_CLASS_NAMES,
-    DESIGN_RANGES as B4_DESIGN_RANGES,
-    DU_MAX as B4_DU_MAX,
-    MAX_COUPLING_ROW_SUM as B4_MAX_COUPLING_ROW_SUM,
-    MAX_DELAY as B4_MAX_DELAY,
-    N_S as B4_N_S,
-    SENSOR_STD as B4_SENSOR_STD,
-    U_MAX as B4_U_MAX,
-    advance as b4_advance,
-    apply_actuator as b4_apply_actuator,
-    band as b4_band,
-    initial_state as b4_initial_state,
-    linearize as b4_linearize,
-    nominal_program as b4_nominal_program,
-    outputs as b4_outputs,
-    product_params as b4_product_params,
-    sample_profile as b4_sample_profile,
-    sample_profiles as b4_sample_profiles,
-    scenario_profile as b4_scenario_profile,
-    setpoint_profile as b4_setpoint_profile,
-    validate_params as b4_validate_params,
-)
