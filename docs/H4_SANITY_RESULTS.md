@@ -217,3 +217,21 @@ The one-profile level-0 overfit gate proves only that the privileged supervised 
 - Level 1 machine-readable record: [`../diagnostics/h4_learning_sanity/level_1.json`](../diagnostics/h4_learning_sanity/level_1.json).
 - Level-1 continuation summary (level 0 is recorded in its own file): [`../diagnostics/h4_learning_sanity/summary.json`](../diagnostics/h4_learning_sanity/summary.json).
 - These level-0/1 results are not rerun or relabeled. The new amendment now requires family qualification and a complete PASS of all three gates at each preceding level before the next level can start.
+
+## B4 heterogeneous-family baseline qualification (separate study)
+
+B4 is a new DRAFT hypothesis and does not revise B3 attempt-1/attempt-2. The design-only full-ODE source fit produced candidate ranges for A/C with material boundary/fit-quality limitations, while B was retained as an explicit synthetic delay-dominant class and D as a synthetic oscillator because the full ODE did **not** meet the oscillation signature in `0/40` vibration-channel fits. The source-fit diagnostic is [`../diagnostics/h4_b4_source_ranges_design_20261209.json`](../diagnostics/h4_b4_source_ranges_design_20261209.json); candidate-range decision is recorded in [`PREREGISTRATION_B4_AMENDMENT_3.md`](PREREGISTRATION_B4_AMENDMENT_3.md).
+
+The one-use baseline-only qualification produced a defined **FAIL** before any learner sanity:
+
+| Check | Result | Status |
+|---|---:|---|
+| Fixed / retuned mean IAE ratio, one-sided profile-clustered LCB95 | `2.0790` / `1.9582` | PASS for aggregate gap component |
+| Retuned-expert divergence | `0/60` profiles | PASS |
+| Off-diagonal class cross-tuning | `4/12` cells below lower-bound `1.5` | FAIL |
+| B class disposition | `EXCLUDED_BY_REGISTERED_BASELINE_RULE` | STOP four-class learner gate |
+| A/C/D diagnostic cross matrix | `2/6` off-diagonal cells below `1.5` | FAIL; no automatic reduced-class run |
+
+Failing source→target cells are `D→A` (`LCB95=1.302`), `B→C` (`1.002`), `B→D` (`0.456`), and `C→D` (`1.064`). No cross cell was undefined and no matched expert diverged. The fixed-versus-retuned gap without B remains `LCB95=1.742`, but does not replace the class cross-tuning gate. Full table, all comparators, per-profile records and provenance: [`H4_B4_BASELINE_QUALIFICATION_RESULT.md`](H4_B4_BASELINE_QUALIFICATION_RESULT.md) and [`../diagnostics/h4_b4_family_qualification_B4_20261209_run1.json`](../diagnostics/h4_b4_family_qualification_B4_20261209_run1.json).
+
+B4 privileged overfit/family/DAgger, learner training, Level 1, Level 2 transfer, control/final and `N=300` are **NOT RUN / STOPPED** under the defined baseline failure. No production checkpoint was changed. A reduced A/C/D study requires a new preregistration before any run; the current protocol does not authorize it.

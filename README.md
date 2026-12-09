@@ -2,7 +2,7 @@
 
 Прототип моделирует технологические процессы пакетной ОДУ-моделью и сравнивает свёрточный RL-регулятор с PID/MPC. Это вычислительный прототип, а не откалиброванная модель реального оборудования; текущий checkpoint не проходит приёмочные gates (подробности: [`docs/DEFENSE_READINESS.md`](docs/DEFENSE_READINESS.md)).
 
-Итоговые выводы по H1/H2/H3, B3 overfit sanity, отчётным статусам A1/A2/A3, ограничениям и результатам RLS-PID находятся в [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); одностраничная записка руководителю — [`docs/SUPERVISOR_BRIEF.md`](docs/SUPERVISOR_BRIEF.md). Полная сверка требований: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
+Итоговые выводы по H1/H2/H3 и B1–B4 находятся в [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md); одностраничная записка руководителю — [`docs/SUPERVISOR_BRIEF.md`](docs/SUPERVISOR_BRIEF.md). Новая B4-ветка остановлена до learner sanity из-за baseline cross-tuning FAIL: [`docs/H4_B4_BASELINE_QUALIFICATION_RESULT.md`](docs/H4_B4_BASELINE_QUALIFICATION_RESULT.md). Полная сверка требований: [`docs/REQUIREMENTS_TRACEABILITY.md`](docs/REQUIREMENTS_TRACEABILITY.md).
 
 ## Установка
 
