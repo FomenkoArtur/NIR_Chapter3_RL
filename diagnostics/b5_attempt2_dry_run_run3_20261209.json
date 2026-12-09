@@ -1,0 +1,167 @@
+{
+  "schema": "b5-c-attempt-2-design-dry-run-v1",
+  "status": "DRY_RUN_PASS_NOT_QUALIFICATION",
+  "attempt_id": "B5-C-attempt-2-20261209",
+  "seed_source": "design_only",
+  "design_profile_seed_range": [
+    96000000,
+    96000002
+  ],
+  "design_sensor_seed_range": [
+    96100000,
+    96100059
+  ],
+  "qualification_block_status": "reserved",
+  "qualification_metrics_computed": false,
+  "profile_count": 3,
+  "profile_ids": [
+    "7eade7897773cd1754b3d85ea7147caa4641ea412883d2a856eb0e8f26a3fad8",
+    "85b5c34f53c387148771da03f00ee6f2f7d773ba56ca5bb3b28b19401e56cfa4",
+    "2e48df85b7f75fa7fe706f28758e8f1d9a1bb7e95491abefb70302e2afb7bd68"
+  ],
+  "cmaes": {
+    "evaluations_per_candidate": 20,
+    "population": 10,
+    "robust_optimizer": {
+      "optimizer_seed": 96200000,
+      "objective_evaluations": 20,
+      "best_tuning_objective": 147.60534245087274,
+      "gain_bounds": [
+        0.01,
+        12.0
+      ],
+      "tuning_noise_seed_start": 96100000,
+      "tuning_noise_seed_count": 15,
+      "optimizer_config_sha256": "dfad20514990ef583340554b504c735080a70f4a9c4334ee3f99d446d7d688bf"
+    },
+    "individual_optimizers": [
+      {
+        "optimizer_seed": 96200001,
+        "objective_evaluations": 20,
+        "best_tuning_objective": 99.23632693078187,
+        "gain_bounds": [
+          0.01,
+          12.0
+        ],
+        "tuning_noise_seed_start": 96100000,
+        "tuning_noise_seed_count": 5,
+        "optimizer_config_sha256": "0bf14477e6fa73109a368de18aecae5c0d1766f0089b266899d9deef463c647f"
+      },
+      {
+        "optimizer_seed": 96200002,
+        "objective_evaluations": 20,
+        "best_tuning_objective": 147.7596824893655,
+        "gain_bounds": [
+          0.01,
+          12.0
+        ],
+        "tuning_noise_seed_start": 96100005,
+        "tuning_noise_seed_count": 5,
+        "optimizer_config_sha256": "519ec678302d95a28487615eabafd41bb3deeb07350e258e51728abfd3d20f85"
+      },
+      {
+        "optimizer_seed": 96200003,
+        "objective_evaluations": 20,
+        "best_tuning_objective": 134.25302677200753,
+        "gain_bounds": [
+          0.01,
+          12.0
+        ],
+        "tuning_noise_seed_start": 96100010,
+        "tuning_noise_seed_count": 5,
+        "optimizer_config_sha256": "0bddc9f96b14a93658d994a735e53d2c6c39454fa16ee509f6e63f90cd43ab9f"
+      }
+    ]
+  },
+  "controllers": {
+    "robust_pid": {
+      "mean_IAE": 146.29212963300495,
+      "mean_FA": 0.1398635105582397,
+      "mean_static": 0.11302219016658382,
+      "diverged_profiles": 0
+    },
+    "individual_pid": {
+      "mean_IAE": 129.041082763369,
+      "mean_FA": 0.41988785030818543,
+      "mean_static": 0.08815072708411277,
+      "diverged_profiles": 0
+    },
+    "fixed_pid": {
+      "mean_IAE": 171.84908547246235,
+      "mean_FA": 0.3614539322558778,
+      "mean_static": 0.15594751276101276,
+      "diverged_profiles": 0
+    },
+    "simc_expert": {
+      "mean_IAE": 138.43518249232844,
+      "mean_FA": 0.48645629191931317,
+      "mean_static": 0.10585036916911023,
+      "diverged_profiles": 0
+    },
+    "rls_pid": {
+      "mean_IAE": 182.20286994514285,
+      "mean_FA": 0.23802575229656384,
+      "mean_static": 0.18994562729786824,
+      "diverged_profiles": 0
+    },
+    "class_specialists": {
+      "mean_IAE": 148.69816718205848,
+      "mean_FA": 0.3852068531444782,
+      "mean_static": 0.10974184433375464,
+      "diverged_profiles": 0
+    }
+  },
+  "descriptive_robust_to_individual_mean_IAE_ratio": 1.1336864702326648,
+  "seed_ledger": {
+    "design_profiles": [
+      96000000,
+      96000039
+    ],
+    "design_sensor_noise": [
+      96100000,
+      96100199
+    ],
+    "robust_optimizer": [
+      96300000,
+      96300004
+    ],
+    "qualification_profiles": [
+      97000000,
+      97000039
+    ],
+    "individual_tuning_noise": [
+      97100000,
+      97100199
+    ],
+    "held_out_evaluation_noise": [
+      97200000,
+      97200799
+    ],
+    "individual_optimizer": [
+      97300000,
+      97300399
+    ],
+    "bootstrap": [
+      97400001,
+      97400064
+    ],
+    "dry_run_optimizer": [
+      96200000,
+      96200003
+    ]
+  },
+  "previous_seed_blocks_checked": [
+    "B5-C-attempt-1-and-design"
+  ],
+  "source_sha256": {
+    "tools/qualify_b5_baseline_gap_attempt2.py": "56ed5e9792776b2459caff66cb1e979bd451c759195215ac3c2710bed253c47d",
+    "tools/b5_seed_registry.py": "25fa2dff326d151ce13e49afa70dd90ae77936837beea2d4bb163ae587bbb729",
+    "tools/qualify_b5_baseline_gap.py": "984f1078875ad93130252fcce792a32d12106dbaff2498ad16f2187e3fb75b20"
+  },
+  "elapsed_seconds": 2.795248899999933,
+  "limitations": [
+    "Three development profiles and 20 CMA-ES evaluations are an infrastructure dry-run only.",
+    "No held-out evaluation seed or qualification profile is read; no scientific gate is evaluated.",
+    "No CNN, learner, Level 1/2, control/final, N=300, or production checkpoint is accessed."
+  ]
+}

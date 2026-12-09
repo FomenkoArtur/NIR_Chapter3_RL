@@ -1,0 +1,100 @@
+{
+  "schema": "b5-c-seed-registry-v1",
+  "attempt_id": "B5-C-attempt-2-20261209",
+  "created_at_local": "2026-12-09T18:10:05+0300",
+  "protocol_sha256": "00a2d12ad90bc5dd10a7852c2f7a2e5063bec9671e97ec70c575c2d093d67ae5",
+  "seed_block_status": "reserved",
+  "seed_ledger": {
+    "design_profiles": [
+      96000000,
+      96000039
+    ],
+    "design_sensor_noise": [
+      96100000,
+      96100199
+    ],
+    "dry_run_optimizer": [
+      96210000,
+      96210003
+    ],
+    "robust_optimizer": [
+      96300000,
+      96300004
+    ],
+    "qualification_profiles": [
+      97000000,
+      97000039
+    ],
+    "individual_tuning_noise": [
+      97100000,
+      97100199
+    ],
+    "held_out_evaluation_noise": [
+      97200000,
+      97200799
+    ],
+    "individual_optimizer": [
+      97300000,
+      97300399
+    ],
+    "bootstrap": [
+      97400001,
+      97400064
+    ]
+  },
+  "previous_seed_ledgers": {
+    "B5-C-attempt-1-and-design": {
+      "design_profiles": [
+        94000000,
+        94000039
+      ],
+      "design_sensor_noise": [
+        94100000,
+        94100199
+      ],
+      "robust_optimizer": [
+        94200000,
+        94200004
+      ],
+      "qualification_profiles": [
+        95000000,
+        95000039
+      ],
+      "individual_tuning_noise": [
+        95100000,
+        95100199
+      ],
+      "held_out_evaluation_noise": [
+        95200000,
+        95200799
+      ],
+      "individual_optimizer": [
+        95300000,
+        95300399
+      ],
+      "bootstrap": [
+        95400001,
+        95400064
+      ]
+    }
+  },
+  "attempt_status": "NOT_STARTED",
+  "attempt_count": 0,
+  "dry_runs": [
+    {
+      "dry_run_id": "run4",
+      "status": "PASS",
+      "seed_source": "design_only",
+      "profile_count": 3,
+      "optimizer_evaluations_per_candidate": 20,
+      "result_json": "diagnostics/b5_attempt2_dry_run_run4_20261209.json",
+      "result_json_sha256": "e1134d3c2a70d744f1a4b46d64148d7ec5214331a6a76c73ae9ee9f05351d07c",
+      "report": "docs/H4_B5_ATTEMPT_2_DRY_RUN_run4.md",
+      "report_sha256": "d4e127bbb07c8b9c95ce9d85c62215eb63b77a3773835f7cd4bb68deaefc3398",
+      "held_out_metrics_computed": false
+    }
+  ],
+  "consumed_at_local": null,
+  "first_held_out_metric": null,
+  "failure": null
+}

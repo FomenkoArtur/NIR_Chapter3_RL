@@ -325,9 +325,18 @@ def _score_population(log_population, profiles, sensor_seed_start):
     }
 
 
-def _fit_cma_es(profiles, *, max_evaluations, optimizer_seed, sensor_seed_start, robust):
+def _validate_cma_es_budget(max_evaluations, *, infrastructure_smoke=False):
+    if infrastructure_smoke:
+        if max_evaluations != 2 * POPULATION:
+            raise ValueError("infrastructure smoke must use exactly two CMA-ES populations")
+        return
     if max_evaluations not in BUDGETS or max_evaluations % POPULATION:
         raise ValueError("CMA-ES budget must be a preregistered multiple of population size")
+
+
+def _fit_cma_es(profiles, *, max_evaluations, optimizer_seed, sensor_seed_start, robust,
+                infrastructure_smoke=False):
+    _validate_cma_es_budget(max_evaluations, infrastructure_smoke=infrastructure_smoke)
     start = _gain_initial_point(profiles, robust)
     lower = np.full(3 * B4.N_X, np.log(GAIN_BOUNDS[0]))
     upper = np.full(3 * B4.N_X, np.log(GAIN_BOUNDS[1]))

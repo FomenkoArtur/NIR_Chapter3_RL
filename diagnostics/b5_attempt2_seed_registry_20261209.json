@@ -1,0 +1,121 @@
+{
+  "schema": "b5-c-seed-registry-v1",
+  "attempt_id": "B5-C-attempt-2-20261209",
+  "created_at_local": "2026-12-09T17:48:42+0300",
+  "protocol_sha256": "b886014de76b8b704ba6498b6b275ad240e8c88165a1df072e06c99ccbb7f55e",
+  "seed_block_status": "reserved",
+  "seed_ledger": {
+    "design_profiles": [
+      96000000,
+      96000039
+    ],
+    "design_sensor_noise": [
+      96100000,
+      96100199
+    ],
+    "robust_optimizer": [
+      96300000,
+      96300004
+    ],
+    "qualification_profiles": [
+      97000000,
+      97000039
+    ],
+    "individual_tuning_noise": [
+      97100000,
+      97100199
+    ],
+    "held_out_evaluation_noise": [
+      97200000,
+      97200799
+    ],
+    "individual_optimizer": [
+      97300000,
+      97300399
+    ],
+    "bootstrap": [
+      97400001,
+      97400064
+    ],
+    "dry_run_optimizer": [
+      96200000,
+      96200003
+    ]
+  },
+  "previous_seed_ledgers": {
+    "B5-C-attempt-1-and-design": {
+      "design_profiles": [
+        94000000,
+        94000039
+      ],
+      "design_sensor_noise": [
+        94100000,
+        94100199
+      ],
+      "robust_optimizer": [
+        94200000,
+        94200004
+      ],
+      "qualification_profiles": [
+        95000000,
+        95000039
+      ],
+      "individual_tuning_noise": [
+        95100000,
+        95100199
+      ],
+      "held_out_evaluation_noise": [
+        95200000,
+        95200799
+      ],
+      "individual_optimizer": [
+        95300000,
+        95300399
+      ],
+      "bootstrap": [
+        95400001,
+        95400064
+      ]
+    }
+  },
+  "attempt_status": "NOT_STARTED",
+  "attempt_count": 0,
+  "dry_runs": [
+    {
+      "dry_run_id": "run1",
+      "status": "TECHNICAL_FAILURE",
+      "seed_source": "design_only",
+      "profile_count": 3,
+      "error_type": "ValueError",
+      "error": "CMA-ES budget must be a preregistered multiple of population size",
+      "held_out_metrics_computed": false
+    },
+    {
+      "dry_run_id": "run2",
+      "status": "PASS",
+      "seed_source": "design_only",
+      "profile_count": 3,
+      "optimizer_evaluations_per_candidate": 20,
+      "result_json": "diagnostics/b5_attempt2_dry_run_run2_20261209.json",
+      "result_json_sha256": "a411fb12ca70a1396a15cdf9e19f1259ed764854870110dd6fa7c77781a8d6fb",
+      "report": "docs/H4_B5_ATTEMPT_2_DRY_RUN_run2.md",
+      "report_sha256": "700c7a47586aa53db478063e27d9a29c4149d9fb31c06c96dd358d8c1112c3e3",
+      "held_out_metrics_computed": false
+    },
+    {
+      "dry_run_id": "run3",
+      "status": "PASS",
+      "seed_source": "design_only",
+      "profile_count": 3,
+      "optimizer_evaluations_per_candidate": 20,
+      "result_json": "diagnostics/b5_attempt2_dry_run_run3_20261209.json",
+      "result_json_sha256": "8afc2cac773087b521ab5a1f6309469380805aa0fbd0891e14f5214af834f9c7",
+      "report": "docs/H4_B5_ATTEMPT_2_DRY_RUN_run3.md",
+      "report_sha256": "b7afe3d008d80305108a82a0e6dfc2b71da25fe3dbbb86cb69064d23ec5436f4",
+      "held_out_metrics_computed": false
+    }
+  ],
+  "consumed_at_local": null,
+  "first_held_out_metric": null,
+  "failure": null
+}
