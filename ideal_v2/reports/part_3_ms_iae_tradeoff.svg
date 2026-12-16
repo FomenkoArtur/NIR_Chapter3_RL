@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="420" viewBox="0 0 1180 420">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222}</style>
+<text x="590" y="25" text-anchor="middle" font-size="18">Компромисс Ms–IAE индивидуального PID</text>
+<text x="590" y="43" text-anchor="middle" font-size="11">Цвет — масштаб усилений; сплошная/пунктир — v2_val/v2_valb; усы — 95% кластерный CI</text>
+<text x="230.0" y="46" text-anchor="middle" font-size="14">unstable</text>
+<line x1="90" y1="340" x2="370" y2="340" stroke="#444"/>
+<line x1="90" y1="60" x2="90" y2="340" stroke="#444"/>
+<text x="230.0" y="369" text-anchor="middle" font-size="11">Медиана Ms</text>
+<text transform="translate(50,200.0) rotate(-90)" text-anchor="middle" font-size="11">Медиана IAE</text>
+<path d="M144.41,158.65 L173.48,158.65 M154.17,264.89 L154.17,39.16" stroke="#a23b3b" stroke-width="1"/>
+<circle cx="154.17" cy="158.65" r="3.5" fill="#a23b3b"/>
+<path d="M94.28,138.75 L113.21,138.75 M104.59,237.39 L104.59,46.27" stroke="#d17c24" stroke-width="1"/>
+<circle cx="104.59" cy="138.75" r="3.5" fill="#d17c24"/>
+<path d="M110.27,304.24 L117.61,304.24 M114.27,340.51 L114.27,226.76" stroke="#2d7d46" stroke-width="1"/>
+<circle cx="114.27" cy="304.24" r="3.5" fill="#2d7d46"/>
+<path d="M293.93,301.79 L408.70,301.79 M345.00,357.32 L345.00,245.02" stroke="#2868a8" stroke-width="1"/>
+<circle cx="345.00" cy="301.79" r="3.5" fill="#2868a8"/>
+<polyline points="154.17,158.65 104.59,138.75 114.27,304.24 345.00,301.79" fill="none" stroke="#555" stroke-width="1" />
+<path d="M148.00,161.14 L178.74,161.14 M166.63,220.02 L166.63,73.56" stroke="#a23b3b" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="166.63" cy="161.14" r="3.5" fill="#a23b3b"/>
+<path d="M99.72,104.58 L122.15,104.58 M111.69,178.35 L111.69,-0.06" stroke="#d17c24" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="111.69" cy="104.58" r="3.5" fill="#d17c24"/>
+<path d="M112.10,259.57 L121.10,259.57 M116.83,318.02 L116.83,195.21" stroke="#2d7d46" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="116.83" cy="259.57" r="3.5" fill="#2d7d46"/>
+<path d="M294.38,292.63 L385.76,292.63 M333.25,357.17 L333.25,212.97" stroke="#2868a8" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="333.25" cy="292.63" r="3.5" fill="#2868a8"/>
+<polyline points="166.63,161.14 111.69,104.58 116.83,259.57 333.25,292.63" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="605.0" y="46" text-anchor="middle" font-size="14">oscillatory</text>
+<line x1="465" y1="340" x2="745" y2="340" stroke="#444"/>
+<line x1="465" y1="60" x2="465" y2="340" stroke="#444"/>
+<text x="605.0" y="369" text-anchor="middle" font-size="11">Медиана Ms</text>
+<text transform="translate(425,200.0) rotate(-90)" text-anchor="middle" font-size="11">Медиана IAE</text>
+<path d="M471.84,171.60 L473.50,171.60 M472.84,200.88 L472.84,127.48" stroke="#a23b3b" stroke-width="1"/>
+<circle cx="472.84" cy="171.60" r="3.5" fill="#a23b3b"/>
+<path d="M483.98,259.12 L488.12,259.12 M485.54,296.25 L485.54,207.58" stroke="#d17c24" stroke-width="1"/>
+<circle cx="485.54" cy="259.12" r="3.5" fill="#d17c24"/>
+<path d="M508.27,300.14 L516.74,300.14 M512.72,332.83 L512.72,253.97" stroke="#2d7d46" stroke-width="1"/>
+<circle cx="512.72" cy="300.14" r="3.5" fill="#2d7d46"/>
+<path d="M558.89,258.82 L578.23,258.82 M568.55,292.23 L568.55,208.74" stroke="#2868a8" stroke-width="1"/>
+<circle cx="568.55" cy="258.82" r="3.5" fill="#2868a8"/>
+<path d="M670.93,129.75 L778.92,129.75 M719.53,181.00 L719.53,65.76" stroke="#743f91" stroke-width="1"/>
+<circle cx="719.53" cy="129.75" r="3.5" fill="#743f91"/>
+<polyline points="472.84,171.60 485.54,259.12 512.72,300.14 568.55,258.82 719.53,129.75" fill="none" stroke="#555" stroke-width="1" />
+<path d="M471.43,107.31 L473.38,107.31 M472.09,158.38 L472.09,32.69" stroke="#a23b3b" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="472.09" cy="107.31" r="3.5" fill="#a23b3b"/>
+<path d="M482.66,212.70 L486.31,212.70 M484.59,243.12 L484.59,140.71" stroke="#d17c24" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="484.59" cy="212.70" r="3.5" fill="#d17c24"/>
+<path d="M505.20,259.13 L513.77,259.13 M509.84,300.35 L509.84,214.52" stroke="#2d7d46" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="509.84" cy="259.13" r="3.5" fill="#2d7d46"/>
+<path d="M550.32,202.44 L575.85,202.44 M561.85,249.95 L561.85,154.88" stroke="#2868a8" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="561.85" cy="202.44" r="3.5" fill="#2868a8"/>
+<path d="M649.46,108.12 L730.62,108.12 M679.03,164.98 L679.03,27.26" stroke="#743f91" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="679.03" cy="108.12" r="3.5" fill="#743f91"/>
+<polyline points="472.09,107.31 484.59,212.70 509.84,259.13 561.85,202.44 679.03,108.12" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="980.0" y="46" text-anchor="middle" font-size="14">sign</text>
+<line x1="840" y1="340" x2="1120" y2="340" stroke="#444"/>
+<line x1="840" y1="60" x2="840" y2="340" stroke="#444"/>
+<text x="980.0" y="369" text-anchor="middle" font-size="11">Медиана Ms</text>
+<text transform="translate(800,200.0) rotate(-90)" text-anchor="middle" font-size="11">Медиана IAE</text>
+<path d="M857.74,89.10 L864.34,89.10 M860.55,100.90 L860.55,73.91" stroke="#a23b3b" stroke-width="1"/>
+<circle cx="860.55" cy="89.10" r="3.5" fill="#a23b3b"/>
+<path d="M842.99,262.79 L844.78,262.79 M844.34,268.18 L844.34,259.13" stroke="#d17c24" stroke-width="1"/>
+<circle cx="844.34" cy="262.79" r="3.5" fill="#d17c24"/>
+<path d="M862.02,327.46 L865.21,327.46 M863.82,329.60 L863.82,321.42" stroke="#2d7d46" stroke-width="1"/>
+<circle cx="863.82" cy="327.46" r="3.5" fill="#2d7d46"/>
+<path d="M1022.76,208.91 L1147.47,208.91 M1057.29,233.03 L1057.29,193.52" stroke="#2868a8" stroke-width="1"/>
+<circle cx="1057.29" cy="208.91" r="3.5" fill="#2868a8"/>
+<polyline points="860.55,89.10 844.34,262.79 863.82,327.46 1057.29,208.91" fill="none" stroke="#555" stroke-width="1" />
+<path d="M853.70,107.06 L860.16,107.06 M856.53,119.44 L856.53,91.28" stroke="#a23b3b" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="856.53" cy="107.06" r="3.5" fill="#a23b3b"/>
+<path d="M842.64,265.96 L844.78,265.96 M844.16,271.85 L844.16,260.85" stroke="#d17c24" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="844.16" cy="265.96" r="3.5" fill="#d17c24"/>
+<path d="M863.19,326.69 L867.38,326.69 M865.37,329.71 L865.37,319.72" stroke="#2d7d46" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="865.37" cy="326.69" r="3.5" fill="#2d7d46"/>
+<path d="M1060.91,215.84 L1183.82,215.84 M1096.49,227.03 L1096.49,184.02" stroke="#2868a8" stroke-width="1" stroke-dasharray="4,3"/>
+<circle cx="1096.49" cy="215.84" r="3.5" fill="#2868a8"/>
+<polyline points="856.53,107.06 844.16,265.96 865.37,326.69 1096.49,215.84" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="5,4"/>
+<circle cx="90" cy="390" r="4" fill="#a23b3b"/>
+<text x="98" y="394" font-size="10">×0.5</text>
+<circle cx="180" cy="390" r="4" fill="#d17c24"/>
+<text x="188" y="394" font-size="10">×0.7</text>
+<circle cx="270" cy="390" r="4" fill="#2d7d46"/>
+<text x="278" y="394" font-size="10">×1</text>
+<circle cx="360" cy="390" r="4" fill="#2868a8"/>
+<text x="368" y="394" font-size="10">×1.4</text>
+<circle cx="450" cy="390" r="4" fill="#743f91"/>
+<text x="458" y="394" font-size="10">×2</text>
+<line x1="600" y1="390" x2="630" y2="390" stroke="#555"/>
+<text x="636" y="394" font-size="10">v2_val</text>
+<line x1="700" y1="390" x2="730" y2="390" stroke="#555" stroke-dasharray="5,4"/>
+<text x="736" y="394" font-size="10">v2_valb</text>
+</svg>
