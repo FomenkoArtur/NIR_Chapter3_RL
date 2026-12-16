@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="610" viewBox="0 0 1150 610">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#222}</style>
+<text x="575" y="27" text-anchor="middle" font-size="20">Частота стабилизации: масштаб индивидуального ПИД и CNN</text>
+<text x="575" y="49" text-anchor="middle" font-size="12">Сплошная линия — каноническая CNN; штриховая — индивидуальный PID; усы — 95% кластерный ДИ</text>
+<text x="280.0" y="66" text-anchor="middle" font-size="15">v2_val</text>
+<line x1="85" y1="475.0" x2="475" y2="475.0" stroke="#ddd"/>
+<text x="77" y="479.0" text-anchor="end" font-size="10">0%</text>
+<line x1="85" y1="395.0" x2="475" y2="395.0" stroke="#ddd"/>
+<text x="77" y="399.0" text-anchor="end" font-size="10">20%</text>
+<line x1="85" y1="315.0" x2="475" y2="315.0" stroke="#ddd"/>
+<text x="77" y="319.0" text-anchor="end" font-size="10">40%</text>
+<line x1="85" y1="235.0" x2="475" y2="235.0" stroke="#ddd"/>
+<text x="77" y="239.0" text-anchor="end" font-size="10">60%</text>
+<line x1="85" y1="155.0" x2="475" y2="155.0" stroke="#ddd"/>
+<text x="77" y="159.0" text-anchor="end" font-size="10">80%</text>
+<line x1="85" y1="75.0" x2="475" y2="75.0" stroke="#ddd"/>
+<text x="77" y="79.0" text-anchor="end" font-size="10">100%</text>
+<line x1="85" y1="75" x2="85" y2="475" stroke="#333"/>
+<line x1="85" y1="475" x2="475" y2="475" stroke="#333"/>
+<line x1="85.0" y1="475" x2="85.0" y2="480" stroke="#333"/>
+<text x="85.0" y="493" text-anchor="middle" font-size="10">0.5</text>
+<line x1="137.0" y1="475" x2="137.0" y2="480" stroke="#333"/>
+<text x="137.0" y="493" text-anchor="middle" font-size="10">0.7</text>
+<line x1="215.0" y1="475" x2="215.0" y2="480" stroke="#333"/>
+<text x="215.0" y="493" text-anchor="middle" font-size="10">1</text>
+<line x1="319.0" y1="475" x2="319.0" y2="480" stroke="#333"/>
+<text x="319.0" y="493" text-anchor="middle" font-size="10">1.4</text>
+<line x1="475.0" y1="475" x2="475.0" y2="480" stroke="#333"/>
+<text x="475.0" y="493" text-anchor="middle" font-size="10">2</text>
+<line x1="85.0" y1="323.7" x2="85.0" y2="373.7" stroke="#c23b22" stroke-width="1"/>
+<circle cx="85.0" cy="349.0" r="3" fill="#c23b22"/>
+<line x1="137.0" y1="143.0" x2="137.0" y2="187.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="137.0" cy="164.3" r="3" fill="#c23b22"/>
+<line x1="215.0" y1="103.0" x2="215.0" y2="136.3" stroke="#c23b22" stroke-width="1"/>
+<circle cx="215.0" cy="119.0" r="3" fill="#c23b22"/>
+<line x1="319.0" y1="241.0" x2="319.0" y2="295.7" stroke="#c23b22" stroke-width="1"/>
+<circle cx="319.0" cy="268.3" r="3" fill="#c23b22"/>
+<line x1="475.0" y1="387.0" x2="475.0" y2="427.7" stroke="#c23b22" stroke-width="1"/>
+<circle cx="475.0" cy="407.7" r="3" fill="#c23b22"/>
+<polyline points="85.0,349.0 137.0,164.3 215.0,119.0 319.0,268.3 475.0,407.7" fill="none" stroke="#c23b22" stroke-width="2"/>
+<line x1="85.0" y1="305.0" x2="85.0" y2="356.3" stroke="#c23b22" stroke-width="1"/>
+<circle cx="85.0" cy="331.0" r="3" fill="#c23b22"/>
+<line x1="137.0" y1="140.3" x2="137.0" y2="183.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="137.0" cy="161.0" r="3" fill="#c23b22"/>
+<line x1="215.0" y1="75.0" x2="215.0" y2="81.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="215.0" cy="77.0" r="3" fill="#c23b22"/>
+<line x1="319.0" y1="318.3" x2="319.0" y2="369.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="319.0" cy="343.7" r="3" fill="#c23b22"/>
+<line x1="475.0" y1="475.0" x2="475.0" y2="475.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="475.0" cy="475.0" r="3" fill="#c23b22"/>
+<polyline points="85.0,331.0 137.0,161.0 215.0,77.0 319.0,343.7 475.0,475.0" fill="none" stroke="#c23b22" stroke-width="2" stroke-dasharray="6,4"/>
+<line x1="85.0" y1="175.7" x2="85.0" y2="221.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="85.0" cy="197.7" r="3" fill="#2364aa"/>
+<line x1="137.0" y1="121.7" x2="137.0" y2="152.3" stroke="#2364aa" stroke-width="1"/>
+<circle cx="137.0" cy="136.3" r="3" fill="#2364aa"/>
+<line x1="215.0" y1="91.7" x2="215.0" y2="117.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="215.0" cy="103.7" r="3" fill="#2364aa"/>
+<line x1="319.0" y1="103.7" x2="319.0" y2="136.3" stroke="#2364aa" stroke-width="1"/>
+<circle cx="319.0" cy="119.0" r="3" fill="#2364aa"/>
+<line x1="475.0" y1="155.7" x2="475.0" y2="202.3" stroke="#2364aa" stroke-width="1"/>
+<circle cx="475.0" cy="179.0" r="3" fill="#2364aa"/>
+<polyline points="85.0,197.7 137.0,136.3 215.0,103.7 319.0,119.0 475.0,179.0" fill="none" stroke="#2364aa" stroke-width="2"/>
+<line x1="85.0" y1="78.3" x2="85.0" y2="93.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="85.0" cy="85.0" r="3" fill="#2364aa"/>
+<line x1="137.0" y1="78.3" x2="137.0" y2="93.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="137.0" cy="85.0" r="3" fill="#2364aa"/>
+<line x1="215.0" y1="78.3" x2="215.0" y2="93.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="215.0" cy="85.0" r="3" fill="#2364aa"/>
+<line x1="319.0" y1="85.7" x2="319.0" y2="106.3" stroke="#2364aa" stroke-width="1"/>
+<circle cx="319.0" cy="95.0" r="3" fill="#2364aa"/>
+<line x1="475.0" y1="142.3" x2="475.0" y2="186.3" stroke="#2364aa" stroke-width="1"/>
+<circle cx="475.0" cy="163.7" r="3" fill="#2364aa"/>
+<polyline points="85.0,85.0 137.0,85.0 215.0,85.0 319.0,95.0 475.0,163.7" fill="none" stroke="#2364aa" stroke-width="2" stroke-dasharray="6,4"/>
+<line x1="85.0" y1="75.0" x2="85.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="85.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="137.0" y1="75.0" x2="137.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="137.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="215.0" y1="75.0" x2="215.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="215.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="319.0" y1="75.0" x2="319.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="319.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="475.0" y1="475.0" x2="475.0" y2="475.0" stroke="#238636" stroke-width="1"/>
+<circle cx="475.0" cy="475.0" r="3" fill="#238636"/>
+<polyline points="85.0,75.0 137.0,75.0 215.0,75.0 319.0,75.0 475.0,475.0" fill="none" stroke="#238636" stroke-width="2"/>
+<line x1="85.0" y1="75.0" x2="85.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="85.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="137.0" y1="75.0" x2="137.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="137.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="215.0" y1="75.0" x2="215.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="215.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="319.0" y1="153.7" x2="319.0" y2="221.7" stroke="#238636" stroke-width="1"/>
+<circle cx="319.0" cy="187.0" r="3" fill="#238636"/>
+<line x1="475.0" y1="475.0" x2="475.0" y2="475.0" stroke="#238636" stroke-width="1"/>
+<circle cx="475.0" cy="475.0" r="3" fill="#238636"/>
+<polyline points="85.0,75.0 137.0,75.0 215.0,75.0 319.0,187.0 475.0,475.0" fill="none" stroke="#238636" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="280.0" y="511" text-anchor="middle" font-size="12">Множитель всех PID-усилений</text>
+<text x="815.0" y="66" text-anchor="middle" font-size="15">v2_valb</text>
+<line x1="620" y1="475.0" x2="1010" y2="475.0" stroke="#ddd"/>
+<text x="612" y="479.0" text-anchor="end" font-size="10">0%</text>
+<line x1="620" y1="395.0" x2="1010" y2="395.0" stroke="#ddd"/>
+<text x="612" y="399.0" text-anchor="end" font-size="10">20%</text>
+<line x1="620" y1="315.0" x2="1010" y2="315.0" stroke="#ddd"/>
+<text x="612" y="319.0" text-anchor="end" font-size="10">40%</text>
+<line x1="620" y1="235.0" x2="1010" y2="235.0" stroke="#ddd"/>
+<text x="612" y="239.0" text-anchor="end" font-size="10">60%</text>
+<line x1="620" y1="155.0" x2="1010" y2="155.0" stroke="#ddd"/>
+<text x="612" y="159.0" text-anchor="end" font-size="10">80%</text>
+<line x1="620" y1="75.0" x2="1010" y2="75.0" stroke="#ddd"/>
+<text x="612" y="79.0" text-anchor="end" font-size="10">100%</text>
+<line x1="620" y1="75" x2="620" y2="475" stroke="#333"/>
+<line x1="620" y1="475" x2="1010" y2="475" stroke="#333"/>
+<line x1="620.0" y1="475" x2="620.0" y2="480" stroke="#333"/>
+<text x="620.0" y="493" text-anchor="middle" font-size="10">0.5</text>
+<line x1="672.0" y1="475" x2="672.0" y2="480" stroke="#333"/>
+<text x="672.0" y="493" text-anchor="middle" font-size="10">0.7</text>
+<line x1="750.0" y1="475" x2="750.0" y2="480" stroke="#333"/>
+<text x="750.0" y="493" text-anchor="middle" font-size="10">1</text>
+<line x1="854.0" y1="475" x2="854.0" y2="480" stroke="#333"/>
+<text x="854.0" y="493" text-anchor="middle" font-size="10">1.4</text>
+<line x1="1010.0" y1="475" x2="1010.0" y2="480" stroke="#333"/>
+<text x="1010.0" y="493" text-anchor="middle" font-size="10">2</text>
+<line x1="620.0" y1="346.3" x2="620.0" y2="393.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="620.0" cy="370.3" r="3" fill="#c23b22"/>
+<line x1="672.0" y1="152.3" x2="672.0" y2="197.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="672.0" cy="174.3" r="3" fill="#c23b22"/>
+<line x1="750.0" y1="99.7" x2="750.0" y2="130.3" stroke="#c23b22" stroke-width="1"/>
+<circle cx="750.0" cy="114.3" r="3" fill="#c23b22"/>
+<line x1="854.0" y1="234.3" x2="854.0" y2="289.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="854.0" cy="261.7" r="3" fill="#c23b22"/>
+<line x1="1010.0" y1="405.0" x2="1010.0" y2="441.7" stroke="#c23b22" stroke-width="1"/>
+<circle cx="1010.0" cy="423.7" r="3" fill="#c23b22"/>
+<polyline points="620.0,370.3 672.0,174.3 750.0,114.3 854.0,261.7 1010.0,423.7" fill="none" stroke="#c23b22" stroke-width="2"/>
+<line x1="620.0" y1="318.3" x2="620.0" y2="368.3" stroke="#c23b22" stroke-width="1"/>
+<circle cx="620.0" cy="343.0" r="3" fill="#c23b22"/>
+<line x1="672.0" y1="147.0" x2="672.0" y2="192.3" stroke="#c23b22" stroke-width="1"/>
+<circle cx="672.0" cy="169.0" r="3" fill="#c23b22"/>
+<line x1="750.0" y1="75.0" x2="750.0" y2="75.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="750.0" cy="75.0" r="3" fill="#c23b22"/>
+<line x1="854.0" y1="320.3" x2="854.0" y2="370.3" stroke="#c23b22" stroke-width="1"/>
+<circle cx="854.0" cy="345.7" r="3" fill="#c23b22"/>
+<line x1="1010.0" y1="475.0" x2="1010.0" y2="475.0" stroke="#c23b22" stroke-width="1"/>
+<circle cx="1010.0" cy="475.0" r="3" fill="#c23b22"/>
+<polyline points="620.0,343.0 672.0,169.0 750.0,75.0 854.0,345.7 1010.0,475.0" fill="none" stroke="#c23b22" stroke-width="2" stroke-dasharray="6,4"/>
+<line x1="620.0" y1="193.0" x2="620.0" y2="239.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="620.0" cy="215.7" r="3" fill="#2364aa"/>
+<line x1="672.0" y1="135.0" x2="672.0" y2="171.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="672.0" cy="152.3" r="3" fill="#2364aa"/>
+<line x1="750.0" y1="97.0" x2="750.0" y2="123.7" stroke="#2364aa" stroke-width="1"/>
+<circle cx="750.0" cy="109.7" r="3" fill="#2364aa"/>
+<line x1="854.0" y1="117.0" x2="854.0" y2="152.3" stroke="#2364aa" stroke-width="1"/>
+<circle cx="854.0" cy="134.3" r="3" fill="#2364aa"/>
+<line x1="1010.0" y1="197.7" x2="1010.0" y2="247.7" stroke="#2364aa" stroke-width="1"/>
+<circle cx="1010.0" cy="222.3" r="3" fill="#2364aa"/>
+<polyline points="620.0,215.7 672.0,152.3 750.0,109.7 854.0,134.3 1010.0,222.3" fill="none" stroke="#2364aa" stroke-width="2"/>
+<line x1="620.0" y1="76.3" x2="620.0" y2="85.7" stroke="#2364aa" stroke-width="1"/>
+<circle cx="620.0" cy="80.3" r="3" fill="#2364aa"/>
+<line x1="672.0" y1="76.3" x2="672.0" y2="85.7" stroke="#2364aa" stroke-width="1"/>
+<circle cx="672.0" cy="80.3" r="3" fill="#2364aa"/>
+<line x1="750.0" y1="76.3" x2="750.0" y2="88.3" stroke="#2364aa" stroke-width="1"/>
+<circle cx="750.0" cy="81.7" r="3" fill="#2364aa"/>
+<line x1="854.0" y1="83.7" x2="854.0" y2="101.0" stroke="#2364aa" stroke-width="1"/>
+<circle cx="854.0" cy="91.7" r="3" fill="#2364aa"/>
+<line x1="1010.0" y1="162.3" x2="1010.0" y2="209.7" stroke="#2364aa" stroke-width="1"/>
+<circle cx="1010.0" cy="185.7" r="3" fill="#2364aa"/>
+<polyline points="620.0,80.3 672.0,80.3 750.0,81.7 854.0,91.7 1010.0,185.7" fill="none" stroke="#2364aa" stroke-width="2" stroke-dasharray="6,4"/>
+<line x1="620.0" y1="75.0" x2="620.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="620.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="672.0" y1="75.0" x2="672.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="672.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="750.0" y1="75.0" x2="750.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="750.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="854.0" y1="75.0" x2="854.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="854.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="1010.0" y1="475.0" x2="1010.0" y2="475.0" stroke="#238636" stroke-width="1"/>
+<circle cx="1010.0" cy="475.0" r="3" fill="#238636"/>
+<polyline points="620.0,75.0 672.0,75.0 750.0,75.0 854.0,75.0 1010.0,475.0" fill="none" stroke="#238636" stroke-width="2"/>
+<line x1="620.0" y1="75.0" x2="620.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="620.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="672.0" y1="75.0" x2="672.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="672.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="750.0" y1="75.0" x2="750.0" y2="75.0" stroke="#238636" stroke-width="1"/>
+<circle cx="750.0" cy="75.0" r="3" fill="#238636"/>
+<line x1="854.0" y1="173.7" x2="854.0" y2="247.0" stroke="#238636" stroke-width="1"/>
+<circle cx="854.0" cy="209.7" r="3" fill="#238636"/>
+<line x1="1010.0" y1="475.0" x2="1010.0" y2="475.0" stroke="#238636" stroke-width="1"/>
+<circle cx="1010.0" cy="475.0" r="3" fill="#238636"/>
+<polyline points="620.0,75.0 672.0,75.0 750.0,75.0 854.0,209.7 1010.0,475.0" fill="none" stroke="#238636" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="815.0" y="511" text-anchor="middle" font-size="12">Множитель всех PID-усилений</text>
+<line x1="170" y1="555" x2="195" y2="555" stroke="#c23b22" stroke-width="3"/>
+<text x="200" y="559" font-size="11">Нестабильные</text>
+<line x1="335" y1="555" x2="360" y2="555" stroke="#2364aa" stroke-width="3"/>
+<text x="365" y="559" font-size="11">Колебательные</text>
+<line x1="500" y1="555" x2="525" y2="555" stroke="#238636" stroke-width="3"/>
+<text x="530" y="559" font-size="11">Разнознаковые</text>
+<line x1="700" y1="555" x2="730" y2="555" stroke="#333" stroke-width="2"/><text x="735" y="559" font-size="11">CNN</text>
+<line x1="805" y1="555" x2="835" y2="555" stroke="#333" stroke-width="2" stroke-dasharray="6,4"/><text x="840" y="559" font-size="11">Индивидуальный PID</text>
+</svg>

@@ -135,7 +135,8 @@ def _make_plant(objects, rows, kind):
 
 def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
                      actuator_limit=None, slew_limit=None,
-                     seed=BOOTSTRAP_SEED, record_indices=()) -> dict:
+                     seed=BOOTSTRAP_SEED, record_indices=(),
+                     plant_objects=None) -> dict:
     """Оценивает один профиль; ``regulator.step(y, r, tick)`` возвращает ``u``.
 
     Регулятору передаётся контекст через ``reset(context)``; все команды до
@@ -148,6 +149,11 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
     if slew_limit is not None and slew_limit <= 0:
         raise ValueError("slew_limit must be positive")
 
+    plant_objects = objects if plant_objects is None else plant_objects
+    if len(plant_objects["kind"]) != len(objects["kind"]):
+        raise ValueError("plant_objects and controller objects must have equal lengths")
+    if not np.array_equal(plant_objects["kind"], objects["kind"]):
+        raise ValueError("plant_objects and controller objects must have matching kinds")
     count = len(objects["kind"])
     measurement_noise = np.random.default_rng(seed).normal(
         0.0, noise_std, size=(count, STEPS)) if noise_std else None
@@ -167,7 +173,7 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
         rows = np.flatnonzero(objects["kind"] == kind)
         if not rows.size:
             continue
-        plant = _make_plant(objects, rows, kind)
+        plant = _make_plant(plant_objects, rows, kind)
         y_history = np.zeros((len(rows), STEPS), dtype=np.float32)
         u_history = np.zeros_like(y_history)
         previous_error = np.zeros(len(rows), dtype=float)
@@ -197,7 +203,7 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
             initial_state.tobytes() + initial_delay.tobytes()
             + int(initial_write_index).to_bytes(4, "little", signed=False)
         ).hexdigest()
-        plant = _make_plant(objects, rows, kind)
+        plant = _make_plant(plant_objects, rows, kind)
         plant.state = initial_state.copy()
         plant._u_history = initial_delay.copy()
         plant._write_index = initial_write_index
