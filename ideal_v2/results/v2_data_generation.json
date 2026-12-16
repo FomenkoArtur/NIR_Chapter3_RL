@@ -1,0 +1,48 @@
+{
+  "splits": {
+    "v2_train": {
+      "objects": 2000,
+      "seed": 412001,
+      "kind_counts": {
+        "unstable": 800,
+        "oscillatory": 800,
+        "sign": 400
+      }
+    },
+    "v2_val": {
+      "objects": 500,
+      "seed": 412002,
+      "kind_counts": {
+        "unstable": 200,
+        "oscillatory": 200,
+        "sign": 100
+      }
+    },
+    "v2_valb": {
+      "objects": 500,
+      "seed": 412003,
+      "kind_counts": {
+        "unstable": 200,
+        "oscillatory": 200,
+        "sign": 100
+      }
+    },
+    "v2_test": {
+      "objects": 500,
+      "seed": 412004,
+      "kind_counts": {
+        "unstable": 200,
+        "oscillatory": 200,
+        "sign": 100
+      }
+    }
+  },
+  "v2_test_sha256": "9c8704c67a2090f29a2ba323606782ae7b63900d4fc67ecda85bd08ea5d24228",
+  "v2_test_loaded_or_evaluated": false,
+  "historical_seeds": [
+    260613,
+    261373,
+    20521827,
+    31521227
+  ]
+}

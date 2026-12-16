@@ -1,0 +1,49 @@
+{
+  "split_verification": {
+    "verified_splits": [
+      "v2_train",
+      "v2_val",
+      "v2_valb"
+    ],
+    "train_splits_match_sample_family_seeds": true,
+    "v2_test_manifest_and_seal_match": true,
+    "v2_test_file_size_bytes": 9365,
+    "v2_test_payload_opened": false
+  },
+  "common_pid_fit_seconds": 126.2647888000356,
+  "cma_25_objects_seconds": 3.283197699987795,
+  "cma_500_objects_estimated_seconds": 65.6639539997559,
+  "one_controller_one_profile_25_objects_seconds": 0.23151940002571791,
+  "one_cnn_profile_25_objects_seconds": 1.8110133000300266,
+  "type_pid_fit_10_fit_40_validation_objects_seconds": 6.9537477000267245,
+  "type_pid_fit_scale_factor": 240,
+  "type_pid_fit_full_estimated_seconds": 1668.8994480064139,
+  "pid_simulation_full_estimated_seconds": 83.34698400925845,
+  "cnn_simulation_full_estimated_seconds": 434.6431920072064,
+  "old_and_new_common_pid_fits_estimated_seconds": 252.5295776000712,
+  "combined_estimated_seconds": 2570.7471096224617,
+  "full_run_cpu_budget_seconds": 7200,
+  "full_run_within_two_hours": true,
+  "common_pid_search": {
+    "grid_count": 1960,
+    "grid_rate": 0.3333333333333333,
+    "grid_score": -0.3332242183270403,
+    "chosen_score": -0.3887508251703783,
+    "optimizer_sign_patterns": 8
+  },
+  "smoke_cnn_checkpoint": {
+    "selected_architecture": "noise_augmented",
+    "checkpoint": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\data\\adapt_encoder_noisy.npz",
+    "derivative_alpha": 0.9,
+    "gain_scale": 2.0,
+    "selection_source": "ideal/step8_final._load_selected_encoder"
+  },
+  "subset_objects": 25,
+  "cma_settings": {
+    "population": 10,
+    "iterations": 18,
+    "evaluations_per_object_max": 180
+  },
+  "test_split_loaded": false,
+  "smoke_stabilized_count": 12
+}
