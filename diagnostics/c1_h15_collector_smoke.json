@@ -1,0 +1,51 @@
+{
+  "status": "DESIGN_ONLY_SMOKE_PASS",
+  "seed_block": [
+    206500000,
+    206500039
+  ],
+  "profile_ids": [
+    0,
+    1
+  ],
+  "noise_grid_shape": [
+    2,
+    5,
+    4
+  ],
+  "collector_stats": {
+    "repeat_count": 4,
+    "per_repeat_seed_bounds": [
+      [
+        206500000,
+        206500036
+      ],
+      [
+        206500001,
+        206500037
+      ],
+      [
+        206500002,
+        206500038
+      ],
+      [
+        206500003,
+        206500039
+      ]
+    ],
+    "sequence_count": 960,
+    "gain_target_shape": [
+      960,
+      8,
+      3
+    ]
+  },
+  "gain_label_sha256": "aaba6ac63c4c98f88c33a9e2e96c21b90beb54035762fc3dce329791659c14f5",
+  "input_hashes": {
+    "repeatwise_collector": "7a678026def887cee0900d6455ad7c262558c24cb81d1f7c97c4c80c086954cb",
+    "profile_screen": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+    "expert_gain_base": "84f82e121d02578ad10bb23e449d77be7d5e124dd8a1bbbc6252072f18cdc809"
+  },
+  "scientific_evaluation": false,
+  "created_utc": "2026-12-12T13:04:49.730985+00:00"
+}

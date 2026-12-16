@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "h16_activity_gated_structured_pid_dagger",
+  "error": "ValueError('too many values to unpack (expected 2, got 3)')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h16.py\", line 273, in run_h16\n    labels, label_gains = H14Training.collect_dagger_repeatwise(\n    ^^^^^^^^^^^^^^^^^^^\nValueError: too many values to unpack (expected 2, got 3)\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-12T13:44:50.492289+00:00"
+}

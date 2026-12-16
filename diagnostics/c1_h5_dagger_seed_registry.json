@@ -1,0 +1,107 @@
+{
+  "schema": "c1-h5-dagger-rescue-registry-v1",
+  "run_id": "C1-H5-DAGGER-run3",
+  "manifest_sha256": "071c17cbe1cf6d9595970ba245435903b12f0034b1af2bd2b44de13dc38efd63",
+  "seed_blocks": {
+    "g1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "g1_train_profiles": [
+      152000000,
+      152000039
+    ],
+    "g1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "g1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "g1_screen_and_teacher_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "g1_run1_run2_training_seeds_history": [
+      165003000,
+      165003001
+    ],
+    "g1_run3_reserved_identifier": [
+      165003002,
+      165003002
+    ],
+    "g1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "g1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h5_dagger_rollout_noise": [
+      175000000,
+      175000479
+    ],
+    "h5_paired_evaluation_noise": [
+      176000000,
+      176000159
+    ],
+    "h5_bootstrap": [
+      177000000,
+      177009999
+    ],
+    "h5_dagger_update_seeds": [
+      178000000,
+      178000002
+    ]
+  },
+  "seed_block_status": "reserved",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "parent_c1_run3_seed": 165003002,
+  "g1_result_status": "FAIL",
+  "run2_checkpoint_sha256": "138f8ffd569dbc6a216b829c05b489d682b66706d640994e591b0472d232cc33",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T00:41:55.993184+00:00",
+  "started_utc": "2026-12-10T00:42:22.626871+00:00",
+  "updated_utc": "2026-12-10T00:43:42.083139+00:00",
+  "active_round": 3,
+  "active_round_status": "TRAINING",
+  "active_rollout_seed_block": [
+    175000320,
+    175000479
+  ],
+  "rollout_seed_status": "consumed",
+  "dagger_round_1_dataset_sha256": "412c3ecd9c5f7d0b4f74ba1ca7fd79e8d2803da3dab3f14ba8b0ffdbea8e5f4f",
+  "dagger_round_1_dataset_hash": "633bc1043db523adadb2aef3757cb4506879ce997ca4f23cd6599ac757e08f3e",
+  "stage": "dagger_round_3",
+  "completed_dagger_rounds": 2,
+  "dagger_round_2_dataset_sha256": "fd276799cf0684433510f3478e607ae56dceb246ff65b2aa3b56469b9b58cffa",
+  "dagger_round_2_dataset_hash": "299b89de04ac80c7cc89d1c09866e68f859aef5e11cb24f999fdcf6962b2aa4f",
+  "dagger_round_3_dataset_sha256": "11eaac8457f3accf70739829510ffcc772e0e1cdf2842e9cad36893ef9bc1c25",
+  "dagger_round_3_dataset_hash": "08d5cbe0ffddc4c839a6d117afb1c40028dc76108a1970a75f81dec1d884f0ba",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "error": "tuple index out of range",
+    "active_round": null,
+    "active_profile": null,
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-10T00:43:42.079579+00:00"
+  }
+}

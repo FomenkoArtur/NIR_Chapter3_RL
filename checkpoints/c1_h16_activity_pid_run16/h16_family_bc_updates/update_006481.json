@@ -1,0 +1,16 @@
+{
+  "stage": "h16_family_bc",
+  "update": 6481,
+  "seed": 210000000,
+  "train_loss": 1.5980085134506226,
+  "action_loss": 0.01930178329348564,
+  "parameter_loss": 0.058016981929540634,
+  "class_loss": 0.004686848260462284,
+  "false_action_loss": 1.4759840965270996,
+  "gain_loss": 0.038297973573207855,
+  "activity_loss": 0.05815427750349045,
+  "elapsed_seconds": 328.2555231000006,
+  "process_rss_bytes": 180641792,
+  "gain_target_sha256": "5f73b4d8d7ff9a0693397f7104021941ed1613fbf8f1fbde376e462f9c559f2d",
+  "dataset_sha256": "16a2d2d31496bb984e002e77de69fda18f8df82d21dc15cad5395d68105bedca"
+}

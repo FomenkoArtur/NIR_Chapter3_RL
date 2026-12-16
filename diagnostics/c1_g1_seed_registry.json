@@ -1,0 +1,144 @@
+{
+  "schema": "c1-g1-train-only-registry-v1",
+  "attempt_id": "C1-G1-sanity-20261209",
+  "manifest_sha256": "e28d2d87a163557d25c92afda6b074b6955a125f236e730ff646445685fab425",
+  "g0_manifest_sha256": "65fb6e15b18aef04a74488f9a05bbcec909ed1cca6a60f88ff1ff32caaaa6da8",
+  "seed_blocks": {
+    "g0_qualification_profiles_consumed": [
+      151000000,
+      151000199
+    ],
+    "g0_tuning_noise_consumed": [
+      167000000,
+      167000999
+    ],
+    "g0_evaluation_noise_consumed": [
+      168000000,
+      168003999
+    ],
+    "g0_bootstrap_seed_consumed": [
+      166000000,
+      166000999
+    ],
+    "train_profile_screen": [
+      152000000,
+      152000039
+    ],
+    "initial_pid_tuning_noise": [
+      161000000,
+      161000199
+    ],
+    "switch_pid_tuning_noise": [
+      161000200,
+      161000399
+    ],
+    "train_profile_screen_eval": [
+      161000400,
+      161001199
+    ],
+    "family_demonstration_noise": [
+      161001200,
+      161001359
+    ],
+    "overfit_demonstration_noise": [
+      161002000,
+      161002019
+    ],
+    "overfit_evaluation_noise": [
+      161002020,
+      161002039
+    ],
+    "family_evaluation_noise": [
+      161003000,
+      161003159
+    ],
+    "dagger_rollout_noise": [
+      161004000,
+      161004479
+    ],
+    "dagger_evaluation_noise": [
+      161005000,
+      161005159
+    ],
+    "interface_parity_noise": [
+      161006000,
+      161006004
+    ],
+    "profile_tuning_optimizer": [
+      165002000,
+      165002079
+    ],
+    "sanity_initialization": [
+      165003000,
+      165003000
+    ],
+    "main_training_run_seeds": [
+      165003001,
+      165003002
+    ],
+    "validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "validation_initial_tuning": [
+      162000000,
+      162000499
+    ],
+    "validation_switch_tuning": [
+      162000500,
+      162000999
+    ],
+    "validation_evaluation": [
+      162001000,
+      162002999
+    ],
+    "validation_optimizer": [
+      165004000,
+      165004199
+    ],
+    "validation_bootstrap": [
+      170000000,
+      170000999
+    ],
+    "independent_test_evaluation_sealed": [
+      163000000,
+      163029999
+    ],
+    "independent_test_tuning_sealed": [
+      169000000,
+      169001499
+    ],
+    "independent_test_optimizer_sealed": [
+      165005000,
+      165005599
+    ]
+  },
+  "seed_block_status": "reserved",
+  "attempt_status": "NOT_STARTED",
+  "attempt_count": 0,
+  "baseline_screen_status": "PASS",
+  "parity_status": "PASS",
+  "learner_status": "NOT_RUN",
+  "independent_test_opened": false,
+  "created_utc": "2026-12-09T20:21:57.405704+00:00",
+  "stage": "pid_parity_complete",
+  "updated_utc": "2026-12-09T20:31:55.045981+00:00",
+  "baseline_screen_started_utc": "2026-12-09T20:27:48.807147+00:00",
+  "baseline_screen_rows": 40,
+  "selected_hard_profiles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "train_seed_status": "consumed",
+  "baseline_screen_completed_utc": "2026-12-09T20:31:55.045705+00:00"
+}

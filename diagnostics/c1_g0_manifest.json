@@ -1,0 +1,58 @@
+{
+  "schema": "c1-g0-sha256-manifest-v1",
+  "created_utc": "2026-12-09T18:44:26.541769+00:00",
+  "base_commit": "ca32771aac5b287c945b8fc8b3b685226b797160",
+  "files": {
+    "plant_c1.py": "6f916d9e521af2559d93917f2d085d46c01115c30b3430e276aee157b0dcb2ec",
+    "c1_g0.py": "f3926ba2320a1271f8f48f6ba1904a2114b72bdd356af10b8e47a66c77c18fb4",
+    "c1_rollouts.py": "2c4f3d5fa7ab7fe34a798dc4396ae5585358153e34ac03c8cba0fd2c094923d9",
+    "c1_controllers.py": "de4cf891b87d33b68df826813122a0072613d6ecb789d7e59a934054a9cc0d11",
+    "c1_experts.py": "04855d4f9da53b4e4cf905b3b5e84465a0789853453cc22ea3eccc7ad27e43e5",
+    "c1_tuning.py": "c10e00b939f8024a55bc9f06c8aafdf645116c42667bfcf747d7a736ddab311c",
+    "c1_policy.py": "d34f800d3432d0de89ad2850702ba1ae9457dc9ab8caac42b5ca27cb4927dac3",
+    "tools/qualify_c1_g0.py": "d41cf67f98e5ce3f8a2cf437fc07579ce8432857bce9d903075da698ae340fad",
+    "ensemble/acceptance/test_c1_control.py": "eba846885f70f1925320045d9e0305e2f07503478e413eddec6d3df423da4887",
+    "ensemble/acceptance/test_c1_g0_protocol.py": "d4eb21ffe8b009da2ba302ee4d807ae97b4f8f2d6aa83d63eb4dab87fcd65ee6",
+    "docs/PREREGISTRATION_C1.md": "d9e214a7f210d017df5e09c8648cd3e02c298d85f6e87602382cf4c87dbb3336",
+    "docs/PREREGISTRATION_C1_AMENDMENT_1.md": "854334deb2ea863d7b83226dfa7e6f7bba6592582b8a62cf79f3949086a17c2c",
+    "diagnostics/c1_cma_runtime_1worker_20261209.json": "f7732391b8fc2932aef41407e3c3d0cbd0cf5abd266a624ddde1d909ed1d7997",
+    "diagnostics/c1_cma_runtime_4workers_20261209.json": "bd2663a2a173d68b7c21939bd0f7b84876ddbba5fd1bceae81c4a591638295d4",
+    "diagnostics/c1_cma_runtime_1worker_revision2_20261209.json": "742725bb95a84fa914e2c232593d19fcc12f60dcb15b38599485a06843a00beb",
+    "diagnostics/c1_cma_runtime_4workers_revision2_20261209.json": "e790b6be34ccd85f10e9287f54605ff8ec48afef618242ab93f0067e9e20f34f",
+    "diagnostics/c1_g0_dry_run.json": "0f4336b9ab27195fd6e2aabc3c0d670dd12aee2ddb401fb1e44df1f95d3a45a4",
+    "diagnostics/c1_g0_dry_run_revision2.json": "b16f91cef354bdc7af58e147292b5263f69a1238a830d501e17fa82dc5f06921",
+    "diagnostics/c1_g0_dry_run_revision3.json": "3032333c7c4c110c14509010ea9ee21f7d8c1c9cdb2d7a30bb93a88122fbc898"
+  },
+  "seed_ledger": {
+    "design_profiles": [
+      150000000,
+      150000199
+    ],
+    "qualification_profiles": [
+      151000000,
+      151000199
+    ],
+    "design_sensor_noise": [
+      160000000,
+      160009999
+    ],
+    "qualification_tuning_noise": [
+      167000000,
+      167000999
+    ],
+    "qualification_evaluation_noise": [
+      168000000,
+      168003999
+    ],
+    "optimizer": [
+      165000000,
+      165009999
+    ],
+    "bootstrap": [
+      166000000,
+      166000999
+    ]
+  },
+  "qualification_profile_count": 200,
+  "optimizer_evaluations_per_fit": 500
+}

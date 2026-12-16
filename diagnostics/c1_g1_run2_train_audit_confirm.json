@@ -1,0 +1,60 @@
+{
+  "status": "TRAIN_DATA_DIAGNOSTIC_ONLY",
+  "run2_scientific_gate": "FAIL",
+  "run1_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "overfit_closure": -5.639526025671739,
+  "closed_loop_eval_repeated": false,
+  "validation_or_test_read": false,
+  "dataset_sha256": "160b6f9e8ae25ce66df738d855fc6878c067bb72cb0e78cc995af4868a5bbab7",
+  "dataset_size": 480,
+  "action_prediction": {
+    "train_r2": 0.9395924372538896,
+    "normalized_rmse": 0.11106549913272157,
+    "normalized_mae": 0.07074351307695868,
+    "mean_abs_target": 0.31429523626984707,
+    "fraction_targets_at_limit": 0.09609375,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "A_lag",
+        "sample_count": 960,
+        "action_target_r2": 0.9619832159839212,
+        "action_rmse_normalized": 0.12914528595268768,
+        "action_bias_normalized": -0.004769784951190559
+      },
+      {
+        "class_id": 1,
+        "class_name": "B_delay",
+        "sample_count": 960,
+        "action_target_r2": 0.7390137938453988,
+        "action_rmse_normalized": 0.06409135173949104,
+        "action_bias_normalized": -0.0017353390800584141
+      },
+      {
+        "class_id": 2,
+        "class_name": "C_two_lag",
+        "sample_count": 960,
+        "action_target_r2": 0.9172421950473061,
+        "action_rmse_normalized": 0.11889087352568016,
+        "action_bias_normalized": 0.021186317568382643
+      },
+      {
+        "class_id": 3,
+        "class_name": "D_oscillatory",
+        "sample_count": 960,
+        "action_target_r2": 0.9244164159551455,
+        "action_rmse_normalized": 0.12008719470079393,
+        "action_bias_normalized": 0.00136004318974301
+      }
+    ]
+  },
+  "training_curve": {
+    "first_update_loss": 0.4710156321525574,
+    "last_update_loss": 0.01266371551901102,
+    "last_action_loss": 0.01120003592222929,
+    "last_false_action_loss": 0.0007913390873000026
+  },
+  "checkpoint_sha256": "138f8ffd569dbc6a216b829c05b489d682b66706d640994e591b0472d232cc33",
+  "g1_manifest_sha256": "f4c3f56e296810c5512eeabec253d07e63e594a592ec37e5e17b24341ad814e7",
+  "created_utc": "2026-12-10T00:15:29.050122+00:00"
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -15,12 +16,14 @@ if str(ROOT) not in sys.path:
 import numpy as np
 import torch
 
+import c1_g0 as G0
 import c1_training as Training
 from c1_policy import C1CNN
 
 DATASET = ROOT / "diagnostics" / "c1_h5_dagger_run3" / "dagger_round_3_dataset.npz"
 REGISTRY = ROOT / "diagnostics" / "c1_h5_dagger_seed_registry.json"
 FAILURE = ROOT / "diagnostics" / "c1_h5_dagger_run3" / "result.json"
+H5_MANIFEST = ROOT / "diagnostics" / "c1_h5_dagger_manifest.json"
 UPDATE_DIR = ROOT / "checkpoints" / "c1_h5_dagger_run3" / "h5_dagger_3_updates"
 ROUND_DATA_DIR = ROOT / "diagnostics" / "c1_h5_dagger_run3"
 ROUND2_CHECKPOINT = ROOT / "checkpoints" / "c1_h5_dagger_run3" / "h5_dagger_2_latest.pt"
@@ -43,6 +46,8 @@ def inspect():
         registry = json.load(stream)
     with FAILURE.open(encoding="utf-8") as stream:
         failure = json.load(stream)
+    with H5_MANIFEST.open(encoding="utf-8") as stream:
+        manifest = json.load(stream)
     update_files = sorted(UPDATE_DIR.glob("update_*.json")) if UPDATE_DIR.exists() else []
     round_datasets = []
     for round_index in range(1, 4):
@@ -54,6 +59,8 @@ def inspect():
                     "class_target", "quiet_mask", "profile_index")}))
     aggregate = Training.concatenate_datasets(*round_datasets)
     checkpoint = torch.load(ROUND2_CHECKPOINT, map_location="cpu", weights_only=False)
+    if checkpoint.get("source_hashes") != manifest.get("files"):
+        raise ValueError("round-2 checkpoint source hashes differ from the frozen H5 manifest")
     model = C1CNN()
     model.load_state_dict(checkpoint["model_state_dict"])
     forward_status = "PASS"
@@ -107,6 +114,7 @@ def inspect():
         "round3_update_summary_count": len(update_files),
         "round3_last_update_file": update_files[-1].name if update_files else None,
         "round2_checkpoint_sha256": sha256(ROUND2_CHECKPOINT),
+        "h5_manifest_sha256": sha256(H5_MANIFEST),
         "aggregated_training_rows": len(aggregate),
         "round_datasets": [len(dataset) for dataset in round_datasets],
         "read_only_batch_forward_status": forward_status,
@@ -121,5 +129,20 @@ def inspect():
     }
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path,
+                        default=ROOT / "diagnostics" / "c1_h5_dagger_failure_readonly_audit.json")
+    args = parser.parse_args(argv)
+    result = inspect()
+    output = args.output if args.output.is_absolute() else ROOT / args.output
+    G0.atomic_write_json(output, result, create_only=True)
+    print(json.dumps({"status": result["status"], "output": str(output),
+                      "forward": result["read_only_batch_forward_status"],
+                      "backward": result["read_only_backward_no_optimizer_step_status"],
+                      "memory": result["memory_probe_status"]}, indent=2))
+    return 0
+
+
 if __name__ == "__main__":
-    print(json.dumps(inspect(), indent=2))
+    raise SystemExit(main())

@@ -1,0 +1,16 @@
+{
+  "stage": "h6_recover_dagger_3",
+  "update": 111,
+  "seed": 178000004,
+  "train_loss": 0.49970412254333496,
+  "action_loss": 0.3828441798686981,
+  "parameter_loss": 0.17495755851268768,
+  "class_loss": 0.7870488166809082,
+  "false_action_loss": 0.020659303292632103,
+  "validation_losses": null,
+  "elapsed_seconds": 3.121972699998878,
+  "process_rss_bytes": 588902400,
+  "cuda_allocated_bytes": 0,
+  "dataset_sha256": "8c6bb0a7d39f1c9d43959f91be47b80060d5a1c1c35ca030dc25f94400dec0b3",
+  "source_manifest_sha256": "b56e0a6c5998f121e2e0f3819d8166477ab773e357b0cc4f78cdd570530794f1"
+}

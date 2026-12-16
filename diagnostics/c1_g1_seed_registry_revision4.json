@@ -1,0 +1,195 @@
+{
+  "schema": "c1-g1-train-only-registry-v4-resume",
+  "attempt_id": "C1-G1-sanity-20261209",
+  "manifest_sha256": "a0314fc99887a5c98737de458cfef6d3a418b834c5868ad08b14994066f7c5ad",
+  "g0_manifest_sha256": "65fb6e15b18aef04a74488f9a05bbcec909ed1cca6a60f88ff1ff32caaaa6da8",
+  "seed_blocks": {
+    "g0_qualification_profiles_consumed": [
+      151000000,
+      151000199
+    ],
+    "g0_tuning_noise_consumed": [
+      167000000,
+      167000999
+    ],
+    "g0_evaluation_noise_consumed": [
+      168000000,
+      168003999
+    ],
+    "g0_bootstrap_seed_consumed": [
+      166000000,
+      166000999
+    ],
+    "train_profile_screen": [
+      152000000,
+      152000039
+    ],
+    "initial_pid_tuning_noise": [
+      161000000,
+      161000199
+    ],
+    "switch_pid_tuning_noise": [
+      161000200,
+      161000399
+    ],
+    "train_profile_screen_eval": [
+      161000400,
+      161001199
+    ],
+    "family_demonstration_noise": [
+      161001200,
+      161001359
+    ],
+    "overfit_demonstration_noise": [
+      161002000,
+      161002019
+    ],
+    "superseded_overfit_eval_closed_without_metrics": [
+      161002020,
+      161002039
+    ],
+    "overfit_evaluation_noise": [
+      171000000,
+      171000019
+    ],
+    "superseded_family_eval_closed_without_metrics": [
+      161003000,
+      161003159
+    ],
+    "family_evaluation_noise": [
+      171001000,
+      171001159
+    ],
+    "dagger_rollout_noise": [
+      161004000,
+      161004479
+    ],
+    "dagger_evaluation_noise": [
+      171002000,
+      171002159
+    ],
+    "superseded_dagger_eval_closed_without_metrics": [
+      161005000,
+      161005159
+    ],
+    "superseded_interface_parity_noise": [
+      161006000,
+      161006004
+    ],
+    "revision3_interface_parity_noise": [
+      171003000,
+      171003004
+    ],
+    "interface_parity_noise": [
+      171004000,
+      171004004
+    ],
+    "profile_tuning_optimizer": [
+      165002000,
+      165002079
+    ],
+    "sanity_initialization": [
+      165003000,
+      165003000
+    ],
+    "main_training_run_seeds": [
+      165003001,
+      165003002
+    ],
+    "validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "validation_initial_tuning": [
+      162000000,
+      162000499
+    ],
+    "validation_switch_tuning": [
+      162000500,
+      162000999
+    ],
+    "validation_evaluation": [
+      162001000,
+      162002999
+    ],
+    "validation_optimizer": [
+      165004000,
+      165004199
+    ],
+    "validation_bootstrap": [
+      170000000,
+      170000999
+    ],
+    "independent_test_evaluation_sealed": [
+      163000000,
+      163029999
+    ],
+    "independent_test_tuning_sealed": [
+      169000000,
+      169001499
+    ],
+    "independent_test_optimizer_sealed": [
+      165005000,
+      165005599
+    ]
+  },
+  "seed_block_status": "reserved",
+  "attempt_status": "RUNNING",
+  "attempt_count": 1,
+  "baseline_screen_status": "PASS",
+  "parity_status": "PASS",
+  "screen_seed_status": "consumed",
+  "previous_parity_status": "PASS",
+  "previous_parity_sha256": "3ff0ae4a8bfbdad062e3920dc0a4a490531d345814c4fb27701a9c907b2bc686",
+  "revision3_parity_seed_status": "consumed",
+  "revision3_parity_seed_block": [
+    171003000,
+    171003004
+  ],
+  "superseded_parity_seed_block": [
+    161006000,
+    161006004
+  ],
+  "parity_seed_status": "consumed",
+  "superseded_eval_seed_blocks_without_metrics": {
+    "overfit": [
+      161002020,
+      161002039
+    ],
+    "family": [
+      161003000,
+      161003159
+    ],
+    "dagger": [
+      161005000,
+      161005159
+    ]
+  },
+  "sanity_evaluation_seed_status": "consumed",
+  "learner_update_started": false,
+  "learner_status": "RUNNING",
+  "independent_test_opened": false,
+  "selected_hard_profiles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "screen_sha256": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+  "resumes_manifest_sha256": "452a6a6cadfca31de7a74ce4df5a9955d721313c28f2e14b37ab70bfc137f6fc",
+  "resumes_registry_sha256": "85edf32c8fddabce7acb420bf0cd432c0432186334fd474aca4ef89580a13b11",
+  "historical_manifest_sha256": "e28d2d87a163557d25c92afda6b074b6955a125f236e730ff646445685fab425",
+  "historical_registry_sha256": "11da0deae1167da0dd1dc43647102b21ac82635c2d1745508b829d25bd422e30",
+  "created_utc": "2026-12-09T21:49:36.402059+00:00",
+  "parity_result_sha256": "f7bcaa8769c86ff5fc9ff58cccd1e368bbc2cf6c250182149b2dd341f7d78485",
+  "stage": "baseline_precheck_started",
+  "updated_utc": "2026-12-09T21:55:05.224920+00:00"
+}

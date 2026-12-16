@@ -1,0 +1,16 @@
+{
+  "stage": "h9_dagger_1",
+  "update": 859,
+  "seed": 194000001,
+  "train_loss": 1.084649920463562,
+  "action_loss": 0.09854228794574738,
+  "parameter_loss": 0.0652414932847023,
+  "class_loss": 0.029429389163851738,
+  "false_action_loss": 0.9766405820846558,
+  "validation_losses": null,
+  "elapsed_seconds": 30.304169099999854,
+  "process_rss_bytes": 389013504,
+  "cuda_allocated_bytes": 0,
+  "dataset_sha256": "446ec28497fb3558ffda38e49f24745f637f21a1857961b84e9ee9f0acae4f10",
+  "source_manifest_sha256": "a7a0002388b2202566d18736109f343f8d77a8bf5c247095dad15138bb530c4b"
+}

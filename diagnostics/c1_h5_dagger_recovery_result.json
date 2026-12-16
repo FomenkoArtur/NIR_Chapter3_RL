@@ -1,0 +1,10 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "recovery_run_id": 4,
+  "stage": "round3_recovery_training",
+  "error": "ValueError('saved round-3 DAgger labels differ from the frozen recovery input')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\recover_c1_h5_dagger.py\", line 164, in run_recovery\n    raise ValueError(\"saved round-3 DAgger labels differ from the frozen recovery input\")\nValueError: saved round-3 DAgger labels differ from the frozen recovery input\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T01:15:23.994357+00:00"
+}

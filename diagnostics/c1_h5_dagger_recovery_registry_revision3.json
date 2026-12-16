@@ -1,0 +1,105 @@
+{
+  "schema": "c1-h5-dagger-technical-recovery-registry-v3-run5",
+  "recovery_id": "C1-H5-DAGGER-run5-continuation",
+  "manifest_sha256": "94341ebaff57302d372db2325958e765a153f8fd0c95415c61ece42bb066e34c",
+  "seed_blocks": {
+    "g1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "g1_train_profiles": [
+      152000000,
+      152000039
+    ],
+    "g1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "g1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "g1_screen_and_teacher_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "g1_run1_run2_training_seeds_history": [
+      165003000,
+      165003001
+    ],
+    "g1_run3_reserved_identifier": [
+      165003002,
+      165003002
+    ],
+    "g1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "g1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h5_dagger_rollout_noise": [
+      175000000,
+      175000479
+    ],
+    "h5_paired_evaluation_noise": [
+      176000000,
+      176000159
+    ],
+    "h5_bootstrap": [
+      177000000,
+      177009999
+    ],
+    "h5_dagger_update_seeds": [
+      178000000,
+      178000002
+    ],
+    "h6_run4_recovery_seed_consumed": [
+      178000003,
+      178000003
+    ],
+    "h5_run5_recovery_seed": [
+      178000004,
+      178000004
+    ]
+  },
+  "seed_block_status": "reserved",
+  "run_status": "COMPLETED",
+  "run_count": 1,
+  "max_runs": 1,
+  "parent_h5_run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "parent_g1_run2_checkpoint_sha256": "138f8ffd569dbc6a216b829c05b489d682b66706d640994e591b0472d232cc33",
+  "round3_dataset_sha256": "11eaac8457f3accf70739829510ffcc772e0e1cdf2842e9cad36893ef9bc1c25",
+  "rollout_datasets_reused": [
+    1,
+    2,
+    3
+  ],
+  "evaluation_seed_status": "consumed",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T01:29:24.478427+00:00",
+  "recovery_seed_status": "consumed",
+  "training_dataset_sha256": "8c6bb0a7d39f1c9d43959f91be47b80060d5a1c1c35ca030dc25f94400dec0b3",
+  "started_utc": "2026-12-10T01:30:19.652673+00:00",
+  "updated_utc": "2026-12-10T01:31:27.243505+00:00",
+  "stage": "paired_train_evaluation",
+  "evaluation_active_profile": null,
+  "evaluation_profiles_completed": 8,
+  "recovery_gate_status": "FAIL",
+  "run_result_sha256": "a23fa597af60ea26c23f044a13b3d8be734cdc5b5cb28124ae1c413fc479ae18",
+  "completed_utc": "2026-12-10T01:31:27.243103+00:00"
+}

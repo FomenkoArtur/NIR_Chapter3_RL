@@ -1,0 +1,29 @@
+{
+  "schema": "c1-h10-train-only-evaluation-registry-v1",
+  "evaluation_id": "C1-H10-run10-train-only-evaluation",
+  "evaluation_manifest_sha256": "a50e6d2f40bb3e3ee407d495576251177995b486c0599bcf433236b7828e15be",
+  "training_run_id": "C1-H10-class-parameter-conditioned-DAgger-run10",
+  "candidate_checkpoint_sha256": "188a2cac69b4e1952779b218347d3e22aa3719c27a45588e361524f6e079b910",
+  "evaluation_seed_block": [
+    195002000,
+    195002159
+  ],
+  "evaluation_seed_status": "reserved",
+  "evaluation_attempt_count": 1,
+  "max_evaluation_attempts": 1,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "prior_training_failure": "AttributeError(\"module 'tools.freeze_c1_h10' has no attribute 'RUN2_CHECKPOINT'\")",
+  "created_utc": "2026-12-12T09:28:11.488414+00:00",
+  "evaluation_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "started_utc": "2026-12-12T09:29:18.135571+00:00",
+  "updated_utc": "2026-12-12T09:29:18.297112+00:00",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "error": "AttributeError(\"module 'tools.freeze_c1_h10_eval' has no attribute 'FAMILY_BC_CHECKPOINT'\")",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\evaluate_c1_h10.py\", line 185, in run_evaluation\n    \"h10_family_bc\": _load_policy(Freeze.FAMILY_BC_CHECKPOINT, C1H10CNN),\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h10_eval' has no attribute 'FAMILY_BC_CHECKPOINT'. Did you mean '.H7_BC_CHECKPOINT' instead of '.FAMILY_BC_CHECKPOINT'?\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-12T09:29:18.294396+00:00"
+  }
+}

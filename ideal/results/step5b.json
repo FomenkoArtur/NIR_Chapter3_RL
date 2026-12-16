@@ -1,0 +1,114 @@
+{
+  "cma_pid_stability": 0.998,
+  "val_stability": 0.912,
+  "baseline_encoder_val_stability": 0.912,
+  "dagger_candidate_val_stability": 0.878,
+  "selected_encoder": "original checkpoint (DAgger candidate regressed)",
+  "val_median_iae_stabilized": 11.53324003783986,
+  "switch_recovery_ratio_pass": 0.11,
+  "switch_recovery_fraction": 0.212,
+  "switch_strategy": "сброс интегратора",
+  "false_alarm_rate": 0.2,
+  "dagger_post_switch_fraction": 0.8,
+  "cold_peak_p95": 1.4514181054991306,
+  "cold_peak_max": 3.8026699950770166,
+  "identification": {
+    "log_abs_K_R2": 0.9836619168260693,
+    "log_T_R2": 0.9960301257437996,
+    "log_omega_n_R2": 0.9720963789179055,
+    "zeta_R2": 0.35695822890291307,
+    "theta_R2": 0.980835958716286,
+    "sign_accuracy": 1.0,
+    "kind_accuracy": 1.0,
+    "delay_exact_accuracy": 0.144
+  },
+  "unstabilized_by_kind": {
+    "unstable": 24,
+    "oscillatory": 20,
+    "sign": 0
+  },
+  "pair_table": [
+    {
+      "source": "unstable",
+      "target": "unstable",
+      "count": 56,
+      "recovered": 0.21428571428571427,
+      "within_2x_pid": 0.08928571428571429,
+      "median_cnn_seconds": 19.340000000000003,
+      "median_pid_seconds": 8.27
+    },
+    {
+      "source": "unstable",
+      "target": "oscillatory",
+      "count": 56,
+      "recovered": 0.017857142857142856,
+      "within_2x_pid": 0.0,
+      "median_cnn_seconds": 29.28,
+      "median_pid_seconds": 8.879999999999999
+    },
+    {
+      "source": "unstable",
+      "target": "sign",
+      "count": 56,
+      "recovered": 0.35714285714285715,
+      "within_2x_pid": 0.08928571428571429,
+      "median_cnn_seconds": 10.49,
+      "median_pid_seconds": 3.62
+    },
+    {
+      "source": "oscillatory",
+      "target": "unstable",
+      "count": 56,
+      "recovered": 0.03571428571428571,
+      "within_2x_pid": 0.0,
+      "median_cnn_seconds": 32.13,
+      "median_pid_seconds": 6.640000000000001
+    },
+    {
+      "source": "oscillatory",
+      "target": "oscillatory",
+      "count": 56,
+      "recovered": 0.5178571428571429,
+      "within_2x_pid": 0.4107142857142857,
+      "median_cnn_seconds": 0.0,
+      "median_pid_seconds": 8.850000000000001
+    },
+    {
+      "source": "oscillatory",
+      "target": "sign",
+      "count": 55,
+      "recovered": 0.12727272727272726,
+      "within_2x_pid": 0.0,
+      "median_cnn_seconds": 30.22,
+      "median_pid_seconds": 2.7600000000000002
+    },
+    {
+      "source": "sign",
+      "target": "unstable",
+      "count": 55,
+      "recovered": 0.2727272727272727,
+      "within_2x_pid": 0.14545454545454545,
+      "median_cnn_seconds": 14.18,
+      "median_pid_seconds": 5.5200000000000005
+    },
+    {
+      "source": "sign",
+      "target": "oscillatory",
+      "count": 55,
+      "recovered": 0.03636363636363636,
+      "within_2x_pid": 0.0,
+      "median_cnn_seconds": 30.950000000000003,
+      "median_pid_seconds": 7.36
+    },
+    {
+      "source": "sign",
+      "target": "sign",
+      "count": 55,
+      "recovered": 0.32727272727272727,
+      "within_2x_pid": 0.2545454545454545,
+      "median_cnn_seconds": 1.99,
+      "median_pid_seconds": 3.04
+    }
+  ],
+  "elapsed_seconds": 415.3099538999959
+}

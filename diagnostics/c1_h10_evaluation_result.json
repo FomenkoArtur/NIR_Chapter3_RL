@@ -1,0 +1,8 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "error": "AttributeError(\"module 'tools.freeze_c1_h10_eval' has no attribute 'FAMILY_BC_CHECKPOINT'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\evaluate_c1_h10.py\", line 185, in run_evaluation\n    \"h10_family_bc\": _load_policy(Freeze.FAMILY_BC_CHECKPOINT, C1H10CNN),\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h10_eval' has no attribute 'FAMILY_BC_CHECKPOINT'. Did you mean '.H7_BC_CHECKPOINT' instead of '.FAMILY_BC_CHECKPOINT'?\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-12T09:29:18.294396+00:00"
+}

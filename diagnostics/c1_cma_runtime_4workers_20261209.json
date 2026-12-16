@@ -1,0 +1,130 @@
+{
+  "status": "DESIGN_ONLY_RUNTIME_PROFILE",
+  "science_metrics_used": false,
+  "qualification_profiles_read": false,
+  "held_out_evaluation_noise_read": false,
+  "created_utc": "2026-12-09T18:05:26.339348+00:00",
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2",
+    "logical_cpu_count": 8,
+    "workers": 4
+  },
+  "configuration": {
+    "profiles": 4,
+    "scenarios_per_profile": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "horizon": 160,
+    "cma_evaluations_per_fit": 500,
+    "cma_population": 10,
+    "design_profile_seed_start": 150000000,
+    "design_noise_seed_start": 160000000,
+    "design_optimizer_seed_start": 165000000
+  },
+  "timings_seconds": {
+    "robust_fit_over_profile_panel": 73.36025669999799,
+    "individual_fit_wall": 14.025208899998688,
+    "individual_profile_fit_mean": 11.451039400000809,
+    "individual_profile_fit_min": 11.262830499999836,
+    "individual_profile_fit_max": 11.747722399999475,
+    "forecast_individual_24_profiles_sequential": 274.8249456000194,
+    "forecast_individual_40_profiles_sequential": 458.04157600003236,
+    "forecast_individual_24_profiles_with_workers": 68.70623640000485,
+    "forecast_individual_40_profiles_with_workers": 114.51039400000809
+  },
+  "robust_fit_metadata": {
+    "optimizer_seed": 165000000,
+    "robust": true,
+    "objective_evaluations": 500,
+    "rollouts_per_candidate": 20,
+    "best_design_objective": 266.12894809113845,
+    "initialization": "class-rule formula; tuned PID is CMA-ES output",
+    "gain_bounds": [
+      0.01,
+      12.0
+    ],
+    "population": 10,
+    "horizon": 160
+  },
+  "individual_profile_fits": [
+    {
+      "optimizer_seed": 165000001,
+      "robust": false,
+      "objective_evaluations": 500,
+      "rollouts_per_candidate": 5,
+      "best_design_objective": 233.20987827368765,
+      "initialization": "class-rule formula; tuned PID is CMA-ES output",
+      "gain_bounds": [
+        0.01,
+        12.0
+      ],
+      "population": 10,
+      "horizon": 160,
+      "profile_index": 0,
+      "elapsed_seconds": 11.444988000002922
+    },
+    {
+      "optimizer_seed": 165000002,
+      "robust": false,
+      "objective_evaluations": 500,
+      "rollouts_per_candidate": 5,
+      "best_design_objective": 196.34847612746162,
+      "initialization": "class-rule formula; tuned PID is CMA-ES output",
+      "gain_bounds": [
+        0.01,
+        12.0
+      ],
+      "population": 10,
+      "horizon": 160,
+      "profile_index": 1,
+      "elapsed_seconds": 11.348616700001003
+    },
+    {
+      "optimizer_seed": 165000003,
+      "robust": false,
+      "objective_evaluations": 500,
+      "rollouts_per_candidate": 5,
+      "best_design_objective": 194.67392171928051,
+      "initialization": "class-rule formula; tuned PID is CMA-ES output",
+      "gain_bounds": [
+        0.01,
+        12.0
+      ],
+      "population": 10,
+      "horizon": 160,
+      "profile_index": 2,
+      "elapsed_seconds": 11.747722399999475
+    },
+    {
+      "optimizer_seed": 165000004,
+      "robust": false,
+      "objective_evaluations": 500,
+      "rollouts_per_candidate": 5,
+      "best_design_objective": 203.2994058048226,
+      "initialization": "class-rule formula; tuned PID is CMA-ES output",
+      "gain_bounds": [
+        0.01,
+        12.0
+      ],
+      "population": 10,
+      "horizon": 160,
+      "profile_index": 3,
+      "elapsed_seconds": 11.262830499999836
+    }
+  ],
+  "robust_gain_sha256": "8ff9cdb73e7ab4720d9adc4e98e4390d58f8bf1667263cd1445227d1f4f953eb",
+  "source_hashes": {
+    "plant_c1.py": "6f916d9e521af2559d93917f2d085d46c01115c30b3430e276aee157b0dcb2ec",
+    "c1_rollouts.py": "2ccb5afc55dc14a739d0cd12b3b217ab4008537f872daaf23ff802355f306713",
+    "c1_controllers.py": "de4cf891b87d33b68df826813122a0072613d6ecb789d7e59a934054a9cc0d11",
+    "c1_experts.py": "04855d4f9da53b4e4cf905b3b5e84465a0789853453cc22ea3eccc7ad27e43e5",
+    "c1_tuning.py": "c10e00b939f8024a55bc9f06c8aafdf645116c42667bfcf747d7a736ddab311c",
+    "tools/profile_c1_tuning.py": "54535b5bcea46ca9d92ff3c6ba6f284e1f204d3e00da1825492ac170edf98de7"
+  },
+  "interpretation": "Timing only. Fit objective values and gains are not used as a baseline-gap result; linear forecasts omit robust fit, evaluation, repeats, and bootstrap costs."
+}

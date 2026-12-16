@@ -1,0 +1,52 @@
+{
+  "status": "DESIGN_ONLY_SMOKE_PASS",
+  "seed_block": [
+    204500000,
+    204500039
+  ],
+  "profile_ids": [
+    0,
+    1
+  ],
+  "noise_grid_shape": [
+    2,
+    5,
+    4
+  ],
+  "collector_stats": {
+    "repeat_count": 4,
+    "per_repeat_seed_bounds": [
+      [
+        204500000,
+        204500036
+      ],
+      [
+        204500001,
+        204500037
+      ],
+      [
+        204500002,
+        204500038
+      ],
+      [
+        204500003,
+        204500039
+      ]
+    ],
+    "sequence_count": 960,
+    "gain_target_shape": [
+      960,
+      8,
+      3
+    ]
+  },
+  "sequence_dataset_sha256": "6f84635360128a60bed1f4ce04d70485a41e120fddb661ebd3c9962ce4461945",
+  "input_hashes": {
+    "collector": "7a678026def887cee0900d6455ad7c262558c24cb81d1f7c97c4c80c086954cb",
+    "base_collector": "06192e27daec537ec3996a6cc715917760f81cae1721d8ded7da202d0948a6ae",
+    "profiles": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+    "gain_bounds": "84f82e121d02578ad10bb23e449d77be7d5e124dd8a1bbbc6252072f18cdc809"
+  },
+  "scientific_evaluation": false,
+  "created_utc": "2026-12-12T12:41:48.425106+00:00"
+}

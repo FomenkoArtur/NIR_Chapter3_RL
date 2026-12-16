@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "scenario_aware_family_bc_dagger_training",
+  "error": "IndexError('tuple index out of range')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h8.py\", line 305, in run_h8\n    family, pool, seed=H8.BALANCED_SAMPLER_SEEDS[round_index])\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nIndexError: tuple index out of range\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-11T07:01:18.797857+00:00"
+}

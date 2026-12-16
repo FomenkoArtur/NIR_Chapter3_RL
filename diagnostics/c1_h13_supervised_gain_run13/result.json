@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "h13_supervised_gain_bc_dagger",
+  "error": "ValueError('noise_seeds must have shape (profiles, scenarios_per_profile)')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h13.py\", line 276, in run_h13\n    labels, label_gains = Training.collect_dagger_sequences(\n                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        profiles, switches, initial, target, noise, C1CNNController(model, device=\"cpu\"),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        stride=4)\n        ^^^^^^^^^\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\c1_h13_training.py\", line 106, in collect_dagger_sequences\n    return collect_expert_sequences(profiles, switch_profiles, gains, noise_seeds,\n                                    switch_gains=switch_gains, behavior_controller=policy,\n                                    horizon=horizon, stride=stride)\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\c1_h13_training.py\", line 32, in collect_expert_sequences\n    batch = C1.Tuning.build_rollout_batch(profiles, noise_seeds, switch_params=switch_profiles)\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\c1_tuning.py\", line 40, in build_rollout_batch\n    raise ValueError(\"noise_seeds must have shape (profiles, scenarios_per_profile)\")\nValueError: noise_seeds must have shape (profiles, scenarios_per_profile)\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-12T12:32:36.040584+00:00"
+}

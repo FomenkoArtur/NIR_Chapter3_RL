@@ -1,0 +1,199 @@
+{
+  "split": "val-b: first half detector/decay tuning; second half holdout",
+  "roc_auc": 0.7518279999999999,
+  "roc_threshold": 6.598075319006739,
+  "roc_tpr_at_selected_threshold": 0.296,
+  "roc_fpr_at_selected_threshold": 0.01,
+  "roc_tuning_fpr_limit": 0.01,
+  "roc_positive_episodes": 250,
+  "roc_negative_episodes": 500,
+  "roc_curve_csv": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\results\\step5b_detector_roc.csv",
+  "integrator_decay_tuning": [
+    {
+      "recovered_fraction": 0.22,
+      "within_2x_pid_fraction": 0.1,
+      "within_2x_oracle_all_fraction": 0.116,
+      "within_2x_oracle_given_oracle_returns": 0.14948453608247422,
+      "oracle_recovered_fraction": 0.776,
+      "integrator_decay": 0.25,
+      "tune_score": 0.3694845360824742
+    },
+    {
+      "recovered_fraction": 0.228,
+      "within_2x_pid_fraction": 0.1,
+      "within_2x_oracle_all_fraction": 0.116,
+      "within_2x_oracle_given_oracle_returns": 0.14948453608247422,
+      "oracle_recovered_fraction": 0.776,
+      "integrator_decay": 0.5,
+      "tune_score": 0.37748453608247423
+    },
+    {
+      "recovered_fraction": 0.224,
+      "within_2x_pid_fraction": 0.1,
+      "within_2x_oracle_all_fraction": 0.116,
+      "within_2x_oracle_given_oracle_returns": 0.14948453608247422,
+      "oracle_recovered_fraction": 0.776,
+      "integrator_decay": 0.75,
+      "tune_score": 0.3734845360824742
+    },
+    {
+      "recovered_fraction": 0.228,
+      "within_2x_pid_fraction": 0.1,
+      "within_2x_oracle_all_fraction": 0.12,
+      "within_2x_oracle_given_oracle_returns": 0.15463917525773196,
+      "oracle_recovered_fraction": 0.776,
+      "integrator_decay": 1.0,
+      "tune_score": 0.38263917525773194
+    }
+  ],
+  "selected_integrator_decay": 0.5,
+  "val_stability": 0.912,
+  "val_median_iae_stabilized": 11.53324003783986,
+  "val_feature_metrics": {
+    "log_abs_K_R2": 0.9836619168260693,
+    "log_T_R2": 0.9960301257437996,
+    "log_omega_n_R2": 0.9720963789179055,
+    "zeta_R2": 0.35695822890291307,
+    "theta_R2": 0.980835958716286,
+    "sign_accuracy": 1.0,
+    "kind_accuracy": 1.0,
+    "delay_exact_accuracy": 0.144
+  },
+  "val_failures_by_kind": {
+    "unstable": {
+      "failed": 24,
+      "total": 200,
+      "actual_abs_K_p10_median_p90": {
+        "p10": 0.43108026016249457,
+        "median": 0.9221112449355995,
+        "p90": 2.050059209905262
+      },
+      "actual_theta_seconds_p10_median_p90": {
+        "p10": 0.49000000000000005,
+        "median": 1.1400000000000001,
+        "p90": 2.1
+      },
+      "predicted_kind_counts": {
+        "unstable": 24,
+        "oscillatory": 0,
+        "sign": 0
+      },
+      "median_absolute_log_abs_K_error": 0.033518463373184204,
+      "median_absolute_delay_error_ticks": 2.0,
+      "actual_T_p10_median_p90": {
+        "p10": 1.1064560065140983,
+        "median": 2.1361661629167616,
+        "p90": 3.7833681078427692
+      },
+      "median_absolute_log_T_error": 0.019987381994724274
+    },
+    "oscillatory": {
+      "failed": 20,
+      "total": 200,
+      "actual_abs_K_p10_median_p90": {
+        "p10": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "actual_theta_seconds_p10_median_p90": {
+        "p10": 0.1,
+        "median": 0.1,
+        "p90": 0.1
+      },
+      "predicted_kind_counts": {
+        "unstable": 0,
+        "oscillatory": 20,
+        "sign": 0
+      },
+      "median_absolute_log_abs_K_error": 0.09769067168235779,
+      "median_absolute_delay_error_ticks": 7.5,
+      "actual_omega_n_p10_median_p90": {
+        "p10": 0.5480444958850234,
+        "median": 0.597474420124797,
+        "p90": 1.687666104642221
+      },
+      "actual_zeta_p10_median_p90": {
+        "p10": 0.054390991063270694,
+        "median": 0.11866112798134014,
+        "p90": 0.18177612328936046
+      },
+      "median_absolute_log_omega_n_error": 0.3506830036640167,
+      "median_absolute_zeta_error": 0.07222725450992584
+    },
+    "sign": {
+      "failed": 0,
+      "total": 100
+    }
+  },
+  "val_failure_diagnostics_json": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\results\\step5b_val_failure_diagnostics.json",
+  "val_failure_rows_csv": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\results\\step5b_val_baseline_failures.csv",
+  "holdout_switch": {
+    "recovered_fraction": 0.244,
+    "within_2x_pid_fraction": 0.104,
+    "within_2x_oracle_all_fraction": 0.12,
+    "within_2x_oracle_given_oracle_returns": 0.15384615384615385,
+    "oracle_recovered_fraction": 0.78
+  },
+  "holdout_true_detection_fraction": 0.324,
+  "holdout_false_pre_switch_fraction": 0.036,
+  "holdout_no_switch_false_alarm_fraction": 0.032,
+  "holdout_false_alarm_fraction_combined": 0.034,
+  "holdout_false_alarm_by_source_kind": {
+    "unstable": {
+      "no_switch_count": 100,
+      "no_switch_false_alarm_fraction": 0.08,
+      "switch_source_count": 84,
+      "false_detection_before_switch_fraction": 0.10714285714285714
+    },
+    "oscillatory": {
+      "no_switch_count": 95,
+      "no_switch_false_alarm_fraction": 0.0,
+      "switch_source_count": 84,
+      "false_detection_before_switch_fraction": 0.0
+    },
+    "sign": {
+      "no_switch_count": 55,
+      "no_switch_false_alarm_fraction": 0.0,
+      "switch_source_count": 82,
+      "false_detection_before_switch_fraction": 0.0
+    }
+  },
+  "holdout_detection_delay_seconds": {
+    "n": 81,
+    "p50_seconds": 0.08,
+    "p90_seconds": 0.2
+  },
+  "true_zeta_effect": {
+    "all_targets": {
+      "estimated": {
+        "recovered_fraction": 0.244,
+        "within_2x_pid_fraction": 0.104,
+        "within_2x_oracle_all_fraction": 0.12,
+        "within_2x_oracle_given_oracle_returns": 0.15384615384615385,
+        "oracle_recovered_fraction": 0.78
+      },
+      "true_zeta": {
+        "recovered_fraction": 0.196,
+        "within_2x_pid_fraction": 0.084,
+        "within_2x_oracle_all_fraction": 0.104,
+        "within_2x_oracle_given_oracle_returns": 0.13333333333333333,
+        "oracle_recovered_fraction": 0.78
+      }
+    },
+    "oscillatory_targets": {
+      "count": 83,
+      "estimated_zeta_recovered_fraction": 0.3132530120481928,
+      "true_zeta_recovered_fraction": 0.1686746987951807,
+      "estimated_zeta_within_2x_oracle_pid": 0.1566265060240964,
+      "true_zeta_within_2x_oracle_pid": 0.0963855421686747
+    }
+  },
+  "true_zeta_without_action_head_oscillatory_targets": {
+    "estimated_zeta_recovered_fraction": 0.3614457831325301,
+    "true_zeta_recovered_fraction": 0.18072289156626506,
+    "estimated_zeta_within_2x_pid": 0.14457831325301204,
+    "true_zeta_within_2x_pid": 0.0963855421686747
+  },
+  "holdout_timeline_csv": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\results\\step5b_robust_holdout_timeline.csv",
+  "cma_pid_stability_valb": 1.0
+}

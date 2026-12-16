@@ -1,0 +1,130 @@
+{
+  "schema": "c1-h6-family-bc-dagger-registry-v2-resume",
+  "run_id": "C1-H6-family-BC-DAgger-run6",
+  "manifest_sha256": "b86f403d1f766c2460167d794e610cbc698a98199db58d73a0f4a7c16c1065cb",
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ]
+  },
+  "seed_block_status": "in_progress",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "family_bc_status": "COMPLETED",
+  "family_bc_updates_completed": 8000,
+  "family_bc_checkpoint_sha256": "961ac9f7eebc44af15cf766d4b5278055de661c9189a3741e714d496d667c698",
+  "family_bc_dataset_sha256": "224f43b72b9b775164baba199e0224bf8e30392b8c3d3cfba92bbe1fff6b77f8",
+  "family_bc_dataset_file_sha256": "8e19e29b9dd5805a459ec617e5b4b3a437c1da443d202a3d4fc87234dbc24177",
+  "dagger_round_1_dataset_file_sha256": "6b56872995957775962d9f93e3c77019dae8d118cb361ca277b716a9bf5dbc7e",
+  "dagger_round_1_dataset_hash": "99d3bdc1bbbe5b154900633a0af7ed32f33c8fd8af2febfc200b4910119b402d",
+  "dagger_round_1_status": "COMPLETE",
+  "dagger_optimizer_update_status": "COMPLETED",
+  "dagger_round_1_checkpoint_sha256": "11244e56d398a581ce3e5521e22c2c2b5754c5a55a67e00d528d3a412e006eec",
+  "completed_dagger_rounds": 3,
+  "active_dagger_round": null,
+  "active_dagger_round_status": "COMPLETE",
+  "active_dagger_update_seed": null,
+  "learner_update_started": true,
+  "remaining_dagger_update_seeds": [
+    182000002,
+    182000003
+  ],
+  "previous_run_failure": "module 'c1_h6_protocol' has no attribute 'DAGGER_UPDATE_SEEDS'",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T11:58:27.951726+00:00",
+  "active_dagger_noise_block": [
+    181001320,
+    181001479
+  ],
+  "dagger_rollout_seed_status": "consumed",
+  "updated_utc": "2026-12-10T12:01:43.430879+00:00",
+  "dagger_round_2_dataset_file_sha256": "9036c15de2bd2085c97d88ad04cf279dd5f88d799a15d6a9d2df45c673d08ee0",
+  "dagger_round_2_dataset_hash": "728fecfed8fa2696837f2a2975cfecc90915fce8bab2cab0133cd26921c56f27",
+  "stage": "h6_dagger_3_training_started",
+  "dagger_round_3_dataset_file_sha256": "cd3d01c47fed85832b667deca82f98b5acf338a6827de1f6f84f7c1c86e512a3",
+  "dagger_round_3_dataset_hash": "d0c323ad282b99ac4771a0b2ed252447b0e51ff5ff6bb8ead0e3f655760b65fb",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "stage": "train_only_paired_evaluation",
+    "error": "module 'tools.freeze_c1_h6_resume' has no attribute 'G0_RESULT'",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h6.py\", line 275, in run_h6\n    fixed_gains = np.asarray(_read(Freeze.G0_RESULT)[\"robust_pid_gains\"], dtype=float)\n                                   ^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h6_resume' has no attribute 'G0_RESULT'\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-10T12:01:43.427041+00:00"
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "components": [
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-30e0fc39d924",
+      "name": "CMake",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "4.3.2"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-generator-Ninja-30e0fc39d924",
+      "name": "CMake generator Ninja",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "1.10.2"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924",
+      "cpe": "cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "acknowledgement": "declared",
+          "expression": "PSF-2.0"
+        }
+      ],
+      "name": "CPython",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_LIBRARY"
+        }
+      ],
+      "type": "library",
+      "version": "3.14.3"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-CPython-interpreter-30e0fc39d924",
+      "cpe": "cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "acknowledgement": "declared",
+          "expression": "PSF-2.0"
+        }
+      ],
+      "name": "CPython interpreter",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "3.14.3"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-Compiler-MSVC-30e0fc39d924",
+      "name": "Compiler MSVC",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "19.44.35227.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-Linker-MSVC-30e0fc39d924",
+      "name": "Linker MSVC",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "14.44.35227.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-qtpdf-qt-module-Pdf-34497a5e1dce",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:db5b1625-6c16-52be-835f-487bb9f51410/1#SPDXRef-Package-qtpdf-qt-module-Pdf-34497a5e1dce"
+        }
+      ],
+      "name": "Pdf",
+      "type": "library",
+      "version": "6.140.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-qtpdf-qt-module-PdfWidgets-34497a5e1dce",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:db5b1625-6c16-52be-835f-487bb9f51410/1#SPDXRef-Package-qtpdf-qt-module-PdfWidgets-34497a5e1dce"
+        }
+      ],
+      "name": "PdfWidgets",
+      "type": "library",
+      "version": "6.140.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924",
+      "copyright": "Copyright (C) The Qt Company Ltd. and other contributors.",
+      "cpe": "cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "name": "LicenseRef-Qt-Commercial",
+            "text": {
+              "content": "Licensees holding valid commercial Qt licenses may use this software in\naccordance with the the terms contained in a written agreement between\nyou and The Qt Company. Alternatively, the terms and conditions that were\naccepted by the licensee when buying and/or downloading the\nsoftware do apply.\n\nFor the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.\nFor further information use the contact form at https://www.qt.io/contact-us.\n\n",
+              "contentType": "text/plain"
+            }
+          }
+        }
+      ],
+      "name": "QtPdf",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "LIBRARY"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:generic/qt_for_python/qt_for_python-QtPdf?library_name=QtPdf&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdf"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:git/code.qt.io/pyside/pyside-setup?library_name=QtPdf&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdf"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:github/pyside/pyside-setup?library_name=QtPdf&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdf"
+        }
+      ],
+      "purl": "pkg:pypi/pyside6-pdf?library_name=QtPdf&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdf",
+      "supplier": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924",
+      "copyright": "Copyright (C) The Qt Company Ltd. and other contributors.",
+      "cpe": "cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "name": "LicenseRef-Qt-Commercial",
+            "text": {
+              "content": "Licensees holding valid commercial Qt licenses may use this software in\naccordance with the the terms contained in a written agreement between\nyou and The Qt Company. Alternatively, the terms and conditions that were\naccepted by the licensee when buying and/or downloading the\nsoftware do apply.\n\nFor the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.\nFor further information use the contact form at https://www.qt.io/contact-us.\n\n",
+              "contentType": "text/plain"
+            }
+          }
+        }
+      ],
+      "name": "QtPdfWidgets",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "LIBRARY"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:generic/qt_for_python/qt_for_python-QtPdfWidgets?library_name=QtPdfWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdfWidgets"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:git/code.qt.io/pyside/pyside-setup?library_name=QtPdfWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdfWidgets"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:github/pyside/pyside-setup?library_name=QtPdfWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdfWidgets"
+        }
+      ],
+      "purl": "pkg:pypi/pyside6-pdf?library_name=QtPdfWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdfWidgets",
+      "supplier": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:f4712f43-d4ad-5500-8d38-b07148a65d4d/1#SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+        }
+      ],
+      "name": "libshiboken",
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:999cb796-d5dc-57e8-9e9d-93e2ae0668ae/1#SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238"
+        }
+      ],
+      "name": "pyside6",
+      "type": "library",
+      "version": "6.12.1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924",
+        "SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924",
+        "SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924",
+        "SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-30e0fc39d924",
+        "SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-generator-Ninja-30e0fc39d924",
+        "SPDXRef-Package-pyside6-pdf-system-build-tool-CPython-interpreter-30e0fc39d924",
+        "SPDXRef-Package-pyside6-pdf-system-build-tool-Compiler-MSVC-30e0fc39d924",
+        "SPDXRef-Package-pyside6-pdf-system-build-tool-Linker-MSVC-30e0fc39d924"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-30e0fc39d924"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238",
+        "SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924",
+        "SPDXRef-Package-qtpdf-qt-module-Pdf-34497a5e1dce",
+        "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238",
+        "SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924",
+        "SPDXRef-Package-qtpdf-qt-module-PdfWidgets-34497a5e1dce",
+        "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924"
+    },
+    {
+      "ref": "SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-pdf-30e0fc39d924"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-30e0fc39d924"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-pdf-30e0fc39d924"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-generator-Ninja-30e0fc39d924"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-pdf-30e0fc39d924"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-CPython-interpreter-30e0fc39d924"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-pdf-30e0fc39d924"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-Compiler-MSVC-30e0fc39d924"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-pdf-30e0fc39d924"
+      ],
+      "ref": "SPDXRef-Package-pyside6-pdf-system-build-tool-Linker-MSVC-30e0fc39d924"
+    },
+    {
+      "ref": "SPDXRef-Package-qtpdf-qt-module-Pdf-34497a5e1dce"
+    },
+    {
+      "ref": "SPDXRef-Package-qtpdf-qt-module-PdfWidgets-34497a5e1dce"
+    },
+    {
+      "ref": "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      {
+        "name": "QtGroup"
+      }
+    ],
+    "component": {
+      "bom-ref": "SPDXRef-Package-pyside6-pdf-30e0fc39d924",
+      "description": "Built by CMake 4.3.2 with Release configuration for Windows (AMD64)\n",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "git://code.qt.io/pyside/pyside-setup.git"
+        }
+      ],
+      "manufacturer": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "name": "pyside6-pdf",
+      "supplier": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "type": "framework",
+      "version": "6.12.1"
+    },
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "manufacturer": {
+      "name": "QtGroup",
+      "url": [
+        "https://qt.io"
+      ]
+    },
+    "supplier": {
+      "name": "QtGroup",
+      "url": [
+        "https://qt.io"
+      ]
+    },
+    "timestamp": "2026-11-27T09:17:03+00:00",
+    "tools": {
+      "components": [
+        {
+          "description": "Build system tool used to build the project.",
+          "name": "cmake",
+          "type": "application",
+          "version": "4.3.2"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:f9bf5737-ede8-553c-a931-fe2e0730d34a",
+  "version": 1,
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "max_command_difference": 0.0,
+  "iae_difference": 0.0,
+  "tolerance": 1e-06,
+  "horizon": 160,
+  "profile_seed": 152000000,
+  "profile_sha256": "d1ce5a7aa3bb1ce7b12c27d611f81d9ad121012cfaa7e9fe0626bd5594f241fb",
+  "switch_sha256": "dcbb05b3d09bbc760b5ae4d0bad5d6cd0c80b5041956805960be8cc8495f6609",
+  "previous_parity_sha256": "deef0131c90193b7a47efca2a477a02c63a433267e576bfb1cd24aee24851402",
+  "source_manifest_sha256": "452a6a6cadfca31de7a74ce4df5a9955d721313c28f2e14b37ab70bfc137f6fc",
+  "noise_seeds": [
+    171003000,
+    171003001,
+    171003002,
+    171003003,
+    171003004
+  ]
+}

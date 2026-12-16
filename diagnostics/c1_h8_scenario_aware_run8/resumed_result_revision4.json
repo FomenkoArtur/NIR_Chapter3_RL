@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "h8_dagger_round3_resume",
+  "error": "NameError(\"name '_load_dataset' is not defined\")",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h8_resume.py\", line 157, in run_resume\n    balanced3 = _load_dataset(BALANCED3)\n                ^^^^^^^^^^^^^\nNameError: name '_load_dataset' is not defined\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-11T07:48:55.753732+00:00"
+}

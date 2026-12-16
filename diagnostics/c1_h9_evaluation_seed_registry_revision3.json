@@ -1,0 +1,30 @@
+{
+  "schema": "c1-h9-train-only-evaluation-registry-v1",
+  "run_id": "C1-H9-class-conditioned-balanced-DAgger-run9-evaluation",
+  "evaluation_manifest_sha256": "96ac226b2f9adbfc8ca957a0745f9335a8ecce487b98926e616c39f9e8764ea0",
+  "training_run_id": "C1-H9-class-conditioned-balanced-DAgger-run9",
+  "training_gate_status": "NOT EVALUATED / TECHNICAL FAILURE BEFORE METRICS",
+  "candidate_checkpoint_sha256": "a12b115f1ea9d1e4e2e9376a18862252955ac9fcb840e63bde07f9dceb7c9bc4",
+  "evaluation_seed_block": [
+    193002000,
+    193002159
+  ],
+  "evaluation_seed_status": "reserved",
+  "evaluation_attempt_count": 1,
+  "max_evaluation_attempts": 1,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "prior_failure": "AttributeError(\"module 'tools.freeze_c1_h9' has no attribute 'RUN2_CHECKPOINT'\")",
+  "created_utc": "2026-12-12T07:16:47.262355+00:00",
+  "evaluation_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "started_utc": "2026-12-12T07:19:09.880205+00:00",
+  "updated_utc": "2026-12-12T07:19:09.912324+00:00",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "error": "AttributeError(\"module 'tools.freeze_c1_h9_eval' has no attribute 'G0_RESULT'\")",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\evaluate_c1_h9.py\", line 177, in run_evaluation\n    fixed_gains = np.asarray(_read(Freeze.G0_RESULT)[\"robust_pid_gains\"], dtype=float)\n                                   ^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h9_eval' has no attribute 'G0_RESULT'\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-12T07:19:09.906994+00:00"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "family_bc_balanced_dagger_training",
+  "error": "ValueError('H7 family-BC dataset file hash differs from registry')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h7.py\", line 245, in run_h7\n    raise ValueError(\"H7 family-BC dataset file hash differs from registry\")\nValueError: H7 family-BC dataset file hash differs from registry\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T14:31:16.831113+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "c1-h10-train-only-evaluation-registry-v1",
+  "evaluation_id": "C1-H10-run10-train-only-evaluation",
+  "evaluation_manifest_sha256": "59bade488eccbb440e5ddda08370db3f78be5cf0a7be309b258f4071438d2eeb",
+  "training_run_id": "C1-H10-class-parameter-conditioned-DAgger-run10",
+  "candidate_checkpoint_sha256": "188a2cac69b4e1952779b218347d3e22aa3719c27a45588e361524f6e079b910",
+  "evaluation_seed_block": [
+    195002000,
+    195002159
+  ],
+  "evaluation_seed_status": "consumed",
+  "evaluation_attempt_count": 1,
+  "max_evaluation_attempts": 1,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "prior_training_failure": "AttributeError(\"module 'tools.freeze_c1_h10' has no attribute 'RUN2_CHECKPOINT'\")",
+  "created_utc": "2026-12-12T09:37:10.102446+00:00",
+  "evaluation_status": "COMPLETED",
+  "started_utc": "2026-12-12T09:38:32.371704+00:00",
+  "updated_utc": "2026-12-12T09:40:31.793882+00:00",
+  "evaluation_active_profile": null,
+  "profiles_completed": 8,
+  "h10_gate_status": "FAIL",
+  "result_sha256": "11059c5c5a4f52e70aa0a12800c3b8862ab23cf1f894a1304d7cc643cce150f6",
+  "completed_utc": "2026-12-12T09:40:31.793603+00:00"
+}

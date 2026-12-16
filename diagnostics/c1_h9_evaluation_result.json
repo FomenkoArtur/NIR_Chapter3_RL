@@ -1,0 +1,8 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "error": "AttributeError(\"module 'tools.freeze_c1_h9_eval' has no attribute 'G1_SCREEN'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\evaluate_c1_h9.py\", line 175, in run_evaluation\n    screen = _read(Freeze.G1_SCREEN)\n                   ^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h9_eval' has no attribute 'G1_SCREEN'\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-11T21:21:20.888686+00:00"
+}

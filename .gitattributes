@@ -3,3 +3,15 @@ docs/PREREGISTRATION_B3_AMENDMENT_3_SANITY.md -whitespace
 docs/PREREGISTRATION_B5_ATTEMPT_2_AMENDMENT_1.md -whitespace
 docs/PREREGISTRATION_B5_ATTEMPT_2_AMENDMENT_2.md -whitespace
 docs/PREREGISTRATION_B5_ATTEMPT_2.md -whitespace
+docs/PREREGISTRATION_C1.md -whitespace
+docs/H4_B5_COMPUTE_COST.md -whitespace
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.db filter=lfs diff=lfs merge=lfs -text
+*.dll filter=lfs diff=lfs merge=lfs -text
+*.pyd filter=lfs diff=lfs merge=lfs -text
+*.whl filter=lfs diff=lfs merge=lfs -text
+*.docx filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text

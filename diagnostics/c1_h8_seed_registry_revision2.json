@@ -1,0 +1,175 @@
+{
+  "schema": "c1-h8-scenario-aware-dagger-registry-v2-resume",
+  "run_id": "C1-H8-scenario-aware-balanced-DAgger-run8",
+  "manifest_sha256": "3af35dd144171b434b356373e2d916aeb07c31fe5473a57ed59ee6da83369ffd",
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h7_family_bc_demo_noise": [
+      185000000,
+      185000159
+    ],
+    "h7_dagger_round1_original_retired": [
+      185001000,
+      185001159
+    ],
+    "h7_dagger_round1_recovery_noise": [
+      186000000,
+      186000159
+    ],
+    "h7_dagger_round2_noise": [
+      185001160,
+      185001319
+    ],
+    "h7_dagger_round3_noise": [
+      185001320,
+      185001479
+    ],
+    "h7_train_only_evaluation_noise": [
+      185002000,
+      185002159
+    ],
+    "h7_balanced_sampler_seeds": [
+      185003000,
+      185003002
+    ],
+    "h7_bootstrap": [
+      185004000,
+      185013999
+    ],
+    "h7_run_optimizer_seeds": [
+      188000000,
+      188000003
+    ],
+    "h8_family_bc_demo_noise": [
+      191000000,
+      191000159
+    ],
+    "h8_dagger_rollout_noise": [
+      191001000,
+      191001479
+    ],
+    "h8_train_only_evaluation_noise": [
+      191002000,
+      191002159
+    ],
+    "h8_balanced_sampler_seeds": [
+      191003000,
+      191003002
+    ],
+    "h8_bootstrap": [
+      191004000,
+      191013999
+    ],
+    "h8_run_optimizer_seeds": [
+      192000000,
+      192000003
+    ]
+  },
+  "seed_block_status": "in_progress",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "family_bc_status": "COMPLETED",
+  "family_bc_updates_completed": 8000,
+  "family_bc_dataset_sha256": "5e7be021898c6ec7530423657f9d54990a1fb445c255e056c7ab20acf6e9f79a",
+  "family_bc_dataset_file_sha256": "a371bb7ef6ecc221c9ef6b35a573a26d12a12db16bda2da07a80f01e4b94fdb9",
+  "completed_dagger_rounds": 2,
+  "dagger_round_1_status": "COMPLETE",
+  "dagger_round_2_status": "COMPLETE",
+  "dagger_round_3_status": "DATA_SAVED / BALANCED_PENDING",
+  "dagger_round_3_dataset_file_sha256": "2a99f04cf3aadcdbb96e17ec78c02c8656708b49e84bcd5909dca480b98c75c2",
+  "dagger_round_3_dataset_sha256": "b42f52bff11d4eafc21a5a3592ebe008bfb8066631bc8b9f350fbda4ef461705",
+  "balanced_sampler_seed_status": "ROUND_1_2_CONSUMED; ROUND_3_RESERVED",
+  "remaining_dagger_update_seeds": [
+    192000003
+  ],
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "previous_run_failure": "IndexError('tuple index out of range')",
+  "created_utc": "2026-12-11T07:16:03.675238+00:00",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "stage": "h8_dagger_round3_resume",
+    "error": "ValueError('H8 DAgger round 1 data provenance mismatch')",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h8_resume.py\", line 146, in run_resume\n    raise ValueError(f\"H8 DAgger round {index + 1} data provenance mismatch\")\nValueError: H8 DAgger round 1 data provenance mismatch\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-11T07:17:19.115082+00:00"
+  },
+  "updated_utc": "2026-12-11T07:17:19.129088+00:00"
+}

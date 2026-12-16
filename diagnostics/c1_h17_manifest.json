@@ -1,0 +1,463 @@
+{
+  "schema": "c1-h17-corrected-activity-pid-replication-v1",
+  "created_utc": "2026-12-12T13:54:15.363938+00:00",
+  "files": {
+    "c1_h17_protocol.py": "e6a3cd4827e1545b12f4bc478776827504560a70224299b695b71ebbafbbb12a",
+    "c1_h17_training.py": "d9dbd3538b1cf004bea3c3654b319ac642573d7129259dbf0c902ccebf9c65f2",
+    "c1_h16_protocol.py": "a90b15f4610a6ebb3131914e90bf26eafd10dc00e8f3f392627afca3cc23e4c0",
+    "c1_h16_training.py": "a7cba3626b5db063474f1ce76c53c418a4631a02a0c63c25fa3cdc208d44f6cc",
+    "c1_h16_policy.py": "dbaa8c0b220114e6b0704b85f5ba8af26d17af53050dc9054f0021148c615e52",
+    "c1_h15_protocol.py": "760ac1baf6bb19cad4c601bfe2b6bcdb03f2ee75e6e643718e2425b2cb1bd491",
+    "c1_h14_protocol.py": "68fdebd6255133e56f1cb227a3e179be8efb9ce21209906f61b5079c5cb65518",
+    "c1_h14_training.py": "7a678026def887cee0900d6455ad7c262558c24cb81d1f7c97c4c80c086954cb",
+    "c1_h13_protocol.py": "4bfbd73a483d5f58b9ead02a0c79e699e9d88553fad558f7bf077b59166ce5be",
+    "c1_h13_training.py": "06192e27daec537ec3996a6cc715917760f81cae1721d8ded7da202d0948a6ae",
+    "c1_h13_policy.py": "0abbedaad3f47e2944d1ade95b30091a98a5bfa3c18a593349b14d29ab08732a",
+    "c1_h12_protocol.py": "613d0e040d19e56c78a78a66b2ea14edcc9b72f41f6c6ce9425cbe814a0af23b",
+    "c1_h12_policy.py": "96991b17cec3fe3f9cedc3eab838348c597e8faa5daa7250408aa7a819a1b4c3",
+    "c1_h11_protocol.py": "ea445bdd5cb314431d8395aba4ec94430a806a8b56bfd7cc1cb21dfb57482422",
+    "c1_h11_policy.py": "64f59d8d853e74575741dc2d6d6743ccd7c683e516cb4f3c3b69a037cf36a054",
+    "c1_h10_protocol.py": "877b60b333cb34b0ee71c7c55b68b7aaba99a94e5ddb266191428a3bf982bf88",
+    "c1_h10_policy.py": "28d6fd70848f245891ff9320986c4d40a1fbb68168159a53ac89a177be4dac1f",
+    "c1_h9_protocol.py": "4fcaa34ab37ad9796afc95798165bf686eadfb338b43afff186f6b34cfb3d0bf",
+    "c1_h9_policy.py": "d68e2213b32be3c6dd52dd94407a5d5d4aa06141338643b9856b173563c6af9b",
+    "c1_h8_protocol.py": "f3a5e963d09885170175b624db698ab37d6a96ebaf724d0de3759bc0cfd98b2c",
+    "c1_h8_training.py": "7f4517b68ecfd945f8c39cce880a65c5247f1a1c418b6e51e5d99cc1f4f683a1",
+    "c1_h7_protocol.py": "ff9b2481bf4f9cd10d492643fe27ab301d630dc49ec6506303c79a39d9c58de7",
+    "c1_h6_protocol.py": "e96fac0efab14dc746c9766f82cfaf9165211470e08d0dc252655353ef64025b",
+    "c1_g0.py": "1915eb058363cf7a9eb86177a8e4b2f9418df60f1715f4c12c31409dea1ce74a",
+    "c1_g1_protocol.py": "62df5ebeac53bb4bb00cad158ac282e2d6eb359d8806d53fab658be68bedfe0c",
+    "c1_rollouts.py": "2c4f3d5fa7ab7fe34a798dc4396ae5585358153e34ac03c8cba0fd2c094923d9",
+    "c1_controllers.py": "1721806bd94b1e3ee8c76ebb42dfe724fc40c5ec7c199c916c74d2eea36a2518",
+    "c1_experts.py": "04855d4f9da53b4e4cf905b3b5e84465a0789853453cc22ea3eccc7ad27e43e5",
+    "c1_tuning.py": "c10e00b939f8024a55bc9f06c8aafdf645116c42667bfcf747d7a736ddab311c",
+    "c1_evaluation.py": "18d86edbb8d8a8aa19e15ce65cc38be3d4f8d5e9414f97448e1e98445d993483",
+    "c1_training.py": "856b96f490d1c28982915ac2186861a72adaa8236302496c7ec9971cec5700c1",
+    "c1_policy.py": "0e6b9292973c01118493205ed6f04371c889c382d3200de7a40a1228cd27d7f5",
+    "plant_c1.py": "6f916d9e521af2559d93917f2d085d46c01115c30b3430e276aee157b0dcb2ec",
+    "tools/freeze_c1_h17.py": "83e17af2c04598031aa11be097d877a26bf15c86d34df3bc4fe40416d51f0e55",
+    "tools/run_c1_h17.py": "cb3e8980fc34307dde18445ecaefe29a2088181167a917379db16f46120cb72b",
+    "ensemble/acceptance/test_c1_h17.py": "0d318608f9e4ebeda1d6596cfe0ce07e2832e6df44368262eee8ccc1314e924d",
+    "docs/PREREGISTRATION_C1_AMENDMENT_70_H16_ACTIVITY_GATED_PID.md": "8feef962ff586a83bf888d48af59d6da8f74eab56b0857d3c16765c8fc0e0658",
+    "docs/PREREGISTRATION_C1_AMENDMENT_71_H17_H16_TECHNICAL_REPLICATION.md": "be65834a33f992ba155cebf97a52f79b6547a967d16671e26a3eebeeec195eb6",
+    "docs/C1_H16_TECHNICAL_FAILURE.md": "bf7983d34e51902f3f91d5d9897491650895fd3726bd31b78d4b16eb7ea48e35",
+    "diagnostics/c1_h16_activity_pid_run16/result.json": "b47358716011de0e4057cff803e3e99bb63a3f11db52d03b441d1afd94007644",
+    "diagnostics/c1_h16_seed_registry.json": "b0c0a3a6dba70be6fa5535e7517ca166f3eefd200c75d4cb9e25e7c260c442a8",
+    "diagnostics/c1_h11_gain_bounds.json": "84f82e121d02578ad10bb23e449d77be7d5e124dd8a1bbbc6252072f18cdc809",
+    "diagnostics/c1_g0_qualification_result.json": "295b7f8cbfe0a874d17ac4dec06120c916bc40d8d2f37ed7adbd40fdc47b1a80",
+    "diagnostics/c1_g1_train_profile_screen.json": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+    "diagnostics/c1_g1_overfit_result.json": "655c1a06d659299e772f366a2f38322c33acdc28a68908a899ddc99a9787065f",
+    "diagnostics/c1_g1_run2_train_audit_confirm.json": "ec976e17a2171c077fa1306db22ded3c887968f9a26f38506d26350126e3d43d",
+    "diagnostics/c1_h5_dagger_recovery_run5_result.json": "a23fa597af60ea26c23f044a13b3d8be734cdc5b5cb28124ae1c413fc479ae18",
+    "diagnostics/c1_h6_eval_recovery_result.json": "8ed25377f8e5cd5c245326fd1043a2c919adb482e43a40f2816be3bc2234d524",
+    "diagnostics/c1_h7_round1_balanced_data_audit.json": "a57caba662c7283648675b550e36081bb7ee751fc8b0249988280e97e06e59cd",
+    "diagnostics/c1_h8_scenario_aware_run8/resumed_result_revision6.json": "726e81632a08bfcbbb7c8791b52dd46e44b7ba99a85f32e8037f2808f6b7b45d",
+    "diagnostics/c1_h9_evaluation_result_revision5.json": "9a30ca856f16e04a3dec1b4a6ad5eb7e6c6efb0739b195f9be96b7c436bca817",
+    "diagnostics/c1_h9_eval_result_audit.json": "7a10207b538bc2f703d7bbd0c67f68fd400ae3cf22f722b3434479069d588c7a",
+    "diagnostics/c1_h10_evaluation_result_revision2.json": "11059c5c5a4f52e70aa0a12800c3b8862ab23cf1f894a1304d7cc643cce150f6",
+    "diagnostics/c1_h10_eval_result_audit.json": "9c0c55806ce055e9e9ba65485c06cd4828e08afec04abbaf529faaf3c99508e6",
+    "diagnostics/c1_h11_evaluation_result.json": "38525c3ca32108fb33c34417ff06a63ce61ba4d1e1cdabaf6bfe648976116236",
+    "diagnostics/c1_h11_eval_result_audit.json": "45c255ef71d8c340a0d29f8369634639d86b3f907ff629b8382d01fdd056944b",
+    "diagnostics/c1_h12_evaluation_result.json": "fab9f48932083410561690a4de263d031f7e37143b949a5584ad45eaff61c8b3",
+    "diagnostics/c1_h12_eval_result_audit.json": "ab5657205530bc688f466ed85569af07881789122e5eade110f42b38fc1c0f83",
+    "diagnostics/c1_h15_supervised_gain_run15/result.json": "a8361672501f7b672b492b926a161cbebc570e87aed82e7ce5cfcfe2fbdaffbf",
+    "diagnostics/c1_h15_eval_result_audit.json": "b7f76a5bf9bf8f3f0dd4e148dee756f2b3f41120a30bedbc4965acce6c398442",
+    "checkpoints/c1_g1_sanity_seed165003001/overfit_latest.pt": "138f8ffd569dbc6a216b829c05b489d682b66706d640994e591b0472d232cc33",
+    "checkpoints/c1_h5_dagger_recovery_run5/h6_recover_dagger_3_latest.pt": "dbdee9cf316064f15670fdfa0433c346cd57ba52475b381dafef9ac03270ba2d",
+    "checkpoints/c1_h6_family_bc_dagger_run6/h6_dagger_3_latest.pt": "c4328fc8ddc1218f9e38b6841d8c870d09f75b04cc0f61fa0bf00ebc5f25c77d",
+    "checkpoints/c1_h7_balanced_dagger_run7/h7_family_bc_latest.pt": "b0b14d8a82c5cd5f4f57bc1e970324bc7e2dbb84b5490609dc6748be906c7f6e",
+    "checkpoints/c1_h8_scenario_aware_run8/h8_dagger_3_latest.pt": "97cbb6c4f3723b6d7cc7aa3c7e4c83c6c80defbe8e86ce5abc07c33f9202f926",
+    "checkpoints/c1_h9_class_conditioned_run9/h9_dagger_3_latest.pt": "a12b115f1ea9d1e4e2e9376a18862252955ac9fcb840e63bde07f9dceb7c9bc4",
+    "checkpoints/c1_h10_parameter_conditioned_run10/h10_dagger_3_latest.pt": "188a2cac69b4e1952779b218347d3e22aa3719c27a45588e361524f6e079b910",
+    "checkpoints/c1_h11_structured_pid_run11/h11_dagger_3_latest.pt": "48cd8696a0e96290829f10db70e190cf2e662a8ef4e4dd6f26e8519125812ab2",
+    "checkpoints/c1_h12_adapter_pid_run12/h12_dagger_3_latest.pt": "fe9330c276b2c1dac64503c8f3c4b8091ee591179b332fe0a34b059e6a72f5b2",
+    "checkpoints/c1_h15_supervised_gain_run15/h15_dagger_3_latest.pt": "2f608a2fe08f82aea34547763e47db52956f242cf210f64ee811667f0f79a82f",
+    "checkpoints/c1_h16_activity_pid_run16/h16_family_bc_latest.pt": "4f2649316882c12dc67ee257ad9e0c1ebc08fea6c9beeaa874b8bebed6912778",
+    "diagnostics/c1_g1_profile_tuning/profile_000.json": "405710289fc5743ca3d3f14b21014646a496d406402c34596cc68308ed43104b",
+    "diagnostics/c1_g1_profile_tuning/profile_001.json": "b71d640d0a1a340a3d15d1eb55dc14911798576c769b04a3b2cc5760821e6121",
+    "diagnostics/c1_g1_profile_tuning/profile_002.json": "ddba1b967c9e3bda7e278f93b57dd544ac6b4f0ad0f0dc483fa247bc701f7259",
+    "diagnostics/c1_g1_profile_tuning/profile_003.json": "3ed1178c28d244db99aa5c1e6cfef636f422dde768f4b6875cd8cf20f0d7087a",
+    "diagnostics/c1_g1_profile_tuning/profile_004.json": "ed58db33cd6310ac18a0df3ed9f501787750848d7c80c8118517166cd7b1a94f",
+    "diagnostics/c1_g1_profile_tuning/profile_005.json": "a43853a661ebed5bd8a24df7f900aec20dde1d44434e147da623e3e838f448f8",
+    "diagnostics/c1_g1_profile_tuning/profile_006.json": "45b7a112bc427b35e9f56f14e438b27cd4c451f5158d0f268ebd48bb3ba4eb37",
+    "diagnostics/c1_g1_profile_tuning/profile_007.json": "11651d4a7882c7429ddbf38324630c6039b790d363b89c6046064ac05f772745"
+  },
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h7_family_bc_demo_noise": [
+      185000000,
+      185000159
+    ],
+    "h7_dagger_round1_original_retired": [
+      185001000,
+      185001159
+    ],
+    "h7_dagger_round1_recovery_noise": [
+      186000000,
+      186000159
+    ],
+    "h7_dagger_round2_noise": [
+      185001160,
+      185001319
+    ],
+    "h7_dagger_round3_noise": [
+      185001320,
+      185001479
+    ],
+    "h7_train_only_evaluation_noise": [
+      185002000,
+      185002159
+    ],
+    "h7_balanced_sampler_seeds": [
+      185003000,
+      185003002
+    ],
+    "h7_bootstrap": [
+      185004000,
+      185013999
+    ],
+    "h7_run_optimizer_seeds": [
+      188000000,
+      188000003
+    ],
+    "h8_family_bc_demo_noise": [
+      191000000,
+      191000159
+    ],
+    "h8_dagger_rollout_noise": [
+      191001000,
+      191001479
+    ],
+    "h8_train_only_evaluation_noise": [
+      191002000,
+      191002159
+    ],
+    "h8_balanced_sampler_seeds": [
+      191003000,
+      191003002
+    ],
+    "h8_bootstrap": [
+      191004000,
+      191013999
+    ],
+    "h8_run_optimizer_seeds": [
+      192000000,
+      192000003
+    ],
+    "h9_family_bc_demo_noise": [
+      193000000,
+      193000159
+    ],
+    "h9_dagger_rollout_noise": [
+      193001000,
+      193001479
+    ],
+    "h9_train_only_evaluation_noise": [
+      193002000,
+      193002159
+    ],
+    "h9_balanced_sampler_seeds": [
+      193003000,
+      193003002
+    ],
+    "h9_bootstrap": [
+      193004000,
+      193013999
+    ],
+    "h9_run_optimizer_seeds": [
+      194000000,
+      194000003
+    ],
+    "h10_family_bc_demo_noise": [
+      195000000,
+      195000159
+    ],
+    "h10_dagger_rollout_noise": [
+      195001000,
+      195001479
+    ],
+    "h10_train_only_evaluation_noise": [
+      195002000,
+      195002159
+    ],
+    "h10_balanced_sampler_seeds": [
+      195003000,
+      195003002
+    ],
+    "h10_bootstrap": [
+      195004000,
+      195013999
+    ],
+    "h10_run_optimizer_seeds": [
+      196000000,
+      196000003
+    ],
+    "h11_family_bc_demo_noise": [
+      197000000,
+      197000159
+    ],
+    "h11_dagger_rollout_noise": [
+      197001000,
+      197001479
+    ],
+    "h11_train_only_evaluation_noise": [
+      197002000,
+      197002159
+    ],
+    "h11_balanced_sampler_seeds": [
+      197003000,
+      197003002
+    ],
+    "h11_bootstrap": [
+      197004000,
+      197013999
+    ],
+    "h11_run_optimizer_seeds": [
+      198000000,
+      198000003
+    ],
+    "h12_family_bc_demo_noise": [
+      199000000,
+      199000159
+    ],
+    "h12_dagger_rollout_noise": [
+      199001000,
+      199001479
+    ],
+    "h12_train_only_evaluation_noise": [
+      199002000,
+      199002159
+    ],
+    "h12_balanced_sampler_seeds": [
+      199003000,
+      199003002
+    ],
+    "h12_bootstrap": [
+      199004000,
+      199013999
+    ],
+    "h12_run_optimizer_seeds": [
+      200000000,
+      200000003
+    ],
+    "h13_family_bc_demo_noise": [
+      203000000,
+      203000159
+    ],
+    "h13_dagger_rollout_noise": [
+      203001000,
+      203001479
+    ],
+    "h13_train_only_evaluation_noise": [
+      203002000,
+      203002159
+    ],
+    "h13_balanced_sampler_seeds": [
+      203003000,
+      203003002
+    ],
+    "h13_bootstrap": [
+      203004000,
+      203013999
+    ],
+    "h13_run_optimizer_seeds": [
+      204000000,
+      204000003
+    ],
+    "h14_design_smoke": [
+      204500000,
+      204500039
+    ],
+    "h14_family_bc_demo_noise": [
+      205000000,
+      205000159
+    ],
+    "h14_dagger_rollout_noise": [
+      205001000,
+      205001479
+    ],
+    "h14_train_only_evaluation_noise": [
+      205002000,
+      205002159
+    ],
+    "h14_balanced_sampler_seeds": [
+      205003000,
+      205003002
+    ],
+    "h14_bootstrap": [
+      205004000,
+      205013999
+    ],
+    "h14_run_optimizer_seeds": [
+      206000000,
+      206000003
+    ],
+    "h15_design_collector_smoke": [
+      206500000,
+      206500039
+    ],
+    "h15_family_bc_demo_noise": [
+      207000000,
+      207000159
+    ],
+    "h15_dagger_rollout_noise": [
+      207001000,
+      207001479
+    ],
+    "h15_train_only_evaluation_noise": [
+      207002000,
+      207002159
+    ],
+    "h15_balanced_sampler_seeds": [
+      207003000,
+      207003002
+    ],
+    "h15_bootstrap": [
+      207004000,
+      207013999
+    ],
+    "h15_run_optimizer_seeds": [
+      208000000,
+      208000003
+    ],
+    "h16_family_bc_demo_noise": [
+      209000000,
+      209000159
+    ],
+    "h16_dagger_rollout_noise": [
+      209001000,
+      209001479
+    ],
+    "h16_train_only_evaluation_noise": [
+      209002000,
+      209002159
+    ],
+    "h16_balanced_sampler_seeds": [
+      209003000,
+      209003002
+    ],
+    "h16_bootstrap": [
+      209004000,
+      209013999
+    ],
+    "h16_run_optimizer_seeds": [
+      210000000,
+      210000003
+    ],
+    "h17_family_bc_demo_noise": [
+      213000000,
+      213000159
+    ],
+    "h17_dagger_rollout_noise": [
+      213001000,
+      213001479
+    ],
+    "h17_train_only_evaluation_noise": [
+      213002000,
+      213002159
+    ],
+    "h17_balanced_sampler_seeds": [
+      213003000,
+      213003002
+    ],
+    "h17_bootstrap": [
+      213004000,
+      213013999
+    ],
+    "h17_run_optimizer_seeds": [
+      214000000,
+      214000003
+    ]
+  },
+  "selected_train_profiles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "h16_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "h16_dagger_seed_status": "consumed",
+  "run_seed": 214000000,
+  "total_updates": 11000,
+  "validation_opened": false,
+  "independent_test_opened": false
+}

@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "family_bc_or_dagger_training",
+  "error": "H6 DAgger collection interrupted without a saved dataset; do not replay noise",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h6.py\", line 217, in run_h6\n    raise RuntimeError(\"H6 DAgger collection interrupted without a saved dataset; do not replay noise\")\nRuntimeError: H6 DAgger collection interrupted without a saved dataset; do not replay noise\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T11:46:18.458971+00:00"
+}

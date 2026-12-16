@@ -1,0 +1,140 @@
+{
+  "schema": "c1-h7-balanced-bc-dagger-registry-v1",
+  "run_id": "C1-H7-balanced-family-BC-DAgger-run7",
+  "manifest_sha256": "b14a2b98f89614c1b839867ab15e3f30e175818e2b5474948512fa15288c6d4c",
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h7_family_bc_demo_noise": [
+      185000000,
+      185000159
+    ],
+    "h7_dagger_rollout_noise": [
+      185001000,
+      185001479
+    ],
+    "h7_train_only_evaluation_noise": [
+      185002000,
+      185002159
+    ],
+    "h7_balanced_sampler_seeds": [
+      185003000,
+      185003002
+    ],
+    "h7_bootstrap": [
+      185004000,
+      185013999
+    ],
+    "h7_run_optimizer_seeds": [
+      188000000,
+      188000003
+    ]
+  },
+  "seed_block_status": "reserved",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "updates_budget": 11000,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T13:54:09.677130+00:00",
+  "started_utc": "2026-12-10T13:56:01.040611+00:00",
+  "updated_utc": "2026-12-10T14:03:55.588963+00:00",
+  "family_bc_collection_status": "SAVED",
+  "family_bc_seed_block": [
+    185000000,
+    185000159
+  ],
+  "family_bc_seed_status": "consumed",
+  "family_bc_dataset_hash": "f09bd7b9b9b32e637b7c1ed7ea470782e1c508e1fa531823150cf69cd4a1a989",
+  "family_bc_dataset_file_sha256": "4b6bd7a2abc1a5c8e51b9a87e0edf23c4404fe36865cff1b7f248fc97cb9722b",
+  "active_dagger_round": 1,
+  "active_rollout_seed_block": [
+    185001000,
+    185001159
+  ],
+  "rollout_seed_status": "consumed",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "stage": "family_bc_balanced_dagger_training",
+    "error": "TypeError('only 0-dimensional arrays can be converted to Python scalars')",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h7.py\", line 280, in run_h7\n    dagger_data = _collect_dagger_round(model, profiles, switches, initial, target, noise)\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h7.py\", line 131, in _collect_dagger_round\n    noise = H7.dagger_noise(round_index)\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\c1_h7_protocol.py\", line 77, in dagger_noise\n    if int(round_index) != round_index or not 0 <= round_index < DAGGER_ROUNDS:\n       ~~~^^^^^^^^^^^^^\nTypeError: only 0-dimensional arrays can be converted to Python scalars\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-10T14:03:55.585796+00:00"
+  }
+}

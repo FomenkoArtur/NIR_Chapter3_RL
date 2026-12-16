@@ -1,0 +1,210 @@
+{
+  "schema": "c1-h9-class-conditioned-dagger-registry-v1",
+  "run_id": "C1-H9-class-conditioned-balanced-DAgger-run9",
+  "manifest_sha256": "70f7d2de4eaa984ebec9329a41e05e54f52409453e5936b118bb16e2d83b4e6a",
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h7_family_bc_demo_noise": [
+      185000000,
+      185000159
+    ],
+    "h7_dagger_round1_original_retired": [
+      185001000,
+      185001159
+    ],
+    "h7_dagger_round1_recovery_noise": [
+      186000000,
+      186000159
+    ],
+    "h7_dagger_round2_noise": [
+      185001160,
+      185001319
+    ],
+    "h7_dagger_round3_noise": [
+      185001320,
+      185001479
+    ],
+    "h7_train_only_evaluation_noise": [
+      185002000,
+      185002159
+    ],
+    "h7_balanced_sampler_seeds": [
+      185003000,
+      185003002
+    ],
+    "h7_bootstrap": [
+      185004000,
+      185013999
+    ],
+    "h7_run_optimizer_seeds": [
+      188000000,
+      188000003
+    ],
+    "h8_family_bc_demo_noise": [
+      191000000,
+      191000159
+    ],
+    "h8_dagger_rollout_noise": [
+      191001000,
+      191001479
+    ],
+    "h8_train_only_evaluation_noise": [
+      191002000,
+      191002159
+    ],
+    "h8_balanced_sampler_seeds": [
+      191003000,
+      191003002
+    ],
+    "h8_bootstrap": [
+      191004000,
+      191013999
+    ],
+    "h8_run_optimizer_seeds": [
+      192000000,
+      192000003
+    ],
+    "h9_family_bc_demo_noise": [
+      193000000,
+      193000159
+    ],
+    "h9_dagger_rollout_noise": [
+      193001000,
+      193001479
+    ],
+    "h9_train_only_evaluation_noise": [
+      193002000,
+      193002159
+    ],
+    "h9_balanced_sampler_seeds": [
+      193003000,
+      193003002
+    ],
+    "h9_bootstrap": [
+      193004000,
+      193013999
+    ],
+    "h9_run_optimizer_seeds": [
+      194000000,
+      194000003
+    ]
+  },
+  "seed_block_status": "in_progress",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "updates_budget": 11000,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-11T20:53:44.241596+00:00",
+  "started_utc": "2026-12-11T20:57:50.561840+00:00",
+  "updated_utc": "2026-12-11T21:05:24.566367+00:00",
+  "family_bc_collection_status": "SAVED",
+  "family_bc_seed_status": "consumed",
+  "family_bc_seed_block": [
+    193000000,
+    193000159
+  ],
+  "family_bc_dataset_sha256": "7e048bc026aee0c67a0725e4a538be26388bd670896f7e2ca60efff80bc7512d",
+  "family_bc_dataset_file_sha256": "e2079e28e8ce8348c502a8dce1cb921477c20f31dfc945a1f0d1c1d6082de8bb",
+  "active_dagger_round": null,
+  "active_rollout_seed_block": [
+    193001320,
+    193001479
+  ],
+  "dagger_rollout_seed_status": "consumed",
+  "dagger_round_1_dataset_file_sha256": "b9f5cad1b4b0f6860ed366dc49480097d6e0c565d2b4e34793af9489d3d5bfcf",
+  "dagger_round_1_dataset_sha256": "51cc7948a9b86ccdc5348667a759fa883ecc75cf5fe9887dedc61b72fcf0d608",
+  "active_dagger_update_seed": null,
+  "dagger_optimizer_update_status": "COMPLETED",
+  "learner_update_started": true,
+  "completed_dagger_rounds": 3,
+  "dagger_round_2_dataset_file_sha256": "231fdc316f526b526c5f450a4bd74e546484f66aa7b98c8e727c8d5e6d9cdf8a",
+  "dagger_round_2_dataset_sha256": "a139ad8db6c45cdc87126699ba16c1ca17a00a50c1378c28fbacb5368f865274",
+  "dagger_round_3_dataset_file_sha256": "86a254f89f02e5bc9a572fbaa61aebdd006c08c8dd09d31770edebe4dcbd52a3",
+  "dagger_round_3_dataset_sha256": "2a346765d7d6122ff2887d27aeb3cb68d5befbaefbf75befc62ca8029ddeab93",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "stage": "h9_train_only_evaluation",
+    "error": "AttributeError(\"module 'tools.freeze_c1_h9' has no attribute 'RUN2_CHECKPOINT'\")",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h9.py\", line 305, in run_h9\n    \"run2_bc\": _load_policy(Freeze.RUN2_CHECKPOINT, C1CNN),\n                            ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h9' has no attribute 'RUN2_CHECKPOINT'. Did you mean '.G1_RUN2_CHECKPOINT' instead of '.RUN2_CHECKPOINT'?\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-11T21:05:24.563162+00:00"
+  }
+}

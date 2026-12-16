@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "train_only_paired_evaluation",
+  "error": "module 'tools.freeze_c1_h6_resume' has no attribute 'G0_RESULT'",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h6.py\", line 275, in run_h6\n    fixed_gains = np.asarray(_read(Freeze.G0_RESULT)[\"robust_pid_gains\"], dtype=float)\n                                   ^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h6_resume' has no attribute 'G0_RESULT'\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T12:01:43.427041+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "family_bc_balanced_dagger_training",
+  "error": "TypeError('only 0-dimensional arrays can be converted to Python scalars')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h7.py\", line 280, in run_h7\n    dagger_data = _collect_dagger_round(model, profiles, switches, initial, target, noise)\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h7.py\", line 131, in _collect_dagger_round\n    noise = H7.dagger_noise(round_index)\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\c1_h7_protocol.py\", line 77, in dagger_noise\n    if int(round_index) != round_index or not 0 <= round_index < DAGGER_ROUNDS:\n       ~~~^^^^^^^^^^^^^\nTypeError: only 0-dimensional arrays can be converted to Python scalars\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T14:03:55.585796+00:00"
+}

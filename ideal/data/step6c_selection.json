@@ -1,0 +1,15 @@
+{
+  "checkpoint": "ideal\\data\\adapt_encoder_mixed.npz",
+  "model": "baseline_fallback",
+  "derivative_alpha": 0.9,
+  "gain_scale": 1.0,
+  "identification_tick": 300,
+  "clean_90pct_both_splits": true,
+  "mixed_fine_tune_selected": false,
+  "training_split": "train only",
+  "selection_splits": [
+    "val",
+    "val-b"
+  ],
+  "test2_used_for_selection": false
+}

@@ -1,0 +1,297 @@
+{
+  "split": "test",
+  "objects": 500,
+  "selected_cnn_architecture": "baseline",
+  "fixed_pid_tuning_used_test": false,
+  "individual_pid_uses_test_object_parameters": true,
+  "cnn_training_or_selection_used_test": false,
+  "fixed_pid_tuning_split": "train, balanced 24 objects per plant kind",
+  "fixed_pid_gains": {
+    "Kp": 4.772572553001388,
+    "Ki": 0.8779433058190232,
+    "Kd": -0.015990154447162036
+  },
+  "fixed_pid_search": {
+    "grid_count": 1960,
+    "grid_rate": 0.2222222222222222,
+    "grid_score": -0.22210479049826964,
+    "chosen_score": -0.27763706873669675,
+    "optimizer_sign_patterns": 8
+  },
+  "retuned_pid_source": "teacher_pid stored with each test object in step 2",
+  "settling_definition": "absolute tracking error below 0.05 for final 10% of each run",
+  "profiles": {
+    "fixed_pid": {
+      "setpoint_step": {
+        "objects": 500,
+        "stabilized_count": 109,
+        "stabilized_fraction": 0.218,
+        "median_iae_stabilized": 2.5041741582041555,
+        "median_overshoot_percent": 108.95656287144516,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 50,
+            "total": 200,
+            "fraction": 0.25
+          },
+          "oscillatory": {
+            "count": 0,
+            "total": 200,
+            "fraction": 0.0
+          },
+          "sign": {
+            "count": 59,
+            "total": 100,
+            "fraction": 0.59
+          }
+        }
+      },
+      "input_disturbance": {
+        "objects": 500,
+        "stabilized_count": 109,
+        "stabilized_fraction": 0.218,
+        "median_iae_stabilized": 2.6750096895155187,
+        "median_overshoot_percent": 108.95656287144516,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 50,
+            "total": 200,
+            "fraction": 0.25
+          },
+          "oscillatory": {
+            "count": 0,
+            "total": 200,
+            "fraction": 0.0
+          },
+          "sign": {
+            "count": 59,
+            "total": 100,
+            "fraction": 0.59
+          }
+        }
+      },
+      "linear_trend": {
+        "objects": 500,
+        "stabilized_count": 113,
+        "stabilized_fraction": 0.226,
+        "median_iae_stabilized": 1.203667482341425,
+        "median_overshoot_percent": 7.249424622066614,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 54,
+            "total": 200,
+            "fraction": 0.27
+          },
+          "oscillatory": {
+            "count": 0,
+            "total": 200,
+            "fraction": 0.0
+          },
+          "sign": {
+            "count": 59,
+            "total": 100,
+            "fraction": 0.59
+          }
+        }
+      }
+    },
+    "retuned_pid": {
+      "setpoint_step": {
+        "objects": 500,
+        "stabilized_count": 480,
+        "stabilized_fraction": 0.96,
+        "median_iae_stabilized": 5.55613580733072,
+        "median_overshoot_percent": 69.70319664154887,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 200,
+            "total": 200,
+            "fraction": 1.0
+          },
+          "oscillatory": {
+            "count": 180,
+            "total": 200,
+            "fraction": 0.9
+          },
+          "sign": {
+            "count": 100,
+            "total": 100,
+            "fraction": 1.0
+          }
+        }
+      },
+      "input_disturbance": {
+        "objects": 500,
+        "stabilized_count": 480,
+        "stabilized_fraction": 0.96,
+        "median_iae_stabilized": 6.088791976208372,
+        "median_overshoot_percent": 69.70319664154887,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 200,
+            "total": 200,
+            "fraction": 1.0
+          },
+          "oscillatory": {
+            "count": 180,
+            "total": 200,
+            "fraction": 0.9
+          },
+          "sign": {
+            "count": 100,
+            "total": 100,
+            "fraction": 1.0
+          }
+        }
+      },
+      "linear_trend": {
+        "objects": 500,
+        "stabilized_count": 480,
+        "stabilized_fraction": 0.96,
+        "median_iae_stabilized": 4.376731115844014,
+        "median_overshoot_percent": 17.87794488294354,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 200,
+            "total": 200,
+            "fraction": 1.0
+          },
+          "oscillatory": {
+            "count": 180,
+            "total": 200,
+            "fraction": 0.9
+          },
+          "sign": {
+            "count": 100,
+            "total": 100,
+            "fraction": 1.0
+          }
+        }
+      }
+    },
+    "cnn": {
+      "setpoint_step": {
+        "objects": 500,
+        "stabilized_count": 456,
+        "stabilized_fraction": 0.912,
+        "median_iae_stabilized": 11.53324003783986,
+        "median_overshoot_percent": 59.95039756214118,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 170,
+            "total": 200,
+            "fraction": 0.85
+          },
+          "oscillatory": {
+            "count": 186,
+            "total": 200,
+            "fraction": 0.93
+          },
+          "sign": {
+            "count": 100,
+            "total": 100,
+            "fraction": 1.0
+          }
+        }
+      },
+      "input_disturbance": {
+        "objects": 500,
+        "stabilized_count": 455,
+        "stabilized_fraction": 0.91,
+        "median_iae_stabilized": 11.392002451582812,
+        "median_overshoot_percent": 59.95039756214118,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 168,
+            "total": 200,
+            "fraction": 0.84
+          },
+          "oscillatory": {
+            "count": 187,
+            "total": 200,
+            "fraction": 0.935
+          },
+          "sign": {
+            "count": 100,
+            "total": 100,
+            "fraction": 1.0
+          }
+        }
+      },
+      "linear_trend": {
+        "objects": 500,
+        "stabilized_count": 460,
+        "stabilized_fraction": 0.92,
+        "median_iae_stabilized": 5.298458322517108,
+        "median_overshoot_percent": 17.701953878042296,
+        "stabilized_by_kind": {
+          "unstable": {
+            "count": 177,
+            "total": 200,
+            "fraction": 0.885
+          },
+          "oscillatory": {
+            "count": 183,
+            "total": 200,
+            "fraction": 0.915
+          },
+          "sign": {
+            "count": 100,
+            "total": 100,
+            "fraction": 1.0
+          }
+        }
+      }
+    }
+  },
+  "overall_across_three_profiles": {
+    "fixed_pid": {
+      "episodes": 1500,
+      "stabilized_count": 331,
+      "stabilized_fraction": 0.22066666666666668,
+      "median_iae_stabilized": 2.5041741582041555,
+      "median_overshoot_percent_stabilized": 108.95656287144516
+    },
+    "retuned_pid": {
+      "episodes": 1500,
+      "stabilized_count": 1440,
+      "stabilized_fraction": 0.96,
+      "median_iae_stabilized": 5.516553397237081,
+      "median_overshoot_percent_stabilized": 23.05169598480792
+    },
+    "cnn": {
+      "episodes": 1500,
+      "stabilized_count": 1371,
+      "stabilized_fraction": 0.914,
+      "median_iae_stabilized": 9.877487585058262,
+      "median_overshoot_percent_stabilized": 21.604916166401367
+    }
+  },
+  "cold_start_cnn_peak_before_300_ticks": {
+    "p95": 0.7003454864770092,
+    "maximum": 5.535982746721489
+  },
+  "in_run_product_change": {
+    "test_pairs": 500,
+    "episode_steps_max": 4860,
+    "post_switch_horizon_seconds_p50": 60.46,
+    "oracle_actual_return_fraction": 0.99,
+    "cnn_actual_return_fraction": 0.338,
+    "cnn_to_oracle_return_fraction_ratio": 0.34141414141414145,
+    "cnn_within_2x_oracle_given_oracle_returns": 0.2202020202020202,
+    "oracle_return_count": 495,
+    "cnn_within_2x_oracle_count": 109,
+    "example_pair": {
+      "source_index": 220,
+      "target_index": 98,
+      "source_kind": "unstable",
+      "target_kind": "oscillatory",
+      "switch_tick": 1443
+    }
+  },
+  "artifacts": {
+    "json": "ideal/results/final.json",
+    "plot": "ideal/results/final.png"
+  },
+  "elapsed_seconds": 206.62668080002186
+}

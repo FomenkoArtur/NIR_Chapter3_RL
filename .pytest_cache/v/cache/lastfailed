@@ -1,0 +1,8 @@
+{
+  "ensemble/calibration/test_cal.py::test_has_plant_class": true,
+  "ensemble/calibration/test_cal.py::test_initial_state_shape": true,
+  "ensemble/calibration/test_cal.py::test_derivatives_shape": true,
+  "ensemble/calibration/test_cal.py::test_step_no_nan": true,
+  "ensemble/acceptance/test_h4_policy.py::test_h4_constructed_pi_matches_expert_on_b2_level0_excited_profile": true,
+  "ensemble/acceptance/test_h4_b4_cross_tuning_audit.py": true
+}

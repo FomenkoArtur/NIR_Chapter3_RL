@@ -1,0 +1,104 @@
+{
+  "schema": "c1-h5-dagger-technical-recovery-registry-v2",
+  "recovery_id": "C1-H5-DAGGER-run4-continuation",
+  "manifest_sha256": "2568a37b3026b0220397732261218acbad3f07ca6c12eabef7bc97154167558c",
+  "seed_blocks": {
+    "g1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "g1_train_profiles": [
+      152000000,
+      152000039
+    ],
+    "g1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "g1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "g1_screen_and_teacher_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "g1_run1_run2_training_seeds_history": [
+      165003000,
+      165003001
+    ],
+    "g1_run3_reserved_identifier": [
+      165003002,
+      165003002
+    ],
+    "g1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "g1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h5_dagger_rollout_noise": [
+      175000000,
+      175000479
+    ],
+    "h5_paired_evaluation_noise": [
+      176000000,
+      176000159
+    ],
+    "h5_bootstrap": [
+      177000000,
+      177009999
+    ],
+    "h5_dagger_update_seeds": [
+      178000000,
+      178000002
+    ],
+    "h5_dagger_recovery_seed": [
+      178000003,
+      178000003
+    ]
+  },
+  "seed_block_status": "reserved",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "parent_h5_run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "parent_g1_run2_checkpoint_sha256": "138f8ffd569dbc6a216b829c05b489d682b66706d640994e591b0472d232cc33",
+  "round3_dataset_sha256": "11eaac8457f3accf70739829510ffcc772e0e1cdf2842e9cad36893ef9bc1c25",
+  "rollout_datasets_reused": [
+    1,
+    2,
+    3
+  ],
+  "evaluation_seed_status": "reserved",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T01:14:45.952457+00:00",
+  "recovery_seed_status": "consumed",
+  "started_utc": "2026-12-10T01:15:23.675436+00:00",
+  "updated_utc": "2026-12-10T01:15:24.009902+00:00",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "recovery_run_id": 4,
+    "stage": "round3_recovery_training",
+    "error": "ValueError('saved round-3 DAgger labels differ from the frozen recovery input')",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\recover_c1_h5_dagger.py\", line 164, in run_recovery\n    raise ValueError(\"saved round-3 DAgger labels differ from the frozen recovery input\")\nValueError: saved round-3 DAgger labels differ from the frozen recovery input\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-10T01:15:23.994357+00:00"
+  }
+}

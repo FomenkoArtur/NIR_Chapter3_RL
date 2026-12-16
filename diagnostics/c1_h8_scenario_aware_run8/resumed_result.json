@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "h8_dagger_round3_resume",
+  "error": "ValueError('H8 DAgger round 1 data provenance mismatch')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h8_resume.py\", line 146, in run_resume\n    raise ValueError(f\"H8 DAgger round {index + 1} data provenance mismatch\")\nValueError: H8 DAgger round 1 data provenance mismatch\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-11T07:17:19.115082+00:00"
+}

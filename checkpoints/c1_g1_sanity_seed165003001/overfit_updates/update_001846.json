@@ -1,0 +1,16 @@
+{
+  "stage": "overfit",
+  "update": 1846,
+  "seed": 165003001,
+  "train_loss": 0.018577300012111664,
+  "action_loss": 0.017409073188900948,
+  "parameter_loss": 0.007004379760473967,
+  "class_loss": 0.00035206027678214014,
+  "false_action_loss": 0.0004325826303102076,
+  "validation_losses": null,
+  "elapsed_seconds": 58.05402710000635,
+  "process_rss_bytes": 441856000,
+  "cuda_allocated_bytes": 0,
+  "dataset_sha256": "160b6f9e8ae25ce66df738d855fc6878c067bb72cb0e78cc995af4868a5bbab7",
+  "source_manifest_sha256": "cad21c8a26d3fef913d444eaa7b8a0dad773dce3b35149b39195100f7943ebd7"
+}

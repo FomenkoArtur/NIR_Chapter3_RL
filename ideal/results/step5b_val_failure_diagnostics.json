@@ -1,0 +1,78 @@
+{
+  "feature_metrics": {
+    "log_abs_K_R2": 0.9836619168260693,
+    "log_T_R2": 0.9960301257437996,
+    "log_omega_n_R2": 0.9720963789179055,
+    "zeta_R2": 0.35695822890291307,
+    "theta_R2": 0.980835958716286,
+    "sign_accuracy": 1.0,
+    "kind_accuracy": 1.0,
+    "delay_exact_accuracy": 0.144
+  },
+  "by_kind": {
+    "unstable": {
+      "failed": 24,
+      "total": 200,
+      "actual_abs_K_p10_median_p90": {
+        "p10": 0.43108026016249457,
+        "median": 0.9221112449355995,
+        "p90": 2.050059209905262
+      },
+      "actual_theta_seconds_p10_median_p90": {
+        "p10": 0.49000000000000005,
+        "median": 1.1400000000000001,
+        "p90": 2.1
+      },
+      "predicted_kind_counts": {
+        "unstable": 24,
+        "oscillatory": 0,
+        "sign": 0
+      },
+      "median_absolute_log_abs_K_error": 0.033518463373184204,
+      "median_absolute_delay_error_ticks": 2.0,
+      "actual_T_p10_median_p90": {
+        "p10": 1.1064560065140983,
+        "median": 2.1361661629167616,
+        "p90": 3.7833681078427692
+      },
+      "median_absolute_log_T_error": 0.019987381994724274
+    },
+    "oscillatory": {
+      "failed": 20,
+      "total": 200,
+      "actual_abs_K_p10_median_p90": {
+        "p10": 1.0,
+        "median": 1.0,
+        "p90": 1.0
+      },
+      "actual_theta_seconds_p10_median_p90": {
+        "p10": 0.1,
+        "median": 0.1,
+        "p90": 0.1
+      },
+      "predicted_kind_counts": {
+        "unstable": 0,
+        "oscillatory": 20,
+        "sign": 0
+      },
+      "median_absolute_log_abs_K_error": 0.09769067168235779,
+      "median_absolute_delay_error_ticks": 7.5,
+      "actual_omega_n_p10_median_p90": {
+        "p10": 0.5480444958850234,
+        "median": 0.597474420124797,
+        "p90": 1.687666104642221
+      },
+      "actual_zeta_p10_median_p90": {
+        "p10": 0.054390991063270694,
+        "median": 0.11866112798134014,
+        "p90": 0.18177612328936046
+      },
+      "median_absolute_log_omega_n_error": 0.3506830036640167,
+      "median_absolute_zeta_error": 0.07222725450992584
+    },
+    "sign": {
+      "failed": 0,
+      "total": 100
+    }
+  }
+}

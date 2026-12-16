@@ -1,0 +1,146 @@
+{
+  "schema": "c1-h7-balanced-bc-dagger-registry-v2-resume",
+  "run_id": "C1-H7-balanced-family-BC-DAgger-run7",
+  "manifest_sha256": "f2b479d16254ddee04b9849121398f81570ba43152ffe3cf8b07ff9479dbd0c9",
+  "resume_parent_manifest_sha256": "35ef2743d1156c6dba4cff2f7d77ce708ffa2b9838205217d7bc549d503936b7",
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h7_family_bc_demo_noise": [
+      185000000,
+      185000159
+    ],
+    "h7_dagger_round1_original_retired": [
+      185001000,
+      185001159
+    ],
+    "h7_dagger_round1_recovery_noise": [
+      186000000,
+      186000159
+    ],
+    "h7_dagger_round2_noise": [
+      185001160,
+      185001319
+    ],
+    "h7_dagger_round3_noise": [
+      185001320,
+      185001479
+    ],
+    "h7_train_only_evaluation_noise": [
+      185002000,
+      185002159
+    ],
+    "h7_balanced_sampler_seeds": [
+      185003000,
+      185003002
+    ],
+    "h7_bootstrap": [
+      185004000,
+      185013999
+    ],
+    "h7_run_optimizer_seeds": [
+      188000000,
+      188000003
+    ]
+  },
+  "seed_block_status": "in_progress",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "family_bc_status": "COMPLETED",
+  "family_bc_updates_completed": 8000,
+  "family_bc_checkpoint_sha256": "b0b14d8a82c5cd5f4f57bc1e970324bc7e2dbb84b5490609dc6748be906c7f6e",
+  "family_bc_dataset_sha256": "f09bd7b9b9b32e637b7c1ed7ea470782e1c508e1fa531823150cf69cd4a1a989",
+  "family_bc_dataset_file_sha256": "4b6bd7a2abc1a5c8e51b9a87e0edf23c4404fe36865cff1b7f248fc97cb9722b",
+  "round1_status": "NOT COLLECTED / NO DATA SAVED",
+  "round1_original_seed_block_status": "RETIRED",
+  "round1_recovery_seed_block_status": "reserved",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "previous_run_failure": "TypeError('only 0-dimensional arrays can be converted to Python scalars')",
+  "created_utc": "2026-12-10T14:21:17.780607+00:00",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "stage": "family_bc_balanced_dagger_training",
+    "error": "AttributeError(\"module 'tools.freeze_c1_h7_resume' has no attribute 'G1_SCREEN'\")",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h7.py\", line 237, in run_h7\n    screen = _read(Freeze.G1_SCREEN)\n                   ^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h7_resume' has no attribute 'G1_SCREEN'\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-10T14:22:28.449771+00:00"
+  },
+  "updated_utc": "2026-12-10T14:22:28.469512+00:00"
+}

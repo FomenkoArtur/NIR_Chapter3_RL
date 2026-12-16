@@ -1,0 +1,244 @@
+{
+  "schema": "c1-g1-train-only-freeze-v5-resume",
+  "created_utc": "2026-12-09T22:08:19.963956+00:00",
+  "base_commit": "ca32771aac5b287c945b8fc8b3b685226b797160",
+  "files": {
+    "plant_c1.py": "6f916d9e521af2559d93917f2d085d46c01115c30b3430e276aee157b0dcb2ec",
+    "c1_g0.py": "1915eb058363cf7a9eb86177a8e4b2f9418df60f1715f4c12c31409dea1ce74a",
+    "c1_g1_protocol.py": "e2bc0d6177c4368ef35cd547782912d583fc044052424b470eede74bdc12e992",
+    "c1_rollouts.py": "2c4f3d5fa7ab7fe34a798dc4396ae5585358153e34ac03c8cba0fd2c094923d9",
+    "c1_controllers.py": "1721806bd94b1e3ee8c76ebb42dfe724fc40c5ec7c199c916c74d2eea36a2518",
+    "c1_experts.py": "04855d4f9da53b4e4cf905b3b5e84465a0789853453cc22ea3eccc7ad27e43e5",
+    "c1_tuning.py": "c10e00b939f8024a55bc9f06c8aafdf645116c42667bfcf747d7a736ddab311c",
+    "c1_evaluation.py": "29b1091ae02c12827bbb2e9cd5a4d818bc8d94d3f05aadfedf1e9e34702c2859",
+    "c1_training.py": "7dc6ecf997273cb0dd0ebeffeacfbc89f17e839f0e60193bc7cd05c098b540ef",
+    "c1_policy.py": "0e6b9292973c01118493205ed6f04371c889c382d3200de7a40a1228cd27d7f5",
+    "tools/freeze_c1_g1.py": "922bf3e1a96c2836816bf8f1c863b94d688e25204042661c8e0523637d9d3702",
+    "tools/run_c1_g1_sanity.py": "d45bd42844c4dd6c74a03a862902483644d2d8f8bb22ed30ebf02479ba13b5ec",
+    "ensemble/acceptance/test_c1_control.py": "24b55ac449a4ea54be739df7041916b1313d205058649351cca6b6ef6e54c758",
+    "ensemble/acceptance/test_c1_g0_protocol.py": "65a97f90ee012c8082d43aabcb3b7427b7c2231b3bf1a3b5b3ffebea483dff7c",
+    "ensemble/acceptance/test_c1_g1_sanity.py": "65f6494ba6da86ed89da2aacc9c5b7dc6995d5cc8c430101de782729d5533e2c",
+    "docs/PREREGISTRATION_C1.md": "d9e214a7f210d017df5e09c8648cd3e02c298d85f6e87602382cf4c87dbb3336",
+    "docs/PREREGISTRATION_C1_AMENDMENT_1.md": "854334deb2ea863d7b83226dfa7e6f7bba6592582b8a62cf79f3949086a17c2c",
+    "docs/PREREGISTRATION_C1_AMENDMENT_2.md": "db2e172579e36ec89ddcea8af211b6638bd43138603a90bb99003f3c2920882a",
+    "docs/PREREGISTRATION_C1_AMENDMENT_3.md": "b548de1c25cf4bdec5f78096dd64542edbeffd1ab6314e6c331ec134d653c5f0",
+    "docs/PREREGISTRATION_C1_AMENDMENT_4.md": "264694fdec22ec2fc5ba51e3d77a2ac792aa36a4d7d8b5cdd636f199395a0c4b",
+    "docs/PREREGISTRATION_C1_AMENDMENT_5.md": "dca394f16ee322237ec4f5b17435b135e7ecada3200fbc9a7479af259f93644b",
+    "docs/PREREGISTRATION_C1_AMENDMENT_6.md": "7d959063f4bb2ad9db46d416573d4943648295a53e11cf169745bbb7ec94c018",
+    "docs/PREREGISTRATION_C1_AMENDMENT_7.md": "6ab8429bb21362560417d29b4aaf9d682ccb88a9f20bb967e740a2292ef9fed6",
+    "docs/C1_G0_BASELINE_QUALIFICATION.md": "56e745f647aad8f040aaf1ad263c241f8b9a02bb35e1b34e592d2225e609c969",
+    "docs/C1_G1_TRAIN_SCREEN.md": "068894ffdc7acaa51cf1ccf052c921fa9eb722c0c0bf6e52c41b7cc81a418aa9",
+    "diagnostics/c1_g0_manifest_revision2.json": "65fb6e15b18aef04a74488f9a05bbcec909ed1cca6a60f88ff1ff32caaaa6da8",
+    "diagnostics/c1_g0_seed_registry_revision2.json": "b1d1aa4b11c37d73c41c36b6d0f90881e661600629fccb8f314dfcbffe75979e",
+    "diagnostics/c1_g0_qualification_result.json": "295b7f8cbfe0a874d17ac4dec06120c916bc40d8d2f37ed7adbd40fdc47b1a80",
+    "diagnostics/c1_g1_sanity_manifest.json": "e28d2d87a163557d25c92afda6b074b6955a125f236e730ff646445685fab425",
+    "diagnostics/c1_g1_seed_registry.json": "11da0deae1167da0dd1dc43647102b21ac82635c2d1745508b829d25bd422e30",
+    "diagnostics/c1_g1_sanity_manifest_revision2.json": "4bd17372e65020c7fd05e688c3137cef8ed75e93719907cce38109bc41b9d5e6",
+    "diagnostics/c1_g1_seed_registry_revision2.json": "c0e8cb7f24f111f9b5777f6bf4d44fc04022883a3f79233f4a37154fabf691bc",
+    "diagnostics/c1_g1_sanity_manifest_revision3.json": "452a6a6cadfca31de7a74ce4df5a9955d721313c28f2e14b37ab70bfc137f6fc",
+    "diagnostics/c1_g1_seed_registry_revision3.json": "85edf32c8fddabce7acb420bf0cd432c0432186334fd474aca4ef89580a13b11",
+    "diagnostics/c1_g1_sanity_manifest_revision4.json": "a0314fc99887a5c98737de458cfef6d3a418b834c5868ad08b14994066f7c5ad",
+    "diagnostics/c1_g1_seed_registry_revision4.json": "3db34731f4a4399a72fd75177b4bb51215ffc7cbc2f6c914b127eb8ee488d859",
+    "diagnostics/c1_g1_train_profile_screen.json": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+    "diagnostics/c1_g1_interface_parity.json": "deef0131c90193b7a47efca2a477a02c63a433267e576bfb1cd24aee24851402",
+    "diagnostics/c1_g1_interface_parity_revision3.json": "3ff0ae4a8bfbdad062e3920dc0a4a490531d345814c4fb27701a9c907b2bc686",
+    "diagnostics/c1_g1_interface_parity_revision4.json": "f7bcaa8769c86ff5fc9ff58cccd1e368bbc2cf6c250182149b2dd341f7d78485",
+    "diagnostics/c1_g1_profile_tuning/profile_000.json": "405710289fc5743ca3d3f14b21014646a496d406402c34596cc68308ed43104b",
+    "diagnostics/c1_g1_profile_tuning/profile_001.json": "b71d640d0a1a340a3d15d1eb55dc14911798576c769b04a3b2cc5760821e6121",
+    "diagnostics/c1_g1_profile_tuning/profile_002.json": "ddba1b967c9e3bda7e278f93b57dd544ac6b4f0ad0f0dc483fa247bc701f7259",
+    "diagnostics/c1_g1_profile_tuning/profile_003.json": "3ed1178c28d244db99aa5c1e6cfef636f422dde768f4b6875cd8cf20f0d7087a",
+    "diagnostics/c1_g1_profile_tuning/profile_004.json": "ed58db33cd6310ac18a0df3ed9f501787750848d7c80c8118517166cd7b1a94f",
+    "diagnostics/c1_g1_profile_tuning/profile_005.json": "a43853a661ebed5bd8a24df7f900aec20dde1d44434e147da623e3e838f448f8",
+    "diagnostics/c1_g1_profile_tuning/profile_006.json": "45b7a112bc427b35e9f56f14e438b27cd4c451f5158d0f268ebd48bb3ba4eb37",
+    "diagnostics/c1_g1_profile_tuning/profile_007.json": "11651d4a7882c7429ddbf38324630c6039b790d363b89c6046064ac05f772745",
+    "diagnostics/c1_g1_profile_tuning/profile_008.json": "34f6e3bfbee97b1aca11daca819e5209fbd8133b9db283924fe8e59c866751ea",
+    "diagnostics/c1_g1_profile_tuning/profile_009.json": "014986da222c3fcf487a44d0a7bb1b568583583f3e315cb65393d77e6159be25",
+    "diagnostics/c1_g1_profile_tuning/profile_010.json": "b64346b6537f0280f52e7dc37a43389f752202a98876536d0d5cf241640b0e47",
+    "diagnostics/c1_g1_profile_tuning/profile_011.json": "7cdefdebf3c18500c82fc264b94296ea86ea32233c5a02ae6d372a6a2e37c111",
+    "diagnostics/c1_g1_profile_tuning/profile_012.json": "57cae430ad1afcea3cb1fc6ef12c8460410e6fca222915fc41f053b3ef193c1c",
+    "diagnostics/c1_g1_profile_tuning/profile_013.json": "c9f67f482f542dda4a127bd0a1eec9a407c56dbe88b47607c7d391e7155ab38f",
+    "diagnostics/c1_g1_profile_tuning/profile_014.json": "ddb92b6faf93a28ee388a041068973811c25b8b861b65045ce7341eeae57e213",
+    "diagnostics/c1_g1_profile_tuning/profile_015.json": "811a6e4854d81623841accd8cab6ddad2fd2c1996b61a5928d574b4f170ca038",
+    "diagnostics/c1_g1_profile_tuning/profile_016.json": "1fe917b5a22a0f0fc3cc0b43ece44a8c438cdb43fd5cc5485718a92a48ba7269",
+    "diagnostics/c1_g1_profile_tuning/profile_017.json": "3c3be5f2735dd0aa5ca7f7db79021ded0f6558d9f91264b2a7590a95bc0f440d",
+    "diagnostics/c1_g1_profile_tuning/profile_018.json": "5d898c0b7a91c6d4c55ec6199fcb7eccf293ec710abf61630b19bc0f9d21059a",
+    "diagnostics/c1_g1_profile_tuning/profile_019.json": "6f376864918a797e4c8a20871e433137ee59181cc8dca189778b4cce7eebf9b2",
+    "diagnostics/c1_g1_profile_tuning/profile_020.json": "c4bee86e126dc7e3e1bee61565334d490dfe99bd45560d8bcb2c5191882d1704",
+    "diagnostics/c1_g1_profile_tuning/profile_021.json": "021107cc7b914450234cfdc8975564725532c53d59f8bf5dc24de3da7a2fe2b3",
+    "diagnostics/c1_g1_profile_tuning/profile_022.json": "1146510a726c55112d63349bbfbfe6f655826b1896a69b6cb6b3c1f9bad535e0",
+    "diagnostics/c1_g1_profile_tuning/profile_023.json": "d92a505235150739f6778a7e2cdc3832ae5d88bc477edd9eb0a522bf5d345768",
+    "diagnostics/c1_g1_profile_tuning/profile_024.json": "0d1a15177157552cb84e1c2388c574e2314e4712aba6c2073908788afab84a56",
+    "diagnostics/c1_g1_profile_tuning/profile_025.json": "b8b338fc926a052e1732d7dac2d99d8feab7168f06859b2076249dc3c6c39061",
+    "diagnostics/c1_g1_profile_tuning/profile_026.json": "14cc34cb3a2a14f70735af3ac154ddfe84674a48a58bd1f748a120c674bfb908",
+    "diagnostics/c1_g1_profile_tuning/profile_027.json": "45bf7ad1312ce02cbab7770b38ae537b900b1745d7f2453eac95bde632fd7ab6",
+    "diagnostics/c1_g1_profile_tuning/profile_028.json": "de100b4939fdb7bd3da857a1cb283b8f3be6bf6e736e1d105c4fcf731870c3b6",
+    "diagnostics/c1_g1_profile_tuning/profile_029.json": "4b9f2468c093544e5753d53c223d5b691d4c3a342c56fdea9958ef4c0f502fee",
+    "diagnostics/c1_g1_profile_tuning/profile_030.json": "e4cbedfd53070e73d9735c7de8188eaf572824053c7f7115e28afcc0598b8862",
+    "diagnostics/c1_g1_profile_tuning/profile_031.json": "caab92a16ad1e6c51651098d61a58d035c9119566ffcaa4db64d5dc07a91efc2",
+    "diagnostics/c1_g1_profile_tuning/profile_032.json": "5b0bfeffc684da06a6f41bb10cbdb265e84cece22918dee1ca09b8d3faef9c48",
+    "diagnostics/c1_g1_profile_tuning/profile_033.json": "94945b5c68e180a23fa8a1b73c19c0b2c8facacdd87937dd39106193947bfda9",
+    "diagnostics/c1_g1_profile_tuning/profile_034.json": "7f12b9e2cb3960881f93f67d322fb7ec2de96ec2d5b4e1a69c08c85880c8c0fd",
+    "diagnostics/c1_g1_profile_tuning/profile_035.json": "ed27b90a4f233bdf1e5f8e34e35c3b7cb342f8a986ca38093ee9dd7f85442c4a",
+    "diagnostics/c1_g1_profile_tuning/profile_036.json": "5157a2711d60e6188e43748baed69adad43a5aed441da8443f49d38ddf29006e",
+    "diagnostics/c1_g1_profile_tuning/profile_037.json": "fe3bb5f256872d18c117672ffbc1362ab003f7be7edc95b95a7cf5a6a652846b",
+    "diagnostics/c1_g1_profile_tuning/profile_038.json": "554e0055e0ec9ab1a4c62d3295832ac35b8c3705a2bfadf4fd71e895c066efe3",
+    "diagnostics/c1_g1_profile_tuning/profile_039.json": "03744d0e146fa56b6749b9030e30c000b018fe73645a01f9ace265f7ff7729b1"
+  },
+  "seed_blocks": {
+    "g0_qualification_profiles_consumed": [
+      151000000,
+      151000199
+    ],
+    "g0_tuning_noise_consumed": [
+      167000000,
+      167000999
+    ],
+    "g0_evaluation_noise_consumed": [
+      168000000,
+      168003999
+    ],
+    "g0_bootstrap_seed_consumed": [
+      166000000,
+      166000999
+    ],
+    "train_profile_screen": [
+      152000000,
+      152000039
+    ],
+    "initial_pid_tuning_noise": [
+      161000000,
+      161000199
+    ],
+    "switch_pid_tuning_noise": [
+      161000200,
+      161000399
+    ],
+    "train_profile_screen_eval": [
+      161000400,
+      161001199
+    ],
+    "family_demonstration_noise": [
+      161001200,
+      161001359
+    ],
+    "overfit_demonstration_noise": [
+      161002000,
+      161002019
+    ],
+    "superseded_overfit_eval_closed_without_metrics": [
+      161002020,
+      161002039
+    ],
+    "revision4_overfit_eval_closed_without_metrics": [
+      171000000,
+      171000019
+    ],
+    "overfit_evaluation_noise": [
+      172000000,
+      172000019
+    ],
+    "superseded_family_eval_closed_without_metrics": [
+      161003000,
+      161003159
+    ],
+    "revision4_family_eval_closed_without_metrics": [
+      171001000,
+      171001159
+    ],
+    "family_evaluation_noise": [
+      172001000,
+      172001159
+    ],
+    "dagger_rollout_noise": [
+      161004000,
+      161004479
+    ],
+    "dagger_evaluation_noise": [
+      172002000,
+      172002159
+    ],
+    "superseded_dagger_eval_closed_without_metrics": [
+      161005000,
+      161005159
+    ],
+    "revision4_dagger_eval_closed_without_metrics": [
+      171002000,
+      171002159
+    ],
+    "superseded_interface_parity_noise": [
+      161006000,
+      161006004
+    ],
+    "revision3_interface_parity_noise": [
+      171003000,
+      171003004
+    ],
+    "interface_parity_noise": [
+      171004000,
+      171004004
+    ],
+    "profile_tuning_optimizer": [
+      165002000,
+      165002079
+    ],
+    "sanity_initialization": [
+      165003000,
+      165003000
+    ],
+    "main_training_run_seeds": [
+      165003001,
+      165003002
+    ],
+    "validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "validation_initial_tuning": [
+      162000000,
+      162000499
+    ],
+    "validation_switch_tuning": [
+      162000500,
+      162000999
+    ],
+    "validation_evaluation": [
+      162001000,
+      162002999
+    ],
+    "validation_optimizer": [
+      165004000,
+      165004199
+    ],
+    "validation_bootstrap": [
+      170000000,
+      170000999
+    ],
+    "independent_test_evaluation_sealed": [
+      163000000,
+      163029999
+    ],
+    "independent_test_tuning_sealed": [
+      169000000,
+      169001499
+    ],
+    "independent_test_optimizer_sealed": [
+      165005000,
+      165005599
+    ]
+  },
+  "g0_manifest_sha256": "65fb6e15b18aef04a74488f9a05bbcec909ed1cca6a60f88ff1ff32caaaa6da8",
+  "previous_g1_manifest_sha256": "a0314fc99887a5c98737de458cfef6d3a418b834c5868ad08b14994066f7c5ad",
+  "previous_g1_registry_sha256": "3db34731f4a4399a72fd75177b4bb51215ffc7cbc2f6c914b127eb8ee488d859",
+  "historical_g1_manifest_sha256": "e28d2d87a163557d25c92afda6b074b6955a125f236e730ff646445685fab425",
+  "historical_g1_registry_sha256": "11da0deae1167da0dd1dc43647102b21ac82635c2d1745508b829d25bd422e30",
+  "baseline_screen_sha256": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+  "revision4_pid_parity_sha256": "f7bcaa8769c86ff5fc9ff58cccd1e368bbc2cf6c250182149b2dd341f7d78485",
+  "g0_result_status": "PASS",
+  "g0_ratio_of_means": 1.3502473196175204,
+  "g0_lcb95": 1.328136083884717,
+  "g0_evaluation_rows": 200
+}

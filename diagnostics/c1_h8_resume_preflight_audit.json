@@ -1,0 +1,30 @@
+{
+  "status": "READ_ONLY_DIAGNOSTIC",
+  "validation_or_test_read": false,
+  "optimizer_update_performed": false,
+  "registry_manifest_hash_match": true,
+  "base_run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "completed_dagger_rounds": 2,
+  "failure_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "failure_stage": "scenario_aware_family_bc_dagger_training",
+  "failure_error": "IndexError('tuple index out of range')",
+  "dagger_rollout_seed_status": "consumed",
+  "active_dagger_round": null,
+  "active_rollout_seed_block": [
+    191001320,
+    191001479
+  ],
+  "expected_round3_rollout_block": [
+    191001320,
+    191001479
+  ],
+  "round3_rollout_file_sha_match": true,
+  "round3_rollout_content_sha_match": true,
+  "round3_balanced_file_exists": false,
+  "round3_checkpoint_exists": false,
+  "round3_optimizer_seed": 192000003,
+  "round3_balanced_sampler_seed": 191003001,
+  "base_manifest_sha256": "db26babe7c3fe499e6e6de2fe02172c8f37e25672bdea7862a9c82b4c7b6387f",
+  "created_utc": "2026-12-11T07:37:58.841559+00:00"
+}

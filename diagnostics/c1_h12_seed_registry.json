@@ -1,0 +1,283 @@
+{
+  "schema": "c1-h12-adapter-structured-pid-registry-v1",
+  "run_id": "C1-H12-adapter-structured-PID-DAgger-run12",
+  "manifest_sha256": "9b91d34d5c30ffb53144813dbf9ab6622dce3f36f4422da5fd591bf1a3b5ac05",
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h7_family_bc_demo_noise": [
+      185000000,
+      185000159
+    ],
+    "h7_dagger_round1_original_retired": [
+      185001000,
+      185001159
+    ],
+    "h7_dagger_round1_recovery_noise": [
+      186000000,
+      186000159
+    ],
+    "h7_dagger_round2_noise": [
+      185001160,
+      185001319
+    ],
+    "h7_dagger_round3_noise": [
+      185001320,
+      185001479
+    ],
+    "h7_train_only_evaluation_noise": [
+      185002000,
+      185002159
+    ],
+    "h7_balanced_sampler_seeds": [
+      185003000,
+      185003002
+    ],
+    "h7_bootstrap": [
+      185004000,
+      185013999
+    ],
+    "h7_run_optimizer_seeds": [
+      188000000,
+      188000003
+    ],
+    "h8_family_bc_demo_noise": [
+      191000000,
+      191000159
+    ],
+    "h8_dagger_rollout_noise": [
+      191001000,
+      191001479
+    ],
+    "h8_train_only_evaluation_noise": [
+      191002000,
+      191002159
+    ],
+    "h8_balanced_sampler_seeds": [
+      191003000,
+      191003002
+    ],
+    "h8_bootstrap": [
+      191004000,
+      191013999
+    ],
+    "h8_run_optimizer_seeds": [
+      192000000,
+      192000003
+    ],
+    "h9_family_bc_demo_noise": [
+      193000000,
+      193000159
+    ],
+    "h9_dagger_rollout_noise": [
+      193001000,
+      193001479
+    ],
+    "h9_train_only_evaluation_noise": [
+      193002000,
+      193002159
+    ],
+    "h9_balanced_sampler_seeds": [
+      193003000,
+      193003002
+    ],
+    "h9_bootstrap": [
+      193004000,
+      193013999
+    ],
+    "h9_run_optimizer_seeds": [
+      194000000,
+      194000003
+    ],
+    "h10_family_bc_demo_noise": [
+      195000000,
+      195000159
+    ],
+    "h10_dagger_rollout_noise": [
+      195001000,
+      195001479
+    ],
+    "h10_train_only_evaluation_noise": [
+      195002000,
+      195002159
+    ],
+    "h10_balanced_sampler_seeds": [
+      195003000,
+      195003002
+    ],
+    "h10_bootstrap": [
+      195004000,
+      195013999
+    ],
+    "h10_run_optimizer_seeds": [
+      196000000,
+      196000003
+    ],
+    "h11_family_bc_demo_noise": [
+      197000000,
+      197000159
+    ],
+    "h11_dagger_rollout_noise": [
+      197001000,
+      197001479
+    ],
+    "h11_train_only_evaluation_noise": [
+      197002000,
+      197002159
+    ],
+    "h11_balanced_sampler_seeds": [
+      197003000,
+      197003002
+    ],
+    "h11_bootstrap": [
+      197004000,
+      197013999
+    ],
+    "h11_run_optimizer_seeds": [
+      198000000,
+      198000003
+    ],
+    "h12_family_bc_demo_noise": [
+      199000000,
+      199000159
+    ],
+    "h12_dagger_rollout_noise": [
+      199001000,
+      199001479
+    ],
+    "h12_train_only_evaluation_noise": [
+      199002000,
+      199002159
+    ],
+    "h12_balanced_sampler_seeds": [
+      199003000,
+      199003002
+    ],
+    "h12_bootstrap": [
+      199004000,
+      199013999
+    ],
+    "h12_run_optimizer_seeds": [
+      200000000,
+      200000003
+    ]
+  },
+  "seed_block_status": "in_progress",
+  "run_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run_count": 1,
+  "max_runs": 1,
+  "updates_budget": 11000,
+  "gain_bounds_sha256": "081dd5ce28874341c649caba72ae753dfd200d755c02b208a2decf6786f43d06",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-12T11:32:07.624141+00:00",
+  "started_utc": "2026-12-12T11:32:58.377607+00:00",
+  "updated_utc": "2026-12-12T11:41:27.702909+00:00",
+  "family_bc_collection_status": "SAVED",
+  "family_bc_seed_status": "consumed",
+  "family_bc_seed_block": [
+    199000000,
+    199000159
+  ],
+  "family_bc_dataset_sha256": "ee24e7b6cc18509a7e94281f2e99e8c962c58a5f03621517ae8fd4fc92246753",
+  "family_bc_dataset_file_sha256": "721dc2fd7b83280a18176fa2638447825fd15962e36e998e2b32b7d2db990edf",
+  "active_dagger_round": null,
+  "active_rollout_seed_block": [
+    199001320,
+    199001479
+  ],
+  "dagger_rollout_seed_status": "consumed",
+  "dagger_round_1_dataset_file_sha256": "da7dc71acbc9d5ea8cdc878a513c09d2ce960457491ce562de0572707f5e576f",
+  "dagger_round_1_dataset_sha256": "a28879df8f5b0cd44aa333a409f2894b62dd20b204b4a4b7eb104420f5cebedf",
+  "active_dagger_update_seed": null,
+  "dagger_optimizer_update_status": "COMPLETED",
+  "learner_update_started": true,
+  "completed_dagger_rounds": 3,
+  "dagger_round_2_dataset_file_sha256": "baf4d3bf535a4fb6b792cfee58dd010980a0d3a01f57ebbd802b7a5b23b89466",
+  "dagger_round_2_dataset_sha256": "afe1d33fe0e7294c8a5d67f000237f08cd6ff3931e6bd65959e41896e6bd7bb9",
+  "dagger_round_3_dataset_file_sha256": "b520485d0f9e1f516fcfdc5fb68b4f53a73b8a61b2f0807bf33a8d1e89489483",
+  "dagger_round_3_dataset_sha256": "e0033dc3e0e21996aaef19b9bb51cec521bf492c4740ffac8074fa3d57827c76",
+  "technical_failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "stage": "h12_train_only_paired_evaluation",
+    "error": "AttributeError(\"module 'tools.freeze_c1_h12' has no attribute 'RUN2_CHECKPOINT'\")",
+    "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h12.py\", line 315, in run_h12\n    \"run2_bc\": _load_policy(Freeze.RUN2_CHECKPOINT, C1CNN),\n                            ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h12' has no attribute 'RUN2_CHECKPOINT'\n",
+    "validation_opened": false,
+    "independent_test_opened": false,
+    "created_utc": "2026-12-12T11:41:27.699232+00:00"
+  }
+}

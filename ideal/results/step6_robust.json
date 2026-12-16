@@ -1,0 +1,188 @@
+{
+  "split": "val",
+  "baseline_encoder": "ideal/data/adapt_encoder.npz",
+  "actuator_limit_abs_u": 1.0,
+  "actuator_slew_limit_per_tick": 0.1,
+  "scenarios": {
+    "baseline": {
+      "stabilized_fraction": 0.912,
+      "stabilized_count": 456,
+      "objects": 500,
+      "median_iae_stabilized": 11.53324003783986,
+      "median_peak_abs_y": 1.5995039756214118,
+      "stabilized_by_kind": {
+        "unstable": {
+          "count": 176,
+          "total": 200
+        },
+        "oscillatory": {
+          "count": 180,
+          "total": 200
+        },
+        "sign": {
+          "count": 100,
+          "total": 100
+        }
+      },
+      "measurement_noise_std": 0.0,
+      "actuator_saturation_abs_u": null,
+      "actuator_slew_limit_per_tick": null,
+      "measurement_delay_ticks": 0
+    },
+    "noise_0.5pct": {
+      "stabilized_fraction": 0.828,
+      "stabilized_count": 414,
+      "objects": 500,
+      "median_iae_stabilized": 11.415760428509675,
+      "median_peak_abs_y": 1.6270200476025418,
+      "stabilized_by_kind": {
+        "unstable": {
+          "count": 143,
+          "total": 200
+        },
+        "oscillatory": {
+          "count": 171,
+          "total": 200
+        },
+        "sign": {
+          "count": 100,
+          "total": 100
+        }
+      },
+      "measurement_noise_std": 0.005,
+      "actuator_saturation_abs_u": null,
+      "actuator_slew_limit_per_tick": null,
+      "measurement_delay_ticks": 0
+    },
+    "noise_1pct": {
+      "stabilized_fraction": 0.73,
+      "stabilized_count": 365,
+      "objects": 500,
+      "median_iae_stabilized": 11.082289055721885,
+      "median_peak_abs_y": 1.6576448494061122,
+      "stabilized_by_kind": {
+        "unstable": {
+          "count": 105,
+          "total": 200
+        },
+        "oscillatory": {
+          "count": 165,
+          "total": 200
+        },
+        "sign": {
+          "count": 95,
+          "total": 100
+        }
+      },
+      "measurement_noise_std": 0.01,
+      "actuator_saturation_abs_u": null,
+      "actuator_slew_limit_per_tick": null,
+      "measurement_delay_ticks": 0
+    },
+    "noise_2pct": {
+      "stabilized_fraction": 0.638,
+      "stabilized_count": 319,
+      "objects": 500,
+      "median_iae_stabilized": 10.238539466831135,
+      "median_peak_abs_y": 1.7890288500258518,
+      "stabilized_by_kind": {
+        "unstable": {
+          "count": 83,
+          "total": 200
+        },
+        "oscillatory": {
+          "count": 164,
+          "total": 200
+        },
+        "sign": {
+          "count": 72,
+          "total": 100
+        }
+      },
+      "measurement_noise_std": 0.02,
+      "actuator_saturation_abs_u": null,
+      "actuator_slew_limit_per_tick": null,
+      "measurement_delay_ticks": 0
+    },
+    "actuator_limit_and_slew": {
+      "stabilized_fraction": 0.402,
+      "stabilized_count": 201,
+      "objects": 500,
+      "median_iae_stabilized": 10.00810339507123,
+      "median_peak_abs_y": 1455270.372220043,
+      "stabilized_by_kind": {
+        "unstable": {
+          "count": 17,
+          "total": 200
+        },
+        "oscillatory": {
+          "count": 184,
+          "total": 200
+        },
+        "sign": {
+          "count": 0,
+          "total": 100
+        }
+      },
+      "measurement_noise_std": 0.0,
+      "actuator_saturation_abs_u": 1.0,
+      "actuator_slew_limit_per_tick": 0.1,
+      "measurement_delay_ticks": 0
+    },
+    "noise_1pct_plus_actuator": {
+      "stabilized_fraction": 0.366,
+      "stabilized_count": 183,
+      "objects": 500,
+      "median_iae_stabilized": 9.580509333873648,
+      "median_peak_abs_y": 2012217.3054649723,
+      "stabilized_by_kind": {
+        "unstable": {
+          "count": 12,
+          "total": 200
+        },
+        "oscillatory": {
+          "count": 171,
+          "total": 200
+        },
+        "sign": {
+          "count": 0,
+          "total": 100
+        }
+      },
+      "measurement_noise_std": 0.01,
+      "actuator_saturation_abs_u": 1.0,
+      "actuator_slew_limit_per_tick": 0.1,
+      "measurement_delay_ticks": 0
+    },
+    "noise_1pct_actuator_delay_1": {
+      "stabilized_fraction": 0.374,
+      "stabilized_count": 187,
+      "objects": 500,
+      "median_iae_stabilized": 9.892492770247264,
+      "median_peak_abs_y": 1861404.1282592013,
+      "stabilized_by_kind": {
+        "unstable": {
+          "count": 15,
+          "total": 200
+        },
+        "oscillatory": {
+          "count": 172,
+          "total": 200
+        },
+        "sign": {
+          "count": 0,
+          "total": 100
+        }
+      },
+      "measurement_noise_std": 0.01,
+      "actuator_saturation_abs_u": 1.0,
+      "actuator_slew_limit_per_tick": 0.1,
+      "measurement_delay_ticks": 1
+    }
+  },
+  "required_noise_1pct_plus_saturation_fraction": 0.366,
+  "required_fraction_threshold": 0.85,
+  "required_condition_pass": false,
+  "baseline_fraction": 0.912,
+  "elapsed_seconds": 91.2892718000221
+}

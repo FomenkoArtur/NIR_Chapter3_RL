@@ -1,0 +1,66 @@
+{
+  "schema": "b5-cmaes-runtime-profile-v1",
+  "purpose": "design-only compute profiling; no qualification or scientific gate",
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logical_cpu_count": 8,
+  "workers": 4,
+  "budget_per_profile": 500,
+  "class_results": [
+    {
+      "class_id": 0,
+      "class_name": "A_lag",
+      "profile_id": "nominal_homogeneous_class_0",
+      "sensor_seed_start": 145100000,
+      "optimizer_seed": 145200000,
+      "objective_evaluations": 500,
+      "scenarios_per_evaluation": 5,
+      "rollouts": 2500,
+      "horizon_ticks": 140,
+      "elapsed_seconds": 10.570999600000505
+    },
+    {
+      "class_id": 1,
+      "class_name": "B_delay",
+      "profile_id": "nominal_homogeneous_class_1",
+      "sensor_seed_start": 145100005,
+      "optimizer_seed": 145200001,
+      "objective_evaluations": 500,
+      "scenarios_per_evaluation": 5,
+      "rollouts": 2500,
+      "horizon_ticks": 140,
+      "elapsed_seconds": 10.664693000000625
+    },
+    {
+      "class_id": 2,
+      "class_name": "C_two_lag",
+      "profile_id": "nominal_homogeneous_class_2",
+      "sensor_seed_start": 145100010,
+      "optimizer_seed": 145200002,
+      "objective_evaluations": 500,
+      "scenarios_per_evaluation": 5,
+      "rollouts": 2500,
+      "horizon_ticks": 140,
+      "elapsed_seconds": 10.809772100001283
+    },
+    {
+      "class_id": 3,
+      "class_name": "D_oscillatory",
+      "profile_id": "nominal_homogeneous_class_3",
+      "sensor_seed_start": 145100015,
+      "optimizer_seed": 145200003,
+      "objective_evaluations": 500,
+      "scenarios_per_evaluation": 5,
+      "rollouts": 2500,
+      "horizon_ticks": 140,
+      "elapsed_seconds": 10.537901600000623
+    }
+  ],
+  "total_elapsed_seconds": 12.991220099998827,
+  "mean_profile_seconds": 10.645841575000759,
+  "estimated_sequential_24_profile_seconds": 255.5001978000182,
+  "estimated_sequential_40_profile_seconds": 425.83366300003036,
+  "qualification_data_access": false,
+  "held_out_metric_access": false,
+  "output": "diagnostics/b5_cmaes_runtime_profile_parallel_20261209.json"
+}

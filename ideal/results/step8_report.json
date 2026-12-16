@@ -1,0 +1,577 @@
+{
+  "split": "test-3",
+  "test3_iae_since_activation": {
+    "activation_tick": 300,
+    "activation_time_seconds": 6.0,
+    "time_line": "Network and retuned PID activate at tick 300 (6.0 s).",
+    "iae_definition": "sum(abs(r-y))*dt from tick 300 inclusive to tick 2999; 54 s.",
+    "common_state": "Both controllers receive the same open-loop prehistory: the same initial plant state, a 0.08 probe for ticks 0-5, then zero input through tick 299. Each controller is restored from the identical plant and delay-buffer state.",
+    "common_stabilized_definition": "Both controllers have max absolute tracking error <0.05 over the final 10% of the run and peak absolute output <20.",
+    "selection": "per scenario, objects stabilized by both controllers in this run",
+    "by_scenario": {
+      "setpoint_step": {
+        "common_stabilized_objects": 452,
+        "by_kind": {
+          "unstable": {
+            "common_stabilized_objects": 178,
+            "cnn_median_iae": 6.975242765401589,
+            "retuned_pid_median_iae": 3.7626119301922714,
+            "cnn_to_pid_ratio": 1.85382997099176
+          },
+          "oscillatory": {
+            "common_stabilized_objects": 174,
+            "cnn_median_iae": 3.0700520659556165,
+            "retuned_pid_median_iae": 1.3538803674125086,
+            "cnn_to_pid_ratio": 2.2675947889125525
+          },
+          "sign": {
+            "common_stabilized_objects": 100,
+            "cnn_median_iae": 5.677633296959102,
+            "retuned_pid_median_iae": 1.7920357754991079,
+            "cnn_to_pid_ratio": 3.1682589011805855
+          }
+        },
+        "all_types": {
+          "cnn_median_iae": 5.521087919585989,
+          "retuned_pid_median_iae": 1.8941693253655876,
+          "cnn_to_pid_ratio": 2.9147805561260376
+        }
+      },
+      "input_disturbance": {
+        "common_stabilized_objects": 455,
+        "by_kind": {
+          "unstable": {
+            "common_stabilized_objects": 179,
+            "cnn_median_iae": 7.82326662576259,
+            "retuned_pid_median_iae": 4.084562042804647,
+            "cnn_to_pid_ratio": 1.915325693128847
+          },
+          "oscillatory": {
+            "common_stabilized_objects": 176,
+            "cnn_median_iae": 3.5755554858302094,
+            "retuned_pid_median_iae": 1.6743884512260374,
+            "cnn_to_pid_ratio": 2.135439648554719
+          },
+          "sign": {
+            "common_stabilized_objects": 100,
+            "cnn_median_iae": 6.327671798281372,
+            "retuned_pid_median_iae": 1.864220443272094,
+            "cnn_to_pid_ratio": 3.3942722928062063
+          }
+        },
+        "all_types": {
+          "cnn_median_iae": 5.752574153382795,
+          "retuned_pid_median_iae": 2.0324578419363544,
+          "cnn_to_pid_ratio": 2.830353493532849
+        }
+      },
+      "linear_trend": {
+        "common_stabilized_objects": 459,
+        "by_kind": {
+          "unstable": {
+            "common_stabilized_objects": 184,
+            "cnn_median_iae": 5.032458166164378,
+            "retuned_pid_median_iae": 2.5105665701825557,
+            "cnn_to_pid_ratio": 2.0045109442361624
+          },
+          "oscillatory": {
+            "common_stabilized_objects": 175,
+            "cnn_median_iae": 3.039369076593648,
+            "retuned_pid_median_iae": 0.7605643046058826,
+            "cnn_to_pid_ratio": 3.9962026329497817
+          },
+          "sign": {
+            "common_stabilized_objects": 100,
+            "cnn_median_iae": 4.695351595333777,
+            "retuned_pid_median_iae": 0.8579028584203967,
+            "cnn_to_pid_ratio": 5.473057408829523
+          }
+        },
+        "all_types": {
+          "cnn_median_iae": 4.485690969051793,
+          "retuned_pid_median_iae": 0.9899981667329769,
+          "cnn_to_pid_ratio": 4.531009369294799
+        }
+      }
+    }
+  },
+  "test3_stabilization_by_controller_and_kind": {
+    "fixed_pid": {
+      "stabilized_count": 352,
+      "episodes": 1500,
+      "stabilized_fraction": 0.23466666666666666,
+      "by_kind": {
+        "unstable": {
+          "count": 178,
+          "total": 600,
+          "fraction": 0.2966666666666667
+        },
+        "oscillatory": {
+          "count": 0,
+          "total": 600,
+          "fraction": 0.0
+        },
+        "sign": {
+          "count": 174,
+          "total": 300,
+          "fraction": 0.58
+        }
+      }
+    },
+    "retuned_pid": {
+      "stabilized_count": 1492,
+      "episodes": 1500,
+      "stabilized_fraction": 0.9946666666666667,
+      "by_kind": {
+        "unstable": {
+          "count": 592,
+          "total": 600,
+          "fraction": 0.9866666666666667
+        },
+        "oscillatory": {
+          "count": 600,
+          "total": 600,
+          "fraction": 1.0
+        },
+        "sign": {
+          "count": 300,
+          "total": 300,
+          "fraction": 1.0
+        }
+      }
+    },
+    "cnn": {
+      "stabilized_count": 1377,
+      "episodes": 1500,
+      "stabilized_fraction": 0.918,
+      "by_kind": {
+        "unstable": {
+          "count": 546,
+          "total": 600,
+          "fraction": 0.91
+        },
+        "oscillatory": {
+          "count": 531,
+          "total": 600,
+          "fraction": 0.885
+        },
+        "sign": {
+          "count": 300,
+          "total": 300,
+          "fraction": 1.0
+        }
+      }
+    }
+  },
+  "final_version_table": {
+    "test": {
+      "purpose": "historical final run",
+      "fixed_pid_fraction": 0.22066666666666668,
+      "retuned_pid_fraction": 0.96,
+      "cnn_fraction": 0.914
+    },
+    "test-2": {
+      "purpose": "historical noisy-checkpoint run; diagnostic only",
+      "fixed_pid_fraction": 0.19,
+      "retuned_pid_fraction": 0.9973333333333333,
+      "cnn_fraction": 0.16466666666666666,
+      "baseline_checkpoint_diagnostic_fraction": 0.9346666666666668,
+      "baseline_checkpoint_diagnostic_is_not_selection": true
+    },
+    "test-3": {
+      "purpose": "final new split",
+      "fixed_pid_fraction": 0.23466666666666666,
+      "retuned_pid_fraction": 0.9946666666666667,
+      "cnn_fraction": 0.918
+    }
+  },
+  "limitations_table": {
+    "validation_noise": {
+      "noise_0.5pct": {
+        "retuned_pid_fraction": 0.998,
+        "cnn_fraction": 0.842
+      },
+      "noise_1pct": {
+        "retuned_pid_fraction": 0.998,
+        "cnn_fraction": 0.732
+      },
+      "noise_2pct": {
+        "retuned_pid_fraction": 0.998,
+        "cnn_fraction": 0.622
+      }
+    },
+    "validation_actuator_saturation_only": {
+      "1": {
+        "pid_fraction": 0.402,
+        "cnn_fraction": 0.402
+      },
+      "5": {
+        "pid_fraction": 0.95,
+        "cnn_fraction": 0.878
+      }
+    },
+    "validation_slew_only": {
+      "limit_per_tick": 0.1,
+      "pid_fraction": 0.644,
+      "cnn_fraction": 0.868
+    },
+    "in_run_switching": {
+      "validation_holdout_oracle_fraction": 1.0,
+      "validation_holdout_cnn_fraction": 0.256,
+      "pairs": [
+        {
+          "source": "unstable",
+          "target": "unstable",
+          "episodes": 56,
+          "oracle_return_fraction": 1.0,
+          "cnn_return_fraction": 0.35714285714285715,
+          "oracle_recovery_p50_seconds": 12.780000000000001,
+          "cnn_recovery_p50_seconds": 29.47
+        },
+        {
+          "source": "unstable",
+          "target": "oscillatory",
+          "episodes": 56,
+          "oracle_return_fraction": 0.9642857142857143,
+          "cnn_return_fraction": 0.39285714285714285,
+          "oracle_recovery_p50_seconds": 23.47,
+          "cnn_recovery_p50_seconds": 46.54
+        },
+        {
+          "source": "unstable",
+          "target": "sign",
+          "episodes": 56,
+          "oracle_return_fraction": 1.0,
+          "cnn_return_fraction": 0.21428571428571427,
+          "oracle_recovery_p50_seconds": 5.3100000000000005,
+          "cnn_recovery_p50_seconds": 23.130000000000003
+        },
+        {
+          "source": "oscillatory",
+          "target": "unstable",
+          "episodes": 56,
+          "oracle_return_fraction": 1.0,
+          "cnn_return_fraction": 0.10714285714285714,
+          "oracle_recovery_p50_seconds": 24.36,
+          "cnn_recovery_p50_seconds": 44.47
+        },
+        {
+          "source": "oscillatory",
+          "target": "oscillatory",
+          "episodes": 56,
+          "oracle_return_fraction": 0.9821428571428571,
+          "cnn_return_fraction": 0.6428571428571429,
+          "oracle_recovery_p50_seconds": 20.02,
+          "cnn_recovery_p50_seconds": 0.44
+        },
+        {
+          "source": "oscillatory",
+          "target": "sign",
+          "episodes": 55,
+          "oracle_return_fraction": 1.0,
+          "cnn_return_fraction": 0.18181818181818182,
+          "oracle_recovery_p50_seconds": 33.26,
+          "cnn_recovery_p50_seconds": 33.57
+        },
+        {
+          "source": "sign",
+          "target": "unstable",
+          "episodes": 55,
+          "oracle_return_fraction": 1.0,
+          "cnn_return_fraction": 0.32727272727272727,
+          "oracle_recovery_p50_seconds": 8.9,
+          "cnn_recovery_p50_seconds": 22.240000000000002
+        },
+        {
+          "source": "sign",
+          "target": "oscillatory",
+          "episodes": 55,
+          "oracle_return_fraction": 0.9636363636363636,
+          "cnn_return_fraction": 0.2727272727272727,
+          "oracle_recovery_p50_seconds": 25.66,
+          "cnn_recovery_p50_seconds": 32.58
+        },
+        {
+          "source": "sign",
+          "target": "sign",
+          "episodes": 55,
+          "oracle_return_fraction": 1.0,
+          "cnn_return_fraction": 0.2,
+          "oracle_recovery_p50_seconds": 2.46,
+          "cnn_recovery_p50_seconds": 0.14
+        }
+      ]
+    },
+    "cold_start_peaks_abs_y": {
+      "test": {
+        "p95": 0.7003454864770092,
+        "maximum": 5.535982746721489
+      },
+      "test-2_selected_checkpoint": {
+        "p95": 1.1974792378810806,
+        "maximum": 3.9815598111679136,
+        "maximum_object": {
+          "index": 234,
+          "kind": "unstable",
+          "peak_abs_y": 3.9815598111679136,
+          "delay_ticks": 24,
+          "K": 2.1904330721044913,
+          "T": 1.0314763682138601,
+          "omega_n": null,
+          "zeta": null
+        },
+        "cause": "6-tick open-loop probe followed by zero actuator until tick 300; unstable plant response grows before CNN control starts"
+      },
+      "test-2_baseline_diagnostic": {
+        "p95": 1.1974792378810806,
+        "maximum": 3.9815598111679136,
+        "object_234": {
+          "index": 234,
+          "kind": "unstable",
+          "peak_abs_y": 3.9815598111679136,
+          "delay_ticks": 24,
+          "K": 2.1904330721044913,
+          "T": 1.0314763682138601,
+          "omega_n": null,
+          "zeta": null
+        },
+        "top_10_objects": [
+          {
+            "index": 234,
+            "kind": "unstable",
+            "peak_abs_y": 3.9815598111679136,
+            "delay_ticks": 24,
+            "K": 2.1904330721044913,
+            "T": 1.0314763682138601,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 429,
+            "kind": "unstable",
+            "peak_abs_y": 3.3534448207807412,
+            "delay_ticks": 12,
+            "K": 1.4635335014357174,
+            "T": 1.0316533083424675,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 489,
+            "kind": "unstable",
+            "peak_abs_y": 3.2495361698139367,
+            "delay_ticks": 9,
+            "K": 1.5362955519333827,
+            "T": 1.0537936306996685,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 113,
+            "kind": "unstable",
+            "peak_abs_y": 3.0175948072136607,
+            "delay_ticks": 24,
+            "K": 2.1153583476302282,
+            "T": 1.0727759424517198,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 66,
+            "kind": "unstable",
+            "peak_abs_y": 2.835227135930917,
+            "delay_ticks": 13,
+            "K": 2.0336813722181852,
+            "T": 1.1130939161537823,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 59,
+            "kind": "unstable",
+            "peak_abs_y": 2.7630074254368475,
+            "delay_ticks": 29,
+            "K": 1.7143052347943477,
+            "T": 1.0353823204604742,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 323,
+            "kind": "unstable",
+            "peak_abs_y": 2.673829058280545,
+            "delay_ticks": 25,
+            "K": 1.6456444033401099,
+            "T": 1.0469901671887483,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 255,
+            "kind": "unstable",
+            "peak_abs_y": 2.614846971563369,
+            "delay_ticks": 30,
+            "K": 1.592637453090562,
+            "T": 1.0290401570022496,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 156,
+            "kind": "unstable",
+            "peak_abs_y": 2.507566352419729,
+            "delay_ticks": 12,
+            "K": 1.4679397717467095,
+            "T": 1.0802359782599118,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 240,
+            "kind": "unstable",
+            "peak_abs_y": 2.4317939530039494,
+            "delay_ticks": 9,
+            "K": 1.0250378497377266,
+            "T": 1.0353416451260116,
+            "omega_n": null,
+            "zeta": null
+          }
+        ]
+      },
+      "test-3": {
+        "peak_before_controller_activation": {
+          "activation_tick": 300,
+          "p95": 0.7829765393008241,
+          "maximum": 4.87059256598959,
+          "maximum_object": {
+            "index": 418,
+            "kind": "unstable",
+            "peak_abs_y": 4.87059256598959,
+            "delay_ticks": 11,
+            "K": 1.7748012807897342,
+            "T": 1.0067693755254594,
+            "omega_n": null,
+            "zeta": null
+          }
+        },
+        "peak_during_first_300_ticks": {
+          "p95": 0.7961450598590118,
+          "maximum": 4.968316892356457
+        },
+        "object_234_from_test2_baseline_diagnostic": {
+          "index": 234,
+          "kind": "unstable",
+          "peak_abs_y": 3.9815598111679136,
+          "delay_ticks": 24,
+          "K": 2.1904330721044913,
+          "T": 1.0314763682138601,
+          "omega_n": null,
+          "zeta": null
+        },
+        "similar_test2_objects": [
+          {
+            "index": 234,
+            "kind": "unstable",
+            "peak_abs_y": 3.9815598111679136,
+            "delay_ticks": 24,
+            "K": 2.1904330721044913,
+            "T": 1.0314763682138601,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 429,
+            "kind": "unstable",
+            "peak_abs_y": 3.3534448207807412,
+            "delay_ticks": 12,
+            "K": 1.4635335014357174,
+            "T": 1.0316533083424675,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 489,
+            "kind": "unstable",
+            "peak_abs_y": 3.2495361698139367,
+            "delay_ticks": 9,
+            "K": 1.5362955519333827,
+            "T": 1.0537936306996685,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 113,
+            "kind": "unstable",
+            "peak_abs_y": 3.0175948072136607,
+            "delay_ticks": 24,
+            "K": 2.1153583476302282,
+            "T": 1.0727759424517198,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 66,
+            "kind": "unstable",
+            "peak_abs_y": 2.835227135930917,
+            "delay_ticks": 13,
+            "K": 2.0336813722181852,
+            "T": 1.1130939161537823,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 59,
+            "kind": "unstable",
+            "peak_abs_y": 2.7630074254368475,
+            "delay_ticks": 29,
+            "K": 1.7143052347943477,
+            "T": 1.0353823204604742,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 323,
+            "kind": "unstable",
+            "peak_abs_y": 2.673829058280545,
+            "delay_ticks": 25,
+            "K": 1.6456444033401099,
+            "T": 1.0469901671887483,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 255,
+            "kind": "unstable",
+            "peak_abs_y": 2.614846971563369,
+            "delay_ticks": 30,
+            "K": 1.592637453090562,
+            "T": 1.0290401570022496,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 156,
+            "kind": "unstable",
+            "peak_abs_y": 2.507566352419729,
+            "delay_ticks": 12,
+            "K": 1.4679397717467095,
+            "T": 1.0802359782599118,
+            "omega_n": null,
+            "zeta": null
+          },
+          {
+            "index": 240,
+            "kind": "unstable",
+            "peak_abs_y": 2.4317939530039494,
+            "delay_ticks": 9,
+            "K": 1.0250378497377266,
+            "T": 1.0353416451260116,
+            "omega_n": null,
+            "zeta": null
+          }
+        ]
+      }
+    }
+  },
+  "training_or_test_selection_performed": false
+}

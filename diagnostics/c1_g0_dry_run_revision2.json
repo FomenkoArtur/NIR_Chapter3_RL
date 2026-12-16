@@ -1,0 +1,276 @@
+{
+  "status": "DESIGN_DRY_RUN_PASS",
+  "qualification_metrics_computed": false,
+  "seed_source": "design_only",
+  "profiles": 2,
+  "cma_evaluations_per_fit": 20,
+  "robust_fit_metadata": {
+    "optimizer_seed": 165000005,
+    "robust": true,
+    "objective_evaluations": 20,
+    "rollouts_per_candidate": 10,
+    "best_design_objective": 283.14291231002,
+    "initialization": "class-rule formula; tuned PID is CMA-ES output",
+    "gain_bounds": [
+      0.01,
+      12.0
+    ],
+    "population": 10,
+    "horizon": 160
+  },
+  "individual_fit_metadata": [
+    {
+      "optimizer_seed": 165000006,
+      "robust": false,
+      "objective_evaluations": 20,
+      "rollouts_per_candidate": 5,
+      "best_design_objective": 283.1443767096476,
+      "initialization": "class-rule formula; tuned PID is CMA-ES output",
+      "gain_bounds": [
+        0.01,
+        12.0
+      ],
+      "population": 10,
+      "horizon": 160
+    },
+    {
+      "optimizer_seed": 165000007,
+      "robust": false,
+      "objective_evaluations": 20,
+      "rollouts_per_candidate": 5,
+      "best_design_objective": 282.01092103891904,
+      "initialization": "class-rule formula; tuned PID is CMA-ES output",
+      "gain_bounds": [
+        0.01,
+        12.0
+      ],
+      "population": 10,
+      "horizon": 160
+    }
+  ],
+  "paired_design_rows": [
+    {
+      "profile_index": 0,
+      "profile_sha256": "8b2915da82d0c5ba756d4f0b1e14d537c78ca58ebe1d44f60e300b72b34d204d",
+      "switch_sha256": "009ec4baea5c48b55e711b81f1c2f6f67689c17f85c490a2f27b235b0b4f37c4",
+      "evaluation_noise_seeds": [
+        [
+          160000030
+        ],
+        [
+          160000031
+        ],
+        [
+          160000032
+        ],
+        [
+          160000033
+        ],
+        [
+          160000034
+        ]
+      ],
+      "fixed": {
+        "primary_iae": 294.939199301681,
+        "divergence": false,
+        "false_action_s4": 0.051470588235294115,
+        "scenario_iae": {
+          "S1": [
+            282.88863891041194
+          ],
+          "S2": [
+            298.66319646366344
+          ],
+          "S3": [
+            277.2397836119451
+          ],
+          "S4": [
+            24.426221176158485
+          ],
+          "S5": [
+            320.9651782207037
+          ]
+        },
+        "scenario_divergence": {
+          "S1": false,
+          "S2": false,
+          "S3": false,
+          "S4": false,
+          "S5": false
+        }
+      },
+      "profile_tuned": {
+        "primary_iae": 305.8701390692093,
+        "divergence": false,
+        "false_action_s4": 0.1207983193277311,
+        "scenario_iae": {
+          "S1": [
+            299.56809288551756
+          ],
+          "S2": [
+            307.98630523129
+          ],
+          "S3": [
+            276.4366767631858
+          ],
+          "S4": [
+            37.0006175940384
+          ],
+          "S5": [
+            339.48948139684387
+          ]
+        },
+        "scenario_divergence": {
+          "S1": false,
+          "S2": false,
+          "S3": false,
+          "S4": false,
+          "S5": false
+        }
+      },
+      "rls_pid": {
+        "primary_iae": 294.15513426328016,
+        "divergence": false,
+        "false_action_s4": 0.03361344537815126,
+        "scenario_iae": {
+          "S1": [
+            280.6680327316704
+          ],
+          "S2": [
+            296.6121832767758
+          ],
+          "S3": [
+            276.7352003289012
+          ],
+          "S4": [
+            51.94835704464988
+          ],
+          "S5": [
+            322.6051207157733
+          ]
+        },
+        "scenario_divergence": {
+          "S1": false,
+          "S2": false,
+          "S3": false,
+          "S4": false,
+          "S5": false
+        }
+      },
+      "paired_seed_count": 1,
+      "elapsed_seconds": 0.09201749999920139
+    },
+    {
+      "profile_index": 1,
+      "profile_sha256": "bde8e809cef7a5525c9e642943a8db42a448c322b47327d5e2bcb34dec366968",
+      "switch_sha256": "057b8608282e6a6cb60611c629bd3a60d71e212a15843ff55e46762a643b6cc1",
+      "evaluation_noise_seeds": [
+        [
+          160000035
+        ],
+        [
+          160000036
+        ],
+        [
+          160000037
+        ],
+        [
+          160000038
+        ],
+        [
+          160000039
+        ]
+      ],
+      "fixed": {
+        "primary_iae": 291.0771559558831,
+        "divergence": false,
+        "false_action_s4": 0.01365546218487395,
+        "scenario_iae": {
+          "S1": [
+            285.9534726861562
+          ],
+          "S2": [
+            283.1319491630882
+          ],
+          "S3": [
+            293.31950868078764
+          ],
+          "S4": [
+            72.96190606229207
+          ],
+          "S5": [
+            301.9036932935004
+          ]
+        },
+        "scenario_divergence": {
+          "S1": false,
+          "S2": false,
+          "S3": false,
+          "S4": false,
+          "S5": false
+        }
+      },
+      "profile_tuned": {
+        "primary_iae": 290.84666831260455,
+        "divergence": false,
+        "false_action_s4": 0.08718487394957983,
+        "scenario_iae": {
+          "S1": [
+            282.1147398060411
+          ],
+          "S2": [
+            281.2532833423527
+          ],
+          "S3": [
+            299.813068206158
+          ],
+          "S4": [
+            84.78159204178608
+          ],
+          "S5": [
+            300.20558189586626
+          ]
+        },
+        "scenario_divergence": {
+          "S1": false,
+          "S2": false,
+          "S3": false,
+          "S4": false,
+          "S5": false
+        }
+      },
+      "rls_pid": {
+        "primary_iae": 297.2839619942577,
+        "divergence": false,
+        "false_action_s4": 0.0063025210084033615,
+        "scenario_iae": {
+          "S1": [
+            279.71043438750814
+          ],
+          "S2": [
+            305.4919754486342
+          ],
+          "S3": [
+            285.2765171088124
+          ],
+          "S4": [
+            53.110019071981
+          ],
+          "S5": [
+            318.65692103207607
+          ]
+        },
+        "scenario_divergence": {
+          "S1": false,
+          "S2": false,
+          "S3": false,
+          "S4": false,
+          "S5": false
+        }
+      },
+      "paired_seed_count": 1,
+      "elapsed_seconds": 0.0947290999974939
+    }
+  ],
+  "created_utc": "2026-12-09T18:35:09.768436+00:00"
+}

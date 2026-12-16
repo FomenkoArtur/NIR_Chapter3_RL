@@ -1,0 +1,149 @@
+{
+  "schema": "c1-g1-train-only-freeze-v1",
+  "created_utc": "2026-12-09T20:21:57.402698+00:00",
+  "base_commit": "ca32771aac5b287c945b8fc8b3b685226b797160",
+  "files": {
+    "plant_c1.py": "6f916d9e521af2559d93917f2d085d46c01115c30b3430e276aee157b0dcb2ec",
+    "c1_g0.py": "1915eb058363cf7a9eb86177a8e4b2f9418df60f1715f4c12c31409dea1ce74a",
+    "c1_g1_protocol.py": "638fa6db4a1129373a4721213ca12a5af3efac68cfd1e27fd2cbbada2d9f3777",
+    "c1_rollouts.py": "2c4f3d5fa7ab7fe34a798dc4396ae5585358153e34ac03c8cba0fd2c094923d9",
+    "c1_controllers.py": "1721806bd94b1e3ee8c76ebb42dfe724fc40c5ec7c199c916c74d2eea36a2518",
+    "c1_experts.py": "04855d4f9da53b4e4cf905b3b5e84465a0789853453cc22ea3eccc7ad27e43e5",
+    "c1_tuning.py": "c10e00b939f8024a55bc9f06c8aafdf645116c42667bfcf747d7a736ddab311c",
+    "c1_evaluation.py": "29b1091ae02c12827bbb2e9cd5a4d818bc8d94d3f05aadfedf1e9e34702c2859",
+    "c1_training.py": "95ade736794078d8b7c7daf4e5ea0e0ef2467bc762ef2f22b7f2f0e9e129bde1",
+    "c1_policy.py": "0e6b9292973c01118493205ed6f04371c889c382d3200de7a40a1228cd27d7f5",
+    "tools/freeze_c1_g1.py": "f3acfe75021a5e76101b5bdf07ebd25542dc039358c207f98a3ec39a469e728a",
+    "tools/run_c1_g1_sanity.py": "a8ea0f44fa788dd2224033bd2e06e6f9bdacea01313666f6924e25ca3657d0ae",
+    "ensemble/acceptance/test_c1_control.py": "c70630602b6e0afe4dfb02b7585e10adf727302fc41af5dde4a2d2babb7637a1",
+    "ensemble/acceptance/test_c1_g0_protocol.py": "65a97f90ee012c8082d43aabcb3b7427b7c2231b3bf1a3b5b3ffebea483dff7c",
+    "ensemble/acceptance/test_c1_g1_sanity.py": "65f6494ba6da86ed89da2aacc9c5b7dc6995d5cc8c430101de782729d5533e2c",
+    "docs/PREREGISTRATION_C1.md": "d9e214a7f210d017df5e09c8648cd3e02c298d85f6e87602382cf4c87dbb3336",
+    "docs/PREREGISTRATION_C1_AMENDMENT_1.md": "854334deb2ea863d7b83226dfa7e6f7bba6592582b8a62cf79f3949086a17c2c",
+    "docs/PREREGISTRATION_C1_AMENDMENT_2.md": "db2e172579e36ec89ddcea8af211b6638bd43138603a90bb99003f3c2920882a",
+    "docs/PREREGISTRATION_C1_AMENDMENT_3.md": "b548de1c25cf4bdec5f78096dd64542edbeffd1ab6314e6c331ec134d653c5f0",
+    "docs/C1_G0_BASELINE_QUALIFICATION.md": "56e745f647aad8f040aaf1ad263c241f8b9a02bb35e1b34e592d2225e609c969",
+    "diagnostics/c1_g0_manifest_revision2.json": "65fb6e15b18aef04a74488f9a05bbcec909ed1cca6a60f88ff1ff32caaaa6da8",
+    "diagnostics/c1_g0_seed_registry_revision2.json": "b1d1aa4b11c37d73c41c36b6d0f90881e661600629fccb8f314dfcbffe75979e",
+    "diagnostics/c1_g0_qualification_result.json": "295b7f8cbfe0a874d17ac4dec06120c916bc40d8d2f37ed7adbd40fdc47b1a80"
+  },
+  "seed_blocks": {
+    "g0_qualification_profiles_consumed": [
+      151000000,
+      151000199
+    ],
+    "g0_tuning_noise_consumed": [
+      167000000,
+      167000999
+    ],
+    "g0_evaluation_noise_consumed": [
+      168000000,
+      168003999
+    ],
+    "g0_bootstrap_seed_consumed": [
+      166000000,
+      166000999
+    ],
+    "train_profile_screen": [
+      152000000,
+      152000039
+    ],
+    "initial_pid_tuning_noise": [
+      161000000,
+      161000199
+    ],
+    "switch_pid_tuning_noise": [
+      161000200,
+      161000399
+    ],
+    "train_profile_screen_eval": [
+      161000400,
+      161001199
+    ],
+    "family_demonstration_noise": [
+      161001200,
+      161001359
+    ],
+    "overfit_demonstration_noise": [
+      161002000,
+      161002019
+    ],
+    "overfit_evaluation_noise": [
+      161002020,
+      161002039
+    ],
+    "family_evaluation_noise": [
+      161003000,
+      161003159
+    ],
+    "dagger_rollout_noise": [
+      161004000,
+      161004479
+    ],
+    "dagger_evaluation_noise": [
+      161005000,
+      161005159
+    ],
+    "interface_parity_noise": [
+      161006000,
+      161006004
+    ],
+    "profile_tuning_optimizer": [
+      165002000,
+      165002079
+    ],
+    "sanity_initialization": [
+      165003000,
+      165003000
+    ],
+    "main_training_run_seeds": [
+      165003001,
+      165003002
+    ],
+    "validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "validation_initial_tuning": [
+      162000000,
+      162000499
+    ],
+    "validation_switch_tuning": [
+      162000500,
+      162000999
+    ],
+    "validation_evaluation": [
+      162001000,
+      162002999
+    ],
+    "validation_optimizer": [
+      165004000,
+      165004199
+    ],
+    "validation_bootstrap": [
+      170000000,
+      170000999
+    ],
+    "independent_test_evaluation_sealed": [
+      163000000,
+      163029999
+    ],
+    "independent_test_tuning_sealed": [
+      169000000,
+      169001499
+    ],
+    "independent_test_optimizer_sealed": [
+      165005000,
+      165005599
+    ]
+  },
+  "g0_manifest_sha256": "65fb6e15b18aef04a74488f9a05bbcec909ed1cca6a60f88ff1ff32caaaa6da8",
+  "g0_result_status": "PASS",
+  "g0_ratio_of_means": 1.3502473196175204,
+  "g0_lcb95": 1.328136083884717,
+  "g0_evaluation_rows": 200
+}

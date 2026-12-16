@@ -1,0 +1,283 @@
+{
+  "schema": "c1-g1-train-only-registry-v8-resume",
+  "attempt_id": "C1-G1-sanity-20261209",
+  "manifest_sha256": "6a67ce4a40fcfb23483ffd95390d72520e404908edea8b6b38f28d085cd38af7",
+  "g0_manifest_sha256": "65fb6e15b18aef04a74488f9a05bbcec909ed1cca6a60f88ff1ff32caaaa6da8",
+  "seed_blocks": {
+    "g0_qualification_profiles_consumed": [
+      151000000,
+      151000199
+    ],
+    "g0_tuning_noise_consumed": [
+      167000000,
+      167000999
+    ],
+    "g0_evaluation_noise_consumed": [
+      168000000,
+      168003999
+    ],
+    "g0_bootstrap_seed_consumed": [
+      166000000,
+      166000999
+    ],
+    "train_profile_screen": [
+      152000000,
+      152000039
+    ],
+    "initial_pid_tuning_noise": [
+      161000000,
+      161000199
+    ],
+    "switch_pid_tuning_noise": [
+      161000200,
+      161000399
+    ],
+    "train_profile_screen_eval": [
+      161000400,
+      161001199
+    ],
+    "family_demonstration_noise": [
+      161001200,
+      161001359
+    ],
+    "run1_overfit_demonstration_noise_consumed": [
+      161002000,
+      161002019
+    ],
+    "overfit_demonstration_noise": [
+      161006100,
+      161006119
+    ],
+    "superseded_overfit_eval_closed_without_metrics": [
+      161002020,
+      161002039
+    ],
+    "revision4_overfit_eval_closed_without_metrics": [
+      171000000,
+      171000019
+    ],
+    "revision6_overfit_eval_closed_without_metrics": [
+      172000000,
+      172000019
+    ],
+    "overfit_evaluation_noise": [
+      173000000,
+      173000019
+    ],
+    "superseded_family_eval_closed_without_metrics": [
+      161003000,
+      161003159
+    ],
+    "revision4_family_eval_closed_without_metrics": [
+      171001000,
+      171001159
+    ],
+    "revision6_family_eval_closed_without_metrics": [
+      172001000,
+      172001159
+    ],
+    "family_evaluation_noise": [
+      173001000,
+      173001159
+    ],
+    "dagger_rollout_noise": [
+      161004000,
+      161004479
+    ],
+    "dagger_evaluation_noise": [
+      173002000,
+      173002159
+    ],
+    "superseded_dagger_eval_closed_without_metrics": [
+      161005000,
+      161005159
+    ],
+    "revision4_dagger_eval_closed_without_metrics": [
+      171002000,
+      171002159
+    ],
+    "revision6_dagger_eval_closed_without_metrics": [
+      172002000,
+      172002159
+    ],
+    "superseded_interface_parity_noise": [
+      161006000,
+      161006004
+    ],
+    "revision3_interface_parity_noise": [
+      171003000,
+      171003004
+    ],
+    "interface_parity_noise": [
+      171004000,
+      171004004
+    ],
+    "profile_tuning_optimizer": [
+      165002000,
+      165002079
+    ],
+    "run1_sanity_initialization_consumed": [
+      165003000,
+      165003000
+    ],
+    "sanity_initialization": [
+      165003001,
+      165003001
+    ],
+    "main_training_run_seeds": [
+      165003002,
+      165003002
+    ],
+    "validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "validation_initial_tuning": [
+      162000000,
+      162000499
+    ],
+    "validation_switch_tuning": [
+      162000500,
+      162000999
+    ],
+    "validation_evaluation": [
+      162001000,
+      162002999
+    ],
+    "validation_optimizer": [
+      165004000,
+      165004199
+    ],
+    "validation_bootstrap": [
+      170000000,
+      170000999
+    ],
+    "independent_test_evaluation_sealed": [
+      163000000,
+      163029999
+    ],
+    "independent_test_tuning_sealed": [
+      169000000,
+      169001499
+    ],
+    "independent_test_optimizer_sealed": [
+      165005000,
+      165005599
+    ]
+  },
+  "seed_block_status": "reserved",
+  "attempt_status": "RUNNING",
+  "attempt_count": 1,
+  "baseline_screen_status": "PASS",
+  "parity_status": "PASS",
+  "screen_seed_status": "consumed",
+  "revision3_parity_status": "PASS",
+  "revision3_parity_sha256": "3ff0ae4a8bfbdad062e3920dc0a4a490531d345814c4fb27701a9c907b2bc686",
+  "revision3_parity_seed_status": "consumed",
+  "revision3_parity_seed_block": [
+    171003000,
+    171003004
+  ],
+  "revision4_parity_status": "PASS",
+  "revision4_parity_sha256": "f7bcaa8769c86ff5fc9ff58cccd1e368bbc2cf6c250182149b2dd341f7d78485",
+  "revision4_parity_seed_status": "consumed",
+  "revision4_parity_seed_block": [
+    171004000,
+    171004004
+  ],
+  "superseded_parity_seed_block": [
+    161006000,
+    161006004
+  ],
+  "parity_seed_status": "consumed",
+  "superseded_eval_seed_blocks_without_metrics": {
+    "overfit": [
+      161002020,
+      161002039
+    ],
+    "family": [
+      161003000,
+      161003159
+    ],
+    "dagger": [
+      161005000,
+      161005159
+    ]
+  },
+  "revision4_eval_seed_blocks_without_metrics": {
+    "overfit": [
+      171000000,
+      171000019
+    ],
+    "family": [
+      171001000,
+      171001159
+    ],
+    "dagger": [
+      171002000,
+      171002159
+    ]
+  },
+  "revision6_eval_seed_blocks_without_metrics": {
+    "overfit": [
+      172000000,
+      172000019
+    ],
+    "family": [
+      172001000,
+      172001159
+    ],
+    "dagger": [
+      172002000,
+      172002159
+    ]
+  },
+  "run1_training_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "run1_updates_completed": 100,
+  "run1_initialization_seed": 165003000,
+  "run1_demo_noise_block": [
+    161002000,
+    161002019
+  ],
+  "run1_failure_record_sha256": "42d57d502837b3f9c7fbdb38f1e221d35514a6b013ce88d6a49f769cbd6d2a2d",
+  "run1_update_record_count": 100,
+  "training_runs_used": 1,
+  "training_runs_maximum": 3,
+  "run2_training_status": "RESERVED",
+  "run2_initialization_seed": 165003001,
+  "run2_demo_noise_block": [
+    161006100,
+    161006119
+  ],
+  "remaining_main_training_seed": [
+    165003002,
+    165003002
+  ],
+  "sanity_evaluation_seed_status": "consumed",
+  "paired_evaluation_noise_reuse_from_precheck": true,
+  "learner_update_started": false,
+  "learner_status": "RUN2_RESERVED",
+  "stage": "run2_pre_run_freeze_pending",
+  "previous_precheck_journal_sha256": "6e248768f7c02021de8993052d5b81e842b291b371c6e050f0bf51d5876dd764",
+  "independent_test_opened": false,
+  "selected_hard_profiles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "screen_sha256": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+  "resumes_manifest_sha256": "59874665f66aa517730d137e9db0515084bba4365285550db1b83b422cf5290c",
+  "resumes_registry_sha256": "6419acb882a647d3b872adf0e6182a03c0c6ce47bbf5e0769863cc4be7cc0250",
+  "historical_manifest_sha256": "e28d2d87a163557d25c92afda6b074b6955a125f236e730ff646445685fab425",
+  "historical_registry_sha256": "11da0deae1167da0dd1dc43647102b21ac82635c2d1745508b829d25bd422e30",
+  "created_utc": "2026-12-09T23:32:14.859851+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "h12_train_only_paired_evaluation",
+  "error": "AttributeError(\"module 'tools.freeze_c1_h12' has no attribute 'RUN2_CHECKPOINT'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h12.py\", line 315, in run_h12\n    \"run2_bc\": _load_policy(Freeze.RUN2_CHECKPOINT, C1CNN),\n                            ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h12' has no attribute 'RUN2_CHECKPOINT'\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-12T11:41:27.699232+00:00"
+}

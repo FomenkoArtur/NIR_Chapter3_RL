@@ -1,0 +1,512 @@
+{
+  "components": [
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-d8856cba3a96",
+      "name": "CMake",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "4.3.2"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-generator-Ninja-d8856cba3a96",
+      "name": "CMake generator Ninja",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "1.10.2"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96",
+      "cpe": "cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "acknowledgement": "declared",
+          "expression": "PSF-2.0"
+        }
+      ],
+      "name": "CPython",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_LIBRARY"
+        }
+      ],
+      "type": "library",
+      "version": "3.14.3"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-CPython-interpreter-d8856cba3a96",
+      "cpe": "cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "acknowledgement": "declared",
+          "expression": "PSF-2.0"
+        }
+      ],
+      "name": "CPython interpreter",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "3.14.3"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-Compiler-MSVC-d8856cba3a96",
+      "name": "Compiler MSVC",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "19.44.35227.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-Linker-MSVC-d8856cba3a96",
+      "name": "Linker MSVC",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "SYSTEM_BUILD_TOOL"
+        }
+      ],
+      "type": "library",
+      "version": "14.44.35227.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-qtbase-qt-module-PrintSupport-aac38e9857eb",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:e1e97b62-3195-5a29-8a15-72c0935ba9a1/1#SPDXRef-Package-qtbase-qt-module-PrintSupport-aac38e9857eb"
+        }
+      ],
+      "name": "PrintSupport",
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96",
+      "copyright": "Copyright (C) The Qt Company Ltd. and other contributors.",
+      "cpe": "cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "name": "LicenseRef-Qt-Commercial",
+            "text": {
+              "content": "Licensees holding valid commercial Qt licenses may use this software in\naccordance with the the terms contained in a written agreement between\nyou and The Qt Company. Alternatively, the terms and conditions that were\naccepted by the licensee when buying and/or downloading the\nsoftware do apply.\n\nFor the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.\nFor further information use the contact form at https://www.qt.io/contact-us.\n\n",
+              "contentType": "text/plain"
+            }
+          }
+        }
+      ],
+      "name": "QtWebEngineCore",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "LIBRARY"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:generic/qt_for_python/qt_for_python-QtWebEngineCore?library_name=QtWebEngineCore&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineCore"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:git/code.qt.io/pyside/pyside-setup?library_name=QtWebEngineCore&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineCore"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:github/pyside/pyside-setup?library_name=QtWebEngineCore&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineCore"
+        }
+      ],
+      "purl": "pkg:pypi/pyside6-webengine?library_name=QtWebEngineCore&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineCore",
+      "supplier": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96",
+      "copyright": "Copyright (C) The Qt Company Ltd. and other contributors.",
+      "cpe": "cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "name": "LicenseRef-Qt-Commercial",
+            "text": {
+              "content": "Licensees holding valid commercial Qt licenses may use this software in\naccordance with the the terms contained in a written agreement between\nyou and The Qt Company. Alternatively, the terms and conditions that were\naccepted by the licensee when buying and/or downloading the\nsoftware do apply.\n\nFor the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.\nFor further information use the contact form at https://www.qt.io/contact-us.\n\n",
+              "contentType": "text/plain"
+            }
+          }
+        }
+      ],
+      "name": "QtWebEngineQuick",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "LIBRARY"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:generic/qt_for_python/qt_for_python-QtWebEngineQuick?library_name=QtWebEngineQuick&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineQuick"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:git/code.qt.io/pyside/pyside-setup?library_name=QtWebEngineQuick&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineQuick"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:github/pyside/pyside-setup?library_name=QtWebEngineQuick&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineQuick"
+        }
+      ],
+      "purl": "pkg:pypi/pyside6-webengine?library_name=QtWebEngineQuick&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineQuick",
+      "supplier": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96",
+      "copyright": "Copyright (C) The Qt Company Ltd. and other contributors.",
+      "cpe": "cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*",
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-2.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "GPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "id": "LGPL-3.0-only"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "concluded",
+            "name": "LicenseRef-Qt-Commercial",
+            "text": {
+              "content": "Licensees holding valid commercial Qt licenses may use this software in\naccordance with the the terms contained in a written agreement between\nyou and The Qt Company. Alternatively, the terms and conditions that were\naccepted by the licensee when buying and/or downloading the\nsoftware do apply.\n\nFor the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.\nFor further information use the contact form at https://www.qt.io/contact-us.\n\n",
+              "contentType": "text/plain"
+            }
+          }
+        }
+      ],
+      "name": "QtWebEngineWidgets",
+      "properties": [
+        {
+          "name": "qt:sbom:entity_type",
+          "value": "LIBRARY"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:generic/qt_for_python/qt_for_python-QtWebEngineWidgets?library_name=QtWebEngineWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineWidgets"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:git/code.qt.io/pyside/pyside-setup?library_name=QtWebEngineWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineWidgets"
+        },
+        {
+          "name": "spdx:external-reference:package-manager:purl",
+          "value": "pkg:github/pyside/pyside-setup?library_name=QtWebEngineWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineWidgets"
+        }
+      ],
+      "purl": "pkg:pypi/pyside6-webengine?library_name=QtWebEngineWidgets&vcs_url=https://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineWidgets",
+      "supplier": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-qtwebengine-qt-module-WebEngineCore-a9b1e10314b8",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:ae6dc247-9b3a-54f0-a2de-23fc0cdb5ffa/1#SPDXRef-Package-qtwebengine-qt-module-WebEngineCore-a9b1e10314b8"
+        }
+      ],
+      "name": "WebEngineCore",
+      "type": "library",
+      "version": "6.140.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-qtwebengine-qt-module-WebEngineQuick-a9b1e10314b8",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:ae6dc247-9b3a-54f0-a2de-23fc0cdb5ffa/1#SPDXRef-Package-qtwebengine-qt-module-WebEngineQuick-a9b1e10314b8"
+        }
+      ],
+      "name": "WebEngineQuick",
+      "type": "library",
+      "version": "6.140.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-qtwebengine-qt-module-WebEngineWidgets-a9b1e10314b8",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:ae6dc247-9b3a-54f0-a2de-23fc0cdb5ffa/1#SPDXRef-Package-qtwebengine-qt-module-WebEngineWidgets-a9b1e10314b8"
+        }
+      ],
+      "name": "WebEngineWidgets",
+      "type": "library",
+      "version": "6.140.0"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:f4712f43-d4ad-5500-8d38-b07148a65d4d/1#SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+        }
+      ],
+      "name": "libshiboken",
+      "type": "library",
+      "version": "6.12.1"
+    },
+    {
+      "bom-ref": "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238",
+      "externalReferences": [
+        {
+          "type": "bom",
+          "url": "urn:cdx:999cb796-d5dc-57e8-9e9d-93e2ae0668ae/1#SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238"
+        }
+      ],
+      "name": "pyside6",
+      "type": "library",
+      "version": "6.12.1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-generator-Ninja-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-system-build-tool-CPython-interpreter-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-system-build-tool-Compiler-MSVC-d8856cba3a96",
+        "SPDXRef-Package-pyside6-webengine-system-build-tool-Linker-MSVC-d8856cba3a96"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238",
+        "SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96",
+        "SPDXRef-Package-qtbase-qt-module-PrintSupport-aac38e9857eb",
+        "SPDXRef-Package-qtwebengine-qt-module-WebEngineCore-a9b1e10314b8",
+        "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238",
+        "SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96",
+        "SPDXRef-Package-qtbase-qt-module-PrintSupport-aac38e9857eb",
+        "SPDXRef-Package-qtwebengine-qt-module-WebEngineQuick-a9b1e10314b8",
+        "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238",
+        "SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96",
+        "SPDXRef-Package-qtwebengine-qt-module-WebEngineWidgets-a9b1e10314b8",
+        "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96"
+    },
+    {
+      "ref": "SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-webengine-d8856cba3a96"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-webengine-d8856cba3a96"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-generator-Ninja-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-webengine-d8856cba3a96"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-CPython-interpreter-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-webengine-d8856cba3a96"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-Compiler-MSVC-d8856cba3a96"
+    },
+    {
+      "dependsOn": [
+        "SPDXRef-Package-pyside6-webengine-d8856cba3a96"
+      ],
+      "ref": "SPDXRef-Package-pyside6-webengine-system-build-tool-Linker-MSVC-d8856cba3a96"
+    },
+    {
+      "ref": "SPDXRef-Package-qtbase-qt-module-PrintSupport-aac38e9857eb"
+    },
+    {
+      "ref": "SPDXRef-Package-qtwebengine-qt-module-WebEngineCore-a9b1e10314b8"
+    },
+    {
+      "ref": "SPDXRef-Package-qtwebengine-qt-module-WebEngineQuick-a9b1e10314b8"
+    },
+    {
+      "ref": "SPDXRef-Package-qtwebengine-qt-module-WebEngineWidgets-a9b1e10314b8"
+    },
+    {
+      "ref": "SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      {
+        "name": "QtGroup"
+      }
+    ],
+    "component": {
+      "bom-ref": "SPDXRef-Package-pyside6-webengine-d8856cba3a96",
+      "description": "Built by CMake 4.3.2 with Release configuration for Windows (AMD64)\n",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "git://code.qt.io/pyside/pyside-setup.git"
+        }
+      ],
+      "manufacturer": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "name": "pyside6-webengine",
+      "supplier": {
+        "name": "QtGroup",
+        "url": [
+          "https://qt.io"
+        ]
+      },
+      "type": "framework",
+      "version": "6.12.1"
+    },
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "manufacturer": {
+      "name": "QtGroup",
+      "url": [
+        "https://qt.io"
+      ]
+    },
+    "supplier": {
+      "name": "QtGroup",
+      "url": [
+        "https://qt.io"
+      ]
+    },
+    "timestamp": "2026-11-27T09:17:02+00:00",
+    "tools": {
+      "components": [
+        {
+          "description": "Build system tool used to build the project.",
+          "name": "cmake",
+          "type": "application",
+          "version": "4.3.2"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:0c0e72ad-ea7d-5368-b7cd-ea69709e0845",
+  "version": 1,
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6"
+}

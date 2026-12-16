@@ -1,0 +1,292 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: pyside6-pdf-6.12.1
+DocumentNamespace: https://qt.io/spdxdocs/pyside6-pdf-6.12.1-host-windows-amd64-target-windows-msvc-amd64-de696cb1-7ff0-5bea-a3c0-5fb6716ea544
+Creator: Organization: QtGroup
+Creator: Tool: Qt Build System
+CreatorComment: <text>This SPDX document was created from CMake 4.3.2, using the qt
+build system from https://code.qt.io/cgit/qt/qtbase.git/tree/cmake/QtPublicSbomHelpers.cmake</text>
+Created: 2026-11-27T09:17:03Z
+ExternalDocumentRef: DocumentRef-shiboken6-925e112545a1 https://qt.io/spdxdocs/shiboken6-6.12.1-host-windows-amd64-target-windows-msvc-amd64-de696cb1-7ff0-5bea-a3c0-5fb6716ea544 SHA1: 589f7f5741ba870dc2ce5ce30ba6c7223ad1a937
+ExternalDocumentRef: DocumentRef-pyside6-essentials-9c2c8de9d238 https://qt.io/spdxdocs/pyside6-essentials-6.12.1-host-windows-amd64-target-windows-msvc-amd64-de696cb1-7ff0-5bea-a3c0-5fb6716ea544 SHA1: 3f007057dec28938f1a8d0fef3054da9ca481902
+ExternalDocumentRef: DocumentRef-qtpdf-34497a5e1dce https://qt.io/spdxdocs/qtpdf-3a2e022+HEAD-host-windows-amd64-target-windows-msvc-amd64-71d54aaf-7211-595a-bfd7-72b157601ce3 SHA1: 36c3e3908416f5b5dd5aff1ead257c871e8e2579
+
+PackageName: pyside6-pdf
+SPDXID: SPDXRef-Package-pyside6-pdf-30e0fc39d924
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/QtGroup/pyside6-pdf@6.12.1
+PackageVersion: 6.12.1
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/QtGroup/pyside6-pdf@6.12.1
+PackageSupplier: Organization: QtGroup
+PackageDownloadLocation: git://code.qt.io/pyside/pyside-setup.git
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: 2026 QtGroup
+PackageHomePage: https://qt.io
+PackageComment: <text>Built by CMake 4.3.2 with Release configuration for Windows (AMD64)</text>
+FilesAnalyzed: false
+BuiltDate: 2026-11-27T09:17:03Z
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-Package-pyside6-pdf-30e0fc39d924
+Relationship: SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-30e0fc39d924 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-pdf-30e0fc39d924
+RelationshipComment: <text>SPDXRef-Package-pyside6-pdf-30e0fc39d924 is built using CMake version 4.3.2</text>
+Relationship: SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-generator-Ninja-30e0fc39d924 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-pdf-30e0fc39d924
+RelationshipComment: <text>SPDXRef-Package-pyside6-pdf-30e0fc39d924 is built using generator CMAKE_GENERATOR: 'Ninja' and CMAKE_MAKE_PROGRAM: 'ninja.exe' version '1.10.2'</text>
+Relationship: SPDXRef-Package-pyside6-pdf-system-build-tool-Compiler-MSVC-30e0fc39d924 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-pdf-30e0fc39d924
+RelationshipComment: <text>SPDXRef-Package-pyside6-pdf-30e0fc39d924 is built by compiler: 'MSVC' version: '19.44.35227.0' frontend variant: 'MSVC'</text>
+Relationship: SPDXRef-Package-pyside6-pdf-system-build-tool-Linker-MSVC-30e0fc39d924 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-pdf-30e0fc39d924
+RelationshipComment: <text>SPDXRef-Package-pyside6-pdf-30e0fc39d924 is built by linker 'MSVC' version '14.44.35227.0' frontend variant: 'MSVC'</text>
+
+PackageName: CPython
+SPDXID: SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 3.14.3
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: PSF-2.0
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: LIBRARY
+PackageComment: <text>
+Python used at build time. The limited API (abi3) binaries can run with a different Python version.
+CMake target name: pyside6-pdfSbomPythonRuntime
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*
+FilesAnalyzed: false
+
+
+PackageName: QtPdf
+SPDXID: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924
+PackageDownloadLocation: git://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdf
+PackageVersion: 6.12.1
+PackageSupplier: Organization: QtGroup
+PackageLicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+PackageLicenseDeclared: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ExternalRef: PACKAGE-MANAGER purl pkg:pypi/pyside6-pdf?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdf#PySide6/QtPdf
+ExternalRef: PACKAGE-MANAGER purl pkg:github/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdf#PySide6/QtPdf
+ExternalRef: PACKAGE-MANAGER purl pkg:git/code.qt.io/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdf#PySide6/QtPdf
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/qt_for_python/qt_for_python-QtPdf?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdf#PySide6/QtPdf
+PackageCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+PrimaryPackagePurpose: LIBRARY
+PackageComment: <text>
+CMake target name: QtPdf
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*
+PackageVerificationCode: e3757392f72be830adc8a441384912a0acdab0c2
+FilesAnalyzed: true
+Relationship: SPDXRef-Package-pyside6-pdf-30e0fc39d924 CONTAINS SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 DEPENDS_ON DocumentRef-shiboken6-925e112545a1:SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 DEPENDS_ON DocumentRef-pyside6-essentials-9c2c8de9d238:SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 DEPENDS_ON DocumentRef-qtpdf-34497a5e1dce:SPDXRef-Package-qtpdf-qt-module-Pdf-34497a5e1dce
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 DEPENDS_ON SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924
+
+FileName: ./Lib/site-packages/PySide6/QtPdf.pyd
+SPDXID: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924
+FileType: BINARY
+FileChecksum: SHA1: 9a315b34b77b7201e0449c7ac52151c6d00e63c3
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdfbookmarkmodel_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdfdocument_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdfdocumentrenderoptions_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdfpagerenderer_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdflink_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdflinkmodel_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdfpagenavigator_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdfsearchmodel_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qpdfselection_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdf-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdf/PySide6/QtPdf/qtpdf_module_wrapper.cpp
+
+FileName: ./Lib/site-packages/PySide6/QtPdf.pyi
+SPDXID: SPDXRef-PackagedFile-library-QtPdf-QtPdf-pyi-28a7d94fadeb-30e0fc39d924
+FileType: SOURCE
+FileChecksum: SHA1: 11080bfd57d6f137b9333aef3c72e4ac364fec53
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdf-QtPdf-pyi-28a7d94fadeb-30e0fc39d924
+
+FileName: ./include/PySide6/QtPdf/pyside6_qtpdf_python.h
+SPDXID: SPDXRef-PackagedFile-library-QtPdf-pyside6-qtpdf-python-h-494e1aa86f1c-30e0fc39d924
+FileType: SOURCE
+FileChecksum: SHA1: d5201b04b24da74ee2a9d42677755dce0a4eb387
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdf-pyside6-qtpdf-python-h-494e1aa86f1c-30e0fc39d924
+
+FileName: ./share/PySide6/typesystems/typesystem_pdf.xml
+SPDXID: SPDXRef-PackagedFile-library-QtPdf-typesystem-pdf-xml-900f7dbef4a9-30e0fc39d924
+FileType: SOURCE
+FileChecksum: SHA1: 240a7154f8fc463666b4beabde68276c1a58a97b
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdf-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdf-typesystem-pdf-xml-900f7dbef4a9-30e0fc39d924
+
+PackageName: QtPdfWidgets
+SPDXID: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924
+PackageDownloadLocation: git://code.qt.io/pyside/pyside-setup.git#PySide6/QtPdfWidgets
+PackageVersion: 6.12.1
+PackageSupplier: Organization: QtGroup
+PackageLicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+PackageLicenseDeclared: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ExternalRef: PACKAGE-MANAGER purl pkg:pypi/pyside6-pdf?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdfWidgets#PySide6/QtPdfWidgets
+ExternalRef: PACKAGE-MANAGER purl pkg:github/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdfWidgets#PySide6/QtPdfWidgets
+ExternalRef: PACKAGE-MANAGER purl pkg:git/code.qt.io/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdfWidgets#PySide6/QtPdfWidgets
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/qt_for_python/qt_for_python-QtPdfWidgets?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtPdfWidgets#PySide6/QtPdfWidgets
+PackageCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+PrimaryPackagePurpose: LIBRARY
+PackageComment: <text>
+CMake target name: QtPdfWidgets
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*
+PackageVerificationCode: e606eecfb48fa6c05d980a8d5a734338fe941ab1
+FilesAnalyzed: true
+Relationship: SPDXRef-Package-pyside6-pdf-30e0fc39d924 CONTAINS SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 DEPENDS_ON DocumentRef-shiboken6-925e112545a1:SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 DEPENDS_ON DocumentRef-pyside6-essentials-9c2c8de9d238:SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 DEPENDS_ON DocumentRef-qtpdf-34497a5e1dce:SPDXRef-Package-qtpdf-qt-module-PdfWidgets-34497a5e1dce
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 DEPENDS_ON SPDXRef-Package-pyside6-pdf-system-3rdparty-CPython-30e0fc39d924
+
+FileName: ./Lib/site-packages/PySide6/QtPdfWidgets.pyd
+SPDXID: SPDXRef-PackagedFile-library-QtPdfWidgets-30e0fc39d924
+FileType: BINARY
+FileChecksum: SHA1: 13e688a22ad33abd42201b7902c92dcfba8817fc
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdfWidgets-30e0fc39d924
+Relationship: SPDXRef-PackagedFile-library-QtPdfWidgets-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdfWidgets/PySide6/QtPdfWidgets/qpdfpageselector_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdfWidgets-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdfWidgets/PySide6/QtPdfWidgets/qpdfview_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtPdfWidgets-30e0fc39d924 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-pdf/PySide6/QtPdfWidgets/PySide6/QtPdfWidgets/qtpdfwidgets_module_wrapper.cpp
+
+FileName: ./Lib/site-packages/PySide6/QtPdfWidgets.pyi
+SPDXID: SPDXRef-PackagedFile-library-QtPdfWidgets-QtPdfWidgets-pyi-47ff24e0951b-30e0fc39d924
+FileType: SOURCE
+FileChecksum: SHA1: 582444e5d7097c3eed68913f25d12d3a57936012
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdfWidgets-QtPdfWidgets-pyi-47ff24e0951b-30e0fc39d924
+
+FileName: ./include/PySide6/QtPdfWidgets/pyside6_qtpdfwidgets_python.h
+SPDXID: SPDXRef-PackagedFile-library-QtPdfWidgets-pyside6-qtpdfwidgets-python-h-baca1e697356-30e0fc39d924
+FileType: SOURCE
+FileChecksum: SHA1: db1b051647ee488b82a5095cbb8d25e245acf181
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdfWidgets-pyside6-qtpdfwidgets-python-h-baca1e697356-30e0fc39d924
+
+FileName: ./share/PySide6/typesystems/typesystem_pdfwidgets.xml
+SPDXID: SPDXRef-PackagedFile-library-QtPdfWidgets-typesystem-pdfwidgets-xml-e141e8673990-30e0fc39d924
+FileType: SOURCE
+FileChecksum: SHA1: 8b81dc841d1e3d7dbc3a86796e5d83b8099e85f0
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-pdf-library-QtPdfWidgets-30e0fc39d924 CONTAINS SPDXRef-PackagedFile-library-QtPdfWidgets-typesystem-pdfwidgets-xml-e141e8673990-30e0fc39d924
+
+PackageName: CMake
+SPDXID: SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-30e0fc39d924
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 4.3.2
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-pdfSbomBuildToolCMake
+</text>
+FilesAnalyzed: false
+
+
+PackageName: CMake generator Ninja
+SPDXID: SPDXRef-Package-pyside6-pdf-system-build-tool-CMake-generator-Ninja-30e0fc39d924
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 1.10.2
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-pdfSbomBuildToolCMakeGenerator
+</text>
+FilesAnalyzed: false
+
+
+PackageName: Compiler MSVC
+SPDXID: SPDXRef-Package-pyside6-pdf-system-build-tool-Compiler-MSVC-30e0fc39d924
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 19.44.35227.0
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageSummary: <text>The compiler as identified by CMake, running on 'Windows' (AMD64)</text>
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-pdfSbomBuildToolCompiler
+</text>
+FilesAnalyzed: false
+
+
+PackageName: Linker MSVC
+SPDXID: SPDXRef-Package-pyside6-pdf-system-build-tool-Linker-MSVC-30e0fc39d924
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 14.44.35227.0
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-pdfSbomBuildToolLinker
+</text>
+FilesAnalyzed: false
+
+
+PackageName: CPython interpreter
+SPDXID: SPDXRef-Package-pyside6-pdf-system-build-tool-CPython-interpreter-30e0fc39d924
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 3.14.3
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: PSF-2.0
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-pdfSbomBuildToolPython
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*
+FilesAnalyzed: false
+Relationship: SPDXRef-Package-pyside6-pdf-system-build-tool-CPython-interpreter-30e0fc39d924 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-pdf-30e0fc39d924
+RelationshipComment: <text>SPDXRef-Package-pyside6-pdf-30e0fc39d924 is built using Python interpreter: 'CPython' Python version: '3.14.3'</text>
+
+LicenseID: LicenseRef-Qt-Commercial
+ExtractedText: <text>Licensees holding valid commercial Qt licenses may use this software in
+accordance with the the terms contained in a written agreement between
+you and The Qt Company. Alternatively, the terms and conditions that were
+accepted by the licensee when buying and/or downloading the
+software do apply.
+
+For the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.
+For further information use the contact form at https://www.qt.io/contact-us.
+</text>

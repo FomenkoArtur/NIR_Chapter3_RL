@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "h8_dagger_round3_resume",
+  "error": "NameError(\"name 'balanced3_sha' is not defined\")",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h8_resume.py\", line 173, in run_resume\n    dagger_round_3_balanced_dataset_file_sha256=balanced3_sha,\n                                                ^^^^^^^^^^^^^\nNameError: name 'balanced3_sha' is not defined. Did you mean: 'balanced3'?\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-11T08:07:24.598609+00:00"
+}

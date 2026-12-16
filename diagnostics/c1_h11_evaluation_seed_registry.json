@@ -1,0 +1,27 @@
+{
+  "schema": "c1-h11-train-only-evaluation-registry-v1",
+  "run_id": "C1-H11-structured-PID-run11-train-only-evaluation",
+  "evaluation_manifest_sha256": "c25fe073656d4529aea17f773d02147fc5667f31b0751c8ccce5a8f2769e9681",
+  "training_run_id": "C1-H11-history-inferred-structured-PID-run11",
+  "candidate_checkpoint_sha256": "48cd8696a0e96290829f10db70e190cf2e662a8ef4e4dd6f26e8519125812ab2",
+  "evaluation_seed_block": [
+    197002000,
+    197002159
+  ],
+  "evaluation_seed_status": "consumed",
+  "evaluation_attempt_count": 1,
+  "max_evaluation_attempts": 1,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "prior_training_failure": "AttributeError(\"module 'tools.freeze_c1_h11' has no attribute 'RUN2_CHECKPOINT'\")",
+  "created_utc": "2026-12-12T10:41:03.123339+00:00",
+  "evaluation_status": "COMPLETED",
+  "started_utc": "2026-12-12T10:41:50.763414+00:00",
+  "updated_utc": "2026-12-12T10:44:35.616858+00:00",
+  "evaluation_active_profile": null,
+  "profiles_completed": 8,
+  "h11_gate_status": "FAIL",
+  "result_sha256": "38525c3ca32108fb33c34417ff06a63ce61ba4d1e1cdabaf6bfe648976116236",
+  "evaluation_aggregation_recovery": "saved rows only; no metrics recomputed",
+  "completed_utc": "2026-12-12T10:49:07.786143+00:00"
+}

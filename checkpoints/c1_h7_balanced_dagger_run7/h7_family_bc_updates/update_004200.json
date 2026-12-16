@@ -1,0 +1,16 @@
+{
+  "stage": "h7_family_bc",
+  "update": 4200,
+  "seed": 188000000,
+  "train_loss": 0.33368802070617676,
+  "action_loss": 0.11280670762062073,
+  "parameter_loss": 0.04943140223622322,
+  "class_loss": 0.0020996814128011465,
+  "false_action_loss": 0.21572822332382202,
+  "validation_losses": null,
+  "elapsed_seconds": 279.8967281,
+  "process_rss_bytes": 262377472,
+  "cuda_allocated_bytes": 0,
+  "dataset_sha256": "f09bd7b9b9b32e637b7c1ed7ea470782e1c508e1fa531823150cf69cd4a1a989",
+  "source_manifest_sha256": "3e51273aaa670d48c08f46243748e56305b2add893141b033f871f586017829a"
+}

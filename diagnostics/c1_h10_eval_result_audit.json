@@ -1,0 +1,20 @@
+{
+  "status": "VERIFIED",
+  "h10_gate_status": "FAIL",
+  "manifest_sha256": "59bade488eccbb440e5ddda08370db3f78be5cf0a7be309b258f4071438d2eeb",
+  "registry_bound": true,
+  "candidate_checkpoint_sha256": "188a2cac69b4e1952779b218347d3e22aa3719c27a45588e361524f6e079b910",
+  "candidate_hash_match": true,
+  "frozen_input_count": 66,
+  "changed_count": 0,
+  "changed": [],
+  "evaluation_seed_block": [
+    195002000,
+    195002159
+  ],
+  "evaluation_attempt_count": 1,
+  "evaluation_seed_status": "consumed",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "audited_utc": "2026-12-12T09:46:47.503328+00:00"
+}

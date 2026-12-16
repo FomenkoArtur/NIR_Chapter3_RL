@@ -1,0 +1,20 @@
+{
+  "status": "VERIFIED",
+  "h15_gate_status": "FAIL",
+  "manifest_sha256": "80a6d4d6b349c3610fe0c849d81757cf545687f47d656ccdb98a917e706be671",
+  "candidate_checkpoint_sha256": "2f608a2fe08f82aea34547763e47db52956f242cf210f64ee811667f0f79a82f",
+  "candidate_hash_match": true,
+  "frozen_input_count": 82,
+  "changed_count": 0,
+  "changed": [],
+  "profile_rows_match": true,
+  "evaluation_seed_block": [
+    207002000,
+    207002159
+  ],
+  "run_count": 1,
+  "evaluation_seed_status": "consumed",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "audited_utc": "2026-12-12T13:21:21.893606+00:00"
+}

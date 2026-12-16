@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "family_bc_or_dagger_training",
+  "error": "module 'tools.freeze_c1_h6_resume' has no attribute 'G1_SCREEN'",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h6.py\", line 188, in run_h6\n    screen = _read(Freeze.G1_SCREEN)\n                   ^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h6_resume' has no attribute 'G1_SCREEN'\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T11:09:36.162866+00:00"
+}

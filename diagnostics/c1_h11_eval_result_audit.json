@@ -1,0 +1,22 @@
+{
+  "status": "VERIFIED",
+  "h11_gate_status": "FAIL",
+  "manifest_sha256": "c25fe073656d4529aea17f773d02147fc5667f31b0751c8ccce5a8f2769e9681",
+  "registry_bound": true,
+  "candidate_checkpoint_sha256": "48cd8696a0e96290829f10db70e190cf2e662a8ef4e4dd6f26e8519125812ab2",
+  "candidate_hash_match": true,
+  "frozen_input_count": 62,
+  "changed_count": 0,
+  "changed": [],
+  "profile_rows_match": true,
+  "evaluation_seed_block": [
+    197002000,
+    197002159
+  ],
+  "evaluation_attempt_count": 1,
+  "evaluation_seed_status": "consumed",
+  "seed_blocks_disjoint": true,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "audited_utc": "2026-12-12T10:50:43.759591+00:00"
+}

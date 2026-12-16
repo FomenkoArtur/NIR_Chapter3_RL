@@ -1,0 +1,86 @@
+{
+  "selection_rule": "val_stability + val-b_switch_recovered_fraction",
+  "model_selection": "baseline checkpoint",
+  "baseline": {
+    "val_stability": 0.912,
+    "val-b_switch_recovered": 0.2,
+    "combined_score": 1.112
+  },
+  "candidate": {
+    "val_stability": 0.84,
+    "val-b_switch_recovered": 0.22,
+    "combined_score": 1.06,
+    "meets_val_floor": false
+  },
+  "selected_val_stability": 0.912,
+  "selected_val_switch_recovered": 0.2,
+  "selected_val_switch_within_2x_pid": 0.096,
+  "dagger_episodes": 450,
+  "dagger_window_post_switch_fraction": 0.8,
+  "mixed_dataset_ordinary_fraction": 0.6,
+  "mixed_dataset_switch_fraction": 0.4,
+  "mixed_dataset_post_switch_fraction": 0.4,
+  "mixed_dataset_samples": 4500,
+  "teacher_cma_stability_valb": 1.0,
+  "feature_metrics": {
+    "log_abs_K_R2": 0.9836619168260693,
+    "log_T_R2": 0.9960301257437996,
+    "log_omega_n_R2": 0.9720963789179055,
+    "zeta_R2": 0.35695822890291307,
+    "theta_R2": 0.980835958716286,
+    "sign_accuracy": 1.0,
+    "kind_accuracy": 1.0,
+    "delay_exact_accuracy": 0.144
+  },
+  "unstabilized_val_by_kind": {
+    "unstable": {
+      "failed": 24,
+      "total": 200
+    },
+    "oscillatory": {
+      "failed": 20,
+      "total": 200
+    },
+    "sign": {
+      "failed": 0,
+      "total": 100
+    }
+  },
+  "unstabilized_val_count": 44,
+  "baseline_unstabilized_val_count": 44,
+  "baseline_unstabilized_val_by_kind": {
+    "unstable": {
+      "failed": 24,
+      "total": 200
+    },
+    "oscillatory": {
+      "failed": 20,
+      "total": 200
+    },
+    "sign": {
+      "failed": 0,
+      "total": 100
+    }
+  },
+  "candidate_unstabilized_val_count": 80,
+  "candidate_unstabilized_val_by_kind": {
+    "unstable": {
+      "failed": 49,
+      "total": 200
+    },
+    "oscillatory": {
+      "failed": 31,
+      "total": 200
+    },
+    "sign": {
+      "failed": 0,
+      "total": 100
+    }
+  },
+  "dataset_path": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\data\\step5b_mixed_replay.npz",
+  "encoder_path": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\data\\adapt_encoder_step5b.npz",
+  "failure_report": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\results\\step5b_val_failures.csv",
+  "baseline_failure_report": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\results\\step5b_val_baseline_failures.csv",
+  "candidate_failure_report": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\results\\step5b_val_candidate_failures.csv",
+  "elapsed_seconds": 243.79784299997846
+}

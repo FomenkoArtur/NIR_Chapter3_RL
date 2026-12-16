@@ -39,3 +39,25 @@ Machine-readable результаты: [`sequential profile`](../diagnostics/b5_
 - Следующая разрешённая новая линия — отдельный C1 author-DRAFT с упрощённой синтетической моделью (`docs/PREREGISTRATION_C1.md`), а не третья попытка B5-C. Нынешний B5 block и порог не переиспользуются.
 - Любой будущий baseline/qualification runner должен atomically сохранять завершённый fit и per-profile evaluation, иметь stage-level elapsed-time/CPU/memory telemetry и resume из проверенного checkpoint. Profile-level parallelism следует ограничить доступными cores; полный бюджет и число profiles нельзя менять по частичным результатам.
 - Изменение размера профиля с 40 до 20–24 снижает вычисления, но само по себе не сохраняет статистическую мощность; его нельзя принимать без заранее проведённого power/precision анализа на design data и отдельного amendment.
+
+## C1: design-only профиль нового упрощённого пути
+
+После B5-аудита создан отдельный C1 путь без повторного использования B5 qualification seeds. Оба timing pass использовали первые четыре C1 design profiles (`150,000,000–150,000,003`), design-noise seeds `160,000,000–160,000,019` и optimizer seeds `165,000,000–165,000,004`. Четыре profiles/seeds были теми же в serial и 4-worker pass; второй pass повторил профилирование после C1 actual-actuator-slew исправления. Baseline-gap, quality gate, validation или qualification outcomes не считались.
+
+Первоначальные файлы [`serial C1 profile v1`](../diagnostics/c1_cma_runtime_1worker_20261209.json) и [`4-worker C1 profile v1`](../diagnostics/c1_cma_runtime_4workers_20261209.json) имеют source hashes до actual-slew исправления. Они сохранены как историческое timing evidence, но прогноз ниже основан на revision-2 профилировании текущего simulator/controller code.
+
+На Windows 11 / Python 3.15.2 / 8 логических CPU, 500 CMA-ES objective evaluations per fit, horizon 160: individual per-profile fit занял `14.753 s` в среднем serial и `11.223 s` per job при четырёх workers; четыре jobs завершились за `13.881 s` wall time. Robust fit на панели из четырёх profiles занял `74.809 s` serial и `74.826 s` с лимитом четырёх workers — этот optimizer остаётся одним процессом.
+
+| C1 прогноз только на optimizer fits | Serial | 4 workers |
+|---|---:|---:|
+| Individual 24 profiles | `354 s` (`5.90 min`) | `83 s` (`1.39 min`) |
+| Individual 40 profiles | `590 s` (`9.84 min`) | `139 s` (`2.31 min`) |
+| Rough combined fits: robust panel + individual | `13.38 / 22.30 min` | `8.87 / 14.78 min` |
+
+Робастная часть `74.8 s × profiles/4` — грубая линейная экстраполяция, не measured full-panel time; parallel индивидуальная часть масштабирована по четырёх-job wall time. Прогнозы не включают независимую evaluation, four noise repeats, RLS row, запись результатов и bootstrap; полная C1 G0 qualification ещё не запускалась.
+
+Current-code machine-readable timing: [`serial C1 profile v2`](../diagnostics/c1_cma_runtime_1worker_revision2_20261209.json), [`4-worker C1 profile v2`](../diagnostics/c1_cma_runtime_4workers_revision2_20261209.json). `source_hashes` in each JSON identify the exact tested implementation. All four files are `DESIGN_ONLY_RUNTIME_PROFILE`, not baseline-gap evidence.
+
+## Техническое уточнение B5-C для справки руководителю
+
+Наличие первой held-out `robust_pid` метрики не означает, что индивидуальная настройка ещё не началась. Кодовый порядок для budget `500` — robust fit, индивидуальные fits для всех 40 qualification profiles, затем robust PID evaluation; только после возврата последней записывается mean IAE `118.7217454575`. Это подтверждает завершение individual CMA fits этого budget, но не individual held-out evaluation. В registry нет stage timers, поэтому дальнейшую точку timeout и единственный bottleneck установить нельзя. Попытка 2 остаётся `NOT EVALUATED / TECHNICAL FAILURE`, третья попытка запрещена.

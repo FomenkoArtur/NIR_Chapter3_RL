@@ -1,0 +1,30 @@
+{
+  "status": "RUNNING",
+  "groups": {},
+  "active_group": "overfit",
+  "profile_fingerprints": [
+    "d1ce5a7aa3bb1ce7b12c27d611f81d9ad121012cfaa7e9fe0626bd5594f241fb",
+    "9b6513cf94afa93bc3c37985fefcbe5126402a84fbd16b51645e2fe783ccc7e1",
+    "129ccf8c7d84456cfd3dad056adec3293271023a15e9185a75feeb80f37ddd0c",
+    "24a9e5ec82f272d0f4bf4e2e55d69eb173c210f514a4926755b112b4c2f1f348",
+    "9944f08bf2fb5f900c04ef447a8db88dea1017c6a6439ae528b220ed216e1d4f",
+    "22db83ea2070efaa508a2a94510b21a713097a19e0a1f6fe6728ee9f9ac8e63d",
+    "a3e3445bc62321f1fab5392c482bff1ad627834dc7f080b4fa01821421b26adb",
+    "ea132d3b721d00ef34b358eba09aa148024b8470172818125659663245e444d4"
+  ],
+  "evaluation_seed_blocks": {
+    "overfit": [
+      172000000,
+      172000019
+    ],
+    "family": [
+      172001000,
+      172001159
+    ],
+    "dagger": [
+      172002000,
+      172002159
+    ]
+  },
+  "created_utc": "2026-12-09T22:50:12.646233+00:00"
+}

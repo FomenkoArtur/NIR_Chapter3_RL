@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "family_bc_balanced_dagger_training",
+  "error": "ValueError('balanced replay requires both fully-quiet and other windows')",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h7.py\", line 309, in run_h7\n    balanced_data, stats = Balanced.balanced_replay_dataset(\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        family_data, dagger_pool, seed=H7.BALANCED_SAMPLER_SEEDS[round_index])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\c1_h7_training.py\", line 49, in balanced_replay_dataset\n    dagger, dagger_stats = _balanced_source(dagger_dataset, target_rows, rng)\n                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\c1_h7_training.py\", line 19, in _balanced_source\n    raise ValueError(\"balanced replay requires both fully-quiet and other windows\")\nValueError: balanced replay requires both fully-quiet and other windows\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T14:47:09.677097+00:00"
+}

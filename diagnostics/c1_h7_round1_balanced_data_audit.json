@@ -1,0 +1,67 @@
+{
+  "status": "TRAIN_DATA_DIAGNOSTIC_ONLY",
+  "balanced_stratum_status": "DATA_STRATUM_UNDEFINED_FOR_BALANCED_DAGGER",
+  "sampler_precondition": "each source requires at least one all-channel quiet and one other row",
+  "family_bc": {
+    "rows": 3840,
+    "all_channels_quiet_rows": 85,
+    "all_channels_quiet_fraction": 0.022135416666666668,
+    "any_channel_quiet_rows": 767,
+    "per_channel_quiet_rows": [
+      557,
+      681,
+      563,
+      607,
+      561,
+      521,
+      525,
+      572
+    ],
+    "profile_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "file_sha256": "4b6bd7a2abc1a5c8e51b9a87e0edf23c4404fe36865cff1b7f248fc97cb9722b",
+    "sequence_dataset_sha256": "f09bd7b9b9b32e637b7c1ed7ea470782e1c508e1fa531823150cf69cd4a1a989"
+  },
+  "dagger_round_1": {
+    "rows": 3840,
+    "all_channels_quiet_rows": 0,
+    "all_channels_quiet_fraction": 0.0,
+    "any_channel_quiet_rows": 154,
+    "per_channel_quiet_rows": [
+      20,
+      8,
+      7,
+      7,
+      57,
+      19,
+      32,
+      22
+    ],
+    "profile_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "file_sha256": "689b68a8722a1ad0186b83ef8e2244adc6927eb3cebbde4c199ba6d92ee8e205",
+    "sequence_dataset_sha256": "b5db0f270a0ca94fa0a3edab8fed6d427344dc8ae7e631ff0439034a25f5f426"
+  },
+  "h7_registry_status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "h7_technical_error": "ValueError('balanced replay requires both fully-quiet and other windows')",
+  "dagger_round_1_rollout_seed_status": "consumed",
+  "dagger_round_1_optimizer_status": null,
+  "holdout_opened": false,
+  "created_utc": "2026-12-10T14:48:53.837516+00:00"
+}

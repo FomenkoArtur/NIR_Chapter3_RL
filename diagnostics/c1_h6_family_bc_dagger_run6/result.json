@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "family_bc_or_dagger_training",
+  "error": "module 'c1_h6_protocol' has no attribute 'DAGGER_UPDATE_SEEDS'",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h6.py\", line 241, in run_h6\n    seed=H6.DAGGER_UPDATE_SEEDS[round_index], run_directory=RUN_DIR,\n         ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'c1_h6_protocol' has no attribute 'DAGGER_UPDATE_SEEDS'. Did you mean '.DAGGER_ROLLOUT_SEEDS' instead of '.DAGGER_UPDATE_SEEDS'?\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T10:48:59.834734+00:00"
+}

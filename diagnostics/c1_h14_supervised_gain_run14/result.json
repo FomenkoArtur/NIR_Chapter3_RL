@@ -1,0 +1,9 @@
+{
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "stage": "h14_corrected_supervised_gain_dagger",
+  "error": "AttributeError(\"module 'tools.freeze_c1_h14' has no attribute 'GAIN_BOUNDS'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h14.py\", line 224, in run_h14\n    gain_base, gain_upper = _gain_bounds()\n                            ~~~~~~~~~~~~^^\n  File \"E:\\PycharmProjects\\NIR_RL_Open\\tools\\run_c1_h14.py\", line 128, in _gain_bounds\n    bounds = _read(Freeze.GAIN_BOUNDS)\n                   ^^^^^^^^^^^^^^^^^^\nAttributeError: module 'tools.freeze_c1_h14' has no attribute 'GAIN_BOUNDS'\n",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-12T12:48:42.802881+00:00"
+}

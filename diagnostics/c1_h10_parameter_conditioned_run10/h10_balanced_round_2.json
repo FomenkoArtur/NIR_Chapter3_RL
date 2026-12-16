@@ -1,0 +1,55 @@
+{
+  "seed": 195003001,
+  "expert": {
+    "source_name": "expert",
+    "source_rows": 3840,
+    "source_s4_rows": 768,
+    "source_non_s4_rows": 3072,
+    "sample_rows": 3840,
+    "sample_s4_rows": 1920,
+    "sample_non_s4_rows": 1920,
+    "s4_fraction": 0.5,
+    "all_channel_quiet_rows": 243,
+    "per_channel_quiet_rows": [
+      1362,
+      1688,
+      1484,
+      1518,
+      1312,
+      1243,
+      1417,
+      1529
+    ],
+    "sampled_with_replacement": true
+  },
+  "dagger": {
+    "source_name": "dagger",
+    "source_rows": 7680,
+    "source_s4_rows": 1536,
+    "source_non_s4_rows": 6144,
+    "sample_rows": 3840,
+    "sample_s4_rows": 1920,
+    "sample_non_s4_rows": 1920,
+    "s4_fraction": 0.5,
+    "all_channel_quiet_rows": 0,
+    "per_channel_quiet_rows": [
+      67,
+      48,
+      58,
+      48,
+      68,
+      48,
+      63,
+      52
+    ],
+    "sampled_with_replacement": true
+  },
+  "combined_rows": 7680,
+  "expert_fraction": 0.5,
+  "scenario_labels_present": true,
+  "balanced_file_sha256": "a6415f7f3eac672cc6357a79c97f79c7518c40cb259317332e305604758746b1",
+  "balanced_dataset_sha256": "fa6e6a4b176845ede2251f318a97aa8b3902943648b8e57af50505303272e66a",
+  "sampler_seed": 195003001,
+  "family_dataset_sha256": "69576f2123d5506910d404c775c3ed8b7bc78ee970a25e02ea2b0f99e8c2fdc9",
+  "dagger_pool_dataset_sha256": "990de0f5084de09a3b7694774c1d2ba3a0a75b84392763f15da3bc7c9e51e23c"
+}

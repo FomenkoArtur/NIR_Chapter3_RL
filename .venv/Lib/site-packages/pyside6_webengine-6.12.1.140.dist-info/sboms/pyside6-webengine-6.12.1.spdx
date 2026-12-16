@@ -1,0 +1,452 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: pyside6-webengine-6.12.1
+DocumentNamespace: https://qt.io/spdxdocs/pyside6-webengine-6.12.1-host-windows-amd64-target-windows-msvc-amd64-de696cb1-7ff0-5bea-a3c0-5fb6716ea544
+Creator: Organization: QtGroup
+Creator: Tool: Qt Build System
+CreatorComment: <text>This SPDX document was created from CMake 4.3.2, using the qt
+build system from https://code.qt.io/cgit/qt/qtbase.git/tree/cmake/QtPublicSbomHelpers.cmake</text>
+Created: 2026-11-27T09:17:02Z
+ExternalDocumentRef: DocumentRef-shiboken6-925e112545a1 https://qt.io/spdxdocs/shiboken6-6.12.1-host-windows-amd64-target-windows-msvc-amd64-de696cb1-7ff0-5bea-a3c0-5fb6716ea544 SHA1: 589f7f5741ba870dc2ce5ce30ba6c7223ad1a937
+ExternalDocumentRef: DocumentRef-pyside6-essentials-9c2c8de9d238 https://qt.io/spdxdocs/pyside6-essentials-6.12.1-host-windows-amd64-target-windows-msvc-amd64-de696cb1-7ff0-5bea-a3c0-5fb6716ea544 SHA1: 3f007057dec28938f1a8d0fef3054da9ca481902
+ExternalDocumentRef: DocumentRef-qtbase-aac38e9857eb https://qt.io/spdxdocs/qtbase-5af1a37e+HEAD-host-windows-amd64-target-windows-msvc-amd64-97ddb606-d9f5-503b-b79b-0ebcf28f512d SHA1: 8c005e709e0bdb92e1bb0f0d78c1859853b1a342
+ExternalDocumentRef: DocumentRef-qtwebengine-a9b1e10314b8 https://qt.io/spdxdocs/qtwebengine-3a2e022+HEAD-host-windows-amd64-target-windows-msvc-amd64-2b93f257-de5a-56da-a101-93009a20f310 SHA1: 2037895e6e7b4601018ea09a869920843328815a
+
+PackageName: pyside6-webengine
+SPDXID: SPDXRef-Package-pyside6-webengine-d8856cba3a96
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/QtGroup/pyside6-webengine@6.12.1
+PackageVersion: 6.12.1
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/QtGroup/pyside6-webengine@6.12.1
+PackageSupplier: Organization: QtGroup
+PackageDownloadLocation: git://code.qt.io/pyside/pyside-setup.git
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: 2026 QtGroup
+PackageHomePage: https://qt.io
+PackageComment: <text>Built by CMake 4.3.2 with Release configuration for Windows (AMD64)</text>
+FilesAnalyzed: false
+BuiltDate: 2026-11-27T09:17:02Z
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-Package-pyside6-webengine-d8856cba3a96
+Relationship: SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-d8856cba3a96 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-webengine-d8856cba3a96
+RelationshipComment: <text>SPDXRef-Package-pyside6-webengine-d8856cba3a96 is built using CMake version 4.3.2</text>
+Relationship: SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-generator-Ninja-d8856cba3a96 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-webengine-d8856cba3a96
+RelationshipComment: <text>SPDXRef-Package-pyside6-webengine-d8856cba3a96 is built using generator CMAKE_GENERATOR: 'Ninja' and CMAKE_MAKE_PROGRAM: 'ninja.exe' version '1.10.2'</text>
+Relationship: SPDXRef-Package-pyside6-webengine-system-build-tool-Compiler-MSVC-d8856cba3a96 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-webengine-d8856cba3a96
+RelationshipComment: <text>SPDXRef-Package-pyside6-webengine-d8856cba3a96 is built by compiler: 'MSVC' version: '19.44.35227.0' frontend variant: 'MSVC'</text>
+Relationship: SPDXRef-Package-pyside6-webengine-system-build-tool-Linker-MSVC-d8856cba3a96 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-webengine-d8856cba3a96
+RelationshipComment: <text>SPDXRef-Package-pyside6-webengine-d8856cba3a96 is built by linker 'MSVC' version '14.44.35227.0' frontend variant: 'MSVC'</text>
+
+PackageName: CPython
+SPDXID: SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 3.14.3
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: PSF-2.0
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: LIBRARY
+PackageComment: <text>
+Python used at build time. The limited API (abi3) binaries can run with a different Python version.
+CMake target name: pyside6-webengineSbomPythonRuntime
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*
+FilesAnalyzed: false
+
+
+PackageName: QtWebEngineCore
+SPDXID: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96
+PackageDownloadLocation: git://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineCore
+PackageVersion: 6.12.1
+PackageSupplier: Organization: QtGroup
+PackageLicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+PackageLicenseDeclared: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ExternalRef: PACKAGE-MANAGER purl pkg:pypi/pyside6-webengine?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineCore#PySide6/QtWebEngineCore
+ExternalRef: PACKAGE-MANAGER purl pkg:github/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineCore#PySide6/QtWebEngineCore
+ExternalRef: PACKAGE-MANAGER purl pkg:git/code.qt.io/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineCore#PySide6/QtWebEngineCore
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/qt_for_python/qt_for_python-QtWebEngineCore?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineCore#PySide6/QtWebEngineCore
+PackageCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+PrimaryPackagePurpose: LIBRARY
+PackageComment: <text>
+CMake target name: QtWebEngineCore
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*
+PackageVerificationCode: d0d06aa96b10fc6b170fb76a152cd67ff073936b
+FilesAnalyzed: true
+Relationship: SPDXRef-Package-pyside6-webengine-d8856cba3a96 CONTAINS SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 DEPENDS_ON DocumentRef-shiboken6-925e112545a1:SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 DEPENDS_ON DocumentRef-pyside6-essentials-9c2c8de9d238:SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 DEPENDS_ON DocumentRef-qtbase-aac38e9857eb:SPDXRef-Package-qtbase-qt-module-PrintSupport-aac38e9857eb
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 DEPENDS_ON DocumentRef-qtwebengine-a9b1e10314b8:SPDXRef-Package-qtwebengine-qt-module-WebEngineCore-a9b1e10314b8
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 DEPENDS_ON SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96
+
+FileName: ./Lib/site-packages/PySide6/QtWebEngineCore.pyd
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96
+FileType: BINARY
+FileChecksum: SHA1: eec4e28257fbe837a287a25fff50a40cfb035353
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginecertificateerror_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineclientcertificateselection_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineclientcertificatestore_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineclienthints_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginecontextmenurequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginecookiestore_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginecookiestore_filterrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginedesktopmediarequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginedownloadrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginefilesystemaccessrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginefindtextresult_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineframe_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginefullscreenrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineglobalsettings_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineglobalsettings_dnsmode_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginehistory_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginehistoryitem_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginehistorymodel_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginehttprequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginenavigationrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineloadinginfo_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginenewwindowrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginenotification_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginepage_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginepermission_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineprofile_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineprofilebuilder_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginequotarequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineregisterprotocolhandlerrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginescript_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginescriptcollection_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginesettings_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineurlrequestinfo_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineurlrequestinterceptor_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineurlrequestjob_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineurlscheme_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineurlschemehandler_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginewebauthpinrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebenginewebauthuxrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qtwebenginecore_module_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineextensioninfo_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineCore/PySide6/QtWebEngineCore/qwebengineextensionmanager_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /src_dir/pyside6-webengine/PySide6/QtWebEngineCore/glue/webenginepage_functors.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /src_dir/pyside6-webengine/PySide6/QtWebEngineCore/glue/webenginepage_functors.h
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /src_dir/pyside6-webengine/PySide6/QtWebEngineCore/glue/webengineframe.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineCore-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /src_dir/pyside6-webengine/PySide6/QtWebEngineCore/glue/webengineframe.h
+
+FileName: ./Lib/site-packages/PySide6/QtWebEngineCore.pyi
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineCore-QtWebEngineCore-pyi-ddd47b117d9f-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: e3b98e8ab92bd00cc8e1ab184be7f2c6247a94eb
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineCore-QtWebEngineCore-pyi-ddd47b117d9f-d8856cba3a96
+
+FileName: ./include/PySide6/QtWebEngineCore/pyside6_qtwebenginecore_python.h
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineCore-pyside6-qtwebenginecore-python-h-fd5e8160d31a-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: f5740a2aebcadf2bbcd08851a4d740178f1a38d4
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineCore-pyside6-qtwebenginecore-python-h-fd5e8160d31a-d8856cba3a96
+
+FileName: ./share/PySide6/typesystems/typesystem_webenginecore.xml
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineCore-typesystem-webenginecore-xml-0f58779d385a-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: 8e247e7a5eeff7262ba9de91b9005ec6687fe2e9
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineCore-typesystem-webenginecore-xml-0f58779d385a-d8856cba3a96
+
+FileName: ./share/PySide6/glue/qtwebenginecore.cpp
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineCore-qtwebenginecore-cpp-05252117a1ec-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: 7af2d5077d49143612942dfaec4b1cec318a81c0
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineCore-qtwebenginecore-cpp-05252117a1ec-d8856cba3a96
+
+FileName: ./share/PySide6/doc/qtwebenginecore.rst
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineCore-qtwebenginecore-rst-93efd133bed2-d8856cba3a96
+FileType: DOCUMENTATION
+FileChecksum: SHA1: 83774fc38b3cc759c70fc557ae4b044a0306971b
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineCore-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineCore-qtwebenginecore-rst-93efd133bed2-d8856cba3a96
+
+PackageName: QtWebEngineWidgets
+SPDXID: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96
+PackageDownloadLocation: git://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineWidgets
+PackageVersion: 6.12.1
+PackageSupplier: Organization: QtGroup
+PackageLicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+PackageLicenseDeclared: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ExternalRef: PACKAGE-MANAGER purl pkg:pypi/pyside6-webengine?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineWidgets#PySide6/QtWebEngineWidgets
+ExternalRef: PACKAGE-MANAGER purl pkg:github/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineWidgets#PySide6/QtWebEngineWidgets
+ExternalRef: PACKAGE-MANAGER purl pkg:git/code.qt.io/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineWidgets#PySide6/QtWebEngineWidgets
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/qt_for_python/qt_for_python-QtWebEngineWidgets?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineWidgets#PySide6/QtWebEngineWidgets
+PackageCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+PrimaryPackagePurpose: LIBRARY
+PackageComment: <text>
+CMake target name: QtWebEngineWidgets
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*
+PackageVerificationCode: b93c432c7e1f0e2feae7873640b857a18392ce3a
+FilesAnalyzed: true
+Relationship: SPDXRef-Package-pyside6-webengine-d8856cba3a96 CONTAINS SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 DEPENDS_ON DocumentRef-shiboken6-925e112545a1:SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 DEPENDS_ON DocumentRef-pyside6-essentials-9c2c8de9d238:SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 DEPENDS_ON DocumentRef-qtwebengine-a9b1e10314b8:SPDXRef-Package-qtwebengine-qt-module-WebEngineWidgets-a9b1e10314b8
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 DEPENDS_ON SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96
+
+FileName: ./Lib/site-packages/PySide6/QtWebEngineWidgets.pyd
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineWidgets-d8856cba3a96
+FileType: BINARY
+FileChecksum: SHA1: eaab4a6a73ad412ec41bdb50dd4215fee8cadaab
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineWidgets-d8856cba3a96
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineWidgets-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineWidgets/PySide6/QtWebEngineWidgets/qwebengineview_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineWidgets-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineWidgets/PySide6/QtWebEngineWidgets/qtwebenginewidgets_module_wrapper.cpp
+
+FileName: ./Lib/site-packages/PySide6/QtWebEngineWidgets.pyi
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineWidgets-QtWebEngineWidgets-pyi-0c1cada3d3fc-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: d87a5ff01d73bcbf9f1989673efeffb24773efbc
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineWidgets-QtWebEngineWidgets-pyi-0c1cada3d3fc-d8856cba3a96
+
+FileName: ./include/PySide6/QtWebEngineWidgets/pyside6_qtwebenginewidgets_python.h
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineWidgets-pyside6-qtwebenginewidgets-python-h-cbd0dd3154b8-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: 51568f0218a076c26802898ee9ed09cc1d85bc84
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineWidgets-pyside6-qtwebenginewidgets-python-h-cbd0dd3154b8-d8856cba3a96
+
+FileName: ./share/PySide6/typesystems/typesystem_webenginewidgets.xml
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineWidgets-typesystem-webenginewidgets-xml-8cebee8c8bf6-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: 84cdd1d863b8f483df604180b715c73cdafcd6d6
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineWidgets-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineWidgets-typesystem-webenginewidgets-xml-8cebee8c8bf6-d8856cba3a96
+
+PackageName: QtWebEngineQuick
+SPDXID: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96
+PackageDownloadLocation: git://code.qt.io/pyside/pyside-setup.git#PySide6/QtWebEngineQuick
+PackageVersion: 6.12.1
+PackageSupplier: Organization: QtGroup
+PackageLicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+PackageLicenseDeclared: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ExternalRef: PACKAGE-MANAGER purl pkg:pypi/pyside6-webengine?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineQuick#PySide6/QtWebEngineQuick
+ExternalRef: PACKAGE-MANAGER purl pkg:github/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineQuick#PySide6/QtWebEngineQuick
+ExternalRef: PACKAGE-MANAGER purl pkg:git/code.qt.io/pyside/pyside-setup?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineQuick#PySide6/QtWebEngineQuick
+ExternalRef: PACKAGE-MANAGER purl pkg:generic/qt_for_python/qt_for_python-QtWebEngineQuick?vcs_url=https://code.qt.io/pyside/pyside-setup.git&library_name=QtWebEngineQuick#PySide6/QtWebEngineQuick
+PackageCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+PrimaryPackagePurpose: LIBRARY
+PackageComment: <text>
+CMake target name: QtWebEngineQuick
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:qt:qt_for_python:6.12.1:*:*:*:*:*:*:*
+PackageVerificationCode: 131a769e501f140b3862c8f6a6b7a4bb5eb3511d
+FilesAnalyzed: true
+Relationship: SPDXRef-Package-pyside6-webengine-d8856cba3a96 CONTAINS SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 DEPENDS_ON DocumentRef-shiboken6-925e112545a1:SPDXRef-Package-shiboken6-library-libshiboken-925e112545a1
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 DEPENDS_ON DocumentRef-pyside6-essentials-9c2c8de9d238:SPDXRef-Package-pyside6-essentials-library-pyside6-9c2c8de9d238
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 DEPENDS_ON DocumentRef-qtbase-aac38e9857eb:SPDXRef-Package-qtbase-qt-module-PrintSupport-aac38e9857eb
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 DEPENDS_ON DocumentRef-qtwebengine-a9b1e10314b8:SPDXRef-Package-qtwebengine-qt-module-WebEngineQuick-a9b1e10314b8
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 DEPENDS_ON SPDXRef-Package-pyside6-webengine-system-3rdparty-CPython-d8856cba3a96
+
+FileName: ./Lib/site-packages/PySide6/QtWebEngineQuick.pyd
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineQuick-d8856cba3a96
+FileType: BINARY
+FileChecksum: SHA1: 0ed6d52b4c8f20b3ffe2ff04cad3cc16c5ee0a39
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineQuick-d8856cba3a96
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineQuick-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineQuick/PySide6/QtWebEngineQuick/qquickwebenginedownloadrequest_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineQuick-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineQuick/PySide6/QtWebEngineQuick/qquickwebengineprofile_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineQuick-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineQuick/PySide6/QtWebEngineQuick/qtwebenginequick_wrapper.cpp
+Relationship: SPDXRef-PackagedFile-library-QtWebEngineQuick-d8856cba3a96 GENERATED_FROM NOASSERTION
+RelationshipComment: /build_dir/pyside6-webengine/PySide6/QtWebEngineQuick/PySide6/QtWebEngineQuick/qtwebenginequick_module_wrapper.cpp
+
+FileName: ./Lib/site-packages/PySide6/QtWebEngineQuick.pyi
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineQuick-QtWebEngineQuick-pyi-739c6890a902-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: cb90d34866e72b7b797c328b05e95221a705d492
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineQuick-QtWebEngineQuick-pyi-739c6890a902-d8856cba3a96
+
+FileName: ./include/PySide6/QtWebEngineQuick/pyside6_qtwebenginequick_python.h
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineQuick-pyside6-qtwebenginequick-python-h-ed85ba6bcabc-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: 762318f472b6c5bacb0cf0ab76b9e180c4b35b1a
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineQuick-pyside6-qtwebenginequick-python-h-ed85ba6bcabc-d8856cba3a96
+
+FileName: ./share/PySide6/typesystems/typesystem_webenginequick.xml
+SPDXID: SPDXRef-PackagedFile-library-QtWebEngineQuick-typesystem-webenginequick-xml-f078eafa5913-d8856cba3a96
+FileType: SOURCE
+FileChecksum: SHA1: 7ca7c4b19237bc39fa60e859cd5d2e7cdce26386
+LicenseConcluded: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+FileCopyrightText: <text>Copyright (C) The Qt Company Ltd. and other contributors.</text>
+LicenseInfoInFile: NOASSERTION
+Relationship: SPDXRef-Package-pyside6-webengine-library-QtWebEngineQuick-d8856cba3a96 CONTAINS SPDXRef-PackagedFile-library-QtWebEngineQuick-typesystem-webenginequick-xml-f078eafa5913-d8856cba3a96
+
+PackageName: CMake
+SPDXID: SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-d8856cba3a96
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 4.3.2
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-webengineSbomBuildToolCMake
+</text>
+FilesAnalyzed: false
+
+
+PackageName: CMake generator Ninja
+SPDXID: SPDXRef-Package-pyside6-webengine-system-build-tool-CMake-generator-Ninja-d8856cba3a96
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 1.10.2
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-webengineSbomBuildToolCMakeGenerator
+</text>
+FilesAnalyzed: false
+
+
+PackageName: Compiler MSVC
+SPDXID: SPDXRef-Package-pyside6-webengine-system-build-tool-Compiler-MSVC-d8856cba3a96
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 19.44.35227.0
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageSummary: <text>The compiler as identified by CMake, running on 'Windows' (AMD64)</text>
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-webengineSbomBuildToolCompiler
+</text>
+FilesAnalyzed: false
+
+
+PackageName: Linker MSVC
+SPDXID: SPDXRef-Package-pyside6-webengine-system-build-tool-Linker-MSVC-d8856cba3a96
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 14.44.35227.0
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-webengineSbomBuildToolLinker
+</text>
+FilesAnalyzed: false
+
+
+PackageName: CPython interpreter
+SPDXID: SPDXRef-Package-pyside6-webengine-system-build-tool-CPython-interpreter-d8856cba3a96
+PackageDownloadLocation: NOASSERTION
+PackageVersion: 3.14.3
+PackageSupplier: Person: Anonymous
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: PSF-2.0
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: OTHER
+PackageComment: <text>
+CMake target name: pyside6-webengineSbomBuildToolPython
+</text>
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:python:python:3.14.3:*:*:*:*:*:*:*
+FilesAnalyzed: false
+Relationship: SPDXRef-Package-pyside6-webengine-system-build-tool-CPython-interpreter-d8856cba3a96 BUILD_DEPENDENCY_OF SPDXRef-Package-pyside6-webengine-d8856cba3a96
+RelationshipComment: <text>SPDXRef-Package-pyside6-webengine-d8856cba3a96 is built using Python interpreter: 'CPython' Python version: '3.14.3'</text>
+
+LicenseID: LicenseRef-Qt-Commercial
+ExtractedText: <text>Licensees holding valid commercial Qt licenses may use this software in
+accordance with the the terms contained in a written agreement between
+you and The Qt Company. Alternatively, the terms and conditions that were
+accepted by the licensee when buying and/or downloading the
+software do apply.
+
+For the latest licensing terms and conditions, see https://www.qt.io/terms-conditions.
+For further information use the contact form at https://www.qt.io/contact-us.
+</text>

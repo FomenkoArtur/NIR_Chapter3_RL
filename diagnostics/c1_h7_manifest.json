@@ -1,0 +1,211 @@
+{
+  "schema": "c1-h7-balanced-bc-dagger-pre-run-v1",
+  "created_utc": "2026-12-10T13:54:09.673844+00:00",
+  "base_commit": "ca32771aac5b287c945b8fc8b3b685226b797160",
+  "files": {
+    "c1_h7_protocol.py": "dd2d554978d3446bc2d297e362c012916857b621b8270772bf71c87fc38e428c",
+    "c1_h7_training.py": "5d1d98773d5012048939aa8ef2621c5ec519f2502e0a2ac7739fa2a5fca5980b",
+    "c1_h6_protocol.py": "e96fac0efab14dc746c9766f82cfaf9165211470e08d0dc252655353ef64025b",
+    "c1_g0.py": "1915eb058363cf7a9eb86177a8e4b2f9418df60f1715f4c12c31409dea1ce74a",
+    "c1_g1_protocol.py": "62df5ebeac53bb4bb00cad158ac282e2d6eb359d8806d53fab658be68bedfe0c",
+    "c1_rollouts.py": "2c4f3d5fa7ab7fe34a798dc4396ae5585358153e34ac03c8cba0fd2c094923d9",
+    "c1_controllers.py": "1721806bd94b1e3ee8c76ebb42dfe724fc40c5ec7c199c916c74d2eea36a2518",
+    "c1_experts.py": "04855d4f9da53b4e4cf905b3b5e84465a0789853453cc22ea3eccc7ad27e43e5",
+    "c1_tuning.py": "c10e00b939f8024a55bc9f06c8aafdf645116c42667bfcf747d7a736ddab311c",
+    "c1_evaluation.py": "18d86edbb8d8a8aa19e15ce65cc38be3d4f8d5e9414f97448e1e98445d993483",
+    "c1_training.py": "cfd65791407c1fc637679799cbc08d7dad30638ce33acdddea9a5bf1d2b31348",
+    "c1_policy.py": "0e6b9292973c01118493205ed6f04371c889c382d3200de7a40a1228cd27d7f5",
+    "plant_c1.py": "6f916d9e521af2559d93917f2d085d46c01115c30b3430e276aee157b0dcb2ec",
+    "hybrid_controller.py": "4e491f763b5436c50011cdd3d1c4cae55bdc68b8afb60e9cb08296d216d2fed2",
+    "tools/freeze_c1_h7.py": "ca95d35e5e66b889097b9796af5ade6ea99992464f234c48451539e960e3ac35",
+    "tools/run_c1_h7.py": "27d1e9febfc4e6b3a253f94a5582b8cb0d3be75edd1999160e553ffe84e7c5a6",
+    "ensemble/acceptance/test_c1_h7.py": "4befc71fb57f40a6e4394c4ed3a8d8fd76f54f62bd7733b7c0e939a4d42036af",
+    "ensemble/acceptance/test_c1_h7_training.py": "6a49e3a77e32b97a12dacd13f67b349ec0d8ca09c5cb6bd80f1c04a354877579",
+    "docs/PREREGISTRATION_C1_AMENDMENT_19_H6_FAMILY_BC_DAGGER.md": "0ad8c3f98d5910f96e441764fa1db996e71b02bddd303c1d03c95c4589d54311",
+    "docs/PREREGISTRATION_C1_AMENDMENT_20_H6_DAGGER_RESUME.md": "f9f8c57d88b2105d99dc0aa204416211dbbd509712b3aaeb94247fc9f0f92ca4",
+    "docs/PREREGISTRATION_C1_AMENDMENT_21_H6_SCREEN_PATH.md": "ad0e2cdf7b137c9f4c6af64407dd04cba8e1bf17710209e1ae1ff8d8a3b8e26c",
+    "docs/PREREGISTRATION_C1_AMENDMENT_22_H6_SCREEN_BINDING.md": "7f7f66b4bd125408a2dc0afd1e1d7cc82e2f4f0a77cb736b107b24ceb61c206d",
+    "docs/PREREGISTRATION_C1_AMENDMENT_23_H6_RESUME_SCREEN_RECOVERY.md": "645f0191b2927b1bc034f1bbb296dc92e1806a07f777ea8203976c5ba02ac1e2",
+    "docs/PREREGISTRATION_C1_AMENDMENT_24_H6_PARTIAL_FREEZE.md": "2fa17ce78ffa4dbd00d6e1fed1ddf62b5113878d31e74d609867070c2f8fe191",
+    "docs/PREREGISTRATION_C1_AMENDMENT_25_H6_DAGGER_ROUND_RESUME.md": "a4cb0c52eedf35d0130691d8d82eda9938c1fb9ddab43e85b45d8df2a0873100",
+    "docs/PREREGISTRATION_C1_AMENDMENT_26_H6_ROUND1_REGISTRY_RECOVERY.md": "19a142688a50aa96042a1bcf6bc012b897ffb608695c7bd5afe354625c085f3c",
+    "docs/PREREGISTRATION_C1_AMENDMENT_27_H6_DAGGER_ROUND1_REGISTRY.md": "39790b5b9b703794eec2d23aaf9c64a6b7839fa1d91bc5d043ca1236f0ecf7db",
+    "docs/PREREGISTRATION_C1_AMENDMENT_28_H6_EVALUATION_RECOVERY.md": "43e198695c0774c3954142001d6a507476e3e50754bdfad6a9a9bac7cdb769c4",
+    "docs/PREREGISTRATION_C1_AMENDMENT_29_H6_AGGREGATION_ONLY.md": "810bc7da84acce50fe214629f6d6765f3a448fc1da1be9d9c26c6b2f8b76207b",
+    "docs/PREREGISTRATION_C1_AMENDMENT_30_H7_BALANCED_DAGGER.md": "b953308df4072b7b0d11d0f965ff912bd41f1b24aca7ed265f2345ea302eecb4",
+    "docs/C1_H6_FAILURE_DIAGNOSIS.md": "d8bcced192275d7eeb7c4ce7a4f42648886b9eb824ce6c99e63f001ea36e4493",
+    "docs/C1_H6_EVAL_RECOVERY_RESULT.md": "5eb94bc4d937412ab3723a1d66e441771b07512bae92864f03def797b859bf13",
+    "docs/C1_H6_EVAL_PROVENANCE.md": "b9c65369f073375d97543b8390f444776b6765a2f5757e1481d411f52c377344",
+    "diagnostics/c1_g0_qualification_result.json": "295b7f8cbfe0a874d17ac4dec06120c916bc40d8d2f37ed7adbd40fdc47b1a80",
+    "diagnostics/c1_g1_train_profile_screen.json": "36448f308d50393242ec95cbd87303b280988792653bf2452af9c8c395766d8b",
+    "diagnostics/c1_g1_overfit_result.json": "655c1a06d659299e772f366a2f38322c33acdc28a68908a899ddc99a9787065f",
+    "diagnostics/c1_g1_run2_train_audit_confirm.json": "ec976e17a2171c077fa1306db22ded3c887968f9a26f38506d26350126e3d43d",
+    "diagnostics/c1_h5_dagger_recovery_run5_result.json": "a23fa597af60ea26c23f044a13b3d8be734cdc5b5cb28124ae1c413fc479ae18",
+    "diagnostics/c1_h6_eval_recovery_result.json": "8ed25377f8e5cd5c245326fd1043a2c919adb482e43a40f2816be3bc2234d524",
+    "diagnostics/c1_h6_eval_manifest.json": "e57f13c4daa0e82b522978b3bb790eacb831b663a6f6cd8406abb25b622b7a25",
+    "diagnostics/c1_h6_eval_seed_registry.json": "3b017e5128e5cd669d0250e394b51b78d3f93152996a26e1e77d31c147cf4544",
+    "diagnostics/c1_h6_manifest_revision5.json": "b86f403d1f766c2460167d794e610cbc698a98199db58d73a0f4a7c16c1065cb",
+    "diagnostics/c1_h6_seed_registry_revision5.json": "81d97bca5f38007fff507fc12988eac67fe1b947571d261757e16ec4bd3acf1e",
+    "checkpoints/c1_g1_sanity_seed165003001/overfit_latest.pt": "138f8ffd569dbc6a216b829c05b489d682b66706d640994e591b0472d232cc33",
+    "checkpoints/c1_h5_dagger_recovery_run5/h6_recover_dagger_3_latest.pt": "dbdee9cf316064f15670fdfa0433c346cd57ba52475b381dafef9ac03270ba2d",
+    "checkpoints/c1_h6_family_bc_dagger_run6/h6_dagger_3_latest.pt": "c4328fc8ddc1218f9e38b6841d8c870d09f75b04cc0f61fa0bf00ebc5f25c77d",
+    "diagnostics/c1_g1_profile_tuning/profile_000.json": "405710289fc5743ca3d3f14b21014646a496d406402c34596cc68308ed43104b",
+    "diagnostics/c1_g1_profile_tuning/profile_001.json": "b71d640d0a1a340a3d15d1eb55dc14911798576c769b04a3b2cc5760821e6121",
+    "diagnostics/c1_g1_profile_tuning/profile_002.json": "ddba1b967c9e3bda7e278f93b57dd544ac6b4f0ad0f0dc483fa247bc701f7259",
+    "diagnostics/c1_g1_profile_tuning/profile_003.json": "3ed1178c28d244db99aa5c1e6cfef636f422dde768f4b6875cd8cf20f0d7087a",
+    "diagnostics/c1_g1_profile_tuning/profile_004.json": "ed58db33cd6310ac18a0df3ed9f501787750848d7c80c8118517166cd7b1a94f",
+    "diagnostics/c1_g1_profile_tuning/profile_005.json": "a43853a661ebed5bd8a24df7f900aec20dde1d44434e147da623e3e838f448f8",
+    "diagnostics/c1_g1_profile_tuning/profile_006.json": "45b7a112bc427b35e9f56f14e438b27cd4c451f5158d0f268ebd48bb3ba4eb37",
+    "diagnostics/c1_g1_profile_tuning/profile_007.json": "11651d4a7882c7429ddbf38324630c6039b790d363b89c6046064ac05f772745",
+    "diagnostics/c1_g1_profile_tuning/profile_008.json": "34f6e3bfbee97b1aca11daca819e5209fbd8133b9db283924fe8e59c866751ea",
+    "diagnostics/c1_g1_profile_tuning/profile_009.json": "014986da222c3fcf487a44d0a7bb1b568583583f3e315cb65393d77e6159be25",
+    "diagnostics/c1_g1_profile_tuning/profile_010.json": "b64346b6537f0280f52e7dc37a43389f752202a98876536d0d5cf241640b0e47",
+    "diagnostics/c1_g1_profile_tuning/profile_011.json": "7cdefdebf3c18500c82fc264b94296ea86ea32233c5a02ae6d372a6a2e37c111",
+    "diagnostics/c1_g1_profile_tuning/profile_012.json": "57cae430ad1afcea3cb1fc6ef12c8460410e6fca222915fc41f053b3ef193c1c",
+    "diagnostics/c1_g1_profile_tuning/profile_013.json": "c9f67f482f542dda4a127bd0a1eec9a407c56dbe88b47607c7d391e7155ab38f",
+    "diagnostics/c1_g1_profile_tuning/profile_014.json": "ddb92b6faf93a28ee388a041068973811c25b8b861b65045ce7341eeae57e213",
+    "diagnostics/c1_g1_profile_tuning/profile_015.json": "811a6e4854d81623841accd8cab6ddad2fd2c1996b61a5928d574b4f170ca038",
+    "diagnostics/c1_g1_profile_tuning/profile_016.json": "1fe917b5a22a0f0fc3cc0b43ece44a8c438cdb43fd5cc5485718a92a48ba7269",
+    "diagnostics/c1_g1_profile_tuning/profile_017.json": "3c3be5f2735dd0aa5ca7f7db79021ded0f6558d9f91264b2a7590a95bc0f440d",
+    "diagnostics/c1_g1_profile_tuning/profile_018.json": "5d898c0b7a91c6d4c55ec6199fcb7eccf293ec710abf61630b19bc0f9d21059a",
+    "diagnostics/c1_g1_profile_tuning/profile_019.json": "6f376864918a797e4c8a20871e433137ee59181cc8dca189778b4cce7eebf9b2",
+    "diagnostics/c1_g1_profile_tuning/profile_020.json": "c4bee86e126dc7e3e1bee61565334d490dfe99bd45560d8bcb2c5191882d1704",
+    "diagnostics/c1_g1_profile_tuning/profile_021.json": "021107cc7b914450234cfdc8975564725532c53d59f8bf5dc24de3da7a2fe2b3",
+    "diagnostics/c1_g1_profile_tuning/profile_022.json": "1146510a726c55112d63349bbfbfe6f655826b1896a69b6cb6b3c1f9bad535e0",
+    "diagnostics/c1_g1_profile_tuning/profile_023.json": "d92a505235150739f6778a7e2cdc3832ae5d88bc477edd9eb0a522bf5d345768",
+    "diagnostics/c1_g1_profile_tuning/profile_024.json": "0d1a15177157552cb84e1c2388c574e2314e4712aba6c2073908788afab84a56",
+    "diagnostics/c1_g1_profile_tuning/profile_025.json": "b8b338fc926a052e1732d7dac2d99d8feab7168f06859b2076249dc3c6c39061",
+    "diagnostics/c1_g1_profile_tuning/profile_026.json": "14cc34cb3a2a14f70735af3ac154ddfe84674a48a58bd1f748a120c674bfb908",
+    "diagnostics/c1_g1_profile_tuning/profile_027.json": "45bf7ad1312ce02cbab7770b38ae537b900b1745d7f2453eac95bde632fd7ab6",
+    "diagnostics/c1_g1_profile_tuning/profile_028.json": "de100b4939fdb7bd3da857a1cb283b8f3be6bf6e736e1d105c4fcf731870c3b6",
+    "diagnostics/c1_g1_profile_tuning/profile_029.json": "4b9f2468c093544e5753d53c223d5b691d4c3a342c56fdea9958ef4c0f502fee",
+    "diagnostics/c1_g1_profile_tuning/profile_030.json": "e4cbedfd53070e73d9735c7de8188eaf572824053c7f7115e28afcc0598b8862",
+    "diagnostics/c1_g1_profile_tuning/profile_031.json": "caab92a16ad1e6c51651098d61a58d035c9119566ffcaa4db64d5dc07a91efc2",
+    "diagnostics/c1_g1_profile_tuning/profile_032.json": "5b0bfeffc684da06a6f41bb10cbdb265e84cece22918dee1ca09b8d3faef9c48",
+    "diagnostics/c1_g1_profile_tuning/profile_033.json": "94945b5c68e180a23fa8a1b73c19c0b2c8facacdd87937dd39106193947bfda9",
+    "diagnostics/c1_g1_profile_tuning/profile_034.json": "7f12b9e2cb3960881f93f67d322fb7ec2de96ec2d5b4e1a69c08c85880c8c0fd",
+    "diagnostics/c1_g1_profile_tuning/profile_035.json": "ed27b90a4f233bdf1e5f8e34e35c3b7cb342f8a986ca38093ee9dd7f85442c4a",
+    "diagnostics/c1_g1_profile_tuning/profile_036.json": "5157a2711d60e6188e43748baed69adad43a5aed441da8443f49d38ddf29006e",
+    "diagnostics/c1_g1_profile_tuning/profile_037.json": "fe3bb5f256872d18c117672ffbc1362ab003f7be7edc95b95a7cf5a6a652846b",
+    "diagnostics/c1_g1_profile_tuning/profile_038.json": "554e0055e0ec9ab1a4c62d3295832ac35b8c3705a2bfadf4fd71e895c066efe3",
+    "diagnostics/c1_g1_profile_tuning/profile_039.json": "03744d0e146fa56b6749b9030e30c000b018fe73645a01f9ace265f7ff7729b1"
+  },
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h7_family_bc_demo_noise": [
+      185000000,
+      185000159
+    ],
+    "h7_dagger_rollout_noise": [
+      185001000,
+      185001479
+    ],
+    "h7_train_only_evaluation_noise": [
+      185002000,
+      185002159
+    ],
+    "h7_balanced_sampler_seeds": [
+      185003000,
+      185003002
+    ],
+    "h7_bootstrap": [
+      185004000,
+      185013999
+    ],
+    "h7_run_optimizer_seeds": [
+      188000000,
+      188000003
+    ]
+  },
+  "selected_train_profiles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "run_seed": 188000000,
+  "total_updates": 11000,
+  "h5_result_status": "FAIL",
+  "h6_result_status": "FAIL",
+  "validation_opened": false,
+  "independent_test_opened": false
+}

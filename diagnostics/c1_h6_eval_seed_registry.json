@@ -1,0 +1,106 @@
+{
+  "schema": "c1-h6-train-only-evaluation-registry-v1",
+  "evaluation_id": "C1-H6-run6-train-only-eval",
+  "manifest_sha256": "e57f13c4daa0e82b522978b3bb790eacb831b663a6f6cd8406abb25b622b7a25",
+  "seed_blocks": {
+    "c1_g0_profiles_history": [
+      151000000,
+      151000199
+    ],
+    "c1_hard_train_profiles_history": [
+      152000000,
+      152000007
+    ],
+    "c1_validation_profiles_sealed": [
+      153000000,
+      153000099
+    ],
+    "c1_independent_test_profiles_sealed": [
+      154000000,
+      154000299
+    ],
+    "c1_previous_training_runs_history": [
+      165003000,
+      165003002
+    ],
+    "c1_g1_screen_and_tuning_noise_history": [
+      161000000,
+      161001999
+    ],
+    "c1_g1_overfit_and_family_noise_history": [
+      161002000,
+      161003159
+    ],
+    "c1_g1_dagger_noise_history": [
+      161004000,
+      161005159
+    ],
+    "c1_g1_parity_noise_history": [
+      161006000,
+      161006004
+    ],
+    "c1_g0_tuning_noise_history": [
+      167000000,
+      167000999
+    ],
+    "c1_g0_evaluation_noise_history": [
+      168000000,
+      168003999
+    ],
+    "c1_g0_bootstrap_history": [
+      166000000,
+      166000999
+    ],
+    "c1_validation_noise_sealed": [
+      162000000,
+      162002999
+    ],
+    "c1_independent_test_noise_sealed": [
+      163000000,
+      163029999
+    ],
+    "h6_family_bc_demonstration_noise": [
+      181000000,
+      181000159
+    ],
+    "h6_dagger_rollout_noise": [
+      181001000,
+      181001479
+    ],
+    "h6_train_only_evaluation_noise": [
+      181002000,
+      181002159
+    ],
+    "h6_profile_cluster_bootstrap": [
+      183000000,
+      183009999
+    ],
+    "h6_run_and_optimizer_seeds": [
+      182000000,
+      182000003
+    ],
+    "h6_eval_recovery_train_only_noise": [
+      184000000,
+      184000159
+    ],
+    "h6_eval_recovery_bootstrap": [
+      184001000,
+      184010999
+    ]
+  },
+  "evaluation_seed_status": "consumed",
+  "evaluation_status": "COMPLETED",
+  "profiles_completed": 8,
+  "max_evaluations": 1,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "created_utc": "2026-12-10T12:12:33.475043+00:00",
+  "evaluation_run_count": 1,
+  "started_utc": "2026-12-10T12:13:38.520693+00:00",
+  "updated_utc": "2026-12-10T12:14:42.800172+00:00",
+  "evaluation_active_profile": null,
+  "stage": "paired_train_only_evaluation",
+  "h6_gate_status": "FAIL",
+  "evaluation_result_sha256": "8ed25377f8e5cd5c245326fd1043a2c919adb482e43a40f2816be3bc2234d524",
+  "evaluation_completed_utc": "2026-12-10T12:21:08.515673+00:00"
+}

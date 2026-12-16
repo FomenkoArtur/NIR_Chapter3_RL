@@ -1,0 +1,19 @@
+{
+  "schema": "c1-h9-train-only-evaluation-registry-v1",
+  "run_id": "C1-H9-class-conditioned-balanced-DAgger-run9-evaluation",
+  "evaluation_manifest_sha256": "0a348d63787babdebe23f48b963ba2b98f7779acb694a5a8c3682d1f5cb8a0fe",
+  "training_run_id": "C1-H9-class-conditioned-balanced-DAgger-run9",
+  "training_gate_status": "NOT EVALUATED / TECHNICAL FAILURE BEFORE METRICS",
+  "candidate_checkpoint_sha256": "a12b115f1ea9d1e4e2e9376a18862252955ac9fcb840e63bde07f9dceb7c9bc4",
+  "evaluation_seed_block": [
+    193002000,
+    193002159
+  ],
+  "evaluation_seed_status": "reserved",
+  "evaluation_attempt_count": 0,
+  "max_evaluation_attempts": 1,
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "prior_failure": "AttributeError(\"module 'tools.freeze_c1_h9' has no attribute 'RUN2_CHECKPOINT'\")",
+  "created_utc": "2026-12-11T21:15:24.043393+00:00"
+}
