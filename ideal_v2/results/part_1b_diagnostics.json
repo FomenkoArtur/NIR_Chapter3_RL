@@ -1,0 +1,450 @@
+{
+  "task": "Part 1b: direct step8_final._simulate versus ideal_v2.evalkit",
+  "split": "ideal/data/val.npz",
+  "val_fingerprint": {
+    "path": "ideal\\data\\val.npz",
+    "size_bytes": 9387,
+    "sha256": "4fed7198a560556a43ba426f4492f7bcb79912e775ec5a6c054e95521d4f5a6c"
+  },
+  "objects": 500,
+  "profiles": [
+    "setpoint_step",
+    "input_disturbance",
+    "linear_trend"
+  ],
+  "runtime_checkpoint_selection": {
+    "loader": "ideal/step8_final.py::_load_selected_encoder",
+    "selected_architecture": "noise_augmented",
+    "selected_model": "noise_augmented",
+    "derivative_alpha": 0.9,
+    "gain_scale": 2.0
+  },
+  "weight_files": {
+    "runtime_step8_final": {
+      "path": "ideal\\data\\adapt_encoder_noisy.npz",
+      "size_bytes": 1900472,
+      "sha256": "e533ebeeea0c43004bd2a6f83cb93bf96b45f8e4eef73100d5e687ea07994498"
+    },
+    "step5c_baseline": {
+      "path": "ideal\\data\\adapt_encoder.npz",
+      "size_bytes": 1901016,
+      "sha256": "96c7f1d23cb955435bf4e2eb19b9cc7551a9aa14968394d0548c6d264614981e"
+    },
+    "step8_report_fallback": {
+      "path": "ideal\\data\\adapt_encoder_mixed.npz",
+      "size_bytes": 1902193,
+      "sha256": "711f1ae44185b831ba8fbc6f091d1bf77903f7bdcfab521bc76a79ac41809009"
+    },
+    "shared_pid_policy": {
+      "path": "ideal\\data\\rung0_model.npz",
+      "size_bytes": 21042,
+      "sha256": "e4e5cf0cc414af7b93613f2fb4b6e865428fd3ec9924ce8ae58dedd266c9e326"
+    }
+  },
+  "checkpoint_weight_comparison_to_step5c_baseline": {
+    "runtime_step8_final": {
+      "same_weight_keys": true,
+      "weight_tensors_bitwise_equal_to_step5c_baseline": false,
+      "max_abs_weight_difference": 0.02233588695526123,
+      "normalization_metadata_bitwise_equal_to_step5c_baseline": true
+    },
+    "step5c_baseline": {
+      "same_weight_keys": true,
+      "weight_tensors_bitwise_equal_to_step5c_baseline": true,
+      "max_abs_weight_difference": 0.0,
+      "normalization_metadata_bitwise_equal_to_step5c_baseline": true
+    },
+    "step8_report_fallback": {
+      "same_weight_keys": true,
+      "weight_tensors_bitwise_equal_to_step5c_baseline": true,
+      "max_abs_weight_difference": 0.0,
+      "normalization_metadata_bitwise_equal_to_step5c_baseline": true
+    }
+  },
+  "original_step8_final": {
+    "objects": 500,
+    "episodes": 1500,
+    "stabilized_fraction": 0.17466666666666666,
+    "stabilized_ci95": [
+      0.14333333333333334,
+      0.20668333333333308
+    ],
+    "by_kind": {
+      "unstable": {
+        "objects": 200,
+        "stabilized_fraction": 0.095,
+        "stabilized_ci95": [
+          0.056666666666666664,
+          0.13504166666666606
+        ]
+      },
+      "oscillatory": {
+        "objects": 200,
+        "stabilized_fraction": 0.3416666666666667,
+        "stabilized_ci95": [
+          0.28,
+          0.405
+        ]
+      },
+      "sign": {
+        "objects": 100,
+        "stabilized_fraction": 0.0,
+        "stabilized_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "by_profile": {
+      "setpoint_step": {
+        "stabilized_fraction": 0.162,
+        "stabilized_ci95": [
+          0.13,
+          0.194
+        ]
+      },
+      "input_disturbance": {
+        "stabilized_fraction": 0.156,
+        "stabilized_ci95": [
+          0.124,
+          0.19
+        ]
+      },
+      "linear_trend": {
+        "stabilized_fraction": 0.206,
+        "stabilized_ci95": [
+          0.17,
+          0.242
+        ]
+      }
+    },
+    "bootstrap": {
+      "method": "percentile cluster bootstrap by object",
+      "repeats": 10000,
+      "seed": 20261215
+    }
+  },
+  "ideal_v2_evalkit": {
+    "objects": 500,
+    "episodes": 1500,
+    "stabilized_fraction": 0.17466666666666666,
+    "stabilized_ci95": [
+      0.14333333333333334,
+      0.20668333333333308
+    ],
+    "by_kind": {
+      "unstable": {
+        "objects": 200,
+        "stabilized_fraction": 0.095,
+        "stabilized_ci95": [
+          0.056666666666666664,
+          0.13504166666666606
+        ]
+      },
+      "oscillatory": {
+        "objects": 200,
+        "stabilized_fraction": 0.3416666666666667,
+        "stabilized_ci95": [
+          0.28,
+          0.405
+        ]
+      },
+      "sign": {
+        "objects": 100,
+        "stabilized_fraction": 0.0,
+        "stabilized_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "by_profile": {
+      "setpoint_step": {
+        "stabilized_fraction": 0.162,
+        "stabilized_ci95": [
+          0.13,
+          0.194
+        ]
+      },
+      "input_disturbance": {
+        "stabilized_fraction": 0.156,
+        "stabilized_ci95": [
+          0.124,
+          0.19
+        ]
+      },
+      "linear_trend": {
+        "stabilized_fraction": 0.206,
+        "stabilized_ci95": [
+          0.17,
+          0.242
+        ]
+      }
+    },
+    "bootstrap": {
+      "method": "percentile cluster bootstrap by object",
+      "repeats": 10000,
+      "seed": 20261215
+    }
+  },
+  "settled_flag_mismatch_episodes": 0,
+  "settled_flag_total_episodes": 1500,
+  "trace_comparison": {
+    "selected_objects": [
+      {
+        "index": 0,
+        "kind": "unstable"
+      },
+      {
+        "index": 4,
+        "kind": "unstable"
+      },
+      {
+        "index": 9,
+        "kind": "unstable"
+      },
+      {
+        "index": 10,
+        "kind": "unstable"
+      },
+      {
+        "index": 1,
+        "kind": "oscillatory"
+      },
+      {
+        "index": 3,
+        "kind": "oscillatory"
+      },
+      {
+        "index": 5,
+        "kind": "oscillatory"
+      },
+      {
+        "index": 2,
+        "kind": "sign"
+      },
+      {
+        "index": 20,
+        "kind": "sign"
+      },
+      {
+        "index": 23,
+        "kind": "sign"
+      }
+    ],
+    "comparison_tolerance": 1e-06,
+    "controller_u_definition": "Exact u_history array captured by wrapping step8_final._window; compared with evalkit command history.",
+    "first_divergence_by_object_and_profile": {
+      "0": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "4": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "9": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "10": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "1": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "3": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "5": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "2": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "20": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      },
+      "23": {
+        "setpoint_step": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "input_disturbance": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        },
+        "linear_trend": {
+          "first_y_divergence_tick": null,
+          "first_u_divergence_tick": null,
+          "max_abs_y_difference": 0.0,
+          "max_abs_u_difference": 0.0
+        }
+      }
+    },
+    "all_y_equal_within_tolerance": true,
+    "all_u_equal_within_tolerance": true,
+    "trace_archive": "ideal_v2\\results\\part_1b_runtime_trace.npz"
+  },
+  "metric_definition_caveat": {
+    "original_step8_final": "settling uses tail error only; IAE sums all ticks 0..STEPS-1.",
+    "ideal_v2_evalkit": "settling also requires peak |y|<20; IAE starts at activation tick 300.",
+    "consequence": "stabilization flags can differ for peak violations, and IAE values are not directly comparable between these two implementations."
+  },
+  "v2_test_opened": false,
+  "elapsed_seconds": 138.19646519998787
+}

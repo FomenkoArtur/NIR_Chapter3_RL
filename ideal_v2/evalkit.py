@@ -135,7 +135,7 @@ def _make_plant(objects, rows, kind):
 
 def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
                      actuator_limit=None, slew_limit=None,
-                     seed=BOOTSTRAP_SEED) -> dict:
+                     seed=BOOTSTRAP_SEED, record_indices=()) -> dict:
     """Оценивает один профиль; ``regulator.step(y, r, tick)`` возвращает ``u``.
 
     Регулятору передаётся контекст через ``reset(context)``; все команды до
@@ -160,6 +160,8 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
     saturated_ticks = np.zeros(count, dtype=np.int32)
     rate_limited_ticks = np.zeros(count, dtype=np.int32)
     common_start_signatures = {}
+    recorded_indices = {int(index) for index in record_indices}
+    traces = {}
 
     for kind in KINDS:
         rows = np.flatnonzero(objects["kind"] == kind)
@@ -250,6 +252,13 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
             local_iae += np.abs(local_error) * DT
             local_peak = np.maximum(local_peak, np.abs(next_y))
 
+        for local_row, global_index in enumerate(rows):
+            if int(global_index) in recorded_indices:
+                traces[int(global_index)] = {
+                    "y": y_history[local_row].copy(),
+                    "u": u_history[local_row].copy(),
+                }
+
         tail_error = np.max(np.abs(local_errors[:, -TAIL_TICKS:]), axis=1)
         settled[rows] = stabilization_mask(tail_error, local_peak)
         iae[rows] = local_iae
@@ -267,6 +276,7 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
         "saturated_ticks": saturated_ticks,
         "rate_limited_ticks": rate_limited_ticks,
         "common_start_signature_by_kind": common_start_signatures,
+        "traces": traces,
     }
 
 
