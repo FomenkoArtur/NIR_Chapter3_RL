@@ -1,0 +1,26 @@
+{
+  "phase": "complete",
+  "completed_conditions": [
+    "gain_v2_val_0p5",
+    "gain_v2_val_0p7",
+    "gain_v2_val_1",
+    "gain_v2_val_1p4",
+    "gain_v2_val_2",
+    "gain_v2_valb_0p5",
+    "gain_v2_valb_0p7",
+    "gain_v2_valb_1",
+    "gain_v2_valb_1p4",
+    "gain_v2_valb_2",
+    "noisy_v2_val_noise_0_gain_1",
+    "noisy_v2_val_noise_0_gain_2",
+    "noisy_v2_val_noise_0p005_gain_1",
+    "noisy_v2_val_noise_0p005_gain_2",
+    "noisy_v2_val_noise_0p01_gain_1",
+    "noisy_v2_val_noise_0p01_gain_2",
+    "noisy_v2_val_noise_0p02_gain_1",
+    "noisy_v2_val_noise_0p02_gain_2"
+  ],
+  "total_conditions": 18,
+  "result": "part_2_gain_noise.json",
+  "v2_test_opened": false
+}

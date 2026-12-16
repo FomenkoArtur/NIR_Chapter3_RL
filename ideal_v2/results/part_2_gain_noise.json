@@ -1,0 +1,907 @@
+{
+  "task": "Part 2 addendum: CNN gain_scale margin and noisy checkpoint factors",
+  "validation_splits_only": [
+    "v2_val",
+    "v2_valb"
+  ],
+  "profiles": [
+    "setpoint_step",
+    "input_disturbance",
+    "linear_trend"
+  ],
+  "criterion": "canonical evalkit stabilization mask: tail max error < 0.05 and max |y| < 20",
+  "noise_definition": "Independent additive Gaussian measurement noise N(0, noise_std^2), absolute output units; same seed per profile across variants",
+  "noise_seed_base": 20261715,
+  "gain_scales": [
+    0.5,
+    0.7,
+    1.0,
+    1.4,
+    2.0
+  ],
+  "gain_scale_sweep": {
+    "v2_val": {
+      "0.5": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.6033333333333334,
+          "stabilized_ci95": [
+            0.5633333333333334,
+            0.6433499999999998
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.315,
+              "stabilized_ci95": [
+                0.25333333333333335,
+                0.37833333333333335
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.6933333333333334,
+              "stabilized_ci95": [
+                0.635,
+                0.7483333333333333
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "0.7": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.8493333333333334,
+          "stabilized_ci95": [
+            0.8206666666666667,
+            0.876
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.7766666666666666,
+              "stabilized_ci95": [
+                0.72,
+                0.83
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.8466666666666667,
+              "stabilized_ci95": [
+                0.8066666666666666,
+                0.8833333333333333
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "1": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.9273333333333333,
+          "stabilized_ci95": [
+            0.9053333333333333,
+            0.948
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.89,
+              "stabilized_ci95": [
+                0.8466666666666667,
+                0.93
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.9283333333333333,
+              "stabilized_ci95": [
+                0.895,
+                0.9583333333333334
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "1.4": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.7626666666666667,
+          "stabilized_ci95": [
+            0.7253333333333334,
+            0.8
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.5166666666666667,
+              "stabilized_ci95": [
+                0.4483333333333333,
+                0.585
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.89,
+              "stabilized_ci95": [
+                0.8466666666666667,
+                0.9283749999999994
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "2": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.36333333333333334,
+          "stabilized_ci95": [
+            0.32266666666666666,
+            0.4046666666666667
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.16833333333333333,
+              "stabilized_ci95": [
+                0.11833333333333333,
+                0.22
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.74,
+              "stabilized_ci95": [
+                0.681625,
+                0.7983333333333333
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 0.0,
+              "stabilized_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      }
+    },
+    "v2_valb": {
+      "0.5": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.564,
+          "stabilized_ci95": [
+            0.522,
+            0.6053333333333333
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.26166666666666666,
+              "stabilized_ci95": [
+                0.205,
+                0.32166666666666666
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.6483333333333333,
+              "stabilized_ci95": [
+                0.59,
+                0.705
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "0.7": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.8233333333333334,
+          "stabilized_ci95": [
+            0.792,
+            0.8526666666666667
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.7516666666666667,
+              "stabilized_ci95": [
+                0.695,
+                0.8066666666666666
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.8066666666666666,
+              "stabilized_ci95": [
+                0.76,
+                0.85
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "1": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.926,
+          "stabilized_ci95": [
+            0.9046666666666666,
+            0.946
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.9016666666666666,
+              "stabilized_ci95": [
+                0.8616666666666667,
+                0.9383333333333334
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.9133333333333333,
+              "stabilized_ci95": [
+                0.8783333333333333,
+                0.945
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "1.4": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.754,
+          "stabilized_ci95": [
+            0.7173333333333334,
+            0.79
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.5333333333333333,
+              "stabilized_ci95": [
+                0.465,
+                0.6016666666666667
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.8516666666666667,
+              "stabilized_ci95": [
+                0.8066666666666666,
+                0.895
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 1.0,
+              "stabilized_ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      },
+      "2": {
+        "summary": {
+          "objects": 500,
+          "episodes": 1500,
+          "stabilized_fraction": 0.304,
+          "stabilized_ci95": [
+            0.2653333333333333,
+            0.3426833333333331
+          ],
+          "by_kind": {
+            "unstable": {
+              "objects": 200,
+              "stabilized_fraction": 0.12833333333333333,
+              "stabilized_ci95": [
+                0.08333333333333333,
+                0.175
+              ]
+            },
+            "oscillatory": {
+              "objects": 200,
+              "stabilized_fraction": 0.6316666666666667,
+              "stabilized_ci95": [
+                0.5683333333333334,
+                0.6933333333333334
+              ]
+            },
+            "sign": {
+              "objects": 100,
+              "stabilized_fraction": 0.0,
+              "stabilized_ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "shared_start_consistent": true
+      }
+    }
+  },
+  "noisy_checkpoint_noise_sweep": {
+    "split": "v2_val",
+    "noise_std": [
+      0.0,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "gain_scales": [
+      1.0,
+      2.0
+    ],
+    "results": {
+      "0": {
+        "1": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.678,
+            "stabilized_ci95": [
+              0.638,
+              0.7173333333333334
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.335,
+                "stabilized_ci95": [
+                  0.27166666666666667,
+                  0.4
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.86,
+                "stabilized_ci95": [
+                  0.8133333333333334,
+                  0.9033333333333333
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 1.0,
+                "stabilized_ci95": [
+                  1.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        },
+        "2": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.208,
+            "stabilized_ci95": [
+              0.17533333333333334,
+              0.24266666666666667
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.11166666666666666,
+                "stabilized_ci95": [
+                  0.07,
+                  0.15666666666666668
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.4083333333333333,
+                "stabilized_ci95": [
+                  0.3466666666666667,
+                  0.47
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 0.0,
+                "stabilized_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        }
+      },
+      "0.005": {
+        "1": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.6753333333333333,
+            "stabilized_ci95": [
+              0.638,
+              0.7126666666666667
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.38,
+                "stabilized_ci95": [
+                  0.32,
+                  0.44
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.8283333333333334,
+                "stabilized_ci95": [
+                  0.785,
+                  0.87
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 0.96,
+                "stabilized_ci95": [
+                  0.93,
+                  0.9833333333333333
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        },
+        "2": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.21666666666666667,
+            "stabilized_ci95": [
+              0.186,
+              0.24866666666666667
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.12666666666666668,
+                "stabilized_ci95": [
+                  0.08666666666666667,
+                  0.17
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.41333333333333333,
+                "stabilized_ci95": [
+                  0.35833333333333334,
+                  0.4666666666666667
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 0.0033333333333333335,
+                "stabilized_ci95": [
+                  0.0,
+                  0.01
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        }
+      },
+      "0.01": {
+        "1": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.6346666666666667,
+            "stabilized_ci95": [
+              0.5986666666666667,
+              0.6706666666666666
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.38666666666666666,
+                "stabilized_ci95": [
+                  0.33,
+                  0.44333333333333336
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.795,
+                "stabilized_ci95": [
+                  0.75,
+                  0.8383333333333334
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 0.81,
+                "stabilized_ci95": [
+                  0.7533333333333333,
+                  0.8633333333333333
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        },
+        "2": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.2673333333333333,
+            "stabilized_ci95": [
+              0.236,
+              0.29933333333333334
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.19333333333333333,
+                "stabilized_ci95": [
+                  0.14833333333333334,
+                  0.24166666666666667
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.465,
+                "stabilized_ci95": [
+                  0.41333333333333333,
+                  0.515
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 0.02,
+                "stabilized_ci95": [
+                  0.0033333333333333335,
+                  0.04
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        }
+      },
+      "0.02": {
+        "1": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.6006666666666667,
+            "stabilized_ci95": [
+              0.5653333333333334,
+              0.6353333333333333
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.3516666666666667,
+                "stabilized_ci95": [
+                  0.3016666666666667,
+                  0.4033333333333333
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.795,
+                "stabilized_ci95": [
+                  0.75,
+                  0.8366666666666667
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 0.71,
+                "stabilized_ci95": [
+                  0.6433333333333333,
+                  0.7766666666666666
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        },
+        "2": {
+          "summary": {
+            "objects": 500,
+            "episodes": 1500,
+            "stabilized_fraction": 0.31933333333333336,
+            "stabilized_ci95": [
+              0.2853333333333333,
+              0.354
+            ],
+            "by_kind": {
+              "unstable": {
+                "objects": 200,
+                "stabilized_fraction": 0.21166666666666667,
+                "stabilized_ci95": [
+                  0.165,
+                  0.26
+                ]
+              },
+              "oscillatory": {
+                "objects": 200,
+                "stabilized_fraction": 0.5616666666666666,
+                "stabilized_ci95": [
+                  0.5066666666666667,
+                  0.615
+                ]
+              },
+              "sign": {
+                "objects": 100,
+                "stabilized_fraction": 0.05,
+                "stabilized_ci95": [
+                  0.02666666666666667,
+                  0.07666666666666666
+                ]
+              }
+            }
+          },
+          "shared_start_consistent": true
+        }
+      }
+    }
+  },
+  "retuned_pid_frequency_margins": {
+    "method": "Exact ZOH discrete plant response with integer input delay; discrete PID includes the step5_adapt integral and alpha=0.90 filtered-derivative recurrences. Ms=max|1/(1+L)|; gain margin is the minimum positive uniform gain multiplier at a sampled/interpolated odd-pi phase crossover.",
+    "frequency_interval_rad_per_tick": [
+      1e-05,
+      3.141592653589793
+    ],
+    "frequency_points": 16385,
+    "splits": {
+      "v2_val": {
+        "frequency_points": 16385,
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "median_ms": 4.342760134277576,
+            "median_ms_ci95": [
+              4.123797407235916,
+              4.520310440325702
+            ],
+            "median_gain_margin_factor": 0.4837032627953281,
+            "median_gain_margin_factor_ci95": [
+              0.4570534202513911,
+              0.5171286233930509
+            ],
+            "no_phase_crossover_fraction": 0.0,
+            "no_phase_crossover_ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_margin_objects": 200
+          },
+          "oscillatory": {
+            "objects": 200,
+            "median_ms": 2.3346402005606515,
+            "median_ms_ci95": [
+              2.245207314633322,
+              2.4187641942411613
+            ],
+            "median_gain_margin_factor": 2.4890680522399453,
+            "median_gain_margin_factor_ci95": [
+              2.4057306447084086,
+              2.6240841273809434
+            ],
+            "no_phase_crossover_fraction": 0.0,
+            "no_phase_crossover_ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_margin_objects": 200
+          },
+          "sign": {
+            "objects": 100,
+            "median_ms": 3.4442709702873735,
+            "median_ms_ci95": [
+              3.348978135305437,
+              3.5225269017381104
+            ],
+            "median_gain_margin_factor": 0.30892247375257054,
+            "median_gain_margin_factor_ci95": [
+              0.3028974516949435,
+              0.3139951446248747
+            ],
+            "no_phase_crossover_fraction": 0.0,
+            "no_phase_crossover_ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_margin_objects": 100
+          }
+        }
+      },
+      "v2_valb": {
+        "frequency_points": 16385,
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "median_ms": 4.478674655735184,
+            "median_ms_ci95": [
+              4.233588154922703,
+              4.707238078794445
+            ],
+            "median_gain_margin_factor": 0.5095268531687487,
+            "median_gain_margin_factor_ci95": [
+              0.47426679900600976,
+              0.5331082405487838
+            ],
+            "no_phase_crossover_fraction": 0.0,
+            "no_phase_crossover_ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_margin_objects": 200
+          },
+          "oscillatory": {
+            "objects": 200,
+            "median_ms": 2.274509825354893,
+            "median_ms_ci95": [
+              2.1773430139088923,
+              2.356797715406723
+            ],
+            "median_gain_margin_factor": 2.5512372377350876,
+            "median_gain_margin_factor_ci95": [
+              2.387846996739203,
+              2.6848790615907117
+            ],
+            "no_phase_crossover_fraction": 0.0,
+            "no_phase_crossover_ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_margin_objects": 200
+          },
+          "sign": {
+            "objects": 100,
+            "median_ms": 3.5312816856678215,
+            "median_ms_ci95": [
+              3.4090363247229547,
+              3.653610551552818
+            ],
+            "median_gain_margin_factor": 0.29924881897919064,
+            "median_gain_margin_factor_ci95": [
+              0.29500077718051343,
+              0.3078176054670717
+            ],
+            "no_phase_crossover_fraction": 0.0,
+            "no_phase_crossover_ci95": [
+              0.0,
+              0.0
+            ],
+            "finite_margin_objects": 100
+          }
+        }
+      }
+    },
+    "caveat": "Frequency-domain margins describe the frozen retuned PID loop, not a stability certificate for the history-dependent CNN controller."
+  },
+  "checkpoints": {
+    "canonical_cnn": {
+      "selected_architecture": "baseline",
+      "checkpoint": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\data\\adapt_encoder.npz",
+      "derivative_alpha": 0.9,
+      "gain_scale": 1.0,
+      "selection_source": "ideal/data/step5c_selection.json",
+      "file": {
+        "path": "ideal\\data\\adapt_encoder.npz",
+        "size_bytes": 1901016,
+        "sha256": "96c7f1d23cb955435bf4e2eb19b9cc7551a9aa14968394d0548c6d264614981e"
+      }
+    },
+    "runtime_noisy_cnn": {
+      "checkpoint": "ideal/data/adapt_encoder_noisy.npz",
+      "runtime_gain_scale": 2.0,
+      "derivative_alpha": 0.9,
+      "file": {
+        "path": "ideal\\data\\adapt_encoder_noisy.npz",
+        "size_bytes": 1900472,
+        "sha256": "e533ebeeea0c43004bd2a6f83cb93bf96b45f8e4eef73100d5e687ea07994498"
+      }
+    },
+    "shared_pid_policy": {
+      "path": "ideal\\data\\rung0_model.npz",
+      "size_bytes": 21042,
+      "sha256": "e4e5cf0cc414af7b93613f2fb4b6e865428fd3ec9924ce8ae58dedd266c9e326"
+    }
+  },
+  "bootstrap": {
+    "method": "percentile cluster bootstrap by object; all three profiles kept together",
+    "repeats": 10000,
+    "seed": 20261215
+  },
+  "plot": "ideal_v2\\reports\\part_2_gain_scale.svg",
+  "v2_test_opened": false,
+  "elapsed_seconds": 1229.664589699998
+}
