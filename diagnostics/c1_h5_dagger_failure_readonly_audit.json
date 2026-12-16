@@ -1,0 +1,34 @@
+{
+  "status": "READ_ONLY_DIAGNOSTIC",
+  "dataset_sha256": "11eaac8457f3accf70739829510ffcc772e0e1cdf2842e9cad36893ef9bc1c25",
+  "round3_dataset_rows": 3840,
+  "round3_array_shapes": {
+    "history": [3840, 24, 64],
+    "action_target": [3840, 8],
+    "parameter_target": [3840, 8, 6],
+    "parameter_mask": [3840, 8, 6],
+    "class_target": [3840, 8],
+    "quiet_mask": [3840, 8],
+    "profile_index": [3840]
+  },
+  "registry_stage": "dagger_round_3",
+  "registry_active_round": 3,
+  "registry_completed_rounds": 2,
+  "failure": {
+    "status": "NOT EVALUATED / TECHNICAL FAILURE",
+    "error": "tuple index out of range",
+    "validation_opened": false,
+    "independent_test_opened": false
+  },
+  "round3_update_summary_count": 0,
+  "round3_last_update_file": null,
+  "round2_checkpoint_sha256": "d3bd5b653eb96b3d12fafb580f61e6c768bc98e1b545bc490906da071b1560f2",
+  "aggregated_training_rows": 11520,
+  "round_dataset_rows": [3840, 3840, 3840],
+  "read_only_batch_forward_status": "PASS",
+  "read_only_backward_no_optimizer_step_status": "PASS",
+  "gradient_norm_before_clip": 23.952713012695312,
+  "memory_probe_status": "PASS",
+  "validation_or_test_opened": false,
+  "optimizer_steps_run": false
+}

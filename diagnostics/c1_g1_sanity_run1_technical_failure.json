@@ -1,0 +1,42 @@
+{
+  "schema": "c1-g1-technical-run-failure-v1",
+  "status": "NOT EVALUATED / TECHNICAL FAILURE",
+  "attempt_id": "C1-G1-sanity-20261209",
+  "training_run": 1,
+  "stage": "overfit",
+  "profile_index": 0,
+  "profile_seed": 152000000,
+  "initialization_seed": 165003000,
+  "teacher_demo_noise_seeds": [161002000, 161002019],
+  "registered_stage_update_budget": 2000,
+  "updates_completed": 100,
+  "latest_update": {
+    "train_loss": 0.27895432710647583,
+    "action_loss": 0.18221072852611542,
+    "parameter_loss": 0.10417110472917557,
+    "class_loss": 0.04011667147278786,
+    "false_action_loss": 0.08231484144926071,
+    "dataset_sha256": "11a54d86379572087266da85b8d9aa0fd46543d91320c37f945cf68a7e6fbe4c",
+    "source_manifest_sha256": "e0bc4893f1588e2d2d8f599273b44f247095d2a593ad17b97be70ddc85f8668d",
+    "process_rss_bytes": 443387904,
+    "cuda_allocated_bytes": 0
+  },
+  "checkpoint_write": {
+    "path": "checkpoints/c1_g1_sanity_seed165003000/overfit_latest.pt",
+    "saved": false,
+    "temporary_file_count_after_failure": 0,
+    "error_type": "OSError",
+    "error": "[Errno 9] Bad file descriptor",
+    "cause": "os.fsync was called on a read-only checkpoint file descriptor on Windows"
+  },
+  "closed_loop_iae_computed": false,
+  "overfit_gate_status": "NOT EVALUATED",
+  "family_gate_status": "NOT RUN",
+  "dagger_gate_status": "NOT RUN",
+  "validation_opened": false,
+  "independent_test_opened": false,
+  "production_weights_changed": false,
+  "g1_precheck_status": "PASS",
+  "g1_precheck_result": "diagnostics/c1_g1_baseline_precheck_revision7.json",
+  "g1_precheck_manifest_sha256": "59874665f66aa517730d137e9db0515084bba4365285550db1b83b422cf5290c"
+}
