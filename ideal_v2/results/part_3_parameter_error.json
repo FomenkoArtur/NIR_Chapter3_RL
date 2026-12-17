@@ -1,0 +1,1472 @@
+{
+  "task": "Part 3 parameter-estimation error comparison",
+  "splits": [
+    "v2_val",
+    "v2_valb"
+  ],
+  "profiles": [
+    "setpoint_step"
+  ],
+  "sigmas": [
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "parameter_error_definition": "estimate parameter = physical parameter * exp(N(0, sigma^2)); one parameter at a time; delay rounded to nearest integer tick; physical plant unchanged; matching Part 2 validation convention",
+  "ordinary_pid": "step2_family.tune_individual grid re-tuned on perturbed estimate; not the Part 1 CMA-ES reference",
+  "robust_pid": "step5_adapt._robust_teacher_rung; robust to simultaneous PID-gain corners +/-10% and +/-25%, not plant-parameter error",
+  "formal_robust_constraints": {
+    "MS_MAX": null,
+    "plant_parameter_delta": null,
+    "infeasible_fraction_by_kind": null,
+    "reason": "the validated robust candidate does not constrain Ms or plant-parameter corners"
+  },
+  "bootstrap": {
+    "method": "percentile cluster bootstrap over physical object; parameter variants kept within object cluster",
+    "repeats": 10000,
+    "seed": 20261215
+  },
+  "smoke": false,
+  "v2_test_opened": false,
+  "splits_results": {
+    "v2_val": {
+      "0.1": {
+        "parameter_sigma": 0.1,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.9547058823529412,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 64.84022130002268,
+          "robust_tuning": 239.15657299995655
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9766666666666667,
+              "ci95": [
+                0.9633333333333334,
+                0.9883333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.9766666666666667,
+              "ci95": [
+                0.9616666666666667,
+                0.9883333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                -0.008333333333333333,
+                0.008333333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.006666666666666667,
+              "ci95": [
+                0.0,
+                0.015
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9075,
+              "ci95": [
+                0.8675,
+                0.94375
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.9075,
+              "ci95": [
+                0.8675,
+                0.945
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.09125,
+              "ci95": [
+                0.055,
+                0.1325
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 412700
+      },
+      "0.2": {
+        "parameter_sigma": 0.2,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.9488235294117647,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 63.27728479995858,
+          "robust_tuning": 240.49556140002096
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9,
+              "ci95": [
+                0.875,
+                0.9233333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.8933333333333333,
+              "ci95": [
+                0.8666666666666667,
+                0.9183333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": -0.006666666666666667,
+              "ci95": [
+                -0.018333333333333333,
+                0.005
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.023333333333333334,
+              "ci95": [
+                0.011666666666666667,
+                0.035
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.90375,
+              "ci95": [
+                0.865,
+                0.9387812499999996
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.90625,
+              "ci95": [
+                0.8675,
+                0.94125
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0025,
+              "ci95": [
+                -0.0025,
+                0.0075
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.09125,
+              "ci95": [
+                0.05625,
+                0.13
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.99,
+              "ci95": [
+                0.9766666666666667,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.99,
+              "ci95": [
+                0.9766666666666667,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 412720
+      },
+      "0.3": {
+        "parameter_sigma": 0.3,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.9429411764705883,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 66.85127450001892,
+          "robust_tuning": 241.05180539999856
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.83,
+              "ci95": [
+                0.795,
+                0.8633333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.8283333333333334,
+              "ci95": [
+                0.7916666666666666,
+                0.8633333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": -0.0016666666666666668,
+              "ci95": [
+                -0.015,
+                0.011666666666666667
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.03666666666666667,
+              "ci95": [
+                0.023333333333333334,
+                0.05333333333333334
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.88125,
+              "ci95": [
+                0.84375,
+                0.915
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.8875,
+              "ci95": [
+                0.85125,
+                0.9225
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.00625,
+              "ci95": [
+                0.0,
+                0.0125
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.09375,
+              "ci95": [
+                0.06125,
+                0.13003124999999954
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9833333333333333,
+              "ci95": [
+                0.9666666666666667,
+                0.9966666666666667
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.9833333333333333,
+              "ci95": [
+                0.9666666666666667,
+                0.9966666666666667
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 412740
+      },
+      "0.5": {
+        "parameter_sigma": 0.5,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.92,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 67.92409599997336,
+          "robust_tuning": 235.6388592000003
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.6916666666666667,
+              "ci95": [
+                0.6483333333333333,
+                0.7333333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.6916666666666667,
+              "ci95": [
+                0.6466666666666666,
+                0.735
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                -0.015,
+                0.016666666666666666
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.095,
+              "ci95": [
+                0.07333333333333333,
+                0.12
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.835,
+              "ci95": [
+                0.7975,
+                0.87125
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.84875,
+              "ci95": [
+                0.80875,
+                0.8850312499999996
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.01375,
+              "ci95": [
+                0.0,
+                0.0275
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.095,
+              "ci95": [
+                0.06125,
+                0.1325
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9033333333333333,
+              "ci95": [
+                0.8733333333333333,
+                0.9333333333333333
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.9033333333333333,
+              "ci95": [
+                0.8733333333333333,
+                0.9333333333333333
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.01,
+              "ci95": [
+                0.0,
+                0.023333333333333334
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 412760
+      }
+    },
+    "v2_valb": {
+      "0.1": {
+        "parameter_sigma": 0.1,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.9217647058823529,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 66.08457730000373,
+          "robust_tuning": 235.81972859997768
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9816666666666667,
+              "ci95": [
+                0.97,
+                0.9916666666666667
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.9833333333333333,
+              "ci95": [
+                0.9732916666666668,
+                0.9933333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0016666666666666668,
+              "ci95": [
+                -0.005,
+                0.008333333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.005,
+              "ci95": [
+                0.0,
+                0.011666666666666667
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.83625,
+              "ci95": [
+                0.785,
+                0.88375
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.8375,
+              "ci95": [
+                0.7875,
+                0.885
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.00125,
+              "ci95": [
+                0.0,
+                0.00375
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.1625,
+              "ci95": [
+                0.115,
+                0.21375
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 413700
+      },
+      "0.2": {
+        "parameter_sigma": 0.2,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.9141176470588235,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 66.97998540004482,
+          "robust_tuning": 236.59515060001286
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.91,
+              "ci95": [
+                0.8866666666666667,
+                0.9333333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.905,
+              "ci95": [
+                0.88,
+                0.9283749999999994
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": -0.005,
+              "ci95": [
+                -0.016666666666666666,
+                0.005
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.016666666666666666,
+              "ci95": [
+                0.006666666666666667,
+                0.03
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.82,
+              "ci95": [
+                0.76875,
+                0.86875
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.825,
+              "ci95": [
+                0.77375,
+                0.87375
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.005,
+              "ci95": [
+                0.00125,
+                0.01
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.17,
+              "ci95": [
+                0.12125,
+                0.22125
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9933333333333333,
+              "ci95": [
+                0.9833333333333333,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.9933333333333333,
+              "ci95": [
+                0.9833333333333333,
+                1.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 413720
+      },
+      "0.3": {
+        "parameter_sigma": 0.3,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.9094117647058824,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 68.44596290000482,
+          "robust_tuning": 234.04095650004456
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.8533333333333334,
+              "ci95": [
+                0.8216666666666667,
+                0.885
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.8533333333333334,
+              "ci95": [
+                0.8216666666666667,
+                0.8833333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                -0.011666666666666667,
+                0.011666666666666667
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.035,
+              "ci95": [
+                0.021666666666666667,
+                0.05
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.81125,
+              "ci95": [
+                0.76125,
+                0.8575
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.815,
+              "ci95": [
+                0.76625,
+                0.86125
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.00375,
+              "ci95": [
+                -0.00375,
+                0.01125
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.16375,
+              "ci95": [
+                0.11875,
+                0.2125
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9766666666666667,
+              "ci95": [
+                0.96,
+                0.9933333333333333
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.9766666666666667,
+              "ci95": [
+                0.96,
+                0.9933333333333333
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.006666666666666667,
+              "ci95": [
+                0.0,
+                0.016666666666666666
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 413740
+      },
+      "0.5": {
+        "parameter_sigma": 0.5,
+        "profile": "setpoint_step",
+        "individual_tuner": "ideal.step2_family.tune_individual (dimensionless grid)",
+        "robust_tuner": "ideal.step5_adapt._robust_teacher_rung",
+        "robust_search_stabilized_estimate_fraction": 0.8905882352941177,
+        "robust_gain_corner_radii": [
+          0.1,
+          0.25
+        ],
+        "elapsed_seconds": {
+          "individual_tuning": 67.34762949997094,
+          "robust_tuning": 234.5233533999999
+        },
+        "by_kind": {
+          "unstable": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.705,
+              "ci95": [
+                0.66,
+                0.7483333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.705,
+              "ci95": [
+                0.66,
+                0.7483333333333333
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                -0.008333333333333333,
+                0.01
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.07833333333333334,
+              "ci95": [
+                0.056666666666666664,
+                0.10166666666666667
+              ],
+              "objects": 200,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          },
+          "oscillatory": {
+            "objects": 200,
+            "parameter_variants": [
+              "K",
+              "omega_n",
+              "zeta",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.75625,
+              "ci95": [
+                0.71125,
+                0.8
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_pid": {
+              "estimate": 0.76,
+              "ci95": [
+                0.71125,
+                0.80625
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_minus_individual": {
+              "estimate": 0.00375,
+              "ci95": [
+                -0.00875,
+                0.0175
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.17125,
+              "ci95": [
+                0.125,
+                0.22
+              ],
+              "objects": 200,
+              "parameter_variants": 4
+            },
+            "robust_gain_corner_margin_median": 0.25
+          },
+          "sign": {
+            "objects": 100,
+            "parameter_variants": [
+              "K",
+              "T",
+              "delay"
+            ],
+            "individual_pid": {
+              "estimate": 0.9366666666666666,
+              "ci95": [
+                0.91,
+                0.96
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_pid": {
+              "estimate": 0.9366666666666666,
+              "ci95": [
+                0.91,
+                0.96
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_minus_individual": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "no_nominally_stable_grid_pid": {
+              "estimate": 0.006666666666666667,
+              "ci95": [
+                0.0,
+                0.016666666666666666
+              ],
+              "objects": 100,
+              "parameter_variants": 3
+            },
+            "robust_gain_corner_margin_median": 0.1
+          }
+        },
+        "seed": 413760
+      }
+    }
+  },
+  "elapsed_seconds_so_far": 2461.293027900043,
+  "best_p2_cells": [
+    {
+      "split": "v2_val",
+      "profile": "setpoint_step",
+      "kind": "unstable",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 1.7096691433092661,
+      "ci95": [
+        1.4891576363996637,
+        2.0465816710055584
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "setpoint_step",
+      "kind": "oscillatory",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 2.668530755176458,
+      "ci95": [
+        2.2727706353738424,
+        2.8804610313262584
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "setpoint_step",
+      "kind": "sign",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 3.0113960006098544,
+      "ci95": [
+        2.987659665153981,
+        3.1652475571196974
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "input_disturbance",
+      "kind": "unstable",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 1.7476500736222567,
+      "ci95": [
+        1.5173630872273083,
+        2.0946116826617067
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "input_disturbance",
+      "kind": "oscillatory",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 2.4672940692586818,
+      "ci95": [
+        1.9262332278841703,
+        2.616237776422842
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "input_disturbance",
+      "kind": "sign",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 3.221231802759661,
+      "ci95": [
+        2.654829087492278,
+        3.274431899494078
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "linear_trend",
+      "kind": "unstable",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 2.2482495860586567,
+      "ci95": [
+        1.9142471759215998,
+        2.6113949763085706
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "linear_trend",
+      "kind": "oscillatory",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 4.926649376378286,
+      "ci95": [
+        4.211607004613095,
+        5.602975054826017
+      ]
+    },
+    {
+      "split": "v2_val",
+      "profile": "linear_trend",
+      "kind": "sign",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 5.318529916873253,
+      "ci95": [
+        5.120511334745163,
+        5.673377867945306
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "setpoint_step",
+      "kind": "unstable",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 1.58119079366151,
+      "ci95": [
+        1.3869833457049359,
+        1.8660876419025063
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "setpoint_step",
+      "kind": "oscillatory",
+      "best_checked_candidate": "robust_pid",
+      "estimate": 2.308264206053754,
+      "ci95": [
+        2.176966744038582,
+        2.7102560412912378
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "setpoint_step",
+      "kind": "sign",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 3.1223044622079397,
+      "ci95": [
+        2.9887914243030247,
+        3.1527109287796757
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "input_disturbance",
+      "kind": "unstable",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 1.6372843485220865,
+      "ci95": [
+        1.4341575648412013,
+        1.911186854100031
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "input_disturbance",
+      "kind": "oscillatory",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 2.046562818457852,
+      "ci95": [
+        1.7321350406681262,
+        2.329439289682773
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "input_disturbance",
+      "kind": "sign",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 2.6746225279985563,
+      "ci95": [
+        2.6201639450867837,
+        3.2277627635834065
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "linear_trend",
+      "kind": "unstable",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 1.94812758821787,
+      "ci95": [
+        1.6898702745276213,
+        2.2434935081247174
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "linear_trend",
+      "kind": "oscillatory",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 4.21860041470352,
+      "ci95": [
+        3.804569315096827,
+        4.9512455166923415
+      ]
+    },
+    {
+      "split": "v2_valb",
+      "profile": "linear_trend",
+      "kind": "sign",
+      "best_checked_candidate": "legacy_teacher",
+      "estimate": 5.334445426382577,
+      "ci95": [
+        5.013880767031401,
+        5.544752683801138
+      ]
+    }
+  ],
+  "elapsed_seconds": 2461.3123690000502
+}
