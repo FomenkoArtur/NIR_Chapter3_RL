@@ -1,0 +1,15 @@
+{
+  "task": "Part 3b timing smoke",
+  "robust_smoke_objects": 6,
+  "robust_smoke_iterations": 1,
+  "robust_smoke_seconds_both_ms_limits": 9.634905199985951,
+  "robust_estimated_full_seconds": 5780.943119991571,
+  "train_cma_smoke_objects": 24,
+  "train_cma_smoke_seconds": 8.660635000036564,
+  "train_cma_estimated_500_seconds": 180.42989583409508,
+  "train_cma_estimated_2000_seconds": 721.7195833363803,
+  "estimated_total_seconds": 6502.662703327951,
+  "v2_test_opened": false,
+  "elapsed_seconds": 18.327421099995263,
+  "estimated_total_under_two_hours": true
+}
