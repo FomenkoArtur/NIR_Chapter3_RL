@@ -10,6 +10,7 @@ import math
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import time
 
 import numpy as np
@@ -24,7 +25,8 @@ from .baselines import (expand_type_gains, load_baseline_fit, load_split,
                         load_step5c_selected_cnn, tune_individual_pid)
 from .evalkit import (BOOTSTRAP_REPEATS, ControllerContext, LegacyCNNRegulator,
                       PIDRegulator, evaluate_profile)
-from .final_eval import (load_v2_test_once, mark_final_test_lock)
+from .final_eval import (acquire_final_test_lock, load_v2_test_once,
+                         mark_final_test_lock)
 from .hybrid_v2 import select_robust_gains
 from .student_v2 import StudentController
 
@@ -250,6 +252,17 @@ def preflight() -> dict:
         raise RuntimeError("lock уже существует; preflight для первого запуска прекращён")
     if PROGRESS_DIR.exists() or FINAL_JSON_PATH.exists() or FINAL_REPORT_PATH.exists():
         raise RuntimeError("финальные артефакты уже существуют; повторная оценка запрещена")
+    with tempfile.TemporaryDirectory(
+            prefix="final-lock-copy-", dir=MODULE_DIR / "tests") as temporary_dir:
+        copied_lock = Path(temporary_dir) / "v2_test.lock"
+        identity_copy = {"preflight_copy": "do-not-open-test"}
+        acquire_final_test_lock(copied_lock, identity=identity_copy)
+        try:
+            acquire_final_test_lock(copied_lock, identity=identity_copy)
+        except RuntimeError:
+            lock_copy_result = "PASS: второй захват временной копии отклонён"
+        else:
+            raise RuntimeError("lock copy accepted a second run")
     result = {
         "preflight": "PASS",
         "commit": identity["commit"],
@@ -258,7 +271,7 @@ def preflight() -> dict:
         **details["evidence"],
         "prereg": identity["prereg"],
         "input_artifacts": identity["artifacts"],
-        "lock_second_acquire_test": "required before final run",
+        "lock_second_acquire_test": lock_copy_result,
         "v2_test_npz_loaded": False,
     }
     print(json.dumps(result, ensure_ascii=False, indent=2))

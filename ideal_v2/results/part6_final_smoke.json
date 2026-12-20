@@ -13,15 +13,15 @@
   "split_results": {
     "v2_val": {
       "objects": 24,
-      "elapsed_seconds": 15.520698299995274,
-      "individual_pid_tune_seconds": 3.517816199993831,
-      "one_standard_condition_seconds": 6.346617899995181,
-      "one_switch_condition_seconds": 5.654057299994747,
-      "estimated_full_tune_seconds": 73.28783749987147,
-      "estimated_mean_evaluation_condition_seconds": 125.0070333332284,
+      "elapsed_seconds": 19.953992700000526,
+      "individual_pid_tune_seconds": 3.4371281000057934,
+      "one_standard_condition_seconds": 8.667826399992919,
+      "one_switch_condition_seconds": 7.846818099991651,
+      "estimated_full_tune_seconds": 71.60683541678736,
+      "estimated_mean_evaluation_condition_seconds": 172.02754687483926,
       "estimated_analysis_overhead_seconds": 600.0,
       "estimated_condition_count": 31,
-      "estimated_full_seconds": 4548.505870829952,
+      "estimated_full_seconds": 6004.460788536804,
       "shared_start_signatures": {
         "unstable": "d37b976aa6b2a017e4a097d4f81cb9e3aae57d55b29c126d7e4eb13be9f399c7",
         "oscillatory": "a88acd05751761ab822dc4b942eb3c177bb7409c0a5c21eff0a4464ecb52d701",
@@ -57,15 +57,15 @@
     },
     "v2_valb": {
       "objects": 24,
-      "elapsed_seconds": 14.284518300002674,
-      "individual_pid_tune_seconds": 3.280713800006197,
-      "one_standard_condition_seconds": 5.609867799998028,
-      "one_switch_condition_seconds": 5.392161299998406,
-      "estimated_full_tune_seconds": 68.34820416679577,
-      "estimated_mean_evaluation_condition_seconds": 114.60446979162953,
+      "elapsed_seconds": 15.331761900000856,
+      "individual_pid_tune_seconds": 3.3014906000025803,
+      "one_standard_condition_seconds": 5.428228899996611,
+      "one_switch_condition_seconds": 6.600264299995615,
+      "estimated_full_tune_seconds": 68.78105416672042,
+      "estimated_mean_evaluation_condition_seconds": 125.29680416658569,
       "estimated_analysis_overhead_seconds": 600.0,
       "estimated_condition_count": 31,
-      "estimated_full_seconds": 4221.086767707311,
+      "estimated_full_seconds": 4552.981983330877,
       "shared_start_signatures": {
         "unstable": "2a7ef94ab1e4ff33cc8f6bbeefcebaa433b705cf5712bfa8ae8dbab7298b1c42",
         "oscillatory": "fb0fa5e7ae2dabd3d23a814895c42a60369162915155b5e7220de979970211d9",
@@ -100,9 +100,9 @@
       }
     }
   },
-  "estimated_full_runtime_seconds": 4548.505870829952,
+  "estimated_full_runtime_seconds": 6004.460788536804,
   "within_two_hour_cpu_budget": true,
-  "small_sample_all_conditions_seconds": 171.88307460000215,
+  "small_sample_all_conditions_seconds": 173.6372890000057,
   "small_sample_condition_count": 31,
   "summary_aggregation_and_report_smoke": true,
   "probe": {
