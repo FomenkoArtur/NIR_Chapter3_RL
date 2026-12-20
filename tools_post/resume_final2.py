@@ -7,10 +7,13 @@ import json
 from pathlib import Path
 import sys
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from ideal_v2 import run_final_eval2
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
 LOCK_PATH = PROJECT_ROOT / "ideal_v2" / "results" / "v2_test2.lock"
 ORIGINAL_RENDER_REPORT = run_final_eval2._render_report
 
