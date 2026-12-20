@@ -1,0 +1,33 @@
+{
+  "task": "Part 6 final sealed test evaluation",
+  "systems": [
+    "common_pid",
+    "pid_a",
+    "pid_b",
+    "individual_pid",
+    "canonical_cnn",
+    "hybrid_b",
+    "student_part5",
+    "exact_teacher_oracle"
+  ],
+  "profiles": ["setpoint_step", "input_disturbance", "linear_trend"],
+  "noise_std": [0.0, 0.0025, 0.005, 0.0075, 0.01, 0.015, 0.02],
+  "evaluation_seed": 61206000,
+  "p1": {"overall": 0.97, "each_kind": 0.95},
+  "p2": {"median_ratio": 1.30, "ci95_upper": 1.50},
+  "p3": {"0.005": 0.95, "0.01": 0.90, "0.02": 0.85},
+  "bootstrap": {"method": "physical-object cluster percentile", "repeats": 10000, "seed": 20261215},
+  "shared_probe": {"type": "stairs_a1_l20", "family": "stairs", "peak_amplitude": 0.08, "ticks": 20, "shape": "four equal 5-tick segments at [-A, -A/3, +A/3, +A]"},
+  "individual_pid": {"method": "ideal.step5b_switch._tune_val_cma", "population": 10, "iterations": 18, "max_evaluations_per_object": 180, "seed": 412007},
+  "canonical_cnn": {"encoder": "ideal/data/adapt_encoder.npz", "policy": "ideal/data/rung0_model.npz", "derivative_alpha": 0.9, "gain_scale": 1.0, "activation_tick": 300},
+  "hybrid_b": {"knn_k": 1, "robust_ms_max": 2.5, "uncertainty_threshold": 0.35, "pi_reserve_gains": [0.1, 0.1, 0.0], "pi_reserve_applies_to": "oscillatory when NLS relative-SE exceeds the Part 4b v2_val-selected threshold"},
+  "student_part5": {"probe": "stairs_a1_l20", "mode": "frozen", "uncertainty_threshold": 0.5, "fallback": true, "checkpoint": "ideal_v2/results/part5/stairs_a1_l20/ensemble.pt", "checkpoint_sha256": "9b164d5b8c502f018804c0c4145850e2499de70a260fca6e25598446848e7171"},
+  "exact_teacher_oracle": {"method": "KNN k=1 from v2_train CMA-ES gains using true test parameters", "deployment_status": "NOT_REALIZABLE_IN_OPERATION"},
+  "supplementary_actuator_conditions": [
+    {"name": "actuator_limit_5", "actuator_limit": 5.0},
+    {"name": "actuator_limit_1", "actuator_limit": 1.0},
+    {"name": "slew_limit_0.1", "slew_limit": 0.1}
+  ],
+  "plant_switch": {"profile": "setpoint_step", "noise_std": 0.0, "tick": 1500, "mapping": "next distinct physical object cyclically within the same family; preserve plant state and input-delay history"},
+  "v2_test_sha256": "9c8704c67a2090f29a2ba323606782ae7b63900d4fc67ecda85bd08ea5d24228"
+}

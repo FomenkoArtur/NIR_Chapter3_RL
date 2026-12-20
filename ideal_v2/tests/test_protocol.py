@@ -14,7 +14,8 @@ from ideal_v2.baselines import (load_baseline_fit, load_report_selected_cnn,
                                 load_step5c_selected_cnn, save_baseline_fit)
 from ideal_v2.evalkit import (evaluate_profile, stabilization_mask,
                               summarize_outcomes)
-from ideal_v2.final_eval import acquire_final_test_lock
+from ideal_v2.final_eval import (acquire_final_test_lock,
+                                mark_final_test_lock)
 
 
 class ProtocolTests(unittest.TestCase):
@@ -42,6 +43,21 @@ class ProtocolTests(unittest.TestCase):
             self.assertTrue(lock_path.exists())
             with self.assertRaises(RuntimeError):
                 acquire_final_test_lock(lock_path)
+
+    def test_final_lock_resume_requires_identical_hashes(self):
+        tests_dir = Path(__file__).resolve().parent
+        identity = {"code": "abc", "config": "def"}
+        with tempfile.TemporaryDirectory(dir=tests_dir) as temporary_dir:
+            lock_path = Path(temporary_dir) / "v2_test.lock"
+            acquire_final_test_lock(lock_path, identity=identity)
+            self.assertEqual(acquire_final_test_lock(
+                lock_path, identity=identity, resume=True), "resumed")
+            with self.assertRaises(RuntimeError):
+                acquire_final_test_lock(
+                    lock_path, identity={"code": "changed"}, resume=True)
+            mark_final_test_lock(lock_path, identity, "completed")
+            with self.assertRaises(RuntimeError):
+                acquire_final_test_lock(lock_path, identity=identity, resume=True)
 
     def test_report_fallback_checkpoint_loads(self):
         data_dir = Path(__file__).resolve().parents[2] / "ideal" / "data"
@@ -115,6 +131,37 @@ class ProtocolTests(unittest.TestCase):
             ConstantRegulator(), objects, "setpoint_step", slew_limit=0.1)
         self.assertLessEqual(float(outcome["max_delta_u"].max()), 0.1 + 1e-12)
         self.assertGreater(int(outcome["rate_limited_ticks"].sum()), 0)
+
+    def test_object_switch_preserves_state_and_expands_delay_history(self):
+        class ConstantRegulator:
+            def reset(self, context):
+                pass
+
+            def step(self, measurement, reference, tick):
+                return 0.5
+
+        objects = {
+            "kind": np.asarray(["unstable"]),
+            "K": np.asarray([1.0]),
+            "T": np.asarray([2.0]),
+            "omega_n": np.asarray([np.nan]),
+            "zeta": np.asarray([np.nan]),
+            "delay": np.asarray([0]),
+        }
+        switched = {name: values.copy() for name, values in objects.items()}
+        switched["K"][:] = 0.5
+        switched["delay"][:] = 4
+        regular = evaluate_profile(
+            ConstantRegulator(), objects, "setpoint_step", record_indices=(0,))
+        changed = evaluate_profile(
+            ConstantRegulator(), objects, "setpoint_step", record_indices=(0,),
+            switch_objects=switched, switch_tick=1500)
+        np.testing.assert_array_equal(regular["traces"][0]["y"][:1501],
+                                      changed["traces"][0]["y"][:1501])
+        self.assertGreater(
+            float(np.max(np.abs(regular["traces"][0]["y"][1502:]
+                                - changed["traces"][0]["y"][1502:]))),
+            1.0e-6)
 
 
 if __name__ == "__main__":

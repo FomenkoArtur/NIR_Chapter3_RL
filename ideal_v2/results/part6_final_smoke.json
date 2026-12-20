@@ -1,0 +1,129 @@
+{
+  "v2_test_opened": false,
+  "systems_smoke_tested": [
+    "common_pid",
+    "pid_a",
+    "pid_b",
+    "individual_pid",
+    "canonical_cnn",
+    "hybrid_b",
+    "student_part5",
+    "exact_teacher_oracle"
+  ],
+  "split_results": {
+    "v2_val": {
+      "objects": 24,
+      "elapsed_seconds": 15.520698299995274,
+      "individual_pid_tune_seconds": 3.517816199993831,
+      "one_standard_condition_seconds": 6.346617899995181,
+      "one_switch_condition_seconds": 5.654057299994747,
+      "estimated_full_tune_seconds": 73.28783749987147,
+      "estimated_mean_evaluation_condition_seconds": 125.0070333332284,
+      "estimated_analysis_overhead_seconds": 600.0,
+      "estimated_condition_count": 31,
+      "estimated_full_seconds": 4548.505870829952,
+      "shared_start_signatures": {
+        "unstable": "d37b976aa6b2a017e4a097d4f81cb9e3aae57d55b29c126d7e4eb13be9f399c7",
+        "oscillatory": "a88acd05751761ab822dc4b942eb3c177bb7409c0a5c21eff0a4464ecb52d701",
+        "sign": "c7a2e0e7caf3bb9b1661379d3e7c55157ab2ba0a8aafff8ac8f85e3aeaae6970"
+      },
+      "standard_systems": [
+        "common_pid",
+        "pid_a",
+        "pid_b",
+        "individual_pid",
+        "canonical_cnn",
+        "hybrid_b",
+        "student_part5",
+        "exact_teacher_oracle"
+      ],
+      "switch_systems": [
+        "common_pid",
+        "pid_a",
+        "pid_b",
+        "individual_pid",
+        "canonical_cnn",
+        "hybrid_b",
+        "student_part5",
+        "exact_teacher_oracle"
+      ],
+      "hybrid_reserve_count": 0,
+      "student_reserve_count": 5,
+      "distinct_switch_plants": {
+        "unstable": 8,
+        "oscillatory": 8,
+        "sign": 2
+      }
+    },
+    "v2_valb": {
+      "objects": 24,
+      "elapsed_seconds": 14.284518300002674,
+      "individual_pid_tune_seconds": 3.280713800006197,
+      "one_standard_condition_seconds": 5.609867799998028,
+      "one_switch_condition_seconds": 5.392161299998406,
+      "estimated_full_tune_seconds": 68.34820416679577,
+      "estimated_mean_evaluation_condition_seconds": 114.60446979162953,
+      "estimated_analysis_overhead_seconds": 600.0,
+      "estimated_condition_count": 31,
+      "estimated_full_seconds": 4221.086767707311,
+      "shared_start_signatures": {
+        "unstable": "2a7ef94ab1e4ff33cc8f6bbeefcebaa433b705cf5712bfa8ae8dbab7298b1c42",
+        "oscillatory": "fb0fa5e7ae2dabd3d23a814895c42a60369162915155b5e7220de979970211d9",
+        "sign": "6bfdd39b943dbaa79671e8ac30d64d947b57fe4c57fe37ce09c6d40b97548221"
+      },
+      "standard_systems": [
+        "common_pid",
+        "pid_a",
+        "pid_b",
+        "individual_pid",
+        "canonical_cnn",
+        "hybrid_b",
+        "student_part5",
+        "exact_teacher_oracle"
+      ],
+      "switch_systems": [
+        "common_pid",
+        "pid_a",
+        "pid_b",
+        "individual_pid",
+        "canonical_cnn",
+        "hybrid_b",
+        "student_part5",
+        "exact_teacher_oracle"
+      ],
+      "hybrid_reserve_count": 0,
+      "student_reserve_count": 4,
+      "distinct_switch_plants": {
+        "unstable": 8,
+        "oscillatory": 8,
+        "sign": 2
+      }
+    }
+  },
+  "estimated_full_runtime_seconds": 4548.505870829952,
+  "within_two_hour_cpu_budget": true,
+  "small_sample_all_conditions_seconds": 171.88307460000215,
+  "small_sample_condition_count": 31,
+  "summary_aggregation_and_report_smoke": true,
+  "probe": {
+    "type": "stairs_a1_l20",
+    "family": "stairs",
+    "peak_amplitude": 0.08,
+    "ticks": 20,
+    "shape": "four equal 5-tick segments at [-A, -A/3, +A/3, +A]"
+  },
+  "canonical_details": {
+    "selected_architecture": "baseline",
+    "checkpoint": "E:\\PycharmProjects\\NIR_RL_Open\\ideal\\data\\adapt_encoder.npz",
+    "derivative_alpha": 0.9,
+    "gain_scale": 1.0,
+    "selection_source": "ideal/data/step5c_selection.json"
+  },
+  "individual_cma_budget": {
+    "method": "ideal.step5b_switch._tune_val_cma",
+    "population": 10,
+    "iterations": 18,
+    "max_evaluations_per_object": 180,
+    "seed": 412007
+  }
+}

@@ -137,7 +137,8 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
                      actuator_limit=None, slew_limit=None,
                      seed=BOOTSTRAP_SEED, record_indices=(),
                      plant_objects=None, noise_samples=None,
-                     probe_signal=None) -> dict:
+                     probe_signal=None, switch_objects=None,
+                     switch_tick=None) -> dict:
     """Оценивает один профиль; ``regulator.step(y, r, tick)`` возвращает ``u``.
 
     Регулятору передаётся контекст через ``reset(context)``; все команды до
@@ -163,6 +164,16 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
         raise ValueError("plant_objects and controller objects must have equal lengths")
     if not np.array_equal(plant_objects["kind"], objects["kind"]):
         raise ValueError("plant_objects and controller objects must have matching kinds")
+    if switch_objects is None:
+        if switch_tick is not None:
+            raise ValueError("switch_tick requires switch_objects")
+    else:
+        if switch_tick is None or not IDENTIFICATION_TICKS < int(switch_tick) < STEPS:
+            raise ValueError("switch_tick must be after activation and before episode end")
+        if len(switch_objects["kind"]) != len(objects["kind"]):
+            raise ValueError("switch_objects must match the controller batch size")
+        if not np.array_equal(switch_objects["kind"], objects["kind"]):
+            raise ValueError("switch_objects must preserve each object's family")
     count = len(objects["kind"])
     if noise_samples is None:
         measurement_noise = (np.random.default_rng(seed).normal(
@@ -190,6 +201,12 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
         if not rows.size:
             continue
         plant = _make_plant(plant_objects, rows, kind)
+        if switch_objects is not None:
+            switch_delay = np.asarray(switch_objects["delay"])[rows]
+            width = max(plant._delay_width, int(switch_delay.max(initial=0)) + 1)
+            if width != plant._delay_width:
+                plant._u_history = np.zeros((len(rows), width), dtype=float)
+                plant._delay_width = width
         y_history = np.zeros((len(rows), STEPS), dtype=np.float32)
         u_history = np.zeros_like(y_history)
         previous_error = np.zeros(len(rows), dtype=float)
@@ -222,6 +239,7 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
         plant = _make_plant(plant_objects, rows, kind)
         plant.state = initial_state.copy()
         plant._u_history = initial_delay.copy()
+        plant._delay_width = initial_delay.shape[1]
         plant._write_index = initial_write_index
 
         context = ControllerContext(
@@ -242,6 +260,13 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
         previous_u = u_history[:, IDENTIFICATION_TICKS - 1].astype(float)
 
         for tick in range(IDENTIFICATION_TICKS, STEPS):
+            if switch_objects is not None and tick == int(switch_tick):
+                replacement = _make_plant(switch_objects, rows, kind)
+                replacement.state = plant.state.copy()
+                replacement._u_history = plant._u_history.copy()
+                replacement._delay_width = plant._delay_width
+                replacement._write_index = plant._write_index
+                plant = replacement
             y = plant.output()
             measured_y = (y if measurement_noise is None else
                           y + measurement_noise[rows, tick])
