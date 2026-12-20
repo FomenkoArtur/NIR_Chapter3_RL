@@ -109,7 +109,9 @@ def _git_diff_is_empty(*arguments: str) -> bool:
 
 
 def _git_status_except_idea() -> list[str]:
-    output = _git("status", "--porcelain", "--untracked-files=all")
+    output = subprocess.check_output(
+        ["git", "status", "--porcelain", "--untracked-files=all"],
+        cwd=PROJECT_ROOT, text=True, encoding="utf-8", errors="replace")
     return [line for line in output.splitlines()
             if line[3:].replace("\\", "/").split(" -> ")[-1].strip().strip('"')
             and not line[3:].replace("\\", "/").split(" -> ")[-1]
