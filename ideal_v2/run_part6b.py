@@ -306,7 +306,7 @@ def _build_report(result: dict) -> str:
         "", "## Работа safety-filter", "",
         "Доля `feasible` означает прохождение всех проверенных возмущённых объектов и Ms; при отсутствии допустимого масштаба применялся fallback scale 0.5, помеченный как infeasible.",
         "",
-        "| Split | Шум | Профиль | Тип | Feasible | Средний scale | Медиана Ms p95 | Медиана uncertainty |",
+        "| Split | Шум | Профиль | Тип | Feasible | Средний scale | P95 Ms | Медиана uncertainty |",
         "|---|---:|---|---|---:|---:|---:|---:|",
     ))
     for row in result["filter_diagnostics"]:
