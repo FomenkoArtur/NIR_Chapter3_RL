@@ -1,0 +1,12 @@
+{
+  "probe": "stairs_a1_l20",
+  "training_seconds": 1374.327158799977,
+  "recorded_epoch_seconds": 1141.6531985001057,
+  "warm_window_count": 72000,
+  "model_seeds": [51205001, 51205002, 51205003],
+  "member_3_final_epoch_loss": 0.08781466578870122,
+  "checkpoint": "results\\part5\\stairs_a1_l20\\ensemble.pt",
+  "training_complete": true,
+  "device": "cpu",
+  "v2_test_opened": false
+}

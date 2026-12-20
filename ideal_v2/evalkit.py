@@ -136,7 +136,8 @@ def _make_plant(objects, rows, kind):
 def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
                      actuator_limit=None, slew_limit=None,
                      seed=BOOTSTRAP_SEED, record_indices=(),
-                     plant_objects=None) -> dict:
+                     plant_objects=None, noise_samples=None,
+                     probe_signal=None) -> dict:
     """Оценивает один профиль; ``regulator.step(y, r, tick)`` возвращает ``u``.
 
     Регулятору передаётся контекст через ``reset(context)``; все команды до
@@ -148,6 +149,14 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
         raise ValueError("actuator_limit must be positive")
     if slew_limit is not None and slew_limit <= 0:
         raise ValueError("slew_limit must be positive")
+    if probe_signal is None:
+        probe = np.zeros(IDENTIFICATION_TICKS, dtype=float)
+        probe[:PROBE_TICKS] = PROBE_U
+    else:
+        probe = np.asarray(probe_signal, dtype=float)
+        if probe.shape != (IDENTIFICATION_TICKS,) or not np.isfinite(probe).all():
+            raise ValueError(
+                f"probe_signal must be finite with shape ({IDENTIFICATION_TICKS},)")
 
     plant_objects = objects if plant_objects is None else plant_objects
     if len(plant_objects["kind"]) != len(objects["kind"]):
@@ -155,8 +164,15 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
     if not np.array_equal(plant_objects["kind"], objects["kind"]):
         raise ValueError("plant_objects and controller objects must have matching kinds")
     count = len(objects["kind"])
-    measurement_noise = np.random.default_rng(seed).normal(
-        0.0, noise_std, size=(count, STEPS)) if noise_std else None
+    if noise_samples is None:
+        measurement_noise = (np.random.default_rng(seed).normal(
+            0.0, noise_std, size=(count, STEPS)) if noise_std else None)
+    else:
+        measurement_noise = np.asarray(noise_samples, dtype=float)
+        if measurement_noise.shape != (count, STEPS):
+            raise ValueError(f"noise_samples must have shape {(count, STEPS)}")
+        if not np.isfinite(measurement_noise).all():
+            raise ValueError("noise_samples must contain only finite values")
     settled = np.zeros(count, dtype=bool)
     iae = np.full(count, np.inf, dtype=float)
     peak_y = np.zeros(count, dtype=float)
@@ -191,7 +207,7 @@ def evaluate_profile(regulator, objects, profile: str, *, noise_std=0.0,
                           + (1.0 - DERIVATIVE_ALPHA)
                           * (error - previous_error) / DT)
             previous_error = error.copy()
-            command = np.full(len(rows), PROBE_U if tick < PROBE_TICKS else 0.0)
+            command = np.full(len(rows), probe[tick])
             u_history[:, tick] = command
             next_y = plant.step(command + disturbance)
             local_peak = np.maximum(local_peak, np.abs(next_y))

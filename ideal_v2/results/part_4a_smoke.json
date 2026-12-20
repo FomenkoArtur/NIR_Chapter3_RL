@@ -1,0 +1,46 @@
+{
+  "task": "Part 4a smoke timing",
+  "protocol": "ideal_v2\\reports\\part_4a_protocol.md",
+  "smoke": true,
+  "v2_test_opened": false,
+  "cma_smoke_objects": 15,
+  "cma_smoke_seconds": 8.75853350001853,
+  "cma_seconds_per_object": 0.5839022333345686,
+  "mlp_timing_seconds_by_sample_size": {
+    "one_twentieth": {
+      "median_seconds": 0.010692299983929843,
+      "replicate_seconds": [
+        0.013443499978166074,
+        0.010692299983929843,
+        0.004712800029665232
+      ]
+    },
+    "full_size": {
+      "median_seconds": 0.0892562999506481,
+      "replicate_seconds": [
+        0.08616399997845292,
+        0.09941790002631024,
+        0.0892562999506481
+      ]
+    }
+  },
+  "mlp_projected_full_train_one_epoch_seconds": 0.21384599967859685,
+  "mlp_projected_300_epochs_seconds": 64.15379990357906,
+  "nls_smoke_fit_calls": 24,
+  "nls_seconds_per_fit": 0.062265991672272016,
+  "validation_smoke_seconds": 9.357680500019342,
+  "identification_smoke_seconds": 7.338610299979337,
+  "fragility_smoke_seconds": 14.926846300018951,
+  "estimated_full_seconds": 5883.223858205407,
+  "estimated_full_under_two_hours": true,
+  "projection_components_seconds": {
+    "cma_labels": 1167.8044666691371,
+    "mlp_300_epochs": 64.15379990357906,
+    "nls_fits": 277.9553868250223,
+    "history_rollouts": 331.7010787995532,
+    "fragility": 298.536926000379,
+    "validation": 1247.6907333359122,
+    "noise_validation": 2495.3814666718245
+  },
+  "elapsed_seconds": 43.84887139999773
+}

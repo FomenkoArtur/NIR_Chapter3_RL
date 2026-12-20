@@ -1,0 +1,107 @@
+{
+  "artifacts": {
+    "current_probe": {
+      "ensemble_exists": true,
+      "resume_exists": true,
+      "member_checkpoint_count": 36,
+      "warm_dataset_exists": true,
+      "dagger_datasets_exist": [
+        true,
+        true
+      ],
+      "saved_training_record_exists": true,
+      "resume_keys": [
+        "code_bounds",
+        "input_scales",
+        "model_rows",
+        "models",
+        "next_batch",
+        "next_epoch",
+        "next_member",
+        "next_phase",
+        "optimizers",
+        "target_mean",
+        "target_scale"
+      ],
+      "resume_position": {
+        "next_phase": 3,
+        "next_member": 0,
+        "next_epoch": 0,
+        "next_batch": 0
+      },
+      "model_rows": [
+        {
+          "seed": 51205001,
+          "epoch_count": 12,
+          "recorded_epoch_seconds": 378.5032616999815,
+          "last_mean_loss": 0.09533011066160592
+        },
+        {
+          "seed": 51205002,
+          "epoch_count": 12,
+          "recorded_epoch_seconds": 373.454170199926,
+          "last_mean_loss": 0.09184519992975577
+        },
+        {
+          "seed": 51205003,
+          "epoch_count": 12,
+          "recorded_epoch_seconds": 373.18440909992205,
+          "last_mean_loss": 0.09098593311324663
+        }
+      ]
+    },
+    "stairs_a1_l20": {
+      "ensemble_exists": true,
+      "resume_exists": true,
+      "member_checkpoint_count": 36,
+      "warm_dataset_exists": true,
+      "dagger_datasets_exist": [
+        true,
+        true
+      ],
+      "saved_training_record_exists": true,
+      "resume_keys": [
+        "code_bounds",
+        "input_scales",
+        "model_rows",
+        "models",
+        "next_batch",
+        "next_epoch",
+        "next_member",
+        "next_phase",
+        "optimizers",
+        "target_mean",
+        "target_scale"
+      ],
+      "resume_position": {
+        "next_phase": 3,
+        "next_member": 0,
+        "next_epoch": 0,
+        "next_batch": 0
+      },
+      "model_rows": [
+        {
+          "seed": 51205001,
+          "epoch_count": 12,
+          "recorded_epoch_seconds": 376.02913400006946,
+          "last_mean_loss": 0.09180048658554234
+        },
+        {
+          "seed": 51205002,
+          "epoch_count": 12,
+          "recorded_epoch_seconds": 393.6594003000064,
+          "last_mean_loss": 0.093657482262534
+        },
+        {
+          "seed": 51205003,
+          "epoch_count": 12,
+          "recorded_epoch_seconds": 371.9646642000298,
+          "last_mean_loss": 0.08781466578870122
+        }
+      ]
+    }
+  },
+  "v2_test_opened": false,
+  "prereg_changed": false,
+  "amendment_2_changed": false
+}

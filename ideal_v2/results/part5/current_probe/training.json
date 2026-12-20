@@ -1,0 +1,17 @@
+{
+  "probe": "current_probe",
+  "training_seconds": null,
+  "recorded_epoch_seconds": 1125.1418409998295,
+  "warm_window_count": 72000,
+  "model_seeds": [51205001, 51205002, 51205003],
+  "last_mean_loss_by_seed": {
+    "51205001": 0.09533011066160592,
+    "51205002": 0.09184519992975577,
+    "51205003": 0.09098593311324663
+  },
+  "checkpoint": "results\\part5\\current_probe\\ensemble.pt",
+  "training_complete": true,
+  "device": "cpu",
+  "metadata_note": "12/12 epochs per member and both DAgger rounds are confirmed by resume metadata; wall-clock total is not stored. recorded_epoch_seconds excludes rollout/data generation.",
+  "v2_test_opened": false
+}

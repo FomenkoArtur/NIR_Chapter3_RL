@@ -1,0 +1,462 @@
+{
+  "task": "Part 5 direct history-to-PID training",
+  "training_complete": true,
+  "label_source": "results\\part_4a_cma_labels.npz",
+  "label_shape": [
+    2000,
+    3
+  ],
+  "label_details": {
+    "algorithm": "ideal.step5b_switch._tune_val_cma",
+    "seed": 412041,
+    "chunk_seeds": [
+      412041,
+      412042,
+      412043,
+      412044,
+      412045,
+      412046,
+      412047,
+      412048,
+      412049,
+      412050,
+      412051,
+      412052,
+      412053,
+      412054,
+      412055,
+      412056,
+      412057,
+      412058,
+      412059,
+      412060,
+      412061,
+      412062,
+      412063,
+      412064,
+      412065,
+      412066,
+      412067,
+      412068,
+      412069,
+      412070,
+      412071,
+      412072,
+      412073,
+      412074,
+      412075,
+      412076,
+      412077,
+      412078,
+      412079,
+      412080,
+      412081,
+      412082,
+      412083,
+      412084,
+      412085,
+      412086,
+      412087,
+      412088,
+      412089,
+      412090,
+      412091,
+      412092,
+      412093,
+      412094,
+      412095,
+      412096,
+      412097,
+      412098,
+      412099,
+      412100,
+      412101,
+      412102,
+      412103,
+      412104,
+      412105,
+      412106,
+      412107,
+      412108,
+      412109,
+      412110,
+      412111,
+      412112,
+      412113,
+      412114,
+      412115,
+      412116,
+      412117,
+      412118,
+      412119,
+      412120
+    ],
+    "population": 10,
+    "iterations": 18,
+    "evaluations_per_object": 180,
+    "chunk_size": 25,
+    "elapsed_seconds": 805.3872142999899,
+    "objects": 2000,
+    "v2_test_opened": false
+  },
+  "probe_seeds": [
+    51205101,
+    51205102
+  ],
+  "model_seeds": [
+    51205001,
+    51205002,
+    51205003
+  ],
+  "training_seconds": null,
+  "training_seconds_scope": "Aggregate wall-clock is unavailable because current_probe has no saved total duration; stairs_a1_l20 duration is recorded separately.",
+  "training_seconds_by_probe": {
+    "current_probe": null,
+    "stairs_a1_l20": 1374.327158799977
+  },
+  "recorded_epoch_seconds": 2266.795039499935,
+  "probes": {
+    "current_probe": {
+      "probe": "current_probe",
+      "training_seconds": null,
+      "recorded_epoch_seconds": 1125.1418409998295,
+      "warm_window_count": 72000,
+      "model_seeds": [51205001, 51205002, 51205003],
+      "last_mean_loss_by_seed": {
+        "51205001": 0.09533011066160592,
+        "51205002": 0.09184519992975577,
+        "51205003": 0.09098593311324663
+      },
+      "checkpoint": "results\\part5\\current_probe\\ensemble.pt",
+      "training_complete": true,
+      "device": "cpu",
+      "metadata_note": "12/12 epochs per member and both DAgger rounds are confirmed by resume metadata; wall-clock total is not stored. recorded_epoch_seconds excludes rollout/data generation.",
+      "v2_test_opened": false
+    },
+    "stairs_a1_l20": {
+      "probe": "stairs_a1_l20",
+      "training_seconds": 1374.327158799977,
+      "recorded_epoch_seconds": 1141.6531985001057,
+      "warm_window_count": 72000,
+      "training_complete": true,
+      "device": "cpu",
+      "checkpoint": "results\\part5\\stairs_a1_l20\\ensemble.pt",
+      "model_rows": [
+        {
+          "seed": 51205001,
+          "epochs": [
+            {
+              "mean_loss": 0.25853451764118585,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 22.05379959999118,
+              "phase": 0,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.2154905564079048,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 20.638474600040354,
+              "phase": 0,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.19288703223280873,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 23.413176800007932,
+              "phase": 0,
+              "epoch": 3
+            },
+            {
+              "mean_loss": 0.17557185230419992,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 20.953221699979622,
+              "phase": 0,
+              "epoch": 4
+            },
+            {
+              "mean_loss": 0.16563089139072606,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 22.1404095000471,
+              "phase": 0,
+              "epoch": 5
+            },
+            {
+              "mean_loss": 0.15998038572939574,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 21.702534899988677,
+              "phase": 0,
+              "epoch": 6
+            },
+            {
+              "mean_loss": 0.15181051994121708,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 39.09450529998867,
+              "phase": 1,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.12185349000568411,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 35.59668930002954,
+              "phase": 1,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.11269183783272727,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 35.041956099972595,
+              "phase": 1,
+              "epoch": 3
+            },
+            {
+              "mean_loss": 0.10677959241751414,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 42.712110200023744,
+              "phase": 2,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.09627331889220583,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 45.46352210000623,
+              "phase": 2,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.09180048658554234,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 47.21873389999382,
+              "phase": 2,
+              "epoch": 3
+            }
+          ]
+        },
+        {
+          "seed": 51205002,
+          "epochs": [
+            {
+              "mean_loss": 0.25788553941545755,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 27.425366799987387,
+              "phase": 0,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.21091365851197683,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 25.17874430003576,
+              "phase": 0,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.18839901027844308,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 22.586047900025733,
+              "phase": 0,
+              "epoch": 3
+            },
+            {
+              "mean_loss": 0.17289818498365422,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 22.526538799982518,
+              "phase": 0,
+              "epoch": 4
+            },
+            {
+              "mean_loss": 0.16507390801999586,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 21.535263900004793,
+              "phase": 0,
+              "epoch": 5
+            },
+            {
+              "mean_loss": 0.15994301221683516,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 23.350261299987324,
+              "phase": 0,
+              "epoch": 6
+            },
+            {
+              "mean_loss": 0.15687288160938606,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 35.87931079999544,
+              "phase": 1,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.1310002214019805,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 36.393601200019475,
+              "phase": 1,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.12390826441413533,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 39.124515899980906,
+              "phase": 1,
+              "epoch": 3
+            },
+            {
+              "mean_loss": 0.1139500318095088,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 48.75594740000088,
+              "phase": 2,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.09942022556744849,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 47.59810110001126,
+              "phase": 2,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.093657482262534,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 43.30570089997491,
+              "phase": 2,
+              "epoch": 3
+            }
+          ]
+        },
+        {
+          "seed": 51205003,
+          "epochs": [
+            {
+              "mean_loss": 0.25532259189702095,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 20.413446100021247,
+              "phase": 0,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.2106481798997162,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 23.134716500004288,
+              "phase": 0,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.18562806040999738,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 20.59187419997761,
+              "phase": 0,
+              "epoch": 3
+            },
+            {
+              "mean_loss": 0.1713314267760473,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 22.519651999988127,
+              "phase": 0,
+              "epoch": 4
+            },
+            {
+              "mean_loss": 0.1629078797467634,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 20.386937899980694,
+              "phase": 0,
+              "epoch": 5
+            },
+            {
+              "mean_loss": 0.15765787674285842,
+              "batches": 282,
+              "start_batch": 0,
+              "seconds": 21.407260700012557,
+              "phase": 0,
+              "epoch": 6
+            },
+            {
+              "mean_loss": 0.14908260863636974,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 33.344069999991916,
+              "phase": 1,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.11983095978147688,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 35.32055240002228,
+              "phase": 1,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.10867690641136296,
+              "batches": 452,
+              "start_batch": 0,
+              "seconds": 35.00405650003813,
+              "phase": 1,
+              "epoch": 3
+            },
+            {
+              "mean_loss": 0.1027367790577127,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 46.101319399953354,
+              "phase": 2,
+              "epoch": 1
+            },
+            {
+              "mean_loss": 0.09191099812846575,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 48.03161000000546,
+              "phase": 2,
+              "epoch": 2
+            },
+            {
+              "mean_loss": 0.08781466578870122,
+              "batches": 536,
+              "start_batch": 0,
+              "seconds": 45.70916850003414,
+              "phase": 2,
+              "epoch": 3
+            }
+          ]
+        }
+      ],
+      "warm_window_count": 72000,
+      "training_seconds": 1374.327158799977,
+      "smoke": false,
+      "device": "cpu"
+    }
+  },
+  "model_parameters": {
+    "trainable_parameters": 509771,
+    "architecture": "same 3-convolution / 128-hidden HistoryEncoder topology; 3 outputs"
+  },
+  "v2_test_opened": false,
+  "prereg_changed": false,
+  "amendment_2_changed": false
+}
