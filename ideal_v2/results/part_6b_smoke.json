@@ -1,0 +1,27 @@
+{
+  "task": "Part 6b robust hybrid smoke",
+  "sample_objects": 15,
+  "condition": {
+    "split": "v2_val",
+    "noise_std": 0.01,
+    "profile": "setpoint_step"
+  },
+  "elapsed_seconds": 2.166553599992767,
+  "estimated_full_filter_seconds": 1733.2428799942138,
+  "selected_scale_counts": {
+    "1.0": 0,
+    "0.9": 0,
+    "0.8": 0,
+    "0.7": 0,
+    "0.6": 0,
+    "0.5": 15
+  },
+  "robust_feasible_fraction": 0.0,
+  "max_abs_gain": 4.835442957486264,
+  "controller_settled": {
+    "cnn_knn_unscaled": 0.8666666666666667,
+    "robust_hybrid": 0.6666666666666666
+  },
+  "v2_test_opened": false,
+  "prereg_unchanged": true
+}
